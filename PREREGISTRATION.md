@@ -1576,3 +1576,14 @@ No random theory and no T4 theory had been profiled.
       and left Hp, Rk, Qd and Qg unrun. It was stopped before any HA result, and Hp, Rk, Qd and Qg were started in its
       place (`--entries Hp,Rk,Qd,Qg --jobs 2 --wall 7994`, image d4dca7651f90, same deadline). HA is reported from
       the parallel run alone.
+17. **N2's C2 counted ledger row 7 as an identification (found 28 Nov 2026, 18:40 UTC, after N2 was computed; written
+    18:44 UTC).**
+    - C2 listed `69dfbd8e` (row 7) among the full identifications, "as N1 already has it", and made each listed
+      theory's whole dedupe class known.
+    - Row 7 records a duplicate: `69dfbd8e` is the variety of the earlier candidate `2dc27508`. Nothing in that class
+      is identified with a known structure (row 9 identifies only the associative case, and is partial).
+    - In N1 the entry was harmless: `69dfbd8e` left as known, and `2dc27508` stayed in as its class's representative.
+      Under C2's propagation, `2dc27508` is marked known through its own duplicate and leaves level 6 (N1 rank 164,
+      not at level 7).
+    - N2 is reported as preregistered (level 6 = 164) and, beside it, without this one propagation (165). Level 7 does
+      not change. The code is not changed.

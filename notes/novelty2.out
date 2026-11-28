@@ -1,0 +1,8 @@
+{"5": {"lower": 257, "upper": 262}, "6": {"all": 164, "undecided": 14}, "7": {"all": 77, "undecided": 4}}
+left N1's ranked list: 6; entered: 0
+  a9295908 N1  10: ledger: a fragment of Heyting algebras, with · = ∧ and x∘y = (y→x)→y (ledger row 11)
+  7e9c798d N1  90: definitional with a parameter (soup.hidden --param): {'op': '∘', 'term': '((x · y) · (z·z · z∘z))', 'e': 'proved'}
+  e51eb8f1 N1 106: definitional with a parameter (soup.hidden --param): {'op': '·', 'term': '(z·z ∘ (x ∘ y))', 'e': 'proved'}
+  811b3500 N1 107: definitional with a parameter (soup.hidden --param): {'op': '∘', 'term': '(z∘z · (x · y))', 'e': 'proved'}
+  ebb197cc N1 115: definitional with a parameter (soup.hidden --param): {'op': '∘', 'term': '(x · (y · z∘z))', 'e': 'proved'}
+  2dc27508 N1 164: ledger: the variety of 2dc27508, axiomatized differently (ledger row 7; E both ways) (same variety as 69dfbd8e)

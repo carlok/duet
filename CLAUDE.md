@@ -364,6 +364,17 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       fragments (mostly HA). So "fragment under a term interpretation" does not mean known. 7 of the 11 level-8
       theories are fragments. Rk incomplete; Qd and Qg not run. N1's "no classical model" key checks only probe pairs
       on 3+ elements.
+    - **N2 (Part A, REPORT "N2"):** A1–A3, A5, A6 hold; A4 half right (the corpus list stops at x7, but only the silent
+      skip could lose a pair, and it skips 0). The corrections move little: level 5 262 → 257–262, level 6 170 → 164
+      (14 undecided on split), level 7 78 → 77 (only `a9295908` leaves; 4 undecided). Same order (Spearman 1.0). C5:
+      all 462 E-proved claims confirmed (Vampire 457, Twee 5); C4: all 40 R1 relations "not", split 7 false, 14 none.
+      Deviation 17: C2 treated ledger row 7 (a duplicate) as an identification, so `2dc27508` left (165 without it).
+      R2c: 69 of N2's level 6 and 26 of level 7 are R2 fragments.
+    - **SC (C4, REPORT "SC"):** 4 of 5 hypothesis theories hold; `3818b88f` fails as written but its memo presentation
+      is SC with ties, so SC belongs to a presentation. N2 level 6: 47 of 164 SC in some direction; 3 rely on a proved
+      commutativity of ∘ (a swap tie, so ρ < 1 expected in B3).
+    - Pitfall: ledger rows that record a duplicate of another candidate (row 7) are not identifications. Never feed them
+      to a gate that propagates "known" through dedupe classes.
     - Pitfall: a notes script run as `python3 /notes/x.py` puts `notes/` first on sys.path, and `notes/coverage.py`
       shadows the module numba imports. Pipe it in instead: `podman run -i ... soup python3 - < notes/x.py`.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it

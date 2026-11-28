@@ -1,0 +1,4 @@
+n1 circ_given_dot {'SC': 27, 'SC (uses commutativity)': 3, 'SC+ties': 5}
+n1 dot_given_circ {'SC': 8, 'SC (uses commutativity)': 1, 'SC+ties': 6}
+n2 circ_given_dot {'SC': 26, 'SC (uses commutativity)': 3, 'SC+ties': 5}
+n2 dot_given_circ {'SC': 8, 'SC+ties': 5}

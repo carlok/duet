@@ -1,0 +1,57 @@
+pool: 318 candidates
+level 5   N1 262   N2 257-262 (lower: unknown pairs merged)
+level 6   N1 170   N2 164 (of which undecided 14)
+level 7   N1 78   N2 77 (of which undecided 4)
+
+C1 + C2 + C3: left level 6 (N2 gate: known)
+  a9295908 N1 rank  10, level 7 yes: C2
+  7e9c798d N1 rank  90, level 7 no : C1
+  e51eb8f1 N1 rank 106, level 7 no : C1
+  811b3500 N1 rank 107, level 7 no : C1
+  ebb197cc N1 rank 115, level 7 no : C1
+  2dc27508 N1 rank 164, level 7 no : C2, propagated to its dedupe class
+  {'C2': 1, 'C1': 4, 'C2, propagated to its dedupe class': 1}; entered level 6: 0
+  of these, through ledger row 7 (a duplicate, not an identification): ['2dc27508']; level 6 without it: 165
+
+level 7: N1 against N2
+  left  a9295908 (N1 rank 10): left level 6
+
+C3: dedupe on the union corpus
+  union corpus 60702 structures; never compared 0; pairs separated 50237, equivalent 160, unknown 6
+  classes with more than one candidate: N1 32, N2 32 (unknown merged: 36)
+  equivalent pairs: N1 158, N2 160; in N1 not N2 0; in N2 not N1 2
+  classes identical in both: 32; N1 only 0; N2 only 0
+  unknown pair 7baa92ae af1aa275 (2 relabellings)
+  unknown pair 7baa92ae 07aaa4d8 (2 relabellings)
+  unknown pair 55cb2c91 1d0a5211 (1 relabellings)
+  unknown pair 7e9c798d 725830a5 (2 relabellings)
+  unknown pair 98c6b324 cf580ad5 (2 relabellings)
+  unknown pair 1f430506 1238c063 (2 relabellings)
+
+C4: undecided flags (soup.decide)
+  26 candidates decided; split {'False': 7, 'None': 14}; R1 relations {'not': 40}
+  N1 level 6 with a flag: 29; N2 level 6 still undecided: 14, open flags 0
+  N1-flagged, not given to soup.decide: 3 e51eb8f1 (left level 6), 811b3500 (left level 6), ebb197cc (left level 6)
+  N1 flags by kind: {'split None': 21, 'R1: subvariety?': 40, 'split not run': 3}
+  undecided at N2 level 6: 0440c364 (L7), 06820718, 0a3b8e48, 294e15b6, 57009122, 7513cfd9, 7847487e, 7be705c1, 83b40efa, 8f7c4dcf (L7), c12f6e49, decef51d (L7), fa4c7a42, fb7e2e5b (L7)
+  undecided reasons: {'split None': 14}
+
+C5: second prover (soup.reprove)
+  E-proved claims rechecked: 462 in 164 theories; confirmed by Vampire 457, by Twee 5, by neither 0
+  N2 level 6 theories with an unconfirmed claim: 0 (0 claims)
+  off-diagonal key changed: 0; works changed: 0
+
+order: N1 against N2
+  Spearman rank correlation on the 164 common theories: 1.0000
+  top 10 overlap 9
+  rank  N1        N2
+     1  1f430506  1f430506 (N1 rank 1)
+     2  1238c063  1238c063 (N1 rank 2)
+     3  bc43fd42  bc43fd42 (N1 rank 3)
+     4  de0c0cf3  de0c0cf3 (N1 rank 4)
+     5  d0e963d9  d0e963d9 (N1 rank 5)
+     6  d14ced44  d14ced44 (N1 rank 6)
+     7  3818b88f  3818b88f (N1 rank 7)
+     8  55cb2c91  55cb2c91 (N1 rank 8)
+     9  1d0a5211  1d0a5211 (N1 rank 9)
+    10  a9295908  742cc445 (N1 rank 11)

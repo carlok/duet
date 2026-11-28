@@ -37,7 +37,9 @@ def confirmed(proved, conf):
 def param_mark(hp):
     """C1: the 'known' text for a candidate soup.hidden --param marks definitional, else None."""
     if not hp or not hp.get('definitional'): return None
-    return f"definitional with a parameter (soup.hidden --param): {(hp.get('matches') or ['?'])[0]}"
+    ms = hp.get('matches') or ['?']
+    m = next((m for m in ms if isinstance(m, dict) and m.get('e') == 'proved'), ms[0])     # the match E proved
+    return f"definitional with a parameter (soup.hidden --param): {m}"
 
 
 def build(stage='full'):

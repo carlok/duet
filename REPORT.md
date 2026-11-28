@@ -2,6 +2,127 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## N2: N1 with the gate's gaps closed (review Part A; 28 Nov 2026; preregistered, post hoc)
+
+An external review of commit 279157e listed six faults in how N1 and the funnel count (A1–A6). N2 is N1 with those
+faults corrected (C1–C5), on the same pool of 318 candidates. See PREREGISTRATION.md, "N2" (9f04af5, written before
+anything was computed), and deviation 17. N1, F1 and the funnel are unchanged, and the README still shows N1.
+- **Code:** 5ab5373: `soup/novelty2.py`, `soup/dedupe.py --union`, `soup/decide.py`, `soup/reprove.py`; tests
+  `tests/test_n2.py`. Comparison: `notes/n2_compare.py`, output in `.out`; N2's own output in `notes/novelty2.out` and
+  `notes/candidates_table_n2.md`.
+- **Runs**, in this order:
+  ```bash
+  podman run --rm -v "$PWD/work:/data" soup python3 -m soup.dedupe --union --out dedupe2 --jobs 4
+  podman run --rm -v "$PWD/work:/data" soup python3 -m soup.novelty2 --stage pre
+  podman run -d --name soup-n2-decide -v "$PWD/work:/data" soup python3 -m soup.decide --jobs 2
+  podman run -d --name soup-n2-reprove -v "$PWD/work:/data" soup python3 -m soup.reprove --jobs 2
+  podman run --rm -v "$PWD/work:/data" -v "$PWD/notes:/notes" soup python3 -m soup.novelty2 > notes/novelty2.out
+  podman run -i --rm -v "$PWD/work:/data:ro" soup python3 - < notes/n2_compare.py > notes/n2_compare.out
+  ```
+  - dedupe2 took 2,028 s.
+  - decide ran 08:29–18:28 UTC on image 5c175a3ac706: 61 tasks for 26 candidates.
+  - reprove used 381 s of Vampire and 2 s of Twee.
+  - The final stage ran on d4dca7651f90 with `soup/` mounted, after a label fix (caveats).
+
+**The review's claims, checked first.**
+
+| Claim | Verdict | Check |
+| --- | --- | --- |
+| A1: the gate does not read `hidden_param_candidates.json` | holds | 4 N1-ranked candidates are marked definitional with a parameter (N1 ranks 90, 106, 107, 115) |
+| A2: ledger identifications do not reach levels 6 and 7 | holds | `a9295908` (ledger row 11) was N1 rank 10, at level 7. `71fd2cc6` (row 13) was already out, through R1's g-dimonoids (126c5f6) |
+| A3: undecided checks pass the gate | holds | 29 of N1's 170 carry 64 open flags: split None 21, split not run 3, R1 "subvariety?" 40 |
+| A4: dedupe's corpus list stops at x7 | half right | The list (`soup/dedupe.py:158`) ends at x7, so N1's dedupe never loaded X8–X12's corpora. A missing model only weakens the filter, which sends more pairs to E, so no equivalence is lost that way. A loss would come only from the silent skip at `:172` (no model, never compared). It skips 0 of 318, and 0 again on the union corpus |
+| A5: dedupe has only two outcomes | holds | N1 counts an E timeout as "different". N2 finds 6 such pairs unknown |
+| A6: E-only claims need a second prover | holds, as a gap | 132 of 477 claims of N1-ranked theories had no second prover. N2 confirms every one (below) |
+
+**N1 against N2** (`notes/n2_compare.out`):
+
+| Level | N1 | N2 | Moved by |
+| --- | ---: | ---: | --- |
+| 5, varieties among the 318 | 262 | 257–262 | C3: 6 unknown pairs |
+| 6, passes the gate | 170 | 164, 14 of them undecided (165 without deviation 17) | C1: 4; C2: 1, plus 1 through its class |
+| 7, off-diagonal law, no classical model, nothing related | 78 | 77, 4 of them undecided | C2: `a9295908` |
+
+- **C1, parameter disguises.** 4 left level 6, the 4 named before the run: `7e9c798d`, `e51eb8f1`, `811b3500` and
+  `ebb197cc`. None was at level 7.
+- **C2, ledger.**
+  - `a9295908` left levels 6 and 7.
+  - `2dc27508` (N1 rank 164, not at level 7) left as well. This is an artifact (deviation 17): ledger row 7 records that
+    `69dfbd8e` is a duplicate of `2dc27508`, not that either is known, and C2's propagation to the class turned that
+    into "known".
+- **C3, dedupe on the union corpus.**
+  - **Pairs:** the union corpus has 60,702 structures, and every candidate has a model in it (0 never compared). Of the
+    pairs, 50,237 are separated by a model, 160 are equivalent and 6 are unknown.
+  - **Against N1:** N1 had 158 equivalent pairs, and N2 finds 2 more. Both fall inside classes N1 already had, so the 32
+    classes with more than one member are identical. Merging the 6 unknown pairs gives the lower end, 257.
+  - **The unknown pairs:** `7baa92ae` against `af1aa275` and against `07aaa4d8`, then `55cb2c91`–`1d0a5211`,
+    `7e9c798d`–`725830a5`, `98c6b324`–`cf580ad5` and `1f430506`–`1238c063`.
+  - **One of them is settled outside the corpus.** The 1238c063 memo counts 3,641,632 models of `1f430506` and 3,643,552
+    of `1238c063` on 4 elements, so the two differ as written. Both prove ∘ commutative, so rev∘, the other relabelling
+    the filter passed, gives the same theories. Those models are not in the corpus.
+- **C4, undecided flags.**
+  - All 40 R1 relations came out "not", each by a separating model rechecked on its tables.
+  - Of the 21 split flags, 7 came out false and 14 stayed undecided (no finite certificate, no proof).
+  - So no flag became "known". The 14 stay in N2 marked "undecided", 4 of them at level 7: `0440c364`, `8f7c4dcf`,
+    `decef51d` and `fb7e2e5b`.
+- **C5, a second prover.** The 164 have 462 E-proved claims. Vampire confirms 457 and Twee the other 5, and 0 are
+  unconfirmed. So "works" and the off-diagonal key change for no theory.
+- **Order.** The six keys give the same order: the Spearman correlation on the 164 common theories is 1.0000. The top 10
+  differs only in that `a9295908` (N1 rank 10) left; `742cc445` moves up from 11.
+- **Expectations (descriptive).**
+  - "Level 6 loses at least the 4 parameter disguises and `a9295908`": holds, with one more, `2dc27508` (deviation 17).
+  - "Level 7 loses at least `a9295908`": holds, and it is the only one.
+- **R2c, as preregistered** (`notes/r2_summary.out`).
+  - Of N2's level 6 (164), 69 are fragments of an R2 entry: BR 36, BA 10, HA 41, Hp 18, and AG, R and CR 1 each.
+  - Of N2's level 7 (77), 26 are: BR 12, BA 6, HA 19, Hp 6.
+  - R2 shows that the test also marks two thirds of the random theories, so these counts do not mean known (REPORT,
+    "R2").
+- **What it means.**
+  - The review's faults were real in the code, and N2 closes them, but they moved little: 6 theories at level 6 and 1
+    at level 7. N1's order and its top 9 stand.
+  - What N2 adds is a measured uncertainty: level 5 is a range, 257–262, and 14 theories, 4 of them at level 7, are
+    still undecided on split.
+- **Caveats.**
+  - N2 is post hoc: the corrections were chosen after seeing N1 and a review of it.
+  - Its budgets are larger than N1's (decide: up to 3,600 s per theory), so "decided" partly reflects more time.
+  - An unknown pair failed E and Vampire at 120 s each on every relabelling the filter passed. As the 1f430506 pair
+    shows, models outside the corpus can still separate one.
+  - **Label fix:** `param_mark` printed the first match of `soup.hidden --param`. For `811b3500` that match is one E
+    refuted. The verdict comes from `definitional`, which one proved match sets, so it was right. It now prints the
+    proved match (`tests/test_n2.py`), and no count changes.
+  - The pool is still the top 20 per run by verified score (review item C1, in the backlog).
+
+## SC: the single-cell hypothesis, classified (review item C4; 28 Nov 2026; preregistered, post hoc)
+
+The question: in how many candidates does each law use ∘ at a single cell u∘v (u, v free of ∘) or tie two cells, so
+that for a fixed ·, the choices of ∘ form a product over cells or tie classes? See PREREGISTRATION.md, "A first
+statement across families".
+- **Code:** `soup/sc.py`, tests `tests/test_sc.py`. Outputs: `check/sc_n1.json`, `sc_n2.json` and
+  `sc_hypothesis.json`; summaries in `notes/sc_n1.out` and `notes/sc_n2.out`. `notes/sc_swap.py` (`.out`) counts the
+  verdicts that use a proved commutativity, and `notes/sc_3818.py` (`.out`) checks 3818b88f's two presentations.
+- **Runs:** `podman run --rm -v "$PWD/work:/data" soup python3 -m soup.sc --set n1` (then `--set n2`).
+
+| Set | ∘ given ·: SC / SC with ties / neither | · given ∘: SC / SC with ties / neither | SC in at least one direction | In both |
+| --- | --- | --- | ---: | ---: |
+| N1 level 6 (170) | 30 (3 use commutativity) / 5 / 135 | 9 (1) / 6 / 155 | 49 | 1 |
+| N2 level 6 (164) | 29 (3) / 5 / 130 | 8 (0) / 5 / 151 | 47 | 0 |
+
+- **Hypothesis: 4 of 5 hold.**
+  - `1f430506` and `1238c063` are SC without ties, as predicted. Both use the proved commutativity of ∘.
+  - `de0c0cf3` and `71fd2cc6` are SC with ties, as predicted.
+  - `3818b88f` fails: neither, in both directions. Its law (x·x)∘(x∘x) = x puts ∘ inside a ∘ argument.
+- **The failure is the presentation's.** `notes/x6_top4.md` gives an equivalent presentation of 3818b88f: a
+  TS-quasigroup ·, an idempotent ∘, x∘(x·y) = x∘y and (x·x)∘x = x. That presentation is SC with ties for ∘ given ·
+  (`notes/sc_3818.out`). So SC is a property of the axioms as written, not of the variety, and the lemma reaches only
+  the theories that some presentation puts in SC form. The classification above checks the axioms as found.
+- **The swap caveat.** A constraint that uses both (u, v) and (v, u) counts as SC only when T proves ∘ commutative. That
+  commutativity is itself a tie between the cells (x, y) and (y, x). For the 3 theories that use it (4 in N1), "SC
+  without ties" means a product over unordered cells. B3 should then find ρ < 1 for them, and that is not a
+  counterexample to the empirical side "SC without ties gives ρ = 1".
+- **Lean:** the lemma's proof is exploratory, with no deadline, and has not been started.
+- **Caveats.** The classification is syntactic. Commutativity comes from the axioms, the proved claims or E at 30 s. N2's
+  164 are a subset of N1's 170, so the two rows overlap.
+
 ## R2: classical structures under term interpretations (review item B1; 28 Nov 2026; preregistered, post hoc)
 
 The question: how many candidates are fragments of a classical structure under binary terms of at most 3 symbols, which
@@ -58,8 +179,8 @@ the order-4 law table cannot express? See PREREGISTRATION.md, "R2", and deviatio
     - `bc43fd42`, `d0e963d9` and `d14ced44`: Heyting algebras with x·y = y→x and x∘y = x→y.
     - `3818b88f` and `de0c0cf3`: Boolean rings with x·y = x+y and x∘y = x∨y = xy+x+y. This is the "TSQ · with an
       idempotent ∘" that de0c0cf3's memo found.
-  - Of N1's level 7 (78 theories), 27 are fragments. Of N2's pre-stage (164), 69 are.
-  - The preregistered count is on N2's levels 6 and 7. N2 has not been computed yet, so that count comes with N2.
+  - Of N1's level 7 (78 theories), 27 are fragments.
+  - The preregistered count, on N2's levels 6 and 7: 69 of 164 and 26 of 77, by entry in REPORT, "N2".
 - **What it means.**
   - "T is a fragment of K under (t1, t2)" says that K gives models of T. It does not say that T is K, or that T is
     known. R2b shows that the test is far too weak to mark a theory as known: it marks two thirds of the random

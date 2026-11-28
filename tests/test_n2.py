@@ -49,6 +49,8 @@ def test_level5_is_a_range():
 def test_c1_c2_c5_rules():
     assert param_mark({'definitional': True, 'matches': ['x∘y = (x·y)·(z∘z)']}).startswith('definitional with a parameter')
     assert param_mark({'definitional': False}) is None and param_mark(None) is None
+    two = {'definitional': True, 'matches': [{'term': 'a', 'e': 'countersatisfiable'}, {'term': 'b', 'e': 'proved'}]}
+    assert "'b'" in param_mark(two) and "'a'" not in param_mark(two)     # the label shows the proved match
     assert {'a9295908', '71fd2cc6', '69dfbd8e'} <= set(LEDGER_N2)
     proved = [{'idx': 41, 'law': 'x ∘ y = y ∘ x'}, {'idx': 7, 'law': 'x · x = x'}]
     assert confirmed(proved, {'41': True, '7': False}) == [proved[0]]   # unconfirmed does not count as proved

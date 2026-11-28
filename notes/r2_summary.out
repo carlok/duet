@@ -19,6 +19,10 @@ R2c (descriptive): of N2's pre-stage 164, 69 are fragments; of N1's level 7 (78)
 
 random fragments by entry type: only BR, BA or DL 23; HA or Hp, no group-like entry 41; a group-like entry (G, AG, R, CR) 15
 candidates fragments by entry type: only BR, BA or DL 53; HA or Hp, no group-like entry 51; a group-like entry (G, AG, R, CR) 2
+R2c on N2's level 6 (164): 69 are fragments; only BR, BA or DL 27; HA or Hp, no group-like entry 41; a group-like entry (G, AG, R, CR) 1
+  by entry: AG 1, R 1, CR 1, BR 36, BA 10, HA 41, Hp 18
+R2c on N2's level 7 (77): 26 are fragments; only BR, BA or DL 7; HA or Hp, no group-like entry 19; a group-like entry (G, AG, R, CR) 0
+  by entry: BR 12, BA 6, HA 19, Hp 6
 random: 60 of 120 have a non-degenerate 2-element model; 60 are fragments of BR, BA or DL; fragments without such a model 0; such a model but no BR/BA/DL fragment 0
   random fragments with no non-degenerate 2-element model: 19 ({'HA or Hp only': 13, 'a group-like entry (G, AG, R, CR)': 6})
 candidates: 62 of 318 have a non-degenerate 2-element model; 62 are fragments of BR, BA or DL; fragments without such a model 0; such a model but no BR/BA/DL fragment 0
