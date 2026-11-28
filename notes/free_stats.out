@@ -1,0 +1,51 @@
+calibration: 15 catalogue (13 preregistered), 120 random; N2 level 7: 77 done
+  catalogue: directions incomplete 1 of 30; errors 0
+  random: directions incomplete 43 of 240; errors 0
+  N2 level 7: directions incomplete 1 of 154; errors 0
+
+F1: catalogue against random (prediction: lower H and lower rho, p < 0.01 each)
+  catalogue 13 vs random H: n 13 / 118; median 0.0000 / 0.0990; mean 0.0520 / 0.1455; U 374.0; p 0.00246
+      circ_given_dot n3: n 13 / 95; median 0.0000 / 0.0633; p 0.0321
+      circ_given_dot n4: n 13 / 99; median 0.0000 / 0.0625; p 0.0183
+      dot_given_circ n3: n 13 / 94; median 0.0000 / 0.1111; p 0.0162
+      dot_given_circ n4: n 12 / 88; median 0.0000 / 0.0625; p 0.0453
+  catalogue 13 vs random rho: n 13 / 118; median 1.0000 / 0.6148; mean 0.8322 / 0.5680; U 1191.0; p 0.00106
+      circ_given_dot n3: n 13 / 95; median 1.0000 / 0.8572; p 0.0146
+      circ_given_dot n4: n 13 / 99; median 1.0000 / 0.4646; p 0.00279
+      dot_given_circ n3: n 13 / 94; median 1.0000 / 0.9211; p 0.0322
+      dot_given_circ n4: n 12 / 88; median 1.0000 / 0.8265; p 0.0435
+  catalogue 15 vs random H: n 15 / 118; median 0.0000 / 0.0990; mean 0.0543 / 0.1455; U 462.0; p 0.0026
+      circ_given_dot n3: n 15 / 95; median 0.0000 / 0.0633; p 0.0482
+      circ_given_dot n4: n 15 / 99; median 0.0000 / 0.0625; p 0.0265
+      dot_given_circ n3: n 15 / 94; median 0.0000 / 0.1111; p 0.0187
+      dot_given_circ n4: n 14 / 88; median 0.0000 / 0.0625; p 0.0939
+  catalogue 15 vs random rho: n 15 / 118; median 1.0000 / 0.6148; mean 0.7724 / 0.5680; U 1261.0; p 0.00731
+      circ_given_dot n3: n 15 / 95; median 1.0000 / 0.8572; p 0.0632
+      circ_given_dot n4: n 15 / 99; median 1.0000 / 0.4646; p 0.00753
+      dot_given_circ n3: n 15 / 94; median 1.0000 / 0.9211; p 0.11
+      dot_given_circ n4: n 14 / 88; median 1.0000 / 0.8265; p 0.109
+
+F2: N2 level 7 against random (prediction: higher H and higher rho)
+  N2 L7 vs random H: n 77 / 118; median 0.0828 / 0.0990; mean 0.1027 / 0.1455; U 4119.5; p 0.272
+      circ_given_dot n3: n 75 / 95; median 0.0734 / 0.0633; p 0.678
+      circ_given_dot n4: n 76 / 99; median 0.0826 / 0.0625; p 0.281
+      dot_given_circ n3: n 75 / 94; median 0.0370 / 0.1111; p 0.00444
+      dot_given_circ n4: n 77 / 88; median 0.0768 / 0.0625; p 0.228
+  N2 L7 vs random rho: n 77 / 118; median 0.7292 / 0.6148; mean 0.7132 / 0.5680; U 5474.5; p 0.0156
+      circ_given_dot n3: n 75 / 95; median 0.9000 / 0.8572; p 0.151
+      circ_given_dot n4: n 76 / 99; median 0.7388 / 0.4646; p 0.0286
+      dot_given_circ n3: n 75 / 94; median 0.9228 / 0.9211; p 0.479
+      dot_given_circ n4: n 77 / 88; median 0.6783 / 0.8265; p 0.862
+
+F3: within N2 level 7, non-degenerate models on 4 sizes against the rest (prediction: higher H; descriptive)
+  nondeg_sizes on N2 level 7: {2: 36, 3: 34, 4: 7}
+  4 sizes vs fewer H: n 7 / 70; median 0.1120 / 0.0750; mean 0.1159 / 0.1014; U 326.0; p 0.154
+      circ_given_dot n3: n 7 / 68; median 0.2400 / 0.0698; p 0.00355
+      circ_given_dot n4: n 7 / 69; median 0.1175 / 0.0813; p 0.53
+      dot_given_circ n3: n 7 / 68; median 0.0044 / 0.0370; p 0.0273
+      dot_given_circ n4: n 7 / 70; median 0.1349 / 0.0703; p 0.484
+
+certificates (descriptive): theories with a translation certificate
+  catalogue 15: 3 of 15 with a certificate (0 not run yet)
+  random: 15 of 120 with a certificate (0 not run yet)
+  N2 level 7: 16 of 77 with a certificate (0 not run yet)

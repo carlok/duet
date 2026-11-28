@@ -1,0 +1,43 @@
+1. determined operations (H = 0)
+  catalogue 13: primary H = 0 in 8 of 13 theories; cells with H = 0: 32 of 51; rho in those cells: {1.0: 32}
+  catalogue 15: primary H = 0 in 8 of 15 theories; cells with H = 0: 32 of 59; rho in those cells: {1.0: 32}
+  random: primary H = 0 in 13 of 118 theories; cells with H = 0: 91 of 376; rho in those cells: {1.0: 91}
+  N2 level 7: primary H = 0 in 0 of 77 theories; cells with H = 0: 23 of 303; rho in those cells: {1.0: 23}
+
+2. rho on theories with primary H > 0 (post hoc)
+  catalogue 13 vs random: n 5 / 105; median 0.5897 / 0.5625; p 0.576
+  catalogue 15 vs random: n 7 / 105; median 0.4080 / 0.5625; p 0.962
+  N2 level 7 vs random: n 77 / 105; median 0.7292 / 0.5625; p 4.56e-05
+
+3. capped reducts (rho estimated from 200 draws)
+  catalogue 13: 7 capped reducts in 1 theories
+  catalogue 15: 7 capped reducts in 1 theories
+  random: 307 capped reducts in 38 theories
+  N2 level 7: 46 capped reducts in 17 theories
+
+4. C4 empirical side: SC without ties (N2 level 7) and rho in that direction
+  N2 level 7 with B3 data: 77; of them in sc_n2.json: 77
+  SC without ties, no swap law: 13 directions; rho = 1 at every computed size in 13
+    d0e963d9 circ_given_dot: rho n3 1.0, n4 1.0
+    bc43fd42 circ_given_dot: rho n3 1.0, n4 1.0
+    55cb2c91 circ_given_dot: rho n3 1.0, n4 1.0
+    1d0a5211 dot_given_circ: rho n3 1.0, n4 1.0
+    742cc445 dot_given_circ: rho n3 1.0, n4 1.0
+    d14ced44 circ_given_dot: rho n3 1.0, n4 1.0
+    18acb214 dot_given_circ: rho n3 1.0, n4 1.0
+    3eecc7a6 dot_given_circ: rho n3 1.0, n4 1.0
+    8854c705 dot_given_circ: rho n3 1.0, n4 1.0
+    5aef0732 dot_given_circ: rho n3 1.0, n4 1.0
+    b6c57260 circ_given_dot: rho n3 1.0, n4 1.0
+    decef51d circ_given_dot: rho n3 1.0, n4 1.0
+    7c476118 dot_given_circ: rho n3 1.0, n4 1.0
+  SC through a constraint-swap law (needs proved commutativity): 3 directions
+    1238c063 circ_given_dot: rho n3 0.8583971902937421, n4 0.9094401041666668
+    1f430506 circ_given_dot: rho n3 0.8583971902937421, n4 0.8745182291666665
+    3186abb9 circ_given_dot: rho n3 0.8583971902937422, n4 0.8776302083333333
+
+5. how much of F1 H is the determined case (post hoc)
+  catalogue 13: H = 0 in 8 of 13 against 13 of 118 random; Fisher p 9.19e-05
+    H on H > 0 only: n 5 / 105; median 0.1214 / 0.1254; p 0.943
+  catalogue 15: H = 0 in 8 of 15 against 13 of 118 random; Fisher p 0.000335
+    H on H > 0 only: n 7 / 105; median 0.1004 / 0.1254; p 0.564

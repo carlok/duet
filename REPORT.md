@@ -2,6 +2,70 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Free: how free one operation is once the other is fixed (review item B3; 28 Nov 2026; preregistered, post hoc)
+
+The question: once · is fixed on n elements, how many ∘ complete it to a model of T (choice entropy H), and is that set
+a product over cells (rectangularity ρ, 1 for a product)? See PREREGISTRATION.md, "Free (review B3)".
+- **Code:** `soup/free.py`, tests `tests/test_free.py`.
+- **Runs:**
+  - calibration, the counts: `soup.free --set calib --parts counts`;
+  - calibration, the certificates: `--set calib --parts certificate --jobs 2`, 16:49–19:36 UTC;
+  - N2's level 7: `--set n2 --jobs 2`, 18:47–22:25 UTC.
+- **Results:** `check/free_calib.json`, `check/free_n2.json`.
+- **Tests:** `notes/free_stats.py` (`.out`) runs the preregistered tests. `notes/free_extra.py` (`.out`) holds the post
+  hoc reading below, written after `free_stats.out` was read.
+- **Aggregation:** each theory has up to 4 values per measure (two directions, n = 3 and 4), and the preregistration
+  does not say how to combine them. The primary value is the mean over the complete cells that have reducts with
+  models, and every cell is also tested alone. This choice is in `free_stats.py`'s docstring, written before its first
+  run. The file was not committed before that run, so git cannot attest the order.
+- **Test:** two-sided Mann–Whitney, asymptotic, with tie and continuity corrections. It is written out because the
+  image has no scipy, and checked against scipy's value on a known case.
+
+| Test | Groups (n) | Median H | p (H) | Median ρ | p (ρ) | Verdict |
+| --- | --- | --- | ---: | --- | ---: | --- |
+| F1, preregistered catalogue | 13 / 118 random | 0 / 0.099 | 0.0025 | 1 / 0.615 | 0.0011 | H holds; ρ fails, opposite direction |
+| F1, catalogue as it is now | 15 / 118 | 0 / 0.099 | 0.0026 | 1 / 0.615 | 0.0073 | the same |
+| F2 | N2 level 7, 77 / 118 | 0.083 / 0.099 | 0.27 | 0.729 / 0.615 | 0.016 | H fails (lower); ρ higher, p above 0.01 |
+| F3, descriptive | 4 non-degenerate sizes, 7 / fewer, 70 | 0.112 / 0.075 | 0.15 | – | – | the predicted direction, not significant |
+
+- **The catalogue.** The preregistration names 13 order-4 entries. `soup.catalogue` has 15 since 126c5f6 (the
+  g-dimonoid and the commutative g-dimonoid, added on 27 Nov). F1 is reported on both, with the same verdict.
+- **Per cell:** F1's H is lower in each of the 4 cells, at p 0.016–0.045 (13 entries). No single cell reaches 0.01;
+  only the mean does.
+- **Incomplete directions** (past the 600 s wall): catalogue 1 of 30, random 43 of 240, N2 level 7 1 of 154. Capped
+  reducts (k(F) at 100,000, ρ estimated from 200 draws): catalogue 7 in 1 theory, random 307 in 38, N2 level 7 46 in 17.
+- **Certificates** (descriptive; T proves s·(x∘y) = s·t(x, y) or the mirror, t of at most 2 symbols): catalogue 3 of 15
+  (the dimonoid and both g-dimonoids), random 15 of 120, N2 level 7 16 of 77.
+
+**What F1 measures** (post hoc, `notes/free_extra.out`).
+- **Determined operations.** In 8 of the 13 entries, every reduct on 3 and 4 elements has exactly one completion
+  (k(F) = 1): lattices, skew lattices, weakly associative lattices, the four one-sided quasigroups and the Δ-bijective
+  pairs. Random theories: 13 of 118. Fisher p = 9.2e-5.
+- **Then H = 0 and ρ = 1 by definition:** with one completion, every cell takes one value, so ρ = 1/1. The
+  preregistered prediction "lower ρ" did not foresee this, and the ρ failure is this artifact.
+- **Without the determined theories, nothing separates.** On the theories with H > 0, the 5 entries and 105 random ones
+  have H medians 0.121 and 0.125 (p 0.94) and ρ medians 0.59 and 0.56 (p 0.58).
+- **So F1's H pass is the determined case,** which a Fisher test on "H = 0" measures more simply. It remains a
+  candidate N3 key, as the preregistration says. But on N2's level 7 it is never 0 (0 of 77; 23 of 303 single cells).
+  That is expected: N2's gate removes theories where one operation is a term in the other, and a determined operation
+  is close to a defined one.
+- **N2's level 7 is more rectangular than random** once the determined random theories are left out: ρ medians 0.729
+  against 0.563, p = 4.6e-5 (77 / 105). Read with C4 below: many candidates constrain ∘ cell by cell.
+- **Two catalogue entries are product-shaped with H > 0:** the absorption pair and the right absorption pair (ρ = 1).
+  The bisemilattice is at the other end (H 0.2, ρ about 0): its ∘ is any semilattice, whatever · is.
+
+**C4's empirical side holds.** The claim was "an SC theory without ties has ρ = 1".
+- 13 of N2's level-7 directions are SC without ties and use no swap law. All 13 have ρ = 1 exactly at n = 3 and n = 4.
+- The 3 that are SC only through a proved commutativity of ∘ (`1f430506`, `1238c063`, `3186abb9`) have ρ 0.86–0.91,
+  as the swap caveat in "SC" expects.
+
+**Caveats.**
+- Two sizes only, and at n = 4 the reducts are 200 draws from Mace4's models of T, not all of them.
+- F2 names no test and no threshold. It is read here with F1's: two-sided, p < 0.01.
+- The 120 random theories are T3's, 30 each of 2, 3, 5 and 6 laws. The candidates have 2–4.
+- The determined/non-determined split and the restricted tests were chosen after `free_stats.out` was read. They are
+  explanations, not tests.
+
 ## N2: N1 with the gate's gaps closed (review Part A; 28 Nov 2026; preregistered, post hoc)
 
 An external review of commit 279157e listed six faults in how N1 and the funnel count (A1–A6). N2 is N1 with those
@@ -118,7 +182,8 @@ statement across families".
 - **The swap caveat.** A constraint that uses both (u, v) and (v, u) counts as SC only when T proves ∘ commutative. That
   commutativity is itself a tie between the cells (x, y) and (y, x). For the 3 theories that use it (4 in N1), "SC
   without ties" means a product over unordered cells. B3 should then find ρ < 1 for them, and that is not a
-  counterexample to the empirical side "SC without ties gives ρ = 1".
+  counterexample to the empirical side "SC without ties gives ρ = 1". (B3 found 0.86–0.91 for them, and ρ = 1 for all
+  13 other SC directions of level 7; see "Free".)
 - **Lean:** the lemma's proof is exploratory, with no deadline, and has not been started.
 - **Caveats.** The classification is syntactic. Commutativity comes from the axioms, the proved claims or E at 30 s. N2's
   164 are a subset of N1's 170, so the two rows overlap.

@@ -373,6 +373,11 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     - **SC (C4, REPORT "SC"):** 4 of 5 hypothesis theories hold; `3818b88f` fails as written but its memo presentation
       is SC with ties, so SC belongs to a presentation. N2 level 6: 47 of 164 SC in some direction; 3 rely on a proved
       commutativity of ∘ (a swap tie, so ρ < 1 expected in B3).
+    - **Free (B3, REPORT "Free"):** F1's H holds (catalogue lower, p 0.0025), ρ fails in the opposite direction; F2
+      fails (H lower, ρ higher at p 0.016); F3 not significant. Both F1 effects are the determined case: in 8 of 13
+      entries k(F) = 1 on every reduct, so H = 0 and ρ = 1 by definition (random 13/118); without them nothing
+      separates. N2 level 7 never has H = 0 and is more rectangular than non-determined random theories (p 4.6e-5).
+      C4's empirical side holds: 13/13 SC-without-ties directions have ρ = 1; the 3 swap ones 0.86–0.91.
     - Pitfall: ledger rows that record a duplicate of another candidate (row 7) are not identifications. Never feed them
       to a gate that propagates "known" through dedupe classes.
     - Pitfall: a notes script run as `python3 /notes/x.py` puts `notes/` first on sys.path, and `notes/coverage.py`
