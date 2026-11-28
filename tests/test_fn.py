@@ -38,3 +38,27 @@ def test_generate_stops_at_the_wall_and_at_max_draws(monkeypatch):
     monkeypatch.setattr(offdiag, 'offdiag_gain', lambda C, T: None)      # nothing passes the cheap test
     r = fn.generate('commutator', None, seed=1, keep=5, max_draws=30)
     assert r['stopped'] == 'draws' and r['draws'] == 30 and r['cheap_pass'] == 0
+
+
+def test_clopper_pearson_known_values():
+    lo, hi = fn.clopper_pearson(0, 10)
+    assert lo == 0 and abs(hi - 0.30850) < 1e-4                    # 1 - 0.025 ** (1 / 10)
+    lo, hi = fn.clopper_pearson(5, 10)
+    assert abs(lo - 0.18709) < 1e-4 and abs(hi - 0.81291) < 1e-4   # scipy.stats.binomtest(5, 10).proportion_ci()
+    lo, hi = fn.clopper_pearson(10, 10)
+    assert abs(lo - 0.69150) < 1e-4 and hi == 1
+
+
+def test_level_of_each_stop():
+    row = {'known': [], 'works': True, 'proved_idx': [3], 'offdiag_laws': ['x = x'], 'classical_models': 0,
+           'related': None}
+    assert fn.level_of(None, [], None)[0] == 0
+    assert fn.level_of({'score': 0, 'screened': 'split'}, [], row) == (1, 'score 0 (V4: split)')
+    assert fn.level_of({'score': 1}, ['lattice'], row) == (2, 'fragment of lattice')
+    assert fn.level_of({'score': 1}, [], None)[0] == 3
+    assert fn.level_of({'score': 1}, [], dict(row, known=['same variety as 12345678 (soup.dedupe)']))[0] == 4
+    assert fn.level_of({'score': 1}, [], dict(row, works=False, proved_idx=[]))[1] == 'fails works (no confirmed claim)'
+    assert fn.level_of({'score': 1}, [], dict(row, known=['split: ...'])) == (5, 'split: ...')
+    assert fn.level_of({'score': 1}, [], dict(row, classical_models=2, offdiag_laws=[])) == \
+        (6, 'no off-diagonal law; a classical model')
+    assert fn.level_of({'score': 1}, [], row) == (7, 'every mark')

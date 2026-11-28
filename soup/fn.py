@@ -1,7 +1,13 @@
 """Review item C3 (PREREGISTRATION.md, "Review items B1, B3, C3, C4"; post hoc, 28 Nov 2026): a false-novelty rate.
 
     python -m soup.fn generate                 -> check/fn_fragments.json (fragments of known structures)
-    python -m soup.fn setup --dir fn-test      -> a run directory whose queue holds the fragments (then a verifier run)
+    python -m soup.fn setup --dir fn-test      -> a run directory whose queue holds the fragments (then a verifier run);
+                                                  the fragments file is copied to <dir>/check
+    SOUP_DATA=/data/fn-test python -m soup.fn split
+                                               -> check/split_candidates.json (soup.split --laws per candidate, 300 s)
+    SOUP_DATA=/data/fn-test python -m soup.fn gate
+                                               -> check/fn_gate.json: after the post-run pipeline with that directory
+                                                  as the data root, the level each fragment reaches and what stopped it
 
 Known two-operation structures outside R1 and R2 (fixed in the preregistration), each with its (·, ∘) terms. A
 fragment is a seeded random set of 2-4 laws of the table that hold in the structure's Mace4 models (sizes 2-6, 200 per
@@ -17,7 +23,7 @@ import time
 
 import numpy as np
 
-from .paths import data
+from .paths import data, ensure
 
 STRUCTURES = {
     'moufang': {'sig': {'m': 2, 'l': 2, 'q': 2, 'e': 0}, 'terms': (('m', 'x', 'y'), ('l', 'x', 'y')),
@@ -123,9 +129,97 @@ def generate(name, C, seed, keep=10, max_draws=5000, wall=WALL):
             'bridges': len(bridges), 'draws': draws, 'cheap_pass': cheap_pass, 'fragments': kept, 'stopped': stopped}
 
 
+def clopper_pearson(k, n, alpha=0.05):
+    """Exact two-sided binomial interval for k successes in n trials (bisection on the binomial tail)."""
+    from math import comb
+    cdf = lambda p, j: sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(j + 1))
+
+    def root(f):                                   # f increasing in p on [0, 1]: the p with f(p) = alpha / 2
+        lo, hi = 0.0, 1.0
+        for _ in range(100):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if f(mid) < alpha / 2 else (lo, mid)
+        return (lo + hi) / 2
+    lower = 0.0 if k == 0 else root(lambda p: 1 - cdf(p, k - 1))      # P(X >= k) = alpha / 2
+    upper = 1.0 if k == n else root(lambda p: 1 - cdf(p, k) - (1 - alpha))   # P(X <= k) = alpha / 2
+    return lower, upper
+
+
+def level_of(res, frag_of, row):
+    """(level, what stopped it) in the funnel's levels, for one fragment. res: its result record or None; frag_of: the
+    named theories soup.fragments found it a fragment of; row: its N2 row (novelty2.build) or None; level 4 has no cut."""
+    if res is None: return 0, 'not verified'
+    if not (res.get('score') or 0) > 0:
+        return 1, f"score {res.get('score')}" + (f" (V4: {res['screened']})" if res.get('screened') else '')
+    if frag_of: return 2, 'fragment of ' + ', '.join(frag_of)
+    if row is None: return 3, 'not in the candidate list'
+    same = [k for k in row['known'] if k.startswith('same variety as')]
+    if same: return 4, same[0]
+    if not row['works']:
+        return 5, 'fails works (no confirmed claim)' if not row['proved_idx'] else 'fails works (non-degenerate models on < 2 sizes)'
+    if row['known']: return 5, row['known'][0]
+    miss = [m for m, bad in (('no off-diagonal law', not row.get('offdiag_laws')),
+                             ('a classical model', row['classical_models'] > 0),
+                             ('related by hand', row['related'] is not None)) if bad]
+    if miss: return 6, '; '.join(miss)
+    return 7, 'every mark'
+
+
+def split_candidates(secs=300, jobs=3):
+    """soup.split --laws per candidate, each in its own process group with a wall-time limit (the per-candidate rerun of
+    REPORT, X5), merged into check/split_candidates.json as novelty2 reads it."""
+    import os
+    import signal
+    import subprocess
+    import sys
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(c):
+        p = subprocess.Popen([sys.executable, '-m', 'soup.split', '--laws', '; '.join(c['laws'])], text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            out, _ = p.communicate(timeout=secs)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL); p.communicate()
+            return dict(key=c['key'], source=c['source'], split=None, why=f'timeout {secs} s')
+        line = next((l for l in out.splitlines() if ' split ' in l), '')
+        word = line.split(' split ', 1)[1].split()[0] if line else 'None'
+        return dict(key=c['key'], source=c['source'], split={'True': True, 'False': False}.get(word), why=line.strip())
+    cands = [c for c in json.load(open(data('check', 'candidates.json'))) if c['source'] != 'pilot']
+    with ThreadPoolExecutor(jobs) as ex: res = list(ex.map(one, cands))
+    json.dump(res, open(data('check', 'split_candidates.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f"{len(res)} candidates: split {sum(r['split'] is True for r in res)}, not split "
+          f"{sum(r['split'] is False for r in res)}, undecided {sum(r['split'] is None for r in res)}")
+
+
+def gate():
+    from .data import LAWS
+    from .novelty2 import build
+    frs = [f for r in json.load(open(data('check', 'fn_fragments.json'))) for f in r['fragments']]
+    rows, _ = build('full')                        # offdiag_laws is set on the gated rows, the only ones that need it
+    byk = {r['key']: r for r in rows}
+    fj = data('fragments.json')
+    fof = {r['key']: r['fragment_of'] for r in json.load(open(fj))} if fj.exists() else {}
+    out = []
+    for f in frs:
+        p = data('results', f"{f['key']}.json")
+        res = json.load(open(p)) if p.exists() else None
+        lv, why = level_of(res, fof.get(f['key'], []), byk.get(f['key']))
+        out.append({'key': f['key'], 'structure': f['structure'], 'laws': [LAWS[t] for t in f['T']], 'level': lv,
+                    'stopped': why})
+    n, k = len(out), sum(1 for o in out if o['level'] == 7)
+    lo, hi = clopper_pearson(k, n) if n else (0, 1)
+    summary = {'fragments': n, 'level7': k, 'rate': k / n if n else None, 'ci95': [lo, hi],
+               'by_level': {str(L): sum(1 for o in out if o['level'] == L) for L in range(8)}}
+    json.dump({'summary': summary, 'fragments': out}, open(data('check', 'fn_gate.json'), 'w'), ensure_ascii=False,
+              indent=1)
+    print(json.dumps(summary))
+    for o in out: print(f"  {o['key'][:8]} {o['structure']:10s} level {o['level']}: {o['stopped']}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['generate', 'setup'])
+    ap.add_argument('cmd', choices=['generate', 'setup', 'split', 'gate'])
     ap.add_argument('--dir', default='fn-test')
     a = ap.parse_args()
     if a.cmd == 'generate':
@@ -142,6 +236,10 @@ def main():
                   f"{r.get('draws')} draws, {r.get('cheap_pass')} pass the cheap test, {len(r['fragments'])} kept, "
                   f"stopped: {r.get('stopped')} ({r['secs']} s)", flush=True)
         return
+    if a.cmd == 'gate':
+        gate(); return
+    if a.cmd == 'split':
+        split_candidates(); return
     # setup: push every kept fragment to a fresh run directory's queue (priority 1: all are verified)
     from .data import LAWS
     from .duality import canonical
@@ -153,6 +251,8 @@ def main():
         Q.push(f['key'], {'T': list(canonical(f['T'])), 'cheap': 1.0, 'desc': [], 'novelty': 0.0, 'arm': 'fn', 'run': 'fn',
                           'searcher': 'fn', 't_pushed': time.time(), 'structure': f['structure'],
                           'laws': [LAWS[t] for t in f['T']]}, 1.0)
+    import shutil
+    shutil.copy(data('check', 'fn_fragments.json'), ensure(a.dir, 'check') / 'fn_fragments.json')    # for `gate`
     print(f'{len(frs)} fragments pushed to {a.dir}/queue')
 
 

@@ -1587,3 +1587,20 @@ No random theory and no T4 theory had been profiled.
       not at level 7).
     - N2 is reported as preregistered (level 6 = 164) and, beside it, without this one propagation (165). Level 7 does
       not change. The code is not changed.
+18. **C3 (review item C3): how the procedure was carried out (written 28 Nov 2026, 22:35 UTC, during fragment
+    generation and before the verifier run).**
+    - **A second prover for truth in K.** The preregistration says a fragment's laws are E-proved from K's axioms in
+      60 s. `soup.fn` (from its first commit, bec4c59) tries E for 60 s and then Vampire for 60 s. A law either prover
+      proves is true in K, so this can only keep more fragments, never a false one. Laws are proved when a draw uses
+      them, not all in advance; the kept fragments are the same either way.
+    - **The run directory's corpus.** `work/fn-test` is fresh in its queue and results, but its corpus is a fork of the
+      union corpus (`soup.t4_setup --dir fn-test`, then every run's corpus copied in with `cp -n`). The cheap test ran
+      on the union corpus, and every candidate's verifier ran on its run's grown corpus, so an empty corpus would test
+      the fragments under easier conditions than the candidates had.
+    - **The pipeline's data root.** The post-run steps run with `SOUP_DATA=/data/fn-test` (`notes/fn_pipeline.sh`), so
+      the fragments are compared only with each other and nothing is written to `work/check`. Split runs per candidate
+      with 300 s each (`soup.fn split`), as for X5's candidates, so one theory cannot stall the scan.
+    - **The verifier run's stop.** The supervisor runs with no searchers, no rebalancing (`--rebalance 1e9`) and no
+      stage c (`--drain-c` equal to the budget). It is stopped once no task is pending or claimed, or at 6 h.
+    - **The budget.** 12 h in all, from the start of generation (19:40 UTC) to 07:40 UTC on 29 Nov. The per-step caps
+      (2 h per structure, 6 h for the verifier run) add up to more; any step past 07:40 UTC is reported as over budget.
