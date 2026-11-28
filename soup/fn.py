@@ -1,13 +1,14 @@
 """Review item C3 (PREREGISTRATION.md, "Review items B1, B3, C3, C4"; post hoc, 28 Nov 2026): a false-novelty rate.
 
-    python -m soup.fn generate [--jobs 4]      -> check/fn_fragments.json (fragments of known structures)
+    python -m soup.fn generate                 -> check/fn_fragments.json (fragments of known structures)
     python -m soup.fn setup --dir fn-test      -> a run directory whose queue holds the fragments (then a verifier run)
 
 Known two-operation structures outside R1 and R2 (fixed in the preregistration), each with its (·, ∘) terms. A
 fragment is a seeded random set of 2-4 laws of the table that hold in the structure's Mace4 models (sizes 2-6, 200 per
 size) under the terms, with at least one bridge, under a random relabelling (one of the 8), and that passes the search's
 own cheap test: an off-diagonal emergent law on the union corpus (offdiag_gain). Its laws must then be E-proved from the
-structure's axioms (60 s each). Draws stop at 10 kept fragments, or 5,000 draws. Duplicates under theory_key are dropped.
+structure's axioms (60 s each). Draws stop at 10 kept fragments, 5,000 draws, or the preregistered 2 h per structure
+(WALL, Mace4 included). Duplicates under theory_key are dropped.
 """
 import argparse
 import json
@@ -74,21 +75,29 @@ def true_on_models(name):
     return acc, len(Ms), sorted({n for n, _ in Ms})
 
 
-def generate(name, C, seed, keep=10, max_draws=5000):
+WALL = 7200                                   # s per structure (PREREGISTRATION.md, C3: at most 2 h per structure)
+
+
+def generate(name, C, seed, keep=10, max_draws=5000, wall=WALL):
     from .data import TREES
     from .duality import theory_key
     from .interp import translate
     from .offdiag import offdiag_gain
     from .relabel import relabellings, relabel_law
     from .verify import BRIDGE
+    t0 = time.time()
     acc, n_models, sizes = true_on_models(name)
-    if acc is None: return {'structure': name, 'models': 0, 'fragments': []}
+    if acc is None: return {'structure': name, 'models': 0, 'fragments': [], 'stopped': 'no models'}
     true = np.flatnonzero(acc); bridges = [int(t) for t in true if BRIDGE[t]]
     nonb = [int(t) for t in true if not BRIDGE[t]]
     rng = random.Random(seed); rels = list(relabellings())
     S = STRUCTURES[name]; proved = {}
     kept, keys, draws, cheap_pass = [], set(), 0, 0
-    while len(kept) < keep and draws < max_draws and bridges:
+    stopped = 'no bridges' if not bridges else None
+    while bridges:
+        if len(kept) >= keep: stopped = 'kept'; break
+        if draws >= max_draws: stopped = 'draws'; break
+        if time.time() - t0 >= wall: stopped = 'wall'; break
         draws += 1
         k = rng.randint(2, 4)
         T = {rng.choice(bridges)} | set(rng.sample(true.tolist(), k - 1))
@@ -111,7 +120,7 @@ def generate(name, C, seed, keep=10, max_draws=5000):
         keys.add(key)
         kept.append({'key': key, 'T': RT, 'structure': name, 'relabel': rname, 'unrelabelled': T})
     return {'structure': name, 'models': n_models, 'sizes': sizes, 'true_on_models': int(len(true)),
-            'bridges': len(bridges), 'draws': draws, 'cheap_pass': cheap_pass, 'fragments': kept}
+            'bridges': len(bridges), 'draws': draws, 'cheap_pass': cheap_pass, 'fragments': kept, 'stopped': stopped}
 
 
 def main():
@@ -130,8 +139,8 @@ def main():
             out.append(r)
             json.dump(out, open(data('check', 'fn_fragments.json'), 'w'), indent=1)
             print(f"{name}: {r['models']} models, {r.get('true_on_models')} laws true on them ({r.get('bridges')} bridges), "
-                  f"{r.get('draws')} draws, {r.get('cheap_pass')} pass the cheap test, {len(r['fragments'])} kept "
-                  f"({r['secs']} s)", flush=True)
+                  f"{r.get('draws')} draws, {r.get('cheap_pass')} pass the cheap test, {len(r['fragments'])} kept, "
+                  f"stopped: {r.get('stopped')} ({r['secs']} s)", flush=True)
         return
     # setup: push every kept fragment to a fresh run directory's queue (priority 1: all are verified)
     from .data import LAWS
