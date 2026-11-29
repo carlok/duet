@@ -1,7 +1,7 @@
 """Blind (review of bd131ec; PREREGISTRATION.md, "Blind" and its details): an error rate for the close look (level 8).
 Post hoc; nothing here enters the search.
 
-    python -m soup.blind build --jobs 3   -> check/blind_set.json (which study is which theory: never shown to a studier)
+    python -m soup.blind build --jobs 3 [--set twelve]   -> check/blind_set.json or blind12_set.json (never shown to a studier)
     python -m soup.blind export           -> a tar on stdout: sN/theory.txt and sN/theory.p for every study
     tar -cf - sN/answer.json | python -m soup.blind check     -> E checks of the studiers' claims, check/blind_checks.json
     tar -cf - *.jsonl | python -m soup.blind scan     -> transcript hits for the project's names (each hit is then read)
@@ -27,6 +27,12 @@ SEED = 2911
 KNOWN = ('a9295908', '71fd2cc6')
 MEMOS = ('x6_top4.md', 'n1_ranks4-6.md', 'rediscovery.md')
 VARS = 'xyzwuv'
+# Blind12 (PREREGISTRATION.md, "Blind12"): the twelve at level 8 on 29 Nov 2026, in the funnel's order
+TWELVE = ('1f430506', '1238c063', 'bc43fd42', 'de0c0cf3', 'd0e963d9', 'd14ced44', '3818b88f', '55cb2c91', '1d0a5211',
+          '742cc445', '97a7dfcf', '71fd2cc6')
+SETS = {'blind': {'seed': SEED, 'file': 'blind_set.json', 'checks': 'blind_checks.json', 'prefix': 's'},
+        'twelve': {'seed': 3011, 'file': 'blind12_set.json', 'checks': 'blind12_checks.json', 'prefix': 't'}}
+CONF = SETS['blind']          # set by --set; every command reads and writes the chosen set's files
 
 
 # ---------------------------------------------------------------- rendering
@@ -125,22 +131,31 @@ def disguise(C, rows, T, secs=60, k=8, rounds=5, log=None):
     return sorted(P), log
 
 
-def build(jobs=3):
+def twelve_set():
+    from .paths import data
+    cands = {c['key']: c for c in json.load(open(data('check', 'candidates.json')))}
+    full = lambda p: next(k for k in cands if k.startswith(p))
+    return [(full(p), sorted(cands[full(p)]['T']), 'level8') for p in TWELVE], None
+
+
+def build(jobs=3, which='blind'):
     from .dedupe import union_corpus
     from .paths import data
     from .relabel import relabel_law, relabellings
     from .scv import all_rows
-    items, npool = theory_set()
+    conf = SETS[which]
+    seed = conf['seed']
+    items, npool = theory_set() if which == 'blind' else twelve_set()
     C = union_corpus()
     rows = all_rows(C)
     rels = [r for r in relabellings() if r[0] != 'as written']
-    print(f'union corpus {len(C)}; pool of unstudied level-7 theories {npool}', flush=True)
+    print(f'set {which}, seed {seed}: union corpus {len(C)}; pool {npool}', flush=True)
 
     def one(i):
         key, T, group = items[i]
         log = []
         P, log = disguise(C, rows, T, log=log)
-        name, r = rels[random.Random(SEED + i).randrange(len(rels))]
+        name, r = rels[random.Random(seed + i).randrange(len(rels))]
         shown = [relabel_law(p, r) for p in P]
         assert None not in shown
         print(f'  {group:10s} {key[:8]} |T| {len(T)} -> |P| {len(P)}, shared with T {len(set(P) & set(T))}, {name}',
@@ -151,17 +166,18 @@ def build(jobs=3):
     with ThreadPoolExecutor(jobs) as ex:
         res = list(ex.map(one, range(len(items))))
     order = list(range(len(res)))
-    random.Random(SEED).shuffle(order)
-    studies = {f's{n + 1}': res[i] for n, i in enumerate(order)}
+    random.Random(seed).shuffle(order)
+    studies = {f"{conf['prefix']}{n + 1}": res[i] for n, i in enumerate(order)}
     for s, r in studies.items():
         r['text'] = [law_text(i) for i in r['shown']]
-    json.dump({'seed': SEED, 'pool': npool, 'studies': studies}, open(data('check', 'blind_set.json'), 'w'), indent=1)
+    json.dump({'set': which, 'seed': seed, 'pool': npool, 'studies': studies}, open(data('check', conf['file']), 'w'),
+              indent=1)
     return studies
 
 
 def export():
     from .paths import data
-    st = json.load(open(data('check', 'blind_set.json')))['studies']
+    st = json.load(open(data('check', CONF['file'])))['studies']
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode='w') as tf:
         for s, r in st.items():
@@ -243,8 +259,8 @@ def check_chain(r, ans, chain, secs=300):
 
 def check(stream):
     from .paths import data
-    st = json.load(open(data('check', 'blind_set.json')))['studies']
-    out_path = data('check', 'blind_checks.json')
+    st = json.load(open(data('check', CONF['file'])))['studies']
+    out_path = data('check', CONF['checks'])
     try: out = json.load(open(out_path))
     except FileNotFoundError: out = {}
     with tarfile.open(fileobj=io.BytesIO(stream.read()), mode='r:*') as tf:
@@ -290,23 +306,26 @@ def main():
     ap.add_argument('cmd', choices=['build', 'export', 'check', 'chain', 'scan'])
     ap.add_argument('files', nargs='*')
     ap.add_argument('--jobs', type=int, default=3)
+    ap.add_argument('--set', choices=sorted(SETS), default='blind', help='blind (seed 2911) or twelve (Blind12, 3011)')
     a = ap.parse_args()
-    if a.cmd == 'build': build(a.jobs)
+    global CONF
+    CONF = SETS[a.set]
+    if a.cmd == 'build': build(a.jobs, a.set)
     elif a.cmd == 'export': export()
     elif a.cmd == 'check': check(sys.stdin.buffer)
     elif a.cmd == 'chain':                     # chain sN: answer.json from the tar on stdin, check/blind_chain_sN.json
         from .paths import data
         s = a.files[0]
-        st = json.load(open(data('check', 'blind_set.json')))['studies']
+        st = json.load(open(data('check', CONF['file'])))['studies']
         ans = json.loads(dict(_tar_texts(sys.stdin.buffer))[f'{s}/answer.json'])
         res = check_chain(st[s], ans, json.load(open(data('check', f'blind_chain_{s}.json'))))
-        out = json.load(open(data('check', 'blind_checks.json')))
+        out = json.load(open(data('check', CONF['checks'])))
         out[s]['chain'] = res
-        json.dump(out, open(data('check', 'blind_checks.json'), 'w'), indent=1)
+        json.dump(out, open(data('check', CONF['checks']), 'w'), indent=1)
         print(f'{s}: chain {res}')
     else:
         from .paths import data
-        st = json.load(open(data('check', 'blind_set.json')))['studies']
+        st = json.load(open(data('check', CONF['file'])))['studies']
         files = [(f, open(f, errors='replace').read()) for f in a.files] if a.files else _tar_texts(sys.stdin.buffer)
         hits = scan(files, [r['key'] for r in st.values()])
         print(json.dumps(hits, indent=1, ensure_ascii=False))

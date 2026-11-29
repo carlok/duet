@@ -44,3 +44,10 @@ def test_disguise_of_the_absorption_pair_is_equivalent_and_new():
     assert P and set(P) != set(T)
     assert all(blind._e(P, t, 10) for t in T if t not in P)
     assert all(blind._e(T, p, 10) for p in P if p not in T)
+
+
+def test_twelve_set_is_the_preregistered_level_8():
+    items, pool = blind.twelve_set()
+    assert pool is None and len(items) == 12 and {g for _, _, g in items} == {'level8'}
+    assert [k[:8] for k, _, _ in items] == list(blind.TWELVE)
+    assert blind.SETS['twelve']['seed'] == 3011 and blind.SETS['blind']['seed'] == 2911
