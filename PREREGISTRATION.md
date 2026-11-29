@@ -2,6 +2,133 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Review of bd131ec: Held's list, Mark, Sep, Gap, Det, SCV, Blind, Held (written 29 Nov 2026, 10:55 UTC, approved by the user, before anything is computed)
+
+Post hoc, from the external review of bd131ec. The verdicts are in REPORT, "Review of bd131ec", and the drafts in
+`notes/review_bd131ec.md`. Nothing here enters the search (rule 6). N1, N2, F1 and the funnel stay as they are: a mark
+that separates in its calibration becomes a key of a new ranking, N3, preregistered on its own. Nothing runs beside a
+stream run, and at most 4 prover jobs run at once. Every item gets its own code, tests, a REPORT section with its
+script and caveats, and an `.out` file.
+
+**Order.** Held's list (fixed here) → Mark → Sep → Gap → Det → SCV → Blind → Held. Mark adds probes in response to C3,
+so the structures Held measures on are fixed now, before any probe is added.
+
+**Changes from the drafts, made before this commit:**
+- Quandles are not on Held's list, because R2's library has them (`interp.py`, Qd).
+- Held's variety part uses dense 6-law fragments instead of bases. Proving that a base implies a structure's order-4
+  theory would take about 1,000 E calls per base.
+- Det and Gap calibrate on R1's 13 entries, the same set as Free. The 2 g-dimonoid entries are reported apart.
+
+### Held's list (fixed now; used only in Held)
+
+These structures are in no catalogue, not in R2's library and not among C3's seven. Each is a term pair, as in C3.
+1. Jordan rings (x + y, x∘y): ∘ commutative and bilinear, with the Jordan identity.
+2. Left-symmetric (pre-Lie) rings (x + y, x∘y).
+3. Novikov rings: pre-Lie, plus (x∘y)∘z = (x∘z)∘y.
+4. Alternative rings (x + y, xy).
+5. MV-algebras (x ⊕ y, x ⊙ y), with ¬ and 0 in the axioms only.
+6. Groups with conjugation (xy, x⁻¹yx).
+
+**Reserves, in order:** Leibniz rings, then assosymmetric rings. A reserve replaces a structure that has no true
+bridge of order ≤ 4, as near-rings did in C3.
+
+### Mark: commutator and Lie-ring models
+- **Models, fixed now:**
+  - the non-abelian groups S₃, D₄, Q₈, D₅, A₄, D₆ and Dic₃, as (xy, x⁻¹y⁻¹xy);
+  - the Lie rings (x + y, [x, y]):
+    - the non-abelian 2-dimensional algebra over 𝔽₂, 𝔽₃ and 𝔽₅ (4, 9 and 25 elements);
+    - the Heisenberg algebra over 𝔽₂ and 𝔽₃ (8, 27);
+    - sl₂ over 𝔽₃ (27).
+- **Procedure.** Each theory's own laws are evaluated on every model under the 8 relabellings. A hit counts only on a
+  non-degenerate model: both operations essentially binary, and · ≠ ∘. Every hit is re-checked with `law_vector`
+  where the size allows, otherwise by a second, independent evaluator.
+- **Sets:**
+  - N2's 77 level-7 theories and the 11 level-8 theories;
+  - C3's 5 level-7 fragments as a positive control. They come from these structures, so each should get a hit. A miss
+    is reported, and means the list is too small.
+- **Outcome.** How many keep "no classical model". A hit is a lead to a fragment, not an identification.
+- **Budget:** 2 h.
+
+### Sep: a model search before "unknown"
+- **Pairs.** The 4 pairs `soup.dedupe --union` left unknown and model counts do not separate: `7baa92ae`–`af1aa275`,
+  `7baa92ae`–`07aaa4d8`, `7e9c798d`–`725830a5`, `98c6b324`–`cf580ad5`.
+- **Procedure.** For each pair, in both directions, under each relabelling the corpus filter passed, and for each law
+  ℓ of B: Mace4 on A ∪ {¬ℓ} with sizes 2–6 for 60 s, then Vampire FMB for 60 s. Every model found is re-checked on its
+  tables.
+- **Outcome.** Each pair ends separated or still unknown. Level 5's range is recomputed, and REPORT shows it beside
+  259–262.
+- **Budget:** 2 h.
+
+### Gap: distance to the variety of the 2-element models
+- **Definitions.**
+  - L2(T): the laws of order ≤ 4 true in every 2-element model of T. This is exact: all 256 pairs are probes.
+  - gap(T): L2(T) minus the laws true in every union-corpus model of T. Each gap law is certified not implied.
+- **Reported per theory:**
+  - |gap|;
+  - a greedy cover, the fewest gap laws that make E prove the rest of L2(T) from T (30 s per law);
+  - the ratio of T's 3-element model count to that of T + cover.
+- **Calibration first:** R1's 13 entries against T3's 120 random theories.
+  - **Criteria:**
+    - Mann–Whitney, two-sided, on |gap| among the theories with a non-degenerate 2-element model;
+    - Fisher's test on having such a model, reported beside it (R2 found it equals being a BR, BA or DL fragment).
+  - **Separates** if p < 0.01. Only then is Gap proposed as an N3 key, preregistered on its own.
+- **Then:** N2's level 6 (164) and the 11.
+- **An empty gap** is reported as "no corpus model separates T from the variety of its 2-element models". It counts as
+  an identification only once E proves every law of L2(T) from T.
+- **Budget:** 8 h, 3 jobs.
+
+### Det: B2's Padoa test on a fresh random sample
+- **Test.** ∘ is determined by · when T(·, ∘) ∪ T(·, ∘′) proves x∘y = x∘′y, and likewise for · by ∘.
+  1. A finite certificate on exhaustive models with n ≤ 3: two models with the same · and different ∘.
+  2. Otherwise E 120 s, then Vampire 120 s, on the doubled theory.
+
+  Each theory ends determined, not determined (with the certificate), or unknown.
+- **Samples:**
+  - R1's 13 entries;
+  - 120 new random theories, `soup.calib.jobs(30, 2911)` with its random part only (T3 used seed 11), sizes as T3;
+  - N2's 77 at level 7, descriptive only.
+- **Hypothesis:** the catalogue has "∘ or · determined" more often than random. Fisher, two-sided, p < 0.01, with
+  unknown counted as not determined; a sensitivity check without the unknowns is reported beside it. If it holds,
+  Free's post hoc finding is replicated, and "determined" is proposed as an N3 key.
+- **Budget:** 5 h.
+
+### SCV: SC as a property of the variety
+- **Procedure.** For each theory, look for an SC presentation (the C4 definition, ties allowed) among its
+  corpus-implied laws of order ≤ 4, with at most 6 laws. E proves equivalence both ways, 30 s per law, 10 min per
+  theory.
+- **Sets:** R1's 13 entries, T3's 120 random theories, N2's level 6 (164).
+- **Reading, fixed now.** SC is a candidate disguise class, like split, if N2's level 6 has SC more often than both the
+  catalogue and the random sample (two Fisher tests, both p < 0.01). Otherwise SC is descriptive only.
+- **Budget:** 3 h.
+
+### Blind: an error rate for level 8
+- **The set** (9 theories, built by a script):
+  - C3's 5 level-7 fragments;
+  - `a9295908` and `71fd2cc6`;
+  - 2 N2 level-7 theories not yet studied, drawn with seed 2911.
+- **Disguise.** Each is given as an E-proved equivalent form found among its corpus-implied laws, different from the
+  laws as written where one exists. It is relabelled by seed, and its operations are renamed `*` and `#`.
+- **The studier.** A fresh agent per theory, given CLAUDE.md's close-look template: E for structure, a plain reading,
+  models, a literature search, and Lean if needed.
+  - It has web access and is told to stay off this project and its repository.
+  - Its transcript is kept outside the repository and outside `work/` (the offline protocol, `prompts/README.md`), then
+    searched for the project's names and address. A hit voids that study.
+  - At most 2 h per study.
+- **Counting.** An identification counts only if E proves the stated relation within 300 s per law: equivalence, or
+  the theory's laws in the named structure under the stated terms.
+  - **Threshold, fixed now:** the close look passes if it identifies at least 5 of the 7 known theories.
+  - An identification of either unstudied theory is checked the same way, and if it holds it enters the ledger.
+- **Budget:** 9 studies, at most 18 h of agent time, at most 3 at once.
+
+### Held: the corrected gate on structures it was not tuned on
+- **Procedure.** C3's pipeline (deviation 18) on Held's list:
+  - 10 fragments of 2–4 laws per structure, as in C3;
+  - 5 dense fragments per structure: 6 true laws chosen greedily, each adding the most corpus-implied true laws.
+  Each goes through V8 and N2's gate in a fork of the union corpus.
+- **Outcome.** The level-7 rate under N2's gate, and under N2 plus Mark's models. It is reported per structure, over
+  structures (bootstrap, 10,000 resamples, seed 0) and with Clopper–Pearson, with fragments and dense fragments apart.
+- **Budget:** 12 h, nothing beside.
+
 ## Review items B1, B3, C3, C4 (written 28 Nov 2026, 08:15 UTC, approved by the user, before anything is computed)
 
 Post hoc, from the external review of 279157e (REPORT, "N2"). Drafts: `notes/prereg_draft_BC.md`, which keeps the items
