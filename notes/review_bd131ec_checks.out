@@ -1,0 +1,38 @@
+1. two-element models of the eleven (non-degenerate: both operations essentially binary, · != ∘)
+  1f430506: 12 models on 2 elements, 2 non-degenerate: [('~x&y', 'x&y'), ('~x|y', 'x|y')]
+  1238c063: 12 models on 2 elements, 2 non-degenerate: [('~x&y', 'x&y'), ('~x|y', 'x|y')]
+  bc43fd42: 18 models on 2 elements, 2 non-degenerate: [('x&~y', '~x&y'), ('x|~y', '~x|y')]
+  d0e963d9: 18 models on 2 elements, 2 non-degenerate: [('x&~y', '~x&y'), ('x|~y', '~x|y')]
+  d14ced44: 18 models on 2 elements, 2 non-degenerate: [('x&~y', '~x&y'), ('x|~y', '~x|y')]
+  de0c0cf3: 4 models on 2 elements, 2 non-degenerate: [('x^y', 'x|y'), ('~(x^y)', 'x&y')]
+  3818b88f: 2 models on 2 elements, 2 non-degenerate: [('x^y', 'x|y'), ('~(x^y)', 'x&y')]
+  55cb2c91: 1 models on 2 elements, 0 non-degenerate: []
+  1d0a5211: 1 models on 2 elements, 0 non-degenerate: []
+  742cc445: 1 models on 2 elements, 0 non-degenerate: []
+  97a7dfcf: 2 models on 2 elements, 0 non-degenerate: []
+  with a non-degenerate 2-element model: 7 of 11
+
+2. the unknown pairs of soup.dedupe --union (model counts up to isomorphism by size, soup.profile)
+  7baa92ae af1aa275 via ['rev· rev∘', 'swap']: {'2': (1, 'c'), '3': (2, 'c'), '4': (5, 'c'), '5': (17, 'c')} | {'2': (1, 'c'), '3': (2, 'c'), '4': (5, 'c'), '5': (17, 'c')}; complete counts differ at no size
+  7baa92ae 07aaa4d8 via ['as written', 'rev· rev∘ swap']: {'2': (1, 'c'), '3': (2, 'c'), '4': (5, 'c'), '5': (17, 'c')} | {'2': (1, 'c'), '3': (2, 'c'), '4': (5, 'c'), '5': (17, 'c')}; complete counts differ at no size
+  55cb2c91 1d0a5211 via ['rev· rev∘ swap']: {'2': (1, 'c'), '3': (6, 'c'), '4': (367, 'capped'), '5': (2099, 'capped')} | {'2': (1, 'c'), '3': (8, 'c'), '4': (670, 'capped'), '5': (2971, 'capped')}; complete counts differ at ['3']
+  7e9c798d 725830a5 via ['rev∘', 'rev·']: {'2': (1, 'c'), '3': (1, 'c'), '4': (2, 'c'), '5': (1, 'c')} | {'2': (1, 'c'), '3': (1, 'c'), '4': (2, 'c'), '5': (1, 'c')}; complete counts differ at no size
+  98c6b324 cf580ad5 via ['rev· swap', 'rev· rev∘ swap']: {'2': (2, 'c'), '3': (2, 'c'), '4': (4, 'c'), '5': (1, 'c')} | {'2': (2, 'c'), '3': (2, 'c'), '4': (4, 'c'), '5': (1, 'c')}; complete counts differ at no size
+  1f430506 1238c063 via ['as written', 'rev∘']: {'2': (6, 'c'), '3': (259, 'c'), '4': (2001, 'capped'), '5': (1132, 'capped')} | {'2': (6, 'c'), '3': (259, 'c'), '4': (2001, 'capped'), '5': (1132, 'capped')}; complete counts differ at no size
+  also separated by the memo's labelled 4-element counts (3,641,632 against 3,643,552): 1f430506 1238c063
+  recorded level 5: {'lower': 257, 'upper': 262}
+  unknown merged (as recorded): 257
+  unknown merged, pairs separated by isomorphism counts left apart: 258
+  unknown merged, those and the memo pair left apart: 259
+  upper end (equivalent pairs only): 262
+
+3. selectors on totally symmetric quasigroups, counted from the laws
+  n=2: 2 labelled TSQs (by m: {1: 2}); de0c0cf3 4, 3818b88f 2; bases where a count differs from n^k or n^(k-m): 0; memo 4 and 2
+  n=3: 3 labelled TSQs (by m: {0: 1, 3: 2}); de0c0cf3 81, 3818b88f 29; bases where a count differs from n^k or n^(k-m): 0; memo 81 and 29
+  n=4: 16 labelled TSQs (by m: {3: 16}); de0c0cf3 65,536, 3818b88f 1,024; bases where a count differs from n^k or n^(k-m): 0; memo 65,536 and 1,024
+  n=5: 30 labelled TSQs (by m: {4: 30}); de0c0cf3 292,968,750, 3818b88f 468,750; bases where a count differs from n^k or n^(k-m): 0
+  n=6: 480 labelled TSQs (by m: {3: 240, 6: 240}); de0c0cf3 225,688,792,596,480, 3818b88f 524,846,407,680; bases where a count differs from n^k or n^(k-m): 0
+
+4. C3: level-7 hits per structure, and a bootstrap over structures
+   {'moufang': '0/10', 'bol': '0/10', 'cml': '0/10', 'commutator': '3/10', 'cycleset': '0/10', 'lie': '2/5', 'isemiring': '0/10'} ; structures with a hit: 2 of 7
+  bootstrap over the 7 structures: 95% percentile interval 0.000-0.171, share of resamples with rate 0: 0.098
