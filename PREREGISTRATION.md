@@ -1783,3 +1783,15 @@ No random theory and no T4 theory had been profiled.
       For the other level-6 and level-7 theories the cover is reported at the corpus level only, unchecked.
     - **The calibration result does not depend on this.** Mann–Whitney p = 0.015 > 0.01, so Gap stays descriptive and
       is not proposed as an N3 key.
+20. **Blind: lemma chains count as E proofs (written 29 Nov 2026, 16:32 UTC, after studies s1–s3 were checked, while
+    s4–s6 were running).**
+    - **The cause.** The counting rule says "each of T's laws proved by E … 300 s per law", and the check runs E once
+      per law. In s3, E proves laws 1 and 3 that way, but not law 2: it is "unknown" at 300 s. The studier proved law 2
+      through a chain of 17 lemmas, each proved by E from the structure's axioms and earlier lemmas.
+    - **Instead.** A chain counts if E proves every step within 300 s, from the answer's axioms, the two term
+      definitions and earlier steps only (`soup.blind chain`), as the offline protocol already accepts proof chains
+      (`prompts/README.md`). The checker transcribes the studier's chain without changing its formulas. It may add
+      steps of its own, each also proved by E, and each is listed.
+    - **Reported both ways.** s3 is shown under the single-run rule (not identified) and under the chain rule
+      (identified). This was decided after s3's result, which is one of the two unstudied theories, not one of the 7
+      known ones. The threshold on the 7 is judged both ways too.

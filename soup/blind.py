@@ -4,7 +4,7 @@ Post hoc; nothing here enters the search.
     python -m soup.blind build --jobs 3   -> check/blind_set.json (which study is which theory: never shown to a studier)
     python -m soup.blind export           -> a tar on stdout: sN/theory.txt and sN/theory.p for every study
     tar -cf - sN/answer.json | python -m soup.blind check     -> E checks of the studiers' claims, check/blind_checks.json
-    python -m soup.blind scan FILE...     -> transcript hits for the project's names (each hit is then read)
+    tar -cf - *.jsonl | python -m soup.blind scan     -> transcript hits for the project's names (each hit is then read)
 
 The set: C3's 5 level-7 fragments, a9295908 and 71fd2cc6 (the 7 known), and 2 of N2's level-7 theories nobody has
 looked at closely, drawn with seed 2911. Each is shown as a disguise: an E-proved equivalent set of laws chosen among
@@ -212,6 +212,35 @@ def check_answer(r, ans, secs=300):
     return {'relation': rel or None, 'holds': False}
 
 
+def check_chain(r, ans, chain, secs=300):
+    """A fragment claim through a lemma chain (deviation 20): the base is the answer's axioms with their own names,
+    plus ds: s(X,Y) = star and dh: h(X,Y) = hash (a definitional extension: s and h occur nowhere else). Each lemma
+    [name, formula, uses] is proved by E from the base and the earlier lemmas, or from the named subset of them; then
+    each law of the theory as shown, from all of them or from chain['goal_uses'][k] (k = 1, 2, ...)."""
+    from .provers import prove_e
+    fr = ans['fragment']
+    up = lambda t: re.sub(r'\b([xyzwuv])\b', lambda m: m.group(1).upper(), t)
+    db = {}
+    for line in fr['axioms']:
+        m = re.fullmatch(r'\s*fof\(\s*([^,\s]+)\s*,\s*\w+\s*,(.*)\)\.\s*', line, re.S)
+        db[m.group(1)] = f'fof({m.group(1)},axiom,{m.group(2)}).'
+    db['ds'] = f"fof(ds,axiom,! [X,Y] : (s(X,Y) = {up(fr['star'])}))."
+    db['dh'] = f"fof(dh,axiom,! [X,Y] : (h(X,Y) = {up(fr['hash'])}))."
+    run = lambda use, name, body: prove_e([], '\n'.join(db[k] for k in use) + f'\nfof({name},conjecture,{body}).\n',
+                                          processed_limit=10_000_000, cpu_limit=secs)['status']
+    steps = []
+    for name, body, uses in chain['lemmas']:
+        st = run(uses or list(db), name, body)
+        steps.append([name, st])
+        if st != 'proved': return {'relation': 'fragment (chain)', 'steps': steps, 'holds': False}
+        db[name] = f'fof({name},axiom,{body}).'
+    laws = []
+    for k, i in enumerate(r['shown']):
+        body = re.fullmatch(r'fof\(goal,conjecture,(.*)\)\.', law_fof(i, 'goal', 'conjecture')).group(1)
+        laws.append(run(chain.get('goal_uses', {}).get(str(k + 1)) or list(db), f'law{k + 1}', body))
+    return {'relation': 'fragment (chain)', 'steps': steps, 'laws': laws, 'holds': all(s == 'proved' for s in laws)}
+
+
 def check(stream):
     from .paths import data
     st = json.load(open(data('check', 'blind_set.json')))['studies']
@@ -220,7 +249,7 @@ def check(stream):
     except FileNotFoundError: out = {}
     with tarfile.open(fileobj=io.BytesIO(stream.read()), mode='r:*') as tf:
         for m in tf.getmembers():
-            if not m.isfile() or not m.name.endswith('answer.json'): continue
+            if not m.isfile() or m.name.split('/')[-1] != 'answer.json': continue      # not macOS's ._answer.json
             s = m.name.split('/')[-2]
             ans = json.load(tf.extractfile(m))
             res = check_answer(st[s], ans) if ans.get('verdict') == 'identified' else {'holds': False}
@@ -237,33 +266,51 @@ PATTERNS = ['carlok', 'scratch/duet', 'tmp/duet', 'duet-release', 'softwareherit
             'REPORT.md', 'PREREGISTRATION', 'two-operation theor', 'genetic search over']
 
 
-def scan(paths, keys):
+def scan(files, keys):
+    """files: (name, text) pairs. Every match of a pattern, with 120 characters of context on each side."""
     pats = [re.compile(p, re.I) for p in PATTERNS] + [re.compile(k[:8]) for k in keys]
     hits = []
-    for p in paths:
-        for n, line in enumerate(open(p, errors='replace')):
+    for name, text in files:
+        for n, line in enumerate(text.splitlines()):
             for rx in pats:
                 for m in rx.finditer(line):
-                    hits.append({'file': str(p).split('/')[-1], 'line': n + 1, 'pattern': rx.pattern,
+                    hits.append({'file': name, 'line': n + 1, 'pattern': rx.pattern,
                                  'context': line[max(0, m.start() - 120): m.end() + 120]})
     return hits
 
 
+def _tar_texts(stream):
+    with tarfile.open(fileobj=io.BytesIO(stream.read()), mode='r:*') as tf:
+        return [(m.name, tf.extractfile(m).read().decode('utf-8', 'replace')) for m in tf.getmembers()
+                if m.isfile() and not m.name.split('/')[-1].startswith('._')]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['build', 'export', 'check', 'scan'])
+    ap.add_argument('cmd', choices=['build', 'export', 'check', 'chain', 'scan'])
     ap.add_argument('files', nargs='*')
     ap.add_argument('--jobs', type=int, default=3)
     a = ap.parse_args()
     if a.cmd == 'build': build(a.jobs)
     elif a.cmd == 'export': export()
     elif a.cmd == 'check': check(sys.stdin.buffer)
+    elif a.cmd == 'chain':                     # chain sN: answer.json from the tar on stdin, check/blind_chain_sN.json
+        from .paths import data
+        s = a.files[0]
+        st = json.load(open(data('check', 'blind_set.json')))['studies']
+        ans = json.loads(dict(_tar_texts(sys.stdin.buffer))[f'{s}/answer.json'])
+        res = check_chain(st[s], ans, json.load(open(data('check', f'blind_chain_{s}.json'))))
+        out = json.load(open(data('check', 'blind_checks.json')))
+        out[s]['chain'] = res
+        json.dump(out, open(data('check', 'blind_checks.json'), 'w'), indent=1)
+        print(f'{s}: chain {res}')
     else:
         from .paths import data
         st = json.load(open(data('check', 'blind_set.json')))['studies']
-        hits = scan(a.files, [r['key'] for r in st.values()])
+        files = [(f, open(f, errors='replace').read()) for f in a.files] if a.files else _tar_texts(sys.stdin.buffer)
+        hits = scan(files, [r['key'] for r in st.values()])
         print(json.dumps(hits, indent=1, ensure_ascii=False))
-        print(f'{len(hits)} hits in {len(a.files)} files', file=sys.stderr)
+        print(f'{len(hits)} hits in {len(files)} files', file=sys.stderr)
 
 
 if __name__ == '__main__':
