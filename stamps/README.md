@@ -24,7 +24,13 @@ To check the data against a stamp: regenerate the per-directory lists from `work
 `SHA256SUMS`, then check the proof with `ots verify` (a Bitcoin node) or by comparing the attested block's Merkle root
 with a block explorer.
 
-Also archived: the repository itself, by Software Heritage (save request 2706350, 29 Nov 2026).
+Also archived:
+- **The repository itself, by Software Heritage.** Save request 2706350, anonymous, through the API: a full visit on
+  29 Nov 2026 at 11:51 UTC, snapshot `swh:1:snp:90ecff9c878bf488ee297e67d85b14e00b8a27c8`. Later states need a new save
+  request: `POST https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/carlok/duet/`.
+- **The data, as a GitHub release.** Release
+  [`data-2026-11-29`](https://github.com/carlok/duet/releases/tag/data-2026-11-29) holds the result files and the
+  corpora, with the checksums of `release-SHA256SUMS`. GitHub's own asset digests match them.
 
 ## 2026-11-29
 

@@ -147,7 +147,9 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
 - **Archive.**
   - The repository is saved by Software Heritage.
   - A manifest of the local data is stamped with OpenTimestamps (`stamps/`).
-  - The result files and corpora are attached to a GitHub release.
+  - The result files and corpora are in the GitHub release
+    [`data-2026-11-29`](https://github.com/carlok/duet/releases/tag/data-2026-11-29): results 15 MiB, corpora 58 MiB,
+    with checksums. Restoring them is described in the release notes.
 
 ## License
 
