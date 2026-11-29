@@ -120,6 +120,44 @@ bridge of order ≤ 4, as near-rings did in C3.
   - An identification of either unstudied theory is checked the same way, and if it holds it enters the ledger.
 - **Budget:** 9 studies, at most 18 h of agent time, at most 3 at once.
 
+**Details fixed before the set is built** (29 Nov 2026, 14:45 UTC; nothing for Blind had been computed or drawn).
+They fill in what the section above leaves open. Code: `soup/blind.py`.
+- **The draw.** The pool is N2's 77 level-7 theories minus every theory already looked at closely: the 11, and every
+  key named in a memo (`notes/<key>.md`, `notes/x6_top4.md`, `notes/n1_ranks4-6.md`) or in the ledger
+  (`notes/rediscovery.md`). Two are drawn with `random.Random(2911).sample(sorted(pool), 2)`.
+- **The disguise.**
+  - Candidates: T's union-corpus-implied laws of order ≤ 4, minus T's own laws.
+  - Greedy, as in SCV (`soup.scv.greedy`, at most 8 laws), until no corpus structure satisfies P but not T.
+  - E, 60 s per law. A law of P that E cannot prove from T leaves the candidates, and the greedy runs again (at most 5
+    rounds). A law of T that E cannot prove from P is added to P.
+  - P is then shortened: a law is dropped if E proves it from the rest of P within 30 s.
+  - The relabelling is one of the 7 that are not the identity, drawn with `random.Random(2911 + i)` for the i-th
+    theory. · becomes `*` and ∘ becomes `#`, after the relabelling.
+  - The 9 studies are numbered in an order shuffled with `random.Random(2911)`.
+- **The studier.** A fresh Claude Code session per theory (the model of this session), started in its own empty folder
+  outside the repository. There, neither this file's project instructions nor its memory are loaded.
+  - Tools: a prover image with no project code (E, Vampire, Prover9 and Mace4, Twee, Python with numpy and z3), and Lean
+    4.35 without Mathlib. Web access.
+  - It is told that the theory comes from a computer search, and that it must not look for the search's own files,
+    images or pages. Nothing tells it which theories are known.
+  - It writes `answer.json` (verdict, structure, references, and the relation in checkable form) and `notes.md`.
+  - At most 3 run at once. Each has 2 h of wall time by its own clock, and a session still working at 2 h 15 min is
+    stopped.
+- **The transcript check.** Each session's transcript is searched for the repository's owner and address, the project's
+  folder names, its image and module names (`soup`), `REPORT`, `PREREGISTRATION`, `softwareheritage`, and the 9 keys.
+  Every hit is read, and a hit that shows the session reached the project voids that study.
+- **What counts as an identification.**
+  - Either an equivalence (E both ways), or a fragment: each of T's laws proved by E from the named structure's axioms
+    with `*` and `#` replaced by the stated terms, 300 s per law.
+  - The structure must be named in the published literature, and its axioms must match the cited source (checked by
+    reading).
+  - The terms must be non-degenerate (each essentially binary, and the two different).
+  - A fragment of Boolean rings, Boolean algebras or distributive lattices does not count. R2 showed that such a
+    fragment only means a non-degenerate 2-element model.
+  - Each known theory counts once, whichever structure the studier names.
+- **Reported:** per study, the verdict, the relation, the check's outcome, the time used and the transcript check. Then
+  the miss rate on the 7 known theories, with Clopper–Pearson.
+
 ### Held: the corrected gate on structures it was not tuned on
 - **Procedure.** C3's pipeline (deviation 18) on Held's list:
   - 10 fragments of 2–4 laws per structure, as in C3;
