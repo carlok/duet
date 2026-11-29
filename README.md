@@ -145,8 +145,13 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
 
   X13 (V8 and a cheaper rescore) is ready but waits until the gate is calibrated.
 - **Archive.**
-  - The repository is saved by Software Heritage.
-  - A manifest of the local data is stamped with OpenTimestamps (`stamps/`).
+  - The repository is saved by [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/carlok/duet):
+    snapshot
+    [`swh:1:snp:90ecff9c878bf488ee297e67d85b14e00b8a27c8`](https://archive.softwareheritage.org/swh:1:snp:90ecff9c878bf488ee297e67d85b14e00b8a27c8)
+    of 29 Nov 2026.
+  - A manifest of the local data is stamped with [OpenTimestamps](https://opentimestamps.org), attested in Bitcoin
+    block 978071. The proofs are in [`stamps/2026-11-29/`](stamps/2026-11-29), and
+    [`stamps/README.md`](stamps/README.md) says how to check them.
   - The result files and corpora are in the GitHub release
     [`data-2026-11-29`](https://github.com/carlok/duet/releases/tag/data-2026-11-29): results 15 MiB, corpora 58 MiB,
     with checksums. Restoring them is described in the release notes.

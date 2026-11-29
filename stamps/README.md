@@ -37,4 +37,5 @@ Also archived:
 - `SHA256SUMS`: `work/` at commit 849e7f2 (after Phase 1 of the review of bd131ec), 37 entries; manifest built in 16.6 min.
 - `release-SHA256SUMS`: the assets of the GitHub release `data-2026-11-29` (results 15.2 MiB, corpora 57.9 MiB).
 - Both stamped on 29 Nov 2026 (calendars a.pool and b.pool.opentimestamps.org, a.pool.eternitywall.com,
-  ots.btc.catallaxy.com). The `.ots` files are pending until `ots upgrade` adds the Bitcoin attestation.
+  ots.btc.catallaxy.com). Upgraded the same day (14:45 UTC): both proofs are attested in Bitcoin block 978071
+  (Merkle root `c4dd819af5007f039de80dcb42996d16441dbb64d0448ac08e21c8574383b26b`).
