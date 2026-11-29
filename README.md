@@ -128,6 +128,16 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     - Adding commutator and Lie-ring models gives a model to only 2 of the 77, and to none of the eleven.
     - The distance to the 2-element models (Gap) narrowly fails its calibration (p = 0.015).
     - The "free choice per cell" shape (SC) is as common in the catalogue as among the candidates.
+- **Blind (29 Nov), an error rate for the close look.** Fresh sessions were given 9 theories, each disguised, and had to
+  say what they are. Seven were known, two were drawn from the unstudied part of level 7.
+  - **They identified 6 of the 7 known theories** (threshold 5; miss rate 1/7, 95% 0–58%).
+  - The one miss, `71fd2cc6`, was described exactly as our ledger describes it: commutative g-dimonoids plus one law.
+    By Blind's stricter rule that is not an identification. So the question is our standard: by that rule,
+    `71fd2cc6` would join level 8.
+  - Of the two unstudied theories, `e1d5daf1` turns out to be a fragment of pseudocomplemented distributive lattices,
+    now ledger row 14. `f5fcd26b` has a model on ℤ/6 that is only a product of two degenerate ones.
+  - The eleven were not in the set and are unchanged. Caveats: the same model did the original looks, and five of the
+    seven known theories come from groups or Lie rings, which are easier to recognise than the eleven.
 - **The eleven, read again:**
   - Seven of the eleven have a model by set operations: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). The other four have none.
   - Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) counted the models of the triple-system pair in closed
@@ -139,9 +149,10 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   fix is verifier V8.
 - **Next** (approved and preregistered 29 Nov):
   1. ~~The held-out list; Mark, Sep, Gap, Det, SCV~~: done (REPORT, "Phase 1 of the review of bd131ec").
-  2. A blind test of the close look, so that level 8 gets an error rate (Blind).
-  3. The corrected gate on the held-out structures (Held).
-  4. Questions for specialists, phrased with the set-operation readings and the laws each theory lacks.
+  2. ~~A blind test of the close look, so that level 8 gets an error rate (Blind)~~: done (REPORT, "Blind").
+  3. A blind study of the eleven themselves, disguised the same way (to be preregistered).
+  4. The corrected gate on the held-out structures (Held).
+  5. Questions for specialists, phrased with the set-operation readings and the laws each theory lacks.
 
   X13 (V8 and a cheaper rescore) is ready but waits until the gate is calibrated.
 - **Archive.**

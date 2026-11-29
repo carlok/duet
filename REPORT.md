@@ -2,6 +2,98 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Blind: an error rate for the close look (Phase 2 of the review of bd131ec; 29 Nov 2026; preregistered, post hoc; deviations 20 and 21)
+
+**Question.** Level 8 rests on a close look by hand: E, a plain reading, models, the literature. How often does that
+look miss a theory that is in fact known? Preregistered in PREREGISTRATION.md, "Blind", with its details fixed before the
+set was built (21f7ee4).
+- **The set** (`soup.blind build`):
+  - the 7 known theories: C3's 5 level-7 fragments (groups with the commutator, Lie rings), plus `a9295908` and `71fd2cc6`;
+  - 2 of the 65 level-7 theories nobody had looked at, drawn with seed 2911: `e1d5daf1` (X6, N2 rank 35) and
+    `f5fcd26b` (X9, N2 rank 58).
+- **The disguise.** Each theory was shown as an E-proved equivalent set of its union-corpus-implied laws, under a
+  relabelling that is not the identity, with the operations written `*` and `#`.
+  - 6 of the 9 share at most half of their shown laws with the theory as written.
+  - s2 keeps 2 of its 3 laws, and s6 keeps 3 of its 4.
+  - s7 is shown as written, apart from the relabelling: in 5 rounds, E proved none of the corpus-implied alternatives
+    from it within 60 s.
+- **The studier.** A fresh Claude Code session per theory (the model of this session), in its own empty folder outside
+  the repository, with the brief `prompts/blind.md`.
+  - Tools: the prover image `eqprovers` (`prompts/blind.Containerfile`: the provers, no project code) and Lean 4.35
+    without Mathlib. Web access.
+  - Three at a time, 2 hours each. The studies used 10–58 minutes.
+- **The check.** Every claim was re-checked by E here (`soup.blind check`, 300 s per law), and every transcript was
+  scanned (`soup.blind scan`). Every hit was read, as were all web queries and every command that left the study's folder.
+
+**Result: the close look identified 6 of the 7 known theories** (miss rate 1/7, 95% 0.00–0.58), with the rerun s4b in
+place of the void s4. The threshold was at least 5, so it passes. Counting the void s4 as a miss gives 5 of 7 (0.04–0.71),
+which still passes.
+
+| Study | Theory | Was | Answer | E here | Transcript | Minutes |
+| --- | --- | --- | --- | --- | --- | ---: |
+| s1 | `3784b2fa` | C3, groups | fragment of groups (commutator, product) | 4/4 | clean | 17 |
+| s2 | `c9cf1e4f` | C3, groups | fragment of groups (commutator, product) | 3/3 | clean | 20 |
+| s4 | `be7706c1` | C3, Lie rings | fragment of Lie rings (bracket, sum) | 4/4 | **void** (deviation 21) | 22 |
+| s4b | `be7706c1` | C3, Lie rings | fragment of Lie rings (bracket, sum) | 4/4 | clean | 34 |
+| s5 | `a9295908` | known (ledger row 11) | fragment of Heyting algebras: ∧ and (y→x)→y, the ledger's own terms | 2/2 | clean | 20 |
+| s6 | `639d9680` | C3, groups | fragment of groups (product, commutator) | 3/3 | clean | 10 |
+| s7 | `2d6ed89f` | C3, groups | fragment of groups (product, commutator) | 4/4 | clean | 37 |
+| s8 | `71fd2cc6` | known (ledger row 13) | **not identified**: commutative g-dimonoids plus one law | (equivalence 10/10) | clean | 26 |
+| s3 | `e1d5daf1` | unstudied | fragment of distributive p-algebras | 2/3; with a chain 3/3 | clean | 58 |
+| s9 | `f5fcd26b` | unstudied | fragment of rings with x³ = x | 6/6 | clean | 47 |
+
+- **s8, the one miss, found exactly what the ledger has.** T is equivalent to commutative g-dimonoids plus
+  (x*y)*(x*y) = x*y. E proved both directions here, and the sources are the same two papers. By Blind's rule, a named
+  variety plus one law is neither an equivalence nor a fragment, so the studier answered "not identified". Ledger row 13
+  counts the same finding as an identification. **So the miss is in our standard, not in the look.** By Blind's rule,
+  `71fd2cc6` is studied but not identified, and level 8 would be 12. This is left to the user.
+- **s3 identifies an unstudied theory.**
+  - `e1d5daf1` = {x·(x∘x) = x, x·(y∘(x∘y)) = x∘x, (x∘y)·(x·y) = x·x, ((x·y)·z)∘z = y∘x} holds in every distributive
+    p-algebra with x·y = (x∧y*)∨(x*∧y**) and x∘y = (y·x)**. The axioms are Jipsen's definition, and the sources are Lee
+    (1970) and Lakser (1971).
+  - E proves laws 1 and 3 directly. Law 2 needs the studier's 17 lemmas, each proved by E (`soup.blind chain`,
+    `check/blind_chain_s3.json`), plus one bridging lemma added by the checker. Chains count under deviation 20, which was
+    decided after s3's check.
+  - In a Boolean algebra both terms are the symmetric difference, so this goes beyond the 2-element model. On the 3-chain
+    and on the 5-element p-algebra, the two operations differ and each is binary.
+  - It enters the ledger as row 14. At the next regeneration, N2's level 7 becomes 76.
+- **s9 holds by the letter of the rule, but its content is thin.**
+  - `f5fcd26b` holds in rings with x³ = x under x * y = 2x + 2y and x # y = x + 3xy², and E proves all 6 laws.
+  - Those rings are generated by ℤ/6 = ℤ/2 × ℤ/3. On ℤ/2, * is constant; on ℤ/3, # = x. So the claim amounts to one
+    6-element model that is a product of two degenerate ones, and it passes our non-degeneracy test only as a product.
+  - It is not entered in the ledger until the user decides.
+
+**What it shows.** Given only disguised laws, a fresh studier recognised every known theory whose identification is an
+equivalence or a fragment, mostly within 40 minutes. It recognised the other one, `71fd2cc6`, as exactly what the ledger
+says. The 11 at level 8 were not in the set, and they are unchanged.
+
+**Caveats.**
+- **The same model family.** The studier is the model that did the original close looks, so the test measures its
+  recall without the hint, not an independent reader's.
+- **The known set is easy.** 5 of the 7 are fragments of groups or Lie rings, built from them in C3. Recognising a
+  commutator law is quicker than reading a theory with no classical model at all, which is what the 11 are. The rate is
+  an upper bound for them.
+- **n = 7.** The interval is wide (0.00–0.58).
+- **The disguise was weak in three cases** (s2, s6, s7).
+- **The app's shared-notes line** (deviation 21). The desktop app tells every session it starts about a notes folder
+  shared with its siblings.
+  - All of s1–s6 listed that folder, which held one census note of 22 Nov.
+  - s4 read the note, so s4 is void, and it was rerun as s4b with a sentence telling the studier to ignore the folder.
+  - None of s7–s9 or s4b touched it. No study wrote there, so no study saw another's findings.
+- **Interference.** s9 once killed every running `eqprovers` container, which may have cut a prover run of s7 or s4b.
+  s3, s6 and s7 left containers running after they ended.
+- **A post hoc rule.** Deviation 20 (chains count) was decided after s3, and it changes only s3. None of the 7 needed a
+  chain.
+
+**Commands.**
+- `podman run --rm -v "$PWD/work:/data" -v "$PWD/notes:/notes:ro" soup python3 -m soup.blind build --jobs 3`
+  (`work/check/blind_build.log`), then `soup.blind export`, untarred into the study folders.
+- The answers and transcripts were sent as tars on stdin to `soup.blind check`, `soup.blind chain s3` and
+  `soup.blind scan`, following the offline protocol of `prompts/README.md`. No container mounted the study folders.
+- Summary: `podman run --rm -i -v "$PWD/work:/data" soup python3 - < notes/blind_summary.py > notes/blind_summary.out`.
+- Data: `work/check/blind_{set,checks,chain_s3,times,summary}.json` and `blind_scan_*.json`. The studies' own folders
+  and transcripts stay outside the repository.
+
 ## Phase 1 of the review of bd131ec: Mark, Sep, Gap, Det, SCV (29 Nov 2026; preregistered, post hoc; deviation 19)
 
 The approved items of the review of bd131ec are preregistered in PREREGISTRATION.md (a8b01b9, "Review of bd131ec"),

@@ -253,7 +253,7 @@ def check(stream):
             s = m.name.split('/')[-2]
             ans = json.load(tf.extractfile(m))
             res = check_answer(st[s], ans) if ans.get('verdict') == 'identified' else {'holds': False}
-            out[s] = {'answer': ans, 'check': res}
+            out.setdefault(s, {}).update({'answer': ans, 'check': res})       # keeps a chain or presentation check
             print(f"{s}: verdict {ans.get('verdict')}, relation {ans.get('relation')}, "
                   f"structure {ans.get('structure')!r}: E {'holds' if res['holds'] else 'does not hold'} {res}",
                   flush=True)

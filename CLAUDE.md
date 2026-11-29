@@ -435,6 +435,26 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
         `stamps/README.md`.
       - GitHub data release (user: "we can try the storage"): `stamps/release.py` builds the assets. `*.log`/`*.err` are
         left out because post-run traces hold the local path; the corpora are de-duplicated (61,599 files, 617 MiB).
+      - Both OpenTimestamps proofs are attested in Bitcoin block 978071 (`ots upgrade`, 14:45 UTC).
+    - **Blind done (Phase 2; REPORT "Blind"; deviations 20, 21).**
+      - **The close look identified 6 of 7 known theories** (threshold 5; miss rate 1/7, 95% 0–0.58).
+      - The miss, s8 = `71fd2cc6`, found exactly ledger row 13 (commutative g-dimonoids plus one law, E both ways), which
+        Blind's rule does not count. By that rule `71fd2cc6` is not identified (level 8 would be 12): the user decides.
+      - Unstudied draws: `e1d5daf1` is a fragment of distributive p-algebras (chain rule; ledger row 14; N2 level 7 → 76
+        at the next regeneration). `f5fcd26b` holds in x³ = x rings, but ℤ/6 is a product of degenerate models: not in
+        the ledger until the user decides.
+      - Setup: `soup/blind.py`, `prompts/blind.md`, image `eqprovers` (`prompts/blind.Containerfile`, no project code),
+        `lean4:4.35.0` (a tag of soup-lean). Studies in a folder outside the repo chosen by the user; summary
+        `notes/blind_summary.py` (`.out`).
+      - **Next:** a blind study of the eleven, preregistered first (user: "Yes, after Blind").
+    - **Pitfall: sessions started from here get a "shared notes folder" line.** The app tells every session it starts to
+      read its siblings' notes in a shared folder. A blind study read a census note there (s4, void). Tell blind sessions
+      to ignore it.
+    - **Pitfall: starting sessions outside the repo.** The app starts them only in a turn begun by the user's own message.
+      A background-task or side-session turn is refused, and a proposal card cannot name a folder.
+    - **Pitfall: studies leave containers running and can kill each other's.** s9 ran `podman kill` on every `eqprovers`
+      container. Stopping a study's container needs the user (the classifier refuses it).
+    - **Pitfall: macOS tar adds `._name` AppleDouble files.** Use `COPYFILE_DISABLE=1 tar`, and filter `._*` when reading.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.
