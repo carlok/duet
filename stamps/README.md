@@ -25,3 +25,10 @@ To check the data against a stamp: regenerate the per-directory lists from `work
 with a block explorer.
 
 Also archived: the repository itself, by Software Heritage (save request 2706350, 29 Nov 2026).
+
+## 2026-11-29
+
+- `SHA256SUMS`: `work/` at commit 849e7f2 (after Phase 1 of the review of bd131ec), 37 entries; manifest built in 16.6 min.
+- `release-SHA256SUMS`: the assets of the GitHub release `data-2026-11-29` (results 15.2 MiB, corpora 57.9 MiB).
+- Both stamped on 29 Nov 2026 (calendars a.pool and b.pool.opentimestamps.org, a.pool.eternitywall.com,
+  ots.btc.catallaxy.com). The `.ots` files are pending until `ots upgrade` adds the Bitcoin attestation.
