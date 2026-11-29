@@ -1899,3 +1899,16 @@ No random theory and no T4 theory had been profiled.
       theory. It runs after s7–s9, so that at most 3 run at once.
       - s4 stays void in the record, and s4b takes its place in the count.
       - The count is also reported with s4 counted as a miss, and with s4 counted as it was answered.
+22. **Held: four leftover study containers ran beside it (written 29 Nov 2026, 20:50 UTC, one minute after Held's
+    generation started).**
+    - **The cause.** Held's budget line says "nothing beside". At its start, four `eqprovers` containers from finished
+      blind studies were still running Mace4 jobs:
+      - two from Blind (s6's and s7's, about 2.5 h old);
+      - two unbounded model counts from Blind12's t1 and t3, started at 20:04–20:05 UTC.
+
+      Together they used about 3 cores and almost no memory. The permission classifier refuses `podman stop` on them
+      from this session, so only the user can stop them.
+    - **The effect.** E and Vampire run under CPU-time and clause limits, so a proof's outcome does not depend on the
+      contention. The 2 h and 45 min caps per structure, and the verifier's 2 h cap, are wall time: under contention
+      they allow fewer draws, which can only lower the number of fragments kept. Any shortfall is reported per
+      structure.
