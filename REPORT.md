@@ -2,6 +2,75 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## C3: a false-novelty rate (review item C3; 28–29 Nov 2026; preregistered, post hoc; deviation 18)
+
+The question: how often does a fragment of a known structure get through the whole funnel to level 7? Such a
+fragment is a set of 2–4 laws true in the structure, under a random relabelling, that passes the search's cheap test.
+Level 7 means passing N2's gate and carrying every automatic mark. See PREREGISTRATION.md, "A false-novelty rate", and
+deviation 18 for how the procedure was carried out.
+- **Code:** `soup/fn.py` (`generate`, `setup`, `split`, `gate`), tests `tests/test_fn.py`.
+- **Generation:** `soup.fn generate`, 19:40–23:20 UTC, working tree at 7bfcf66. Output `check/fn_fragments.json`.
+- **Verifier run:** `work/fn-test`, a fork of the union corpus (60,702 structures).
+  - Command: `soup.stream.supervisor --searchers 0 --verifiers 2 --rebalance 1e9 --drain-c 21600 --budget 21600
+    --recycle-mb 1600 --mem-stop-mb 1000`.
+  - Settings: `SOUP_VERIFIER=V8`, image `soup:fn` = 25fc98664ef9.
+  - Ran 23:25–23:45 UTC and was stopped once the queue was empty. The recycle limit was raised from X12's 700 MB
+    because the union corpus alone takes about 0.9 GB per verifier.
+- **Pipeline:** `notes/fn_pipeline.sh` (`.out`), with `work/fn-test` as the data root, 23:45–00:22 UTC.
+  - The gate was rerun on image f40f661f52a5 with clearer stop reasons; the counts are unchanged. Output
+    `notes/fn_gate.out`.
+  - Post hoc reading: `notes/fn_extra.py` (`.out`).
+- **Budget:** about 4 h 45 min of the 12 h.
+
+| Structure | Models (2–6) | True laws (bridges) | Draws | Pass the cheap test | Kept | Generation | Levels reached |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Moufang loops | 15 | 934 (851) | 20 | 11 | 10 | 106 s | 1: 9, 6: 1 |
+| left Bol loops | 15 | 934 (851) | 64 | 33 | 10 | 2,765 s | 1: 8, 6: 2 |
+| commutative Moufang loops | 12 | 2,023 (1,829) | 22 | 12 | 10 | 258 s | 1: 7, 6: 3 |
+| groups with the commutator | 15 | 924 (759) | 61 | 29 | 10 | 2,392 s | 1: 6, 5: 1, **7: 3** |
+| cycle sets | 481 | 166 (165) | 57 | 10 | 10 | 76 s | 1: 9, 2: 1 |
+| Lie rings | 15 | 1,449 (1,250) | 107 | 65 | 5 | 7,269 s (wall) | 1: 3, **7: 2** |
+| idempotent semirings | 812 | 196 (27) | 27 | 10 | 10 | 230 s | 1: 2, 2: 8 |
+
+"True laws" are the laws true on the Mace4 models. A draw is kept only after every law in it is proved from the axioms.
+
+**The false-novelty rate:** 5 of 65 fragments reach level 7, 7.7%, Clopper–Pearson 95% interval 2.5–17.0%.
+- **Where the others stopped:**
+  - level 1 (score 0): 44, the bulk;
+  - level 2 (a fragment of a named theory): 9;
+  - level 5 (fails "works": non-degenerate models on one size only): 1;
+  - level 6 (a classical model): 6, all from the loop structures;
+  - none at levels 0, 3 and 4.
+- **Why level 1 takes most of them.** Of the 44:
+  - 18 have no claim left: the 897 countermodels stage a added erased the off-diagonal gain the cheap test had seen;
+  - 16 have every claim refuted;
+  - 6 have claims still open (stage c was off, and 6 stage-c tasks are left);
+  - 4 were screened by V4 (3 division, 1 split).
+- **Next to the 78.** Of the 12 fragments past the named-theory check, 5 reach level 7: 42%, interval 15–72%. Of the
+  search's 316 candidates, 77 reach N2's level 7 (24%; N1 78). Past the score and the named theories, the gate's marks
+  do not separate fragments of known structures from the search's candidates.
+- **What lets them through.**
+  - The five come from groups with the commutator (3) and Lie rings (2).
+  - Their non-degenerate models on 3–5 elements number in the hundreds to thousands, and none is in the probe library's
+    classical part. That part has S₃ and ℤ/6 with ten group-derived operations each (x⁻¹y, y⁻¹xy and others), but not
+    the commutator x⁻¹y⁻¹xy, and no Lie ring with a non-zero bracket. The loop fragments were stopped by affine ℤ/n models,
+    because small Moufang and Bol loops are groups.
+  - The laws are mostly identities a degenerate commutator or bracket satisfies, such as x·(y·(z·z)) = z·z (with
+    [z, z] = e).
+- **No level-7 fragment is the same variety as a search candidate.** The union-corpus model filter separates each of
+  the five from every one of the 316 candidates, under all 8 relabellings.
+
+**Caveats.**
+- **"Fragment of a known structure" is a weak sense of "known".** R2 found that 79 of 120 random theories are fragments
+  of a classical entry, 19 (16%) of them without a non-degenerate 2-element model. The five level-7 fragments are true in groups with the commutator, or in
+  Lie rings, but their own varieties are not identified. So the rate measures how often fragments of known structures
+  pass the gate, not how often a known variety does.
+- **65 fragments from 7 structures,** chosen before the run. Two structures give all five level-7 fragments, so the rate
+  depends heavily on that choice. Lie rings stopped at 5 kept, at the 2 h wall.
+- **Stage c was off,** as preregistered. The 6 fragments with open claims could gain a positive score with it.
+- **The fragments carry no top-20 cut, and the candidates do.** Their score distributions differ: the cheap score is
+  1.0 for every fragment.
+
 ## Free: how free one operation is once the other is fixed (review item B3; 28 Nov 2026; preregistered, post hoc)
 
 The question: once · is fixed on n elements, how many ∘ complete it to a model of T (choice entropy H), and is that set

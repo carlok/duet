@@ -150,13 +150,19 @@ def level_of(res, frag_of, row):
     named theories soup.fragments found it a fragment of; row: its N2 row (novelty2.build) or None; level 4 has no cut."""
     if res is None: return 0, 'not verified'
     if not (res.get('score') or 0) > 0:
-        return 1, f"score {res.get('score')}" + (f" (V4: {res['screened']})" if res.get('screened') else '')
+        if res.get('screened'): return 1, f"score 0 (V4: {res['screened']})"
+        cl = res.get('claims') or []
+        if not cl: return 1, 'score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)'
+        if all(str(c.get('status', '')).startswith('false') for c in cl): return 1, 'score 0 (every claim refuted)'
+        return 1, 'score 0 (no claim proved; some open)'
     if frag_of: return 2, 'fragment of ' + ', '.join(frag_of)
     if row is None: return 3, 'not in the candidate list'
     same = [k for k in row['known'] if k.startswith('same variety as')]
     if same: return 4, same[0]
-    if not row['works']:
-        return 5, 'fails works (no confirmed claim)' if not row['proved_idx'] else 'fails works (non-degenerate models on < 2 sizes)'
+    if not row['works']:                           # reprove runs only on the gated rows, so check the sizes first
+        if row.get('nondeg_sizes', 0) < 2:
+            return 5, f"fails works (non-degenerate models on {row.get('nondeg_sizes', 0)} size(s))"
+        return 5, 'fails works (no confirmed claim)'
     if row['known']: return 5, row['known'][0]
     miss = [m for m, bad in (('no off-diagonal law', not row.get('offdiag_laws')),
                              ('a classical model', row['classical_models'] > 0),

@@ -90,7 +90,7 @@ by the whole theory but by no single law of it.
 | `novelty2.py`, `decide.py`, `reprove.py` | N2 (review, post hoc, preregistered 28 Nov): N1 with the gate's gaps closed (`--stage pre` = the gate before the decide step); `decide` runs N1's undecided checks to a decision (slow: up to about 3,000 s per task); `reprove` a second prover for every claim E proved. N1 itself is unchanged |
 | `interp.py` | R2 (review B1): "T is a fragment of (K; t1, t2)" for 12 classical entries in their own signatures (groups to quasigroups), terms of at most 3 symbols; model filter on model groups, refutation on 7-8 elements, proofs in rounds (one pair per theory). BR, BA and DL fragments are exactly the theories with a non-degenerate 2-element model (REPORT, "R2") |
 | `free.py` | B3: how free one operation is once the other is fixed (choice entropy H, rectangularity ρ on 3 and 4 elements, a translation certificate by E); `--parts counts|certificate` splits off the prover part |
-| `fn.py` | C3: a false-novelty rate; `generate` makes fragments of 7 known structures outside R1 and R2 that pass the cheap test, `setup --dir` queues them for a verifier run |
+| `fn.py` | C3: a false-novelty rate; `generate` makes fragments of 7 known structures outside R1 and R2 that pass the cheap test, `setup --dir` queues them for a verifier run; with that directory as `SOUP_DATA`, `split` (300 s per candidate) and `gate` (level and stop per fragment, Clopper–Pearson interval) after `notes/fn_pipeline.sh`'s steps |
 | `sc.py` | C4: the single-cell hypothesis SC, a syntactic classification of N1's or N2's candidates |
 | `novelty.py` | N1 (preregistered): gate (works, nothing identifies it, one per dedupe class) and order (off-diagonal law, no classical model, not related, sizes, axiom size, score); writes `notes/candidates_table.md` (known / not known) and, with `--readme`, the README's live block between `<!-- candidates:start -->` and `<!-- candidates:end -->`. Rerun after every run's checks |
 | `catalogue.py`, `rediscover.py` | R1: 13 known two-operation structures (10 of T3 + doppelsemigroups, weakly associative lattices, Δ-bijective pairs marked `post_hoc`); which of them each verified theory is a fragment, subvariety or equivalent of, under the 8 relabellings (model filter, then E). Post hoc only, never in the search (rule 6). `--summary [--candidates]` |
@@ -378,6 +378,13 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       entries k(F) = 1 on every reduct, so H = 0 and ρ = 1 by definition (random 13/118); without them nothing
       separates. N2 level 7 never has H = 0 and is more rectangular than non-determined random theories (p 4.6e-5).
       C4's empirical side holds: 13/13 SC-without-ties directions have ρ = 1; the 3 swap ones 0.86–0.91.
+    - **C3 (REPORT "C3"; deviation 18):** 65 fragments of 7 known structures, run through V8 and N2's gate in
+      `work/fn-test` (union-corpus fork, data root for the pipeline). 5 reach level 7: 7.7% (95% 2.5–17.0%); of the 12
+      past the named-theory check 5 (42%), against 77 of 316 candidates (24%). All five come from groups with the
+      commutator and Lie rings: the classical probes have no commutator and no Lie bracket. 44 stop at score 0 (18 lose
+      their off-diagonal gain to stage a's new countermodels). None is the same variety as a candidate.
+    - Pitfall: a container that mounts `soup/` read-only sees later edits on its next lazy import. Don't edit modules a
+      running job may still import; `fn.py` itself was safe (loaded at start).
     - Pitfall: ledger rows that record a duplicate of another candidate (row 7) are not identifications. Never feed them
       to a gate that propagates "known" through dedupe classes.
     - Pitfall: a notes script run as `python3 /notes/x.py` puts `notes/` first on sys.path, and `notes/coverage.py`

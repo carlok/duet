@@ -1,0 +1,66 @@
+{"fragments": 65, "level7": 5, "rate": 0.07692307692307693, "ci95": [0.025448467019042964, 0.1704562904889249], "by_level": {"0": 0, "1": 44, "2": 9, "3": 0, "4": 0, "5": 1, "6": 6, "7": 5}}
+  e3879c17 moufang    level 1: score 0 (V4: division)
+  13bb1adb moufang    level 1: score 0 (every claim refuted)
+  09fdf337 moufang    level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  9c722ebb moufang    level 1: score 0 (every claim refuted)
+  1e41921e moufang    level 1: score 0 (no claim proved; some open)
+  2af8d2e7 moufang    level 1: score 0 (every claim refuted)
+  3c1c4fc9 moufang    level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  90168c7e moufang    level 1: score 0 (no claim proved; some open)
+  d5621916 moufang    level 1: score 0 (no claim proved; some open)
+  dd405d25 moufang    level 6: a classical model
+  594ee794 bol        level 1: score 0 (every claim refuted)
+  344a6a88 bol        level 1: score 0 (no claim proved; some open)
+  2bf56b7c bol        level 6: a classical model
+  be221ee0 bol        level 1: score 0 (every claim refuted)
+  d48c37be bol        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  faf60031 bol        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  0febcb20 bol        level 1: score 0 (every claim refuted)
+  15585ac3 bol        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  466e30c3 bol        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  91ef651a bol        level 6: a classical model
+  46ebbf6d cml        level 1: score 0 (no claim proved; some open)
+  3d09067b cml        level 6: a classical model
+  a3cefc32 cml        level 1: score 0 (every claim refuted)
+  6250f03d cml        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  e4a8c3a0 cml        level 1: score 0 (V4: division)
+  788de2d1 cml        level 6: a classical model
+  1f04c85d cml        level 1: score 0 (every claim refuted)
+  2102cab0 cml        level 1: score 0 (every claim refuted)
+  a16b87ec cml        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  819b7766 cml        level 6: a classical model
+  bcac58a8 commutator level 1: score 0 (every claim refuted)
+  639d9680 commutator level 7: every mark
+  39f154d3 commutator level 5: fails works (non-degenerate models on 1 size(s))
+  b6662cfc commutator level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  58074492 commutator level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  eae073da commutator level 1: score 0 (every claim refuted)
+  c9cf1e4f commutator level 7: every mark
+  1dcb82ac commutator level 1: score 0 (every claim refuted)
+  2d6ed89f commutator level 7: every mark
+  90ee7b8e commutator level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  be710114 cycleset   level 1: score 0 (every claim refuted)
+  19cf73ca cycleset   level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  3809c9d8 cycleset   level 1: score 0 (V4: division)
+  3c530e84 cycleset   level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  1092912d cycleset   level 1: score 0 (every claim refuted)
+  2d1d765f cycleset   level 1: score 0 (no claim proved; some open)
+  2ad42dec cycleset   level 1: score 0 (every claim refuted)
+  e46404de cycleset   level 2: fragment of left quasigroup, idempotent left quasigroup
+  33733af9 cycleset   level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  71c4f203 cycleset   level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  cd7da1e5 lie        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  be7706c1 lie        level 7: every mark
+  2c3ec314 lie        level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  3784b2fa lie        level 7: every mark
+  0cce3581 lie        level 1: score 0 (every claim refuted)
+  90cc50c7 isemiring  level 2: fragment of lattice, bisemilattice
+  ed81ab94 isemiring  level 2: fragment of lattice, bisemilattice
+  66c9d7d7 isemiring  level 2: fragment of lattice, bisemilattice
+  83853dce isemiring  level 2: fragment of lattice, bisemilattice
+  2f60c2ff isemiring  level 2: fragment of lattice, bisemilattice
+  2498dd6c isemiring  level 1: score 0 (V4: split)
+  8d5e28d4 isemiring  level 2: fragment of lattice, bisemilattice
+  0711f908 isemiring  level 2: fragment of lattice, bisemilattice
+  31136afc isemiring  level 2: fragment of lattice, bisemilattice
+  3bc09228 isemiring  level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)

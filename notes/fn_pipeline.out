@@ -1,0 +1,208 @@
+== 23:44:55 soup.fragments
+21 theories (/data/fn-test/results/*.json): 9 fragments of a named theory, 0 undecided, 12 fragments of none
+  lattice: 8 fragments, 0 undecided
+  skew lattice: 0 fragments, 0 undecided
+  dimonoid: 0 fragments, 0 undecided
+  absorption pair: 0 fragments, 0 undecided
+  left quasigroup: 1 fragments, 0 undecided
+  right quasigroup: 0 fragments, 0 undecided
+  bisemilattice: 8 fragments, 0 undecided
+  right absorption pair: 0 fragments, 0 undecided
+  idempotent left quasigroup: 1 fragments, 0 undecided
+  idempotent right quasigroup: 0 fragments, 0 undecided
+law validity checks: {'valid': 172, 'invalid': 578, 'undecided': 0}
+1.132 -              (x · x) · y = y · (x · x) & x · (x · (y · y)) = y · x & x ∘ (y · (y · y)) = x ∘ y  -> lattice, bisemilattice
+0.765 -              x · (y · z) = y · (x · z) & x ∘ (x · (x · x)) = x ∘ x & (x · x) · (y · y) = y · x & (x · y) · (x · y) = x · y  -> lattice, bisemilattice
+0.670 -              x · (y · (z · z)) = z · z & x ∘ (x · ((x ∘ x) · x)) = x & (x · (y · (x · x))) ∘ y = y & ((x · x) · (y ∘ z)) ∘   -> none
+0.559 -              x · (x ∘ (x · x)) = x & x · (y ∘ y) = x · (z ∘ z) & x · (y ∘ ((z · z) ∘ z)) = x & ((x ∘ (x · x)) ∘ y) · x = x  -> none
+0.504 -              x · (y · y) = x ∘ (y · y) & (x · (y · y)) · z = x · z & ((x · y) ∘ (y · y)) ∘ y = x  -> none
+0.460 -              x · (y ∘ (y · (x ∘ y))) = y & x · ((x · x) ∘ (y ∘ x)) = y & (x · (y ∘ (y · y))) ∘ x = y  -> none
+0.432 -              x · (y · x) = y · x & x · (x · y) = y · (x · y) & x · (x · (x · y)) = y · x & (x ∘ y) · (x ∘ y) = x ∘ y  -> lattice, bisemilattice
+0.380 -              x · (x ∘ x) = x ∘ (y · y) & (x ∘ y) ∘ (z · z) = x ∘ y & x · (y ∘ ((z · z) · x)) = y & ((x · x) · y) · (z ∘ y)   -> none
+0.320 -              x · (y ∘ y) = x · y & x ∘ (y ∘ z) = y ∘ (z ∘ x) & x ∘ (x ∘ (y ∘ x)) = x ∘ y & ((x ∘ y) ∘ x) ∘ x = y ∘ x  -> lattice, bisemilattice
+0.300 -              (x · x) · y = y · (y · x) & x · (x · (y · x)) = y · x & x · (x · (y · y)) = y · x & x ∘ ((y · y) · y) = x ∘ y  -> lattice, bisemilattice
+0.284 -              (x · y) · (z ∘ z) = y · x & x · (x ∘ ((y · y) ∘ y)) = x & x · ((y ∘ (z ∘ z)) ∘ y) = x & (x ∘ y) · ((y ∘ x) · y  -> none
+0.258 -              x · ((x ∘ x) ∘ y) = x & x · ((x · x) ∘ (x · x)) = x & ((x ∘ x) ∘ (y · x)) · z = z  -> none
+0.248 -              x · (y · (y ∘ y)) = x · x & (x · x) ∘ ((y · y) ∘ z) = z & (((x · x) · y) · x) ∘ y = y  -> none
+0.240 -              x · (x · y) = y · x & x · (y · y) = y · x & (x · x) · y = y · x & (x · x) ∘ x = x ∘ (x · x)  -> lattice, bisemilattice
+0.226 -              (x ∘ y) · x = y · (z · z) & x · (x · (y · (y · x))) = x & x · (((x · x) · x) ∘ x) = x  -> none
+0.220 -              x · (x · y) = x · (y · x) & (x ∘ x) · y = y · (x ∘ x) & (x · x) · (y · x) = y · x & (x · x) · ((x · x) · x) =   -> lattice, bisemilattice
+0.164 -              x · (y · x) = y · (x · x) & x · (y ∘ y) = x · (z ∘ z) & ((x ∘ x) · y) · z = z · y  -> none
+0.160 -              x · ((x · x) · y) = y · x & x · ((y · y) · y) = x · y & (x · (x · x)) · y = y · x & (x · (x · x)) ∘ y = x ∘ y  -> lattice, bisemilattice
+0.160 -              x · (y ∘ ((y ∘ y) ∘ x)) = x & x · (y ∘ ((z ∘ z) ∘ z)) = x & ((x · x) ∘ (y ∘ y)) · y = y & ((x ∘ y) ∘ (x ∘ y))   -> none
+0.160 -              x · (y · (y ∘ x)) = x · x & x · (x ∘ (y ∘ z)) = y ∘ z & x ∘ (y ∘ (y · y)) = x ∘ y & (x · (x ∘ x)) ∘ x = x ∘ x  -> left quasigroup, idempotent left quasigroup
+== 23:45:48 soup.dossier candidates --sources . --top 100000
+14 candidates written to check/candidates.json
+== 23:45:50 soup.profile --set candidates --jobs 3
+14 theories to profile; 0 done before
+{"calib_name": null, "key": "639d9680babdf59f", "laws": ["x · (y · (z · z)) = z · z", "x ∘ (x · ((x ∘ x) · x)) = x", "(x · (y · (x · x))) ∘ y = y", "((x · x) · (y ∘ z)) ∘ x = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 4.5}
+{"calib_name": null, "key": "91ef651aff9ec171", "laws": ["x · (y · y) = x ∘ (y · y)", "(x · (y · y)) · z = x · z", "((x · y) ∘ (y · y)) ∘ y = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": true, "spectrum3": true, "duality": false}, "status": null, "secs": 6.6}
+{"calib_name": null, "key": "2bf56b7cb66cd452", "laws": ["x · (x ∘ x) = x ∘ (y · y)", "(x ∘ y) ∘ (z · z) = x ∘ y", "x · (y ∘ ((z · z) · x)) = y", "((x · x) · y) · (z ∘ y) = z"], "features": {"malcev_term": false, "finite_free2": false, "convergent": true, "spectrum3": true, "duality": false}, "status": null, "secs": 4.1}
+{"calib_name": null, "key": "2d6ed89f964e4da9", "laws": ["x · (x ∘ (x · x)) = x", "x · (y ∘ y) = x · (z ∘ z)", "x · (y ∘ ((z · z) ∘ z)) = x", "((x ∘ (x · x)) ∘ y) · x = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 35.6}
+{"calib_name": null, "key": "c9cf1e4f1e933647", "laws": ["x · ((x ∘ x) ∘ y) = x", "x · ((x · x) ∘ (x · x)) = x", "((x ∘ x) ∘ (y · x)) · z = z"], "features": {"malcev_term": false, "finite_free2": false, "convergent": true, "spectrum3": true, "duality": false}, "status": null, "secs": 4.8}
+{"calib_name": null, "key": "dd405d2504ec3877", "laws": ["x · (y ∘ (y · (x ∘ y))) = y", "x · ((x · x) ∘ (y ∘ x)) = y", "(x · (y ∘ (y · y))) ∘ x = y"], "features": {"malcev_term": true, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 43.8}
+{"calib_name": null, "key": "be7706c1f055c628", "laws": ["(x · y) · (z ∘ z) = y · x", "x · (x ∘ ((y · y) ∘ y)) = x", "x · ((y ∘ (z ∘ z)) ∘ y) = x", "(x ∘ y) · ((y ∘ x) · y) = y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 36.5}
+{"calib_name": null, "key": "39f154d386d149ee", "laws": ["x · (y · (y ∘ y)) = x · x", "(x · x) ∘ ((y · y) ∘ z) = z", "(((x · x) · y) · x) ∘ y = y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": false, "duality": false}, "status": null, "secs": 35.9}
+{"calib_name": null, "key": "819b7766bc2a364b", "laws": ["(x ∘ y) · x = y · (z · z)", "x · (x · (y · (y · x))) = x", "x · (((x · x) · x) ∘ x) = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 32.7}
+{"calib_name": null, "key": "788de2d137afc1b1", "laws": ["x · (y · x) = y · (x · x)", "x · (y ∘ y) = x · (z ∘ z)", "((x ∘ x) · y) · z = z · y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": false, "duality": false}, "status": null, "secs": 36.0}
+{"calib_name": null, "key": "3784b2fa0d13ecc8", "laws": ["x · (y ∘ ((y ∘ y) ∘ x)) = x", "x · (y ∘ ((z ∘ z) ∘ z)) = x", "((x · x) ∘ (y ∘ y)) · y = y", "((x ∘ y) ∘ (x ∘ y)) · z = z"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 35.9}
+{"calib_name": null, "key": "3d09067ba3feb9fc", "laws": ["(x ∘ x) · x = x · (x · x)", "(x ∘ y) · y = x · (z · z)", "x ∘ ((y · x) ∘ x) = x ∘ y", "((x ∘ (y ∘ x)) · y) · x = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 37.4}
+{"calib_name": null, "key": "T1", "laws": ["(x·x)∘x = x", "((x·(y·z))∘z)·y = y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 36.2}
+{"calib_name": null, "key": "T2", "laws": ["x∘(y·(y∘x)) = x", "x·((x∘x)·y) = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": true, "spectrum3": false, "duality": false}, "status": null, "secs": 180.5}
+done 14
+== 23:50:53 soup.hidden --set candidates
+639d9680 .          models 3429 definitional False | -
+2d6ed89f .          models 3297 definitional False | -
+91ef651a .          models   99 definitional False | -
+dd405d25 .          models   67 definitional False | -
+2bf56b7c .          models   99 definitional False | -
+be7706c1 .          models 2265 definitional False | -
+c9cf1e4f .          models 3529 definitional False | -
+39f154d3 .          models 3990 definitional False | -
+819b7766 .          models   13 definitional False | -
+788de2d1 .          models 4360 definitional False | -
+3784b2fa .          models 2823 definitional False | -
+3d09067b .          models  621 definitional False | -
+T1       pilot      models 3234 definitional False | -
+T2       pilot      models   16 definitional False | -
+== 23:52:11 soup.hidden --set candidates --param
+639d9680 .          models  542 definitional False | -
+2d6ed89f .          models  497 definitional False | -
+91ef651a .          models   80 definitional False | -
+dd405d25 .          models   67 definitional False | -
+2bf56b7c .          models   86 definitional False | -
+be7706c1 .          models  193 definitional False | -
+c9cf1e4f .          models  369 definitional False | -
+39f154d3 .          models  545 definitional False | -
+819b7766 .          models   13 definitional False | -
+788de2d1 .          models  570 definitional False | -
+3784b2fa .          models  456 definitional False | -
+3d09067b .          models  242 definitional False | -
+T1       pilot      models  458 definitional False | -
+T2       pilot      models   16 definitional False | -
+== 23:53:31 soup.relabel --set candidates
+639d9680 .          implies - | fragment of - | equivalent -
+2d6ed89f .          implies - | fragment of - | equivalent -
+91ef651a .          implies - | fragment of - | equivalent -
+dd405d25 .          implies - | fragment of - | equivalent -
+2bf56b7c .          implies - | fragment of - | equivalent -
+be7706c1 .          implies - | fragment of - | equivalent -
+c9cf1e4f .          implies - | fragment of - | equivalent -
+39f154d3 .          implies - | fragment of - | equivalent -
+819b7766 .          implies - | fragment of - | equivalent -
+788de2d1 .          implies - | fragment of - | equivalent -
+3784b2fa .          implies - | fragment of - | equivalent -
+3d09067b .          implies - | fragment of - | equivalent -
+T1       pilot      implies - | fragment of - | equivalent -
+T2       pilot      implies - | fragment of - | equivalent -
+== 23:55:25 soup.rediscover --sources . --jobs 3
+59 catalogue variants; Mace4 models of each on 2-4 elements ...
+8122 catalogue models
+.: 65 theories, 86 relations, 406 E jobs, 5 unknown, 246.7 s
+| entry | post hoc | . frag / sub / eq |
+| --- | --- | --- |
+| lattice |  | 8 / 0 / 0 |
+| skew lattice |  | 0 / 0 / 0 |
+| dimonoid |  | 0 / 0 / 0 |
+| absorption pair |  | 0 / 0 / 0 |
+| left quasigroup |  | 1 / 3 / 0 |
+| right quasigroup |  | 1 / 3 / 0 |
+| bisemilattice |  | 8 / 0 / 0 |
+| right absorption pair |  | 0 / 0 / 0 |
+| idempotent left quasigroup |  | 1 / 0 / 0 |
+| idempotent right quasigroup |  | 1 / 0 / 0 |
+| doppelsemigroup |  | 0 / 0 / 0 |
+| weakly associative lattice |  | 6 / 0 / 0 |
+| Delta-bijective pair | yes | 0 / 0 / 0 |
+| g-dimonoid | yes | 0 / 0 / 0 |
+| commutative g-dimonoid | yes | 0 / 0 / 0 |
+
+Rediscovered (fragment or equivalent, at least once): 7 of 15; without post hoc entries 7 of 12
+Not rediscovered: skew lattice, dimonoid, absorption pair, right absorption pair, doppelsemigroup, Delta-bijective pair, g-dimonoid, commutative g-dimonoid
+.: 65 theories, 406 E jobs, 5 unknown, 0 skipped at the wall cap
+== 23:59:36 soup.fn split
+12 candidates: split 0, not split 12, undecided 0
+== 23:59:42 soup.dedupe --union --out dedupe2 --jobs 3
+union corpus: 61599 found structures
+14 candidates, 0 never compared (no model in the union corpus); 90 pairs separated by a model, 1 pairs left with 1 (pair, relabelling) items (50 s)
+  1/1 items, 0 equivalent pairs (50 s)
+  1/1 items, 0 equivalent pairs (50 s)
+equivalent pairs 0, unknown 1, separated 90; level 5 between 13 and 14 varieties (0 classes with more than one member)
+== 00:00:34 soup.novelty2 --stage pre
+N2 pre: 11 pass C1-C3; 1 carry a flag; 16 proved claims to confirm
+== 00:00:35 soup.decide --jobs 2
+0 split decisions, 2 R1 relations to decide
+  1/2 819b7766 R1 subvariety? right quasigroup: undecided (1248 s)
+  2/2 819b7766 R1 subvariety? left quasigroup: undecided (1249 s)
+{"split": {"True": 0, "False": 0, "None": 0}, "r1": {"known": 0, "not": 0, "undecided": 2}}
+== 00:21:26 soup.reprove --jobs 2
+11 candidates, 16 proved claims, 16 to do
+  16/16 done; confirmed 16 of 16 (1 s)
+unconfirmed: 0 claims in 0 candidates
+== 00:21:27 soup.fn gate
+{"fragments": 65, "level7": 5, "rate": 0.07692307692307693, "ci95": [0.025448467019042964, 0.1704562904889249], "by_level": {"0": 0, "1": 44, "2": 9, "3": 0, "4": 0, "5": 1, "6": 6, "7": 5}}
+  e3879c17 moufang    level 1: score 0.0 (V4: division)
+  13bb1adb moufang    level 1: score 0.0
+  09fdf337 moufang    level 1: score 0.0
+  9c722ebb moufang    level 1: score 0.0
+  1e41921e moufang    level 1: score 0.0
+  2af8d2e7 moufang    level 1: score 0.0
+  3c1c4fc9 moufang    level 1: score 0.0
+  90168c7e moufang    level 1: score 0.0
+  d5621916 moufang    level 1: score 0.0
+  dd405d25 moufang    level 6: a classical model
+  594ee794 bol        level 1: score 0.0
+  344a6a88 bol        level 1: score 0.0
+  2bf56b7c bol        level 6: a classical model
+  be221ee0 bol        level 1: score 0.0
+  d48c37be bol        level 1: score 0.0
+  faf60031 bol        level 1: score 0.0
+  0febcb20 bol        level 1: score 0.0
+  15585ac3 bol        level 1: score 0.0
+  466e30c3 bol        level 1: score 0.0
+  91ef651a bol        level 6: a classical model
+  46ebbf6d cml        level 1: score 0.0
+  3d09067b cml        level 6: a classical model
+  a3cefc32 cml        level 1: score 0.0
+  6250f03d cml        level 1: score 0.0
+  e4a8c3a0 cml        level 1: score 0.0 (V4: division)
+  788de2d1 cml        level 6: a classical model
+  1f04c85d cml        level 1: score 0.0
+  2102cab0 cml        level 1: score 0.0
+  a16b87ec cml        level 1: score 0.0
+  819b7766 cml        level 6: a classical model
+  bcac58a8 commutator level 1: score 0.0
+  639d9680 commutator level 7: every mark
+  39f154d3 commutator level 5: fails works (no confirmed claim)
+  b6662cfc commutator level 1: score 0.0
+  58074492 commutator level 1: score 0.0
+  eae073da commutator level 1: score 0.0
+  c9cf1e4f commutator level 7: every mark
+  1dcb82ac commutator level 1: score 0.0
+  2d6ed89f commutator level 7: every mark
+  90ee7b8e commutator level 1: score 0.0
+  be710114 cycleset   level 1: score 0.0
+  19cf73ca cycleset   level 1: score 0.0
+  3809c9d8 cycleset   level 1: score 0.0 (V4: division)
+  3c530e84 cycleset   level 1: score 0.0
+  1092912d cycleset   level 1: score 0.0
+  2d1d765f cycleset   level 1: score 0.0
+  2ad42dec cycleset   level 1: score 0.0
+  e46404de cycleset   level 2: fragment of left quasigroup, idempotent left quasigroup
+  33733af9 cycleset   level 1: score 0.0
+  71c4f203 cycleset   level 1: score 0.0
+  cd7da1e5 lie        level 1: score 0.0
+  be7706c1 lie        level 7: every mark
+  2c3ec314 lie        level 1: score 0.0
+  3784b2fa lie        level 7: every mark
+  0cce3581 lie        level 1: score 0.0
+  90cc50c7 isemiring  level 2: fragment of lattice, bisemilattice
+  ed81ab94 isemiring  level 2: fragment of lattice, bisemilattice
+  66c9d7d7 isemiring  level 2: fragment of lattice, bisemilattice
+  83853dce isemiring  level 2: fragment of lattice, bisemilattice
+  2f60c2ff isemiring  level 2: fragment of lattice, bisemilattice
+  2498dd6c isemiring  level 1: score 0.0 (V4: split)
+  8d5e28d4 isemiring  level 2: fragment of lattice, bisemilattice
+  0711f908 isemiring  level 2: fragment of lattice, bisemilattice
+  31136afc isemiring  level 2: fragment of lattice, bisemilattice
+  3bc09228 isemiring  level 1: score 0.0
