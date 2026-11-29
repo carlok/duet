@@ -234,6 +234,29 @@ They fill in what the section above leaves open. Code: `soup/blind.py`.
   structures (bootstrap, 10,000 resamples, seed 0) and with Clopper–Pearson, with fragments and dense fragments apart.
 - **Budget:** 12 h, nothing beside.
 
+**Held: details fixed before generation** (29 Nov 2026, 20:46 UTC; a smoke on two structures ran first, with no
+fragment kept for the run). They fill in what the section above leaves open. Code: `soup/held.py`; the whole run:
+`notes/held_run.sh`.
+- **Fragments.** C3's generator, `soup.fn.generate`, unchanged: 10 per structure, 2 h per structure, seeds 3101 + i in
+  the list's order.
+- **Dense fragments.** These steps start from a seeded random true bridge (seeds 3201 + i):
+  - 5 more laws are added one at a time. At each step, a seeded sample of 20 laws true on the structure's Mace4 models
+    is ranked by how many such laws the union corpus implies once the law is added. The best one that E (60 s), then
+    Vampire (60 s), proves from the axioms is taken.
+  - The 6 laws are relabelled at random. A fragment is kept only if it is new and passes the search's cheap test, as
+    C3's fragments did.
+  - 5 per structure, 45 min per structure.
+- **Generation.** Each structure runs in its own process, 3 at a time. A structure whose models have no true bridge is
+  replaced by the reserves, in order.
+- **The run.**
+  - The run directory `work/held` is a fork of the union corpus, as C3's `work/fn-test` was.
+  - The verifier run is V8, with 2 verifiers, no searchers, no stage c and a 2 h cap (`--budget 7200`).
+  - Then C3's post-run pipeline runs with `work/held` as the data root, followed by `soup.held gate`. The image is
+    `soup:held`, built from the commit that adds this section.
+- **Mark's models.** "Under N2 plus Mark's models" means: a level-7 fragment that one of Mark's 13 models satisfies,
+  under one of the 8 relabellings, does not count at level 7.
+- **Bootstrap.** Over structures: 10,000 resamples, seed 0, the pooled level-7 rate, and the 2.5% and 97.5% points.
+
 ## Review items B1, B3, C3, C4 (written 28 Nov 2026, 08:15 UTC, approved by the user, before anything is computed)
 
 Post hoc, from the external review of 279157e (REPORT, "N2"). Drafts: `notes/prereg_draft_BC.md`, which keeps the items
