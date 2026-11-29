@@ -5,8 +5,8 @@
 Each has a memo in [`notes/`](../notes). Identifications go into the ledger
 [`notes/rediscovery.md`](../notes/rediscovery.md). None of these theories is claimed new.
 
-**Set-operation models of the eleven (29 Nov 2026).** All 256 pairs of 2-element tables were checked
-(`notes/review_bd131ec_checks.py`, part 1). Seven of the eleven have a non-degenerate 2-element model, so a model by set
+**Set-operation models of the twelve (29 Nov 2026).** All 256 pairs of 2-element tables were checked
+(`notes/review_bd131ec_checks.py`, part 1; `71fd2cc6` after Blind). Seven of the twelve have a non-degenerate 2-element model, so a model by set
 operations on the subsets of any set. Each also has its De Morgan dual.
 
 | theories | · | ∘ |
@@ -14,15 +14,16 @@ operations on the subsets of any set. Each also has its De Morgan dual.
 | `3818b88f`, `de0c0cf3` | symmetric difference x △ y | union x ∪ y |
 | `bc43fd42`, `d0e963d9`, `d14ced44` | difference x ∖ y | the reversed difference y ∖ x |
 | `1f430506`, `1238c063` | the reversed difference y ∖ x | intersection x ∩ y |
-| `55cb2c91`, `1d0a5211`, `742cc445`, `97a7dfcf` | only degenerate 2-element models | |
+| `55cb2c91`, `1d0a5211`, `742cc445`, `97a7dfcf`, `71fd2cc6` | only degenerate 2-element models | |
 
-So a specialist can read the seven as weakenings of a familiar pair on sets, and the four have no such reading. For
+So a specialist can read the seven as weakenings of a familiar pair on sets, and the five have no such reading. For
 the seven, the next question is which laws of the set pair the theory does not imply. That is the planned "Gap"
 measurement (PREREGISTRATION.md, "Review of bd131ec").
 
 **The automatic marks have a measured leak.** Fragments of seven known structures reached level 7 in 5 of 65 cases
-(REPORT, "C3"). So these candidates rest on the close look, which has no measured error rate yet; "Blind" is planned
-to give it one.
+(REPORT, "C3"). So these candidates rest on the close look. A blind test of it (REPORT, "Blind") gave fresh sessions
+nine disguised theories. They named 6 of the 7 known ones, and described the seventh, `71fd2cc6`, exactly as the
+ledger does. Those 7 were easier than these candidates.
 
 ## X6's top entries (N1 ranks 1, 3, 4, 5), and X7's `de0c0cf3` (rank 2)
 
@@ -90,7 +91,7 @@ Memo: [`notes/1f430506.md`](../notes/1f430506.md).
 
 Memo: [`notes/1238c063.md`](../notes/1238c063.md).
 
-## `71fd2cc6` (X12, N1 rank 18, X12's top score): a commutative g-dimonoid, identified
+## `71fd2cc6` (X12, N1 rank 18, X12's top score): a commutative g-dimonoid with one more law, not identified
 
 T = {x·y = y·x, x∘(x·y) = y∘x, (x∘y)·z = y·(z·x)}.
 - **Structure** (E): both operations are commutative semigroups, and both associativities are emergent. Each
@@ -102,8 +103,10 @@ T = {x·y = y·x, x∘(x·y) = y∘x, (x∘y)·z = y·(z·x)}.
     each twin class of products. Then `x ∘ y` is the chosen twin of `x · y`.
   - Proved by hand from two lemmas E proves, and checked on every model with up to 4 elements (764 labelled models,
     324 non-degenerate).
-- **Identified** (ledger row 13): T is equivalent to the axioms of commutative g-dimonoids plus `x ∘ (x ∘ y) = x ∘ y`
-  (E both ways). g-dimonoids are Loday's dimonoids without their middle axiom (Movsisyan, Davidov and Safaryan 2014;
+- **A subvariety of a named variety, so not identified.** T is equivalent to the axioms of commutative g-dimonoids
+  plus `x ∘ (x ∘ y) = x ∘ y` (E both ways). Ledger row 13 counted this as an identification until 29 Nov 2026. Blind's
+  rule counts only an equivalence with a named structure or a fragment of one, so the row is withdrawn and the theory
+  is back at level 8. A blind session found the same relation without a hint (REPORT, "Blind", s8). g-dimonoids are Loday's dimonoids without their middle axiom (Movsisyan, Davidov and Safaryan 2014;
   the commutative ones Zhuchok and Zhuchok 2015; counts of small ones, Gavrylkiv 2026). The middle axiom fails in most
   models of T, which is why our catalogue, which has dimonoids, found no relation.
 - No source was found for the description of the models by twins.
@@ -173,6 +176,6 @@ in [`notes/n1_ranks4-6.md`](../notes/n1_ranks4-6.md).
 - **X5's top candidates** (ledger row 12). `·` is a Steiner loop, and `∘` is the same loop translated by a constant.
 - **`31d6d970`.** One variety, found three times. With associativity it is exactly Leech's rectangular skew lattices.
 - **`10c98c4b`.** Its core is a Δ-bijective pair, from the Yang–Baxter literature.
-- **`71fd2cc6`** (ledger row 13, above). A commutative g-dimonoid with `x ∘ (x ∘ y) = x ∘ y`.
+- **`e1d5daf1`** (ledger row 14; Blind). A fragment of distributive p-algebras: x·y = (x∧y*)∨(x*∧y**), x∘y = (y·x)**.
 
 Next: [open problems](open-problems.md).

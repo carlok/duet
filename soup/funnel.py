@@ -12,6 +12,9 @@ Run after soup.novelty (it reads novelty_ranking.json). With --readme, the block
   5 distinct varieties (soup.dedupe)               6 not known to any check (N1 ranked)
   7 N1 with every automatic mark: an off-diagonal emergent law, no classical model, not related by hand
   8 studied closely (a memo notes/<key>.md, or a notes/*.md titled with the key) and not identified (no row in the ledger notes/rediscovery.md)
+    Plus every ledger row marked WITHDRAWN (an identification taken back) whose key has a memo, even when the gate
+    drops that key before level 7: since 29 Nov 2026 (after Blind), 71fd2cc6, which N1 marks known by its catalogue
+    relation (a subvariety of commutative g-dimonoids), and which Blind's rule does not count as identified.
 """
 import argparse
 import glob
@@ -94,13 +97,21 @@ def compute(data='/data', notes='/notes'):
     L7 = [r for r in R if r['offdiag_laws'] and not r['classical_models'] and not r['related']]
     lv[7] = len(L7)
     ledger = open(os.path.join(notes, 'rediscovery.md')).read()
-    rows = '\n'.join(l for l in ledger.splitlines() if re.match(r'\| \d+ \|', l))
+    table = [l for l in ledger.splitlines() if re.match(r'\| \d+ \|', l)]
+    rows = '\n'.join(l for l in table if 'WITHDRAWN' not in l)
+    withdrawn = [k for l in table if 'WITHDRAWN' in l for k in re.findall(r'`([0-9a-f]{8})`', l)[:1]]
     # a memo: notes/<key>.md, or a notes/*.md whose title line (first line) names the key (memos on several candidates)
     titles = ' '.join(open(f).readline() for f in glob.glob(os.path.join(notes, '*.md')))
     memo = lambda k: os.path.exists(os.path.join(notes, k + '.md')) or k in titles
-    L8 = [r for r in L7 if memo(r['key'][:8]) and r['key'][:8] not in rows]
+    L8 = [r['key'][:8] for r in L7 if memo(r['key'][:8]) and r['key'][:8] not in rows]
+    extra = [k for k in withdrawn if memo(k) and k not in L8 and k not in rows]
+    OUTSIDE_L7[:] = [k for k in extra if k not in {r['key'][:8] for r in L7}]
+    L8 += extra
     lv[8] = len(L8)
-    return lv, [r['key'][:8] for r in L8]
+    return lv, L8
+
+
+OUTSIDE_L7 = []      # level-8 keys from withdrawn ledger rows that the gate drops before level 7 (set by levels)
 
 
 ROWS = [
@@ -139,7 +150,10 @@ def block(lv, l8, dist=None):
             f'({100 * lv[0] / space:.1e} %), and an upper bound, since repeats count again.', '',
             milestones(lv[0], dist), '',
             f'Level 8: {", ".join(f"`{k}`" for k in l8) or "none"}. Not known is not new: no theory here is '
-            'claimed new, and our literature searches are weak evidence.', END]
+            'claimed new, and our literature searches are weak evidence.'
+            + (f' {", ".join(f"`{k}`" for k in OUTSIDE_L7)} is counted here although the gate drops it at level 6: '
+               'its identification as a subvariety of a catalogue entry was withdrawn after Blind, whose rule counts '
+               'only equivalences and fragments (ledger row 13).' if OUTSIDE_L7 else ''), END]
     return '\n'.join(out)
 
 

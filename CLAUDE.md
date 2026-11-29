@@ -439,14 +439,20 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     - **Blind done (Phase 2; REPORT "Blind"; deviations 20, 21).**
       - **The close look identified 6 of 7 known theories** (threshold 5; miss rate 1/7, 95% 0–0.58).
       - The miss, s8 = `71fd2cc6`, found exactly ledger row 13 (commutative g-dimonoids plus one law, E both ways), which
-        Blind's rule does not count. By that rule `71fd2cc6` is not identified (level 8 would be 12): the user decides.
+        Blind's rule does not count. **The user chose Blind's rule ("Twelve", 29 Nov): row 13 is marked WITHDRAWN, and
+        level 8 is 12.** `soup.funnel` counts a withdrawn row's key at level 8 when it has a memo, even though N1 drops
+        `71fd2cc6` at level 6 (a catalogue subvariety relation); the funnel block says so. Paper: Table 2 has 12 rows, and
+        Table 3 has `e1d5daf1` in place of `71fd2cc6`.
       - Unstudied draws: `e1d5daf1` is a fragment of distributive p-algebras (chain rule; ledger row 14; N2 level 7 → 76
-        at the next regeneration). `f5fcd26b` holds in x³ = x rings, but ℤ/6 is a product of degenerate models: not in
-        the ledger until the user decides.
+        at the next regeneration). `f5fcd26b` holds in x³ = x rings, but ℤ/6 is a product of degenerate models: left out
+        of the ledger by the user's decision (noted under the ledger table).
+      - Open question for N3: the gate (R1, N1, N2) counts "subvariety of a catalogue entry" as known, which is looser
+        than Blind's rule. How many candidates that affects has not been counted.
       - Setup: `soup/blind.py`, `prompts/blind.md`, image `eqprovers` (`prompts/blind.Containerfile`, no project code),
         `lean4:4.35.0` (a tag of soup-lean). Studies in a folder outside the repo chosen by the user; summary
         `notes/blind_summary.py` (`.out`).
-      - **Next:** a blind study of the eleven, preregistered first (user: "Yes, after Blind").
+      - **Next:** a blind study of the twelve, preregistered first (user: "Yes, after Blind" and "start it whenever you
+        want, after the current round").
     - **Pitfall: sessions started from here get a "shared notes folder" line.** The app tells every session it starts to
       read its siblings' notes in a shared folder. A blind study read a census note there (s4, void). Tell blind sessions
       to ignore it.

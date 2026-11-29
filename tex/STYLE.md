@@ -11,7 +11,7 @@ keep the `\small` they have always had. Room comes from less prose, not smaller 
 | abstract | prose, no per-run numbers; points to Table 1 | should not grow |
 | question, related work | prose | rarely |
 | setting and method | six numbered pipeline steps | a new stage or screen: one step |
-| funnel and the eleven | Tables 1 and 2, two paragraphs | a new level-8 theory: one row, one clause |
+| funnel and the twelve | Tables 1 and 2, two paragraphs | a new level-8 theory: one row, one clause |
 | calibration | prose | no |
 | claims finite search cannot refute | one paragraph and the open claim | no |
 | rediscovery | one paragraph and Table 3 (identifications) | a new identification: one row |
@@ -19,6 +19,10 @@ keep the `\small` they have always had. Room comes from less prose, not smaller 
 | families | one paragraph | no (new families go in Table 4) |
 | limitations, status | four bullets, one paragraph | rarely |
 | bibliography | 28 cited entries; notes only "Not read" or an identifier | a new source |
+
+(After Blind, 29 Nov 2026: `71fd2cc6` moved from Table 3 to Table 2, `e1d5daf1` took its row in Table 3, and Lee 1970
+came in. Room came from Table 3's old four-line row, the Gavrylkiv citation (the two 2014–2015 sources define the
+structure) and three shorter bibliography entries: the ETP access date, ESARM's long title and the Wolfram URL.)
 
 Reserve after the restructure: about a quarter of page 7 (roughly 12 lines). **Reserve on 29 Nov 2026: none.** The
 review of bd131ec added a Boolean column to Table 2, an N2 column to Table 1, the count formula for the first two
@@ -31,7 +35,7 @@ the first limitation (the 4.8% and 411 figures; they are in the cited repositori
 The paper is a method and its standing results, not a diary of runs.
 - **Lessons, not runs.** Table 4 says what each change taught; the five lines above it state the lessons. The
   chronology lives in `docs/search.md` and `REPORT.md`.
-- **The eleven are the subject.** Results open with the funnel and the unidentified theories. Everything else supports
+- **The twelve are the subject.** Results open with the funnel and the unidentified theories. Everything else supports
   how much to trust them: calibration, refutations, rediscovery, the arms.
 - **Identifications are a table, not a story.** What was found, what it turned out to be, the source. The route is in
   the ledger (`notes/rediscovery.md`).
