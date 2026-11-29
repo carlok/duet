@@ -2,6 +2,123 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Phase 1 of the review of bd131ec: Mark, Sep, Gap, Det, SCV (29 Nov 2026; preregistered, post hoc; deviation 19)
+
+The approved items of the review of bd131ec are preregistered in PREREGISTRATION.md (a8b01b9, "Review of bd131ec"),
+together with Held's structure list, fixed before any probe was added.
+- **Code and tests:** `soup/mark.py`, `soup/sep.py`, `soup/gap.py`, `soup/det.py`, `soup/scv.py` and
+  `soup/stats.py`, with tests `tests/test_{mark,sep,gap,det,scv}.py` (15 tests).
+- **Runs:** image `soup:fn` (f40f661f52a5) with `soup/` mounted read-only, about 11:00–12:39 UTC (the last output file).
+  Outputs:
+  `notes/{mark,sep,gap_measure,gap_prove,det}.out`, and `notes/scv.out` regenerated from `check/scv.json` (the original
+  stdout was deleted by mistake before it was committed); summary `notes/phase1_summary.py` (`.out`); tests
+  `notes/phase1_tests.out` (all 150 pass).
+- **Budget:** at most 4 prover jobs at once, nothing beside a stream run. Every item stayed within its budget (Mark 2 h,
+  Sep 2 h, Gap 8 h, Det 5 h, SCV 3 h).
+- **Level 8 is unchanged: 11.** No Phase 1 item identified any of the eleven, and none of them was given a new model.
+
+| Item | Question | Result | Verdict |
+| --- | --- | --- | --- |
+| Mark | Do commutator and Lie-ring models change "no classical model"? | 2 of N2's 77 level-7 theories get a model, 0 of the 11; positive control 5 of 5 | descriptive; a small key |
+| Sep | Can a model search separate the unknown pairs? | 1 of 4: level 5 is **260–262** (N2 recorded 257–262) | correction |
+| Gap | Does distance to the 2-element models separate named from random? | Mann–Whitney p = 0.015 | **fails** (needs < 0.01): descriptive |
+| Det | Does "one operation determines the other" replicate on a fresh sample? | catalogue 7/13, random 8/120, Fisher p = 6.3e-5 | **replicates**: proposed for N3 |
+| SCV | Is SC a disguise class of the candidates? | N2 level 6 59/164 against catalogue 6/13 (p 0.55) | no: descriptive |
+
+**Mark** (`soup.mark run`, `check/mark.json`). The models:
+- the 7 non-abelian groups of order ≤ 12 as (xy, x⁻¹y⁻¹xy);
+- 6 Lie rings (x + y, [x, y]) of 4 to 27 elements.
+
+The sets were checked under the 8 relabellings, on non-degenerate models only, and every hit was re-checked by the
+plain evaluator (and `law_vector` up to 9 elements):
+- C3's 5 level-7 fragments all get a hit: the positive control holds.
+- Of N2's level 7, only `3eecc7a6` (X8; N2 rank 15) and `b6c57260` (X8; rank 43) get one, both only in the Heisenberg
+  Lie ring over 𝔽₂.
+  - `3eecc7a6` = {x·(x∘x) = x, x·x = y∘(y∘x), x·((x∘y)∘z) = x} holds with · = +, ∘ = [ , ]: the bracket is
+    alternating, x + x = 0, and every double bracket vanishes.
+  - `b6c57260` holds with the operations swapped.
+  - So both are fragments of class-2 nilpotent Lie rings of characteristic 2. These are leads, not identifications.
+- None of the 11 gets a hit. C3's missing probes change the real ranking by 2 of 77.
+
+**Sep** (`soup.sep run`, `check/sep.json`). The four unknown pairs that model counts do not separate were each tried in
+both directions under every relabelling the corpus filter passed, with Mace4 (sizes 2–6) and then Vampire FMB, 60 s
+each.
+- `98c6b324` against `cf580ad5` is separated under both relabellings by an 8-element Vampire FMB model, which fails
+  (x∘(y·x))∘y = x∘x of `98c6b324`. It is checked by `check_finite`.
+- The other three pairs stay unknown. Mace4 found no model up to 4 or 6 elements, and FMB found none in 60 s.
+- Level 5, all corrections together: **260–262** (N2 257–262; the review check 259–262). Three unknown pairs are left
+  (`docs/open-problems.md`).
+
+**Gap** (`soup.gap measure|test|prove`, `check/gap_{calib,candidates,test}.json`). gap(T) is the set of laws true in
+every 2-element model of T but not in every union-corpus model of T. Each gap law is certified not implied.
+- **Calibration.**
+  - Theories with a non-degenerate 2-element model: catalogue 7 of 13, random 60 of 120 (Fisher p = 1.0).
+  - Among them, |gap| has median 96 in the catalogue (lattices 0, doppelsemigroups 30, skew lattices 36,
+    bisemilattices 96, absorption pairs 311 and 334, weakly associative lattices 740) against 754.5 at random.
+  - Mann–Whitney p = 0.015: **not below 0.01, so Gap is not proposed as an N3 key.**
+- **Candidates:**
+  - N2's level 6 (164): 24 have a non-degenerate 2-element model, median |gap| 2,480.
+  - Level 7: 5 do, median 683.
+  - The 11: the 7 with a Boolean model have |gap| 523–1,477 (median 927).
+- **Covers** (deviation 19: chosen on the corpus, checked by E on 50 sampled gap laws, 30 s each). The 7 need 2–4
+  laws to reach the variety of their 2-element models on the corpus.
+  - 1f430506 and 1238c063: (x·y)·x = x, x·(x∘y) = x∘(y·y), (x∘x)·y = (x∘y)·y and x∘(x∘(x∘x)) = x∘x.
+  - bc43fd42, d0e963d9 and d14ced44: x·(y∘(z·x)) = x, ((x∘y)∘y)∘y = x∘y and x∘(x∘(x∘y)) = x∘y.
+  - 3818b88f: x∘(y·(z·z)) = y∘x and x∘(x∘y) = x∘y.
+  - de0c0cf3: x∘(x·(x∘(y·y))) = x and (x∘y)∘z = y∘(x∘z).
+  - E proves only 33 to 44 of the 50 sampled gap laws from T + cover. **So the covers are not confirmed:** the corpus
+    cannot see which of the missing laws are needed, or E needs more than 30 s.
+  - With the cover, `3818b88f` and `de0c0cf3` have no 3-element models, as a variety generated by 2-element algebras
+    should not.
+  - For the four without a Boolean model the cover is one collapsing law (x·y = x, x∘y = x or x·x = x·y), and E
+    proves all 50 sampled laws. That is the trivial case.
+
+**Det** (`soup.det run --jobs 2`, `check/det.json`, `check/det_test.json`). Padoa's test, per direction:
+1. a finite certificate on exhaustive Mace4 models with n ≤ 3;
+2. otherwise E, then Vampire, 120 s each, on the doubled theory.
+
+| Set | Determined | Not determined | Unknown |
+| --- | ---: | ---: | ---: |
+| R1's 13 entries | 7 | 5 | 1 (skew lattices) |
+| 120 new random theories (`calib.jobs(30, 2911)`) | 8 | 93 | 19 |
+| N2's level 7 | 0 | 68 | 9 |
+
+- **Fisher, two-sided, catalogue against random:** p = 6.3e-5, and 9.3e-5 without the unknowns. **The Free finding
+  replicates on a fresh sample**, and "∘ or · determined" is proposed as an N3 key (its own preregistration).
+- **Which entries:**
+  - determined: lattices, the four quasigroup entries, weakly associative lattices, Δ-bijective pairs;
+  - not determined: dimonoids, both absorption pairs, bisemilattices, doppelsemigroups.
+- **Every catalogue determination is an E proof in both directions.**
+- **No level-7 candidate is determined.** That fits N2's gate, which removes theories where one operation is a term
+  in the other.
+
+**SCV** (`soup.scv run`, `check/scv.json`, `check/scv_test.json`). An SC presentation was looked for among the
+corpus-implied laws of an SC kind: up to 6 laws, chosen greedily until the corpus agrees with T, then E both ways.
+
+| Set | SC in some direction | Of them only after rewriting |
+| --- | ---: | ---: |
+| R1's 13 entries | 6 (the quasigroup entries and both absorption pairs) | 0 |
+| T3's 120 random theories | 21 | 13 |
+| N2's level 6 (164) | 59 | 13 |
+
+- **Fisher:** N2's level 6 against the catalogue p = 0.55, against random p = 0.0008.
+- **The preregistered reading:** SC is not a disguise class, since the catalogue is at least as SC as the candidates.
+  It is descriptive only.
+- **Next to C4:** 47 of the 164 were SC as written; the search finds 13 more after rewriting.
+
+**Caveats:**
+- **Mark's models are few:** 13 tables of at most 27 elements. A theory with no hit can still be a fragment of a larger
+  group or Lie ring.
+- **Sep's "unknown"** means no model up to 4–6 elements and none from FMB in 60 s; it does not mean equivalent.
+- **Gap's covers are corpus-level.** Their E check is a sample, and it failed on 6–17 of 50 laws per theory. The
+  calibration criterion missed narrowly (p = 0.015) and is not reinterpreted.
+- **Det:**
+  - A finite certificate needs two models with the same · on ≤ 3 elements. Without one, the 120 s prover runs decide,
+    and they leave 19 random theories unknown.
+  - The catalogue (13) is small, so the replication rests on the random side being determined rarely, as before
+    (13/118 in Free).
+- **SCV's greedy search** stops early on theories the corpus cannot pin down, so "neither" means none found.
+
 ## Review of bd131ec: checks and corrections (29 Nov 2026; post hoc)
 
 A second external review (of bd131ec), user-forwarded, made 12 claims. With it came Wenlin Zhang's reply on

@@ -1,0 +1,42 @@
+Mark
+  n2_level7: 2 of 77 with a hit (all re-checked: True) ['3eecc7a6', 'b6c57260']
+  level8: 0 of 11 with a hit (all re-checked: True) []
+  c3_level7: 5 of 5 with a hit (all re-checked: True) ['639d9680', 'c9cf1e4f', '2d6ed89f', 'be7706c1', '3784b2fa']
+
+Sep, and level 5
+  7baa92ae af1aa275: unknown (rev· rev∘: none, swap: none)
+  7baa92ae 07aaa4d8: unknown (as written: none, rev· rev∘ swap: none)
+  7e9c798d 725830a5: unknown (rev∘: none, rev·: none)
+  98c6b324 cf580ad5: separated (rev· swap: vampire fmb n=8, rev· rev∘ swap: vampire fmb n=8)
+  level 5: recorded {'lower': 257, 'upper': 262}; with the count separations 259; with Sep as well 260 to 262; unknown pairs left 3
+
+Gap
+  calibration: {"nondeg_2el": {"catalogue": "7/13", "random": "60/120", "fisher_p": 1.0}, "gap_mannwhitney": {"n": [7, 60], "U": 90.5, "p": 0.01468063129069724, "median_catalogue": 96.0, "median_random": 754.5}, "separates": false}
+  catalogue: non-degenerate 2-element model 7 of 13; |gap| median 96, range 0-740
+  random: non-degenerate 2-element model 60 of 120; |gap| median 754.5, range 0-5138
+  catalogue rows: [('lattice', 0), ('skew lattice', 36), ('absorption pair', 311), ('bisemilattice', 96), ('right absorption pair', 334), ('doppelsemigroup', 30), ('weakly associative lattice', 740)]
+  level6: 87 theories, 24 with a non-degenerate 2-element model; their |gap| median 2480.5; cover size {1: 15, 4: 2, 2: 3, 5: 1, 3: 3}
+  level7: 66 theories, 5 with a non-degenerate 2-element model; their |gap| median 683; cover size {3: 1, 4: 2, 2: 2}
+  level8: 11 theories, 7 with a non-degenerate 2-element model; their |gap| median 927; cover size {4: 2, 3: 3, 2: 2}
+  1f430506 nd2 2 gap 523 cover ['(x · y) · x = x', 'x · (x ∘ y) = x ∘ (y · y)', '(x ∘ x) · y = (x ∘ y) · y', 'x ∘ (x ∘ (x ∘ x)) = x ∘ x']; E 33/50 sampled; 3-element models {'T': 259, 'T_complete': True, 'T_plus_cover': 103, 'cover_complete': True}
+  1238c063 nd2 2 gap 523 cover ['(x · y) · x = x', 'x · (x ∘ y) = x ∘ (y · y)', '(x ∘ x) · y = (x ∘ y) · y', 'x ∘ (x ∘ (x ∘ x)) = x ∘ x']; E 33/50 sampled; 3-element models {'T': 259, 'T_complete': True, 'T_plus_cover': 103, 'cover_complete': True}
+  bc43fd42 nd2 2 gap 900 cover ['x · (y ∘ (z · x)) = x', '((x ∘ y) ∘ y) ∘ y = x ∘ y', 'x ∘ (x ∘ (x ∘ y)) = x ∘ y']; E 44/50 sampled; 3-element models {'T': 2005, 'T_complete': False, 'T_plus_cover': 484, 'cover_complete': True}
+  de0c0cf3 nd2 2 gap 927 cover ['x ∘ (x · (x ∘ (y · y))) = x', '(x ∘ y) ∘ z = y ∘ (x ∘ z)']; E 39/50 sampled; 3-element models {'T': 18, 'T_complete': True, 'T_plus_cover': 0, 'cover_complete': True}
+  d0e963d9 nd2 2 gap 934 cover ['x · (y ∘ (z · x)) = x', '((x ∘ y) ∘ y) ∘ y = x ∘ y', 'x ∘ (x ∘ (x ∘ y)) = x ∘ y']; E 40/50 sampled; 3-element models {'T': 1991, 'T_complete': False, 'T_plus_cover': 484, 'cover_complete': True}
+  d14ced44 nd2 2 gap 986 cover ['x · (y ∘ (z · x)) = x', '((x ∘ y) ∘ y) ∘ y = x ∘ y', 'x ∘ (x ∘ (x ∘ y)) = x ∘ y']; E 43/50 sampled; 3-element models {'T': 1990, 'T_complete': False, 'T_plus_cover': 484, 'cover_complete': True}
+  3818b88f nd2 2 gap 1477 cover ['x ∘ (y · (z · z)) = y ∘ x', 'x ∘ (x ∘ y) = x ∘ y']; E 44/50 sampled; 3-element models {'T': 8, 'T_complete': True, 'T_plus_cover': 0, 'cover_complete': True}
+  55cb2c91 nd2 0 gap 17970 cover ['x · y = x']; E 50/50 sampled; 3-element models {'T': 6, 'T_complete': True, 'T_plus_cover': 1, 'cover_complete': True}
+  1d0a5211 nd2 0 gap 18085 cover ['x · y = x']; E 50/50 sampled; 3-element models {'T': 8, 'T_complete': True, 'T_plus_cover': 1, 'cover_complete': True}
+  742cc445 nd2 0 gap 16861 cover ['x ∘ y = x']; E 50/50 sampled; 3-element models {'T': 10, 'T_complete': True, 'T_plus_cover': 1, 'cover_complete': True}
+  97a7dfcf nd2 0 gap 17556 cover ['x · x = x · y']; E 50/50 sampled; 3-element models {'T': 3, 'T_complete': True, 'T_plus_cover': 1, 'cover_complete': True}
+
+Det
+   {"catalogue": "7/13 determined (1 unknown)", "random": "8/120 determined (19 unknown)", "fisher_p": 6.265241136462536e-05, "fisher_p_without_unknown": 9.329348967337166e-05, "replicated": true, "n2_level7": "0/77 determined (9 unknown)"}
+  catalogue: {'determined': 7, 'not determined': 5, 'unknown': 1}; determined via {('E', 'E'): 7}
+  random: {'not determined': 93, 'unknown': 19, 'determined': 8}; determined via {('E', 'E'): 6, ('finite certificate', 'E'): 1, ('E', 'finite certificate'): 1}
+  n2_level7: {'not determined': 68, 'unknown': 9}; determined via {}
+  catalogue: [('lattice', 'determined'), ('dimonoid', 'not determined'), ('absorption pair', 'not determined'), ('left quasigroup', 'determined'), ('right quasigroup', 'determined'), ('bisemilattice', 'not determined'), ('right absorption pair', 'not determined'), ('idempotent left quasigroup', 'determined'), ('idempotent right quasigroup', 'determined'), ('doppelsemigroup', 'not determined'), ('weakly associative lattice', 'determined'), ('Delta-bijective pair', 'determined'), ('skew lattice', 'unknown')]
+
+SCV
+   {"SC (some direction)": {"catalogue": "6/13", "random": "21/120", "n2_level6": "59/164"}, "of them found beyond the written laws": {"catalogue": 0, "random": 13, "n2_level6": 13}, "fisher_p_vs_catalogue": 0.5531056215689317, "fisher_p_vs_random": 0.0007843437602258204, "reading": "descriptive only"}
+  catalogue SC: ['absorption pair', 'left quasigroup', 'right quasigroup', 'right absorption pair', 'idempotent left quasigroup', 'idempotent right quasigroup']

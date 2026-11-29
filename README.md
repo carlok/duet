@@ -119,10 +119,15 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     against 77 of 316 candidates. **So level 7 does not separate on its own, and the claim rests on level 8.**
   - **R2.** Under term interpretations, 79 of 120 random theories are fragments of a classical structure, and so are 7
     of the eleven. Being a fragment does not make a theory known.
-  - **N2,** N1 with the gate's gaps closed, moves little: level 6 is 164 and level 7 is 77. Level 5 is 259–262 after a
-    correction (two pairs separated by model counts).
-  - **Free.** The catalogue's operations are less free than random ones only because one operation determines the
-    other in 8 of 13 entries. That finding came after looking, so it is now being replicated on a fresh sample.
+  - **N2,** N1 with the gate's gaps closed, moves little: level 6 is 164 and level 7 is 77. Level 5 is 260–262 after
+    corrections (three pairs separated, by model counts and by an 8-element model).
+  - **Free, then Det.** In named theories one operation often determines the other. That was first noticed after
+    looking, so it was retested on 120 new random theories, and it held: catalogue 7 of 13, random 8 of 120
+    (p = 6×10⁻⁵), N2's level 7 none of 77. It is the clearest mark yet of what named theories look like.
+  - **Phase 1 (29 Nov):**
+    - Adding commutator and Lie-ring models gives a model to only 2 of the 77, and to none of the eleven.
+    - The distance to the 2-element models (Gap) narrowly fails its calibration (p = 0.015).
+    - The "free choice per cell" shape (SC) is as common in the catalogue as among the candidates.
 - **The eleven, read again:**
   - Seven of the eleven have a model by set operations: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). The other four have none.
   - Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) counted the models of the triple-system pair in closed
@@ -132,16 +137,17 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   equal size (131 against 63) and kept the scores (55.6% against 47.5% positive). It gave no better candidates and cost
   38% of searcher time. Its z3 proofs had no time limit, so the two arms got unequal verifier time (deviation 13). The
   fix is verifier V8.
-- **Next** (approved 29 Nov; preregistration before each computation):
-  1. A held-out list of known structures, fixed first.
-  2. Commutator and Lie-ring models as classical models (Mark); a model search before a pair is called unknown (Sep);
-     a graded distance to the 2-element models (Gap); the determined property on a fresh random sample (Det); SC as a
-     property of the variety (SCV).
-  3. A blind test of the close look, so that level 8 gets an error rate (Blind).
-  4. The corrected gate on the held-out structures (Held).
-  5. Questions for specialists, phrased with the set-operation readings.
+- **Next** (approved and preregistered 29 Nov):
+  1. ~~The held-out list; Mark, Sep, Gap, Det, SCV~~: done (REPORT, "Phase 1 of the review of bd131ec").
+  2. A blind test of the close look, so that level 8 gets an error rate (Blind).
+  3. The corrected gate on the held-out structures (Held).
+  4. Questions for specialists, phrased with the set-operation readings and the laws each theory lacks.
 
   X13 (V8 and a cheaper rescore) is ready but waits until the gate is calibrated.
+- **Archive.**
+  - The repository is saved by Software Heritage.
+  - A manifest of the local data is stamped with OpenTimestamps (`stamps/`).
+  - The result files and corpora are attached to a GitHub release.
 
 ## License
 

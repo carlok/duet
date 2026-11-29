@@ -95,6 +95,7 @@ by the whole theory but by no single law of it.
 | `free.py` | B3: how free one operation is once the other is fixed (choice entropy H, rectangularity ρ on 3 and 4 elements, a translation certificate by E); `--parts counts|certificate` splits off the prover part |
 | `fn.py` | C3: a false-novelty rate; `generate` makes fragments of 7 known structures outside R1 and R2 that pass the cheap test, `setup --dir` queues them for a verifier run; with that directory as `SOUP_DATA`, `split` (300 s per candidate) and `gate` (level and stop per fragment, Clopper–Pearson interval) after `notes/fn_pipeline.sh`'s steps |
 | `sc.py` | C4: the single-cell hypothesis SC, a syntactic classification of N1's or N2's candidates |
+| `mark.py`, `sep.py`, `gap.py`, `det.py`, `scv.py`, `stats.py` | Phase 1 of the review of bd131ec (REPORT, post hoc): Mark (13 fixed commutator and Lie-ring models, vectorized `holds`, hits under the 8 relabellings); Sep (Mace4 2–6 then Vampire FMB on the unknown dedupe pairs); Gap (L2(T) from the 256 two-element pairs, gap against the union corpus, a greedy corpus-level cover; `prove` checks it on a sample, deviation 19); Det (Padoa: finite certificate n ≤ 3, then E and Vampire on the doubled theory, `doubled` writes the TPTP with h); SCV (SC presentation among corpus-implied laws, greedy, then E both ways); `stats` Mann–Whitney and two-sided Fisher |
 | `novelty.py` | N1 (preregistered): gate (works, nothing identifies it, one per dedupe class) and order (off-diagonal law, no classical model, not related, sizes, axiom size, score); writes `notes/candidates_table.md` (known / not known) and, with `--readme`, the README's live block between `<!-- candidates:start -->` and `<!-- candidates:end -->`. Rerun after every run's checks |
 | `catalogue.py`, `rediscover.py` | R1: 13 known two-operation structures (10 of T3 + doppelsemigroups, weakly associative lattices, Δ-bijective pairs marked `post_hoc`); which of them each verified theory is a fragment, subvariety or equivalent of, under the 8 relabellings (model filter, then E). Post hoc only, never in the search (rule 6). `--summary [--candidates]` |
 | `loop_dual.py` | First-session batch MAP-Elites (superseded by `stream/`) |
@@ -416,6 +417,24 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     - **Paper:** no page reserve is left (STYLE.md); every addition names what it displaces.
     - **Pitfall:** "python3" in a Bash command on the Mac is host Python, even for `--version` or an empty heredoc. It
       slipped in twice on 29 Nov. Write host commands without it.
+    - **Phase 1 done** (REPORT "Phase 1 of the review of bd131ec", 29 Nov, 11:00–12:39 UTC). Level 8 is still 11.
+      - **Mark:** 2 of N2's 77 level-7 theories get a model, `3eecc7a6` and `b6c57260`, both from the Heisenberg Lie
+        ring over 𝔽₂ (class-2 nilpotent, characteristic 2: leads, not identifications). 0 of the 11; the positive
+        control is 5/5.
+      - **Sep:** 1 of 4 pairs separated (98c6b324–cf580ad5, an 8-element FMB model), so level 5 is 260–262.
+      - **Gap:** the calibration fails (Mann–Whitney p 0.015 > 0.01), so Gap is descriptive. Covers of 2–4 laws for the
+        7 with a Boolean model, but E proves only 33–44 of 50 sampled gap laws (deviation 19).
+      - **Det replicates Free:** determined in the catalogue 7/13 (skew lattices unknown), random 8/120 (19 unknown),
+        p 6.3e-5; N2 level 7 0/77. It is proposed as an N3 key, which needs its own preregistration.
+      - **SCV:** catalogue 6/13, random 21/120, N2 level 6 59/164 (p 0.55 against the catalogue), so it is descriptive,
+        not a disguise class.
+      - **Next in the approved plan:** Blind (Phase 2), then Held (Phase 3), then outreach (Phase 4).
+    - **Archive (29 Nov):**
+      - Software Heritage save request 2706350 was accepted (anonymous API POST, no account).
+      - OpenTimestamps: image `soup-ots` (`stamps/Containerfile`, client 0.7.2); manifest `stamps/manifest.sh`, usage in
+        `stamps/README.md`.
+      - GitHub data release (user: "we can try the storage"): `stamps/release.py` builds the assets. `*.log`/`*.err` are
+        left out because post-run traces hold the local path; the corpora are de-duplicated (61,599 files, 617 MiB).
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.
