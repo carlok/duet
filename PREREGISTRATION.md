@@ -1731,3 +1731,17 @@ No random theory and no T4 theory had been profiled.
       stage c (`--drain-c` equal to the budget). It is stopped once no task is pending or claimed, or at 6 h.
     - **The budget.** 12 h in all, from the start of generation (19:40 UTC) to 07:40 UTC on 29 Nov. The per-step caps
       (2 h per structure, 6 h for the verifier run) add up to more; any step past 07:40 UTC is reported as over budget.
+19. **Gap (review of bd131ec): the E check of the cover, on a sample (written 29 Nov 2026, 11:24 UTC, after the
+    gaps were measured and the calibration test ran, before any cover was checked by E).**
+    - **The cause.** The preregistered cover is "the fewest gap laws that make E prove the rest of L2(T) from T (30 s
+      per law)". The measured gaps are large: 523–927 laws for the level-8 theories, up to 4,835 for other level-6
+      theories. Proving all of them would take 4–40 h per theory.
+    - **Instead:**
+      - the cover is chosen at the corpus level: gap laws are added greedily until the union corpus implies every gap
+        law (`soup.gap measure`);
+      - E checks it only on the 11 level-8 theories, on 50 gap laws per theory drawn with seed 0, 30 s each;
+      - the 3-element model counts of T and of T + cover are reported beside the check.
+
+      For the other level-6 and level-7 theories the cover is reported at the corpus level only, unchecked.
+    - **The calibration result does not depend on this.** Mann–Whitney p = 0.015 > 0.01, so Gap stays descriptive and
+      is not proposed as an N3 key.
