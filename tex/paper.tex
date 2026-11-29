@@ -111,47 +111,54 @@ The pipeline:
 
 \subsection{The funnel and the eleven}
 Table~\ref{tab:funnel} follows every theory the search has looked at, over all runs up to 27 November 2026.
-Table~\ref{tab:nine} lists the eleven theories at its bottom.
+Table~\ref{tab:eleven} lists the eleven theories at its bottom.
 
 \begin{table}[!htb]\centering\small
-\begin{tabular}{rrl}\toprule
-level & theories & what survives \\\midrule
-0 & 201{,}630{,}045 & cheap evaluations on the corpus (repeats counted again) \\
-1 & 11{,}908 & verified by provers and finite-model search \\
-2 & 7{,}934 & with a proved emergent law \\
-3 & 6{,}651 & not a fragment of one of ten named theories \\
-4 & 318 & candidates: the top 20 non-fragments of each run \\
-5 & 262 & distinct varieties (equivalence by E, both ways) \\
-6 & 170 & identified by no check (split, definition, relabelling, catalogue) \\
-7 & 78 & every automatic mark: off-diagonal synergy, no classical model, nothing related \\
-8 & 11 & studied closely by hand, still unidentified \\\bottomrule
+\begin{tabular}{rrrl}\toprule
+level & theories & N2 & what survives \\\midrule
+0 & 201{,}630{,}045 & & cheap evaluations (repeats counted again) \\
+1 & 11{,}908 & & verified by provers and finite-model search \\
+2 & 7{,}934 & & with a proved emergent law \\
+3 & 6{,}651 & & not a fragment of one of ten named theories \\
+4 & 318 & & candidates: the top 20 non-fragments of each run \\
+5 & 262 & 259--262 & distinct varieties (equivalence by E, both ways) \\
+6 & 170 & 164 & no check identifies it (split, term, relabelling, catalogue) \\
+7 & 78 & 77 & off-diagonal synergy, no classical model, nothing related \\
+8 & 11 & 11 & studied closely by hand, still unidentified \\\bottomrule
 \end{tabular}
 \caption{The funnel (\texttt{soup.funnel}). Level~0 is $1.1\times10^{-18}$ of the $1.8\times10^{26}$ sets of up to
-six laws.}\label{tab:funnel}
+six laws. N2 (post hoc) closes gaps in the gate. A classical model is one among the structured probes on 3 to 6
+elements.}\label{tab:funnel}
 \end{table}
 
 \begin{table}[!htb]\centering\small
-\begin{tabular}{lp{0.78\textwidth}}\toprule
-key & laws \\\midrule
-\texttt{3818b88f} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op x)\cop x=x$, $x\cop(x\op y)=x\cop y$ \\
-\texttt{de0c0cf3} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op y)\cop y=x\cop y$ \\
-\texttt{bc43fd42} & $x\op(y\op z)=x\op(z\cop y)$, $x\op(((y\cop y)\op z)\op w)=x$ \\
-\texttt{d0e963d9} & $x\op(y\cop y)=x$, $x\op((x\op y)\op x)=x$, $x\op(y\op z)=x\op(z\cop y)$ \\
-\texttt{d14ced44} & $x\op(y\cop y)=x$, $x\op(y\op z)=x\op(z\cop y)$, $x\op((x\op y)\cop y)=x\op y$ \\
-\texttt{55cb2c91} & $x\op(y\op z)=x\op y$, $x\op(x\cop y)=x$, $x\op y=(y\op x)\cop x$ \\
-\texttt{1d0a5211} & $x\op(x\cop y)=y\cop x$, $(x\cop(y\op z))\cop z=z$ \\
-\texttt{742cc445} & $x\op(y\cop(x\cop z))=x$, $x\cop((x\cop y)\op(z\cop x))=x$ \\
-\texttt{1f430506} & $(x\op y)\op(x\cop z)=z\cop x$, $((x\cop y)\op(z\op z))\op x=x$ \\
-\texttt{1238c063} & $(x\op y)\op(x\cop z)=z\cop x$, $(x\op((x\cop y)\op x))\op y=y$ \\
-\texttt{97a7dfcf} & $x\op x=0$, $(x\op y)\op z=0$, $x\cop(y\op z)=0$, $x\op(y\cop x)=x\cop y$ \\
+\begin{tabular}{@{}lp{0.71\textwidth}l@{}}\toprule
+key & laws & $(\op,\cop)$ on $2^X$ \\\midrule
+\texttt{3818b88f} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op x)\cop x=x$, $x\cop(x\op y)=x\cop y$ &
+  $(\triangle,\cup)$ \\
+\texttt{de0c0cf3} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op y)\cop y=x\cop y$ & $(\triangle,\cup)$ \\
+\texttt{bc43fd42} & $x\op(y\op z)=x\op(z\cop y)$, $x\op(((y\cop y)\op z)\op w)=x$ & $(x{\setminus}y,\,y{\setminus}x)$ \\
+\texttt{d0e963d9} & $x\op(y\cop y)=x$, $x\op((x\op y)\op x)=x$, $x\op(y\op z)=x\op(z\cop y)$ &
+  $(x{\setminus}y,\,y{\setminus}x)$ \\
+\texttt{d14ced44} & $x\op(y\cop y)=x$, $x\op(y\op z)=x\op(z\cop y)$, $x\op((x\op y)\cop y)=x\op y$ &
+  $(x{\setminus}y,\,y{\setminus}x)$ \\
+\texttt{55cb2c91} & $x\op(y\op z)=x\op y$, $x\op(x\cop y)=x$, $x\op y=(y\op x)\cop x$ & none \\
+\texttt{1d0a5211} & $x\op(x\cop y)=y\cop x$, $(x\cop(y\op z))\cop z=z$ & none \\
+\texttt{742cc445} & $x\op(y\cop(x\cop z))=x$, $x\cop((x\cop y)\op(z\cop x))=x$ & none \\
+\texttt{1f430506} & $(x\op y)\op(x\cop z)=z\cop x$, $((x\cop y)\op(z\op z))\op x=x$ & $(y{\setminus}x,\,\cap)$ \\
+\texttt{1238c063} & $(x\op y)\op(x\cop z)=z\cop x$, $(x\op((x\cop y)\op x))\op y=y$ & $(y{\setminus}x,\,\cap)$ \\
+\texttt{97a7dfcf} & $x\op x=0$, $(x\op y)\op z=0$, $x\cop(y\op z)=0$, $x\op(y\cop x)=x\cop y$ & none \\
 \bottomrule\end{tabular}
 \caption{The eleven unidentified theories (\texttt{docs/candidates.md}): the axioms, or a form E proves equivalent to them
-both ways. In the last row, 0 is the constant $x\op x$.}\label{tab:nine}
+both ways; in the last row, 0 is the constant $x\op x$. Last column: a model by set operations, from the 2-element
+models (each also has its De Morgan dual); ``none'': only degenerate ones.}\label{tab:eleven}
 \end{table}
 
 In the first two, $\op$ is a totally symmetric quasigroup, that is a triple system with blocks $\{x,y,x\op y\}$, and
 $\cop$ depends only on one argument and the block through both: a selector on point--block pairs. The second is the
-larger variety: it contains the first with $\cop$ reversed, and has 65{,}536 models on four elements. The next three
+larger variety: it contains the first with $\cop$ reversed. On a labelled base of $n$ elements, $m$ of them not
+idempotent, the second has $n^{k}$ models with $k=n(n-1)/2$, and the first $n^{k-m}$ (Wenlin Zhang, by email; checked
+on every base with $n\le6$). The next three
 share a core: every square is a right identity of $\op$, and $x\op(y\op z)=x\op(z\cop y)$. In \texttt{55cb2c91},
 $\cop$ acts as a partial swap $y\op x\mapsto x\op y$, forced where it is defined and free elsewhere. \texttt{1d0a5211} splits Stein's first law $x(xy)=yx$ across the two
 operations. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law that fails in the
@@ -162,6 +169,11 @@ nilpotent. With the two
 operations set equal, nine of the eleven have only one-element models or become a left-zero band or a null semigroup.
 Web searches found no
 source for any of the eleven. This is weak evidence; identifying them needs specialists in the relevant literatures.
+
+The automatic marks do not separate on their own. Post hoc, 5 of 65 fragments of seven known structures reached
+level~7 (5 of 12 past the named theories, against 77 of 316 candidates), all from structures the probes lack, and
+79 of 120 random theories, like 7 of the eleven, are fragments of a classical structure under a term interpretation.
+The result rests on level~8.
 
 \subsection{Calibration}
 On Z3 5.4.1 the absorption pair implies $x\op x=x$ with effort 494, and the census gives 1, 1, 2 lattices on 2, 3, 4
@@ -223,15 +235,15 @@ scores rise, a push gate stops the searchers, so the verifiers set the pace. Dir
 \begin{table}[!htb]\centering\small
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.265\textwidth}rr>{\raggedright\arraybackslash}p{0.435\textwidth}@{}}\toprule
 run & change & eval. & fam. & what it showed \\\midrule
-to X3 & a prior toward dualities & 51.0 & 6 & rediscovery; 97\% of positive scores from one-variable laws \\
+to X3 & a prior toward dualities & 51.0 & 6 & rediscovery; 97\% of scores from one-variable laws \\
 X4 & off-diagonal synergy only; skip what the 2-element lattice satisfies & 3.3 & 12 & no fragments (X3: 31.6\%);
   finite models refute 21\% of claims (X3: 3\%); laws like $x\op(x\op y)=x\op x$ take over \\
 X5 & skip argument-ignoring laws & 2.6 & 23 & Steiner-loop disguises (Table~\ref{tab:ident}) \\
-X6 & screen that disguise & 4.2 & 57 & 11 of the top 20 without a classical model (X5: 0) \\
-X7 & skip what is related to the known & 2.4 & 24 & 12 of the top 20 carry every automatic mark \\
-X8, X9 & eight searchers; a faster verifier & 51.5 & 28 & volume adds few families \\
-X10 & as X7 & 28.3 & 3 & half of 578 verified theories one parameter disguise \\
-X11 & that disguise skipped in the search & 30.6 & 16 & none of 640 a disguise; all pushed in the first 14 minutes \\
+X6 & screen that disguise & 4.2 & 57 & 11 of the top 20 lack a classical model \\
+X7 & skip the known & 2.4 & 24 & 12 of the top 20 carry every automatic mark \\
+X8, X9 & 8 searchers; faster verifier & 51.5 & 28 & volume adds few families \\
+X10 & as X7 & 28.3 & 3 & half of 578 verified: one parameter disguise \\
+X11 & skip that disguise & 30.6 & 16 & none of 640 a disguise; all pushed in 14 minutes \\
 X12 & control; family pressure & 17.1/10.5 & 4/68 & at equal size 63 against 131 families; 47.5\% against 55.6\%
   positive ($p=0.004$); 8 against 3 disconnected; rescoring 38\% of search time \\
 \bottomrule\end{tabular}
@@ -245,22 +257,22 @@ A preregistered post hoc statistic, F1, puts each verified theory in one family,
 disguise, known (a proved relation to a catalogue entry or the ledger), no proved synergy, diagonal,
 argument-ignoring, or \emph{structured}. A structured theory is labelled by which of eleven one-operation properties
 each operation has (commutative, associative, idempotent, constant squares, and so on), up to relabelling; E confirms
-96.6\% of the 18{,}971 property claims. Structured theories are 0 to 0.5\% of the early runs, 44 to 69\% of X5 to
-X7, 11\% of X10, 48\% of X11 and 47.5\% and 55.6\% of X12's two arms. New families keep appearing
+96.6\% of the 18{,}971 property claims. Structured theories are under 1\% of the early runs and about half of most
+later ones. New families keep appearing
 (Table~\ref{tab:runs}). Chao1 gives 305, but the search skips what it has seen, so this is a descriptive index, not an
 estimate~\cite{stads2018}.
 
 \section{Limitations}
 \begin{itemize}
-\item The surrogate implies more than is true, since its structures have at most six elements. In nearby signatures,
-  4.8\% of the non-implications between Schr\"oder's quasigroup laws need quasigroups of order 7 to
-  9~\cite{quadratula}, and at least 411 ETP non-implications that Vampire left open have counterexamples only on 9 to
-  32 elements~\cite{parsimagma}. Hence the countermodel search and proof before any claim is scored.
+\item The surrogate implies more than is true, since its structures have at most six elements; in nearby signatures,
+  non-implications need 7 to 32 elements~\cite{quadratula,parsimagma}. Hence the countermodel search and proof
+  before any claim is scored.
 \item The queue verifies only what the surrogate ranks high, and comparisons between arms inherit that selection.
   Prover effort is a weak measure of difficulty (Spearman 0.37 between Z3's effort and E's proof length over 640
   claims).
-\item ``Not named'' rests on checks against ten named theories and a catalogue of 13, and on web searches, which
-  missed the Yang--Baxter source on the first pass.
+\item ``Not named'' rests on checks against ten named theories, a catalogue of 15 structures and 12 classical
+  structures under term interpretations, and on web searches, which missed the Yang--Baxter source on the first pass.
+  The close look at level~8 has no measured error rate.
 \item The explored share is small ($2.02\times10^{8}$ cheap evaluations against $1.8\times10^{26}$ law sets) and not
   random: the search started in the most-studied part of two-operation algebra, so rediscovery there is expected, and
   finding nothing new would not show that nothing new exists.
@@ -269,8 +281,9 @@ estimate~\cite{stads2018}.
 \section*{Status, reproducibility, and how this work was made}
 Stage~c, the long prover runs, remains the weak stage: since T4 it has settled about 10 of 151 claims. Every run uses
 a container with pinned versions (Z3 5.4.1, E 3.2.5, Vampire 5.1.0, Prover9/Mace4 LADR-2026-8A, Twee 2.7.1, built
-from source); code, data, preregistrations and every number with its command are at
-\url{https://github.com/carlok/duet}, and \texttt{intro/} introduces the subject from scratch. An AI coding assistant
+from source); code, preregistrations, run journals and every number with its command are at
+\url{https://github.com/carlok/duet}, and \texttt{intro/} introduces the subject from scratch. The result files and
+corpora behind the rankings are not yet published there. An AI coding assistant
 (Claude Code, by Anthropic) designed, coded, ran and wrote most of the project, directed and reviewed by the author.
 Web-only agents did literature lookups; every key literature claim was checked by prover proofs, finite models or
 Lean.

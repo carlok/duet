@@ -46,9 +46,41 @@ y∘y = y. On 4 elements almost any such choice is a model: 4,096 per TS-quasigr
 - The two candidates form the first two-member family in the F1 statistic (`docs/families.md`): a TSQ, with an
   idempotent ∘ constant on the blocks.
 
+## The count in closed form (Wenlin Zhang, 29 Nov 2026; machine-checked)
+
+Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) gave the count by email. She says it came from her team's
+system, so it is recorded here only through the check below.
+
+Write ∘ reversed, x∘′y = y∘x. In row x, the map y ↦ x·y is an involution. T says:
+- x∘′ is constant on its orbits {y, x·y};
+- it takes the value x on the orbit {x, x·x}.
+
+Every other orbit is a free choice among the n elements.
+
+**Why the number of free orbits does not depend on the base.** In a TSQ, x·y = y holds exactly when x = y·y. So the
+rows have n fixed points in all and n(n+1)/2 orbits, and n of those orbits contain their own row index. That leaves
+k = n(n−1)/2 free orbits, so the base carries **n^k** models.
+
+**For `3818b88f`.** Its extra law x∘(x·x) = x reads (x·x)∘′x = x. For each non-idempotent x, that fixes the free orbit
+{x} of row x·x, and these orbits are distinct for distinct x. With m non-idempotent elements, the base carries
+**n^(k−m)** models. The two counts coincide exactly when the base is idempotent, that is a Steiner triple system.
+
+**Check:** `notes/review_bd131ec_checks.py`, part 3 (`.out`).
+- **Method:** every labelled TSQ with n ≤ 6 (2, 3, 16, 30 and 480 bases), with ∘ counted from the laws by union-find
+  over its cells.
+- **Per base:** no base differs from n^k or n^(k−m).
+- **Sums:** 4, 81, 65,536 and 2, 29, 1,024, the table above.
+- **On n = 5 and 6:** 292,968,750 and 225,688,792,596,480 for T; 468,750 and 524,846,407,680 for `3818b88f`. Every TSQ
+  on 4 or 5 elements has exactly one idempotent element. On 6 elements, 240 bases have 3 and 240 have none.
+
 ## Literature
 
 Nothing beyond `3818b88f`'s search (`notes/x6_top4.md`): the closest source is still Drápal, Griggs and Kozlik,
 "Triple systems and binary operations" (Discrete Math. 325, 2014), read only as an abstract. It has one operation per
 triple system, not a second one constant on the blocks. No source was found. That is weak evidence, but the reading
 above makes a dedicated source unlikely to matter.
+
+Wenlin Zhang's pointer for the base: M. E. Raines and C. A. Rodger, "Embedding partial extended triple systems and
+totally symmetric quasigroups", Discrete Math. 176 (1997) 211–222, doi:10.1016/S0012-365X(96)00297-X (Crossref
+checked; not read). It treats the triple-system background, not the second operation, and she knows no standard name
+for the expansion.

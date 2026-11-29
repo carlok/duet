@@ -5,6 +5,25 @@
 Each has a memo in [`notes/`](../notes). Identifications go into the ledger
 [`notes/rediscovery.md`](../notes/rediscovery.md). None of these theories is claimed new.
 
+**Set-operation models of the eleven (29 Nov 2026).** All 256 pairs of 2-element tables were checked
+(`notes/review_bd131ec_checks.py`, part 1). Seven of the eleven have a non-degenerate 2-element model, so a model by set
+operations on the subsets of any set. Each also has its De Morgan dual.
+
+| theories | · | ∘ |
+| --- | --- | --- |
+| `3818b88f`, `de0c0cf3` | symmetric difference x △ y | union x ∪ y |
+| `bc43fd42`, `d0e963d9`, `d14ced44` | difference x ∖ y | the reversed difference y ∖ x |
+| `1f430506`, `1238c063` | the reversed difference y ∖ x | intersection x ∩ y |
+| `55cb2c91`, `1d0a5211`, `742cc445`, `97a7dfcf` | only degenerate 2-element models | |
+
+So a specialist can read the seven as weakenings of a familiar pair on sets, and the four have no such reading. For
+the seven, the next question is which laws of the set pair the theory does not imply. That is the planned "Gap"
+measurement (PREREGISTRATION.md, "Review of bd131ec").
+
+**The automatic marks have a measured leak.** Fragments of seven known structures reached level 7 in 5 of 65 cases
+(REPORT, "C3"). So these candidates rest on the close look, which has no measured error rate yet; "Blind" is planned
+to give it one.
+
 ## X6's top entries (N1 ranks 1, 3, 4, 5), and X7's `de0c0cf3` (rank 2)
 
 - **`3818b88f`: a triple system with a selector.** It is equivalent to a totally symmetric quasigroup `·`
@@ -25,7 +44,11 @@ T = {x·(x·y) = y, (x·y)∘y = x∘y, (((x·x)∘x)·y)·y = x}.
   constant on the pairs `{x, x · y}`.
 - **Against `3818b88f`:** with `∘` reversed, `3818b88f` implies T, but not the other way. `3818b88f`'s extra law
   fails on a 3-element model of T, and E saturates on it.
-- **Models:** ∘ is even freer: 65,536 models on 4 elements, against `3818b88f`'s 1,024.
+- **Models:** ∘ is even freer: 65,536 models on 4 elements, against `3818b88f`'s 1,024. In closed form (Wenlin
+  Zhang, [AlyciaBHZ](https://github.com/AlyciaBHZ), by email, 29 Nov 2026): a labelled base with n elements, m of
+  them not idempotent, carries n^k models of T with k = n(n−1)/2, and n^(k−m) of `3818b88f`. We checked this on every
+  base up to 6 elements (`notes/review_bd131ec_checks.py`, part 3). Her pointer for the base: Raines and Rodger,
+  Discrete Math. 176 (1997).
 - **Shadow:** with `·` = `∘`, only one-element models remain.
 
 So it is not identified, and weak. With `3818b88f` it forms the first two-member family of the

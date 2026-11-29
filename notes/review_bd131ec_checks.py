@@ -148,3 +148,17 @@ for _ in range(10000):
 rates.sort()
 print(f'  bootstrap over the {len(S)} structures: 95% percentile interval {rates[249]:.3f}-{rates[9749]:.3f}, '
       f'share of resamples with rate 0: {sum(r == 0 for r in rates) / len(rates):.3f}')
+
+print()
+print("5. Review item 7: the five level-7 fragments' verified scores against each run's top-20 cut")
+cut = {}
+for c in cands:
+    if c['source'] == 'pilot': continue
+    cut.setdefault(c['source'], []).append(c['score'])
+cut = {s: min(v) for s, v in cut.items()}
+for o in g:
+    if o['level'] != 7: continue
+    sc = json.load(open(f"/data/fn-test/results/{o['key']}.json"))['score']
+    above = sorted(s for s, v in cut.items() if sc >= v)
+    print(f"  {o['key'][:8]} {o['structure']:10s} score {sc:.3f}: at or above the 20th score of {len(above)} of {len(cut)} runs")
+print('  cuts:', {s: round(v, 3) for s, v in sorted(cut.items())})

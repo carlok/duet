@@ -2,6 +2,70 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Review of bd131ec: checks and corrections (29 Nov 2026; post hoc)
+
+A second external review (of bd131ec), user-forwarded, made 12 claims. With it came Wenlin Zhang's reply on
+`de0c0cf3` and `3818b88f`. Every claim was checked before anything was planned. The user approved the plan on 29 Nov:
+- Phase 0: these corrections and a front-matter refresh;
+- Phases 1–3: new measurements, preregistered in PREREGISTRATION.md, "Review of bd131ec";
+- Phase 4: outreach.
+
+The full verdict table, with costs, is in `notes/review_bd131ec.md`.
+- **Script:** `notes/review_bd131ec_checks.py` (`.out`), image `soup:fn` = f40f661f52a5, read-only on `work/`, about
+  3 min.
+- **Verdicts:** 10 of the 12 claims hold. Items 5 and 6 are half right (the design of item 5, one claim of item 6). Two
+  of the review's statements were wrong in detail:
+  - the paper's "catalogue of 13 … fixed in advance" in the rediscovery paragraph is R1 as preregistered and is
+    right; only the Limitations line is stale;
+  - the README's "Next" already named V8.
+
+**Corrections, old against new:**
+
+| Number | As reported | Corrected | Why |
+| --- | --- | --- | --- |
+| N2 level 5 (distinct varieties) | 257–262 | **259–262** | Two of the six pairs `soup.dedupe` left unknown have different model counts, which the 8 relabellings preserve. 55cb2c91 has 6 isomorphism classes on 3 elements, 1d0a5211 has 8 (`soup.profile`). 1f430506 has 3,641,632 labelled models on 4 elements, 1238c063 has 3,643,552 (`notes/1238c063.md`). The other four pairs agree on every size 2–5 |
+| C3's interval | Clopper–Pearson 2.5–17.0% | 0.0–17.1% over structures | All five hits come from 2 of the 7 structures: groups with the commutator 3 of 10, Lie rings 2 of 5, the other five 0. Bootstrap over structures, 10,000 resamples, seed 0. 9.8% of resamples have rate 0 |
+
+**New descriptive numbers:**
+- **Seven of the eleven have a Boolean model.** All 256 two-element pairs were checked with `law_vector`:
+  - `1f430506`, `1238c063`: (y∖x, x∩y);
+  - `bc43fd42`, `d0e963d9`, `d14ced44`: (x∖y, y∖x);
+  - `de0c0cf3`, `3818b88f`: (x△y, x∪y).
+
+  Each also has its De Morgan dual. The other four have only degenerate 2-element models: `55cb2c91`, `1d0a5211`,
+  `742cc445` have 1 each and `97a7dfcf` has 2. That is consistent with R2, where 7 of the 11 are fragments of an entry.
+- **Would C3's level-7 fragments have been candidates?** Only two of the five reach a top-20 cut. `639d9680` scores
+  0.670, at or above the 20th score of 3 of the 16 runs, and `2d6ed89f` scores 0.559, 2 of 16. The other three score
+  0.16–0.28, below every run's cut, which ranges from 0.448 (x10) to 1.413 (t4-prior). C3 skipped the top-20 cut, so
+  its rate is for fragments the search would mostly not have put forward.
+
+**Sel: Wenlin Zhang's count, machine-checked.** Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) wrote by
+email on 29 Nov. Her claim:
+- Fix the totally symmetric quasigroup and write `de0c0cf3`'s ∘ reversed. In each row x, the selector is constant on
+  the orbits of y ↦ x·y, and the orbit of x takes the value x.
+- That leaves k = n(n−1)/2 free choices on an n-element base, so a labelled base carries n^k models.
+- `3818b88f`'s extra law fixes one more choice for each of the m non-idempotent elements, giving n^(k−m).
+- The two coincide exactly when the base is idempotent.
+
+What we checked:
+- **Every labelled TSQ with n ≤ 6:** 2, 3, 16, 30 and 480 bases. ∘ was counted from the laws by union-find over its
+  cells: y∘y = y, (x·y)∘y = x∘y, and x∘(x·x) = x for `3818b88f`. No base differs from n^k or n^(k−m).
+- **The sums against the memo:** they give its 4, 81, 65,536 and 2, 29, 1,024.
+- **On 5 and 6 elements:** `de0c0cf3` has 292,968,750 and 225,688,792,596,480 models, and `3818b88f` has 468,750
+  and 524,846,407,680.
+- **Why k does not depend on the base:** x·y = y holds exactly when x = y·y. So the rows have n fixed points in all,
+  hence n(n+1)/2 orbits, n of which contain their own row index.
+- **Her pointer:** Raines and Rodger (1997), on extended triple systems and TSQs, background for the base. Crossref
+  confirms it. It is not about a second operation, and she knows no name for the expansion, so level 8 stays at 11.
+- **Rule 6:** she says the result came from her team's system. It counts here only through the check above, and it
+  never enters the search.
+
+**Caveats:**
+- Model counts separate varieties only where both counts are complete. For 1f430506 against 1238c063 the separation
+  rests on the memo's labelled 4-element counts, since `soup.profile` capped them at 2,001.
+- The bootstrap has only 7 clusters, so its interval is coarse.
+- The run cuts come from verifier versions V1–V8, and C3 used V8, so scores across runs are not strictly comparable.
+
 ## C3: a false-novelty rate (review item C3; 28–29 Nov 2026; preregistered, post hoc; deviation 18)
 
 The question: how often does a fragment of a known structure get through the whole funnel to level 7? Such a

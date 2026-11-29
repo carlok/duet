@@ -11,7 +11,7 @@
 \medskip
 {\large An introduction from scratch to the \proj{} project\par}
 \medskip
-26 November 2026\par
+29 November 2026\par
 \medskip
 \rule{0.3\textwidth}{0.4pt}
 \end{center}
@@ -23,7 +23,7 @@ it means for laws to \emph{imply} other laws. It then explains the project's que
 without help, find small sets of laws in two operations whose combination does more than the parts? It also
 explains how that search is built, what it has found so far, and why the question could matter.
 Exercises with solutions, arranged by the sections of this text, are in \file{exercises.pdf}. The project lives at
-\url{https://github.com/carlok/duet}. Numbers about it are as of 26 November 2026; the repository's \file{REPORT.md} is
+\url{https://github.com/carlok/duet}. Numbers about it are as of 29 November 2026; the repository's \file{REPORT.md} is
 the authoritative record, with the command behind every number. This text, like most of the project, was written with
 an AI coding assistant under the author's direction (\file{docs/how-made.md} in the repository). No language model
 takes part in the search or its scoring.
@@ -331,7 +331,7 @@ ideally someone who knows the field.
 
 \section{What has been found so far}\label{sec:found}
 
-As of 26 November 2026, honestly stated:
+As of 29 November 2026, honestly stated:
 \begin{itemize}
 \item \textbf{Rediscovery.} The search keeps finding lattice theory in pieces. It rediscovered two of McKenzie's four
   laws, twelve different bases for lattices, and Fried's weakly associative lattices. Against a list of 13 known
@@ -356,15 +356,22 @@ As of 26 November 2026, honestly stated:
   and 12 of its 20 best candidates pass every automatic check. The search keeps returning to Steiner loops: in the
   next run (X10), half of the verified theories were a twisted form of the same disguise, and the filter caught
   every one. The next run (X11) moved that filter into the search itself: none of its verified theories was a
-  disguise, and two of its candidates now lead the novelty ranking, not yet studied. The latest (X12) ran two versions
+  disguise, and two of its candidates went to the top of the novelty ranking. The latest (X12) ran two versions
   side by side, one pushed toward rare kinds of theory. It found twice as many kinds at the same sample size, with
   scores just as good, but no better candidates.
 \item \textbf{Close looks.} The top candidates of a novelty ranking were studied one by one. One is a fragment of
   Heyting algebras, the algebras of intuitionistic logic, reached with no knowledge of logic. Another, the best
   theory of the latest run, turned out to come from a line of work begun in 2014: two commutative semigroups on one
   set, each unable to tell the other's products from its own one level down (a commutative $g$-dimonoid), with one
-  more law. Eleven are still unidentified. The best studied is $\{x\op(x\cop y)=x,\ x\op y=((y\op z)\op x)\cop x\}$. Its $\cop$ acts as a partial swap of the arguments of
-  $\op$, and with the two operations set equal it has only one-element models.
+  more law. Eleven are still unidentified, X11's two among them. The best studied is
+  $\{x\op(x\cop y)=x,\ x\op y=((y\op z)\op x)\cop x\}$. Its $\cop$ acts as a partial swap of the arguments of
+  $\op$, and with the two operations set equal it has only one-element models. Seven of the eleven have a model made
+  of set operations, such as symmetric difference and union, and for two of them a correspondent (Wenlin Zhang)
+  counted the models exactly.
+\item \textbf{How far the checks can be trusted.} To test the automatic checks, pieces of seven well-known structures
+  were disguised and sent through them. 5 of 65 got all the way through, all from two of the seven structures, ones
+  our test structures do not contain. So passing every automatic check is not enough; what counts is the close look,
+  and that has no measured error rate yet.
 \item \textbf{Scale.} All runs together made about 202 million cheap evaluations and verified $11{,}908$ theories.
   Sets of up to six of the $71{,}369$ laws number about $1.8\times10^{26}$. The search has seen a speck of the space,
   and mostly the corner humans know best.

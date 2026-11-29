@@ -15,27 +15,37 @@ Laws that mix both operations are **bridges**. Bridges are where two theories fu
 terms but is not clearly connected to either parent. duet asks whether an open-ended search can find such fusions,
 and in particular ones nobody has named yet. No language model takes part in the search or its scoring.
 
-**The caveat.** The space is large and the human literature is larger. All runs together have verified 7,476
-theories, against about 1.8 × 10²⁶ possible law sets, and most of them sit in the corner humans know best. "No source
+**The caveat.** The space is large and the human literature is larger. All runs together have verified 11,908
+theories (to X12), against about 1.8 × 10²⁶ possible law sets, and most of them sit in the corner humans know best. "No source
 found" by our web searches is therefore weak evidence, and finding nothing new would not be a negative result.
 
 **Growing like a coral.** The share explored is close to zero, but the search does not sample at random. It grows
 outward from known mathematics, run by run, and each run starts from the lesson of the one before. The runs move
 measurably away from the corner our checks recognise:
 
-| Run | Fragments of a named theory | Claims refuted by a finite model | Top 20 identified by the automatic checks |
-| --- | ---: | ---: | ---: |
-| T4 (duality prior) | 33% | | |
-| X2 | | | 50% |
-| X3 (disguise filters) | 31.6% | 3% | 26% |
-| X4 (fusion arm) | 0% | 21% | 0% |
-| X5 (rigid theories) | 0% | 24% | 0% |
-| X6 (screen for disguises) | 0% | 33% | 0% |
-| X7 (skip the known) | 0% | 27% | 0% |
+| Run | Fragments of a named theory | Claims refuted by a finite model | Top 20 identified by the automatic checks | Top 20 disconnected |
+| --- | ---: | ---: | ---: | ---: |
+| T4 (duality prior) | 33% | | | |
+| X2 | | | 50% | |
+| X3 (disguise filters) | 31.6% | 3% | 26% | |
+| X4 (fusion arm) | 0% | 21% | 0% | |
+| X5 (rigid theories) | 0% | 24% | 0% | 0 |
+| X6 (screen for disguises) | 0% | 33% | 0% | 7 |
+| X7 (skip the known) | 0% | 27% | 0% | 12 |
+| X8 (eight searchers) | | | | 9 |
+| X9 (faster verifier) | | | | 14 |
+| X10 (as X7) | | | | 4 |
+| X11 (disguise skipped in the search) | | | | 10 |
+| X12 (control / family pressure) | | | | 8 / 3 |
 
-A higher refutation rate means the corpus's guesses get worse, which is what happens on less charted ground. Sources:
-`REPORT.md`, sections T4, X2, X3, X4, X5, X6 and X7. "Disconnected" candidates, the ones with every automatic mark,
-went from 0 of 20 in X5 to 7 in X6 and 12 in X7.
+A higher refutation rate means the corpus's guesses get worse, which is what happens on less charted ground.
+"Disconnected" candidates carry every automatic mark. The first three columns were not tabulated per run after X7.
+Sources: `REPORT.md`, the section of each run.
+
+**The marks themselves were then tested (29 Nov 2026).** Fragments of seven known structures, sent through the same
+gate, reached level 7 in 5 of 65 cases. All five came from two structures our probes lack (REPORT, "C3"). So
+"disconnected" measures distance from our checks, not from human mathematics, which is the first limit below, now
+with a number.
 
 The image has two limits:
 - **What is measured is the distance from our own checks and catalogue, not from human mathematics.** X5 looked

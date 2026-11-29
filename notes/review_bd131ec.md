@@ -1,8 +1,14 @@
 # The review of bd131ec and a correspondent's reply: verdicts, drafts and one plan (29 Nov 2026)
 
-**Status.** Nothing here is approved. The drafts below move into PREREGISTRATION.md, and are committed there, only
-after the user approves them. Only then is anything computed. Everything is post hoc and stays out of the search
-(rule 6). Nothing runs beside a stream run, and none is planned.
+**Status, 29 Nov 2026, 11:00 UTC.** The user approved the plan below (phases 0–4, X13 deferred).
+- **Phase 0** is done: REPORT, "Review of bd131ec", and the front matter.
+- **The drafts** are in PREREGISTRATION.md, "Review of bd131ec", with three changes listed there:
+  - no quandles on Held's list (R2 has them);
+  - dense 6-law fragments instead of bases;
+  - R1's 13 entries as the calibration set.
+- **The correspondent** is Wenlin Zhang (AlyciaBHZ), named with the user's OK.
+
+Everything is post hoc and stays out of the search (rule 6). Nothing runs beside a stream run, and none is planned.
 
 **Inputs:**
 - an external review of bd131ec (12 items), user-forwarded;

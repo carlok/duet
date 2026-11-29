@@ -6,6 +6,12 @@ reused from an existing Lake project, Lake is never run, and nothing is fetched 
 | Module | Statement | Proof |
 |---|---|---|
 | `Duet/S10.lean` | The theory S10 (five laws) has a 10-element model; S10 implies none of `x·x = x`, `x∘x = x`, `x·(x·x) = x`, stated over all types | `decide` on the tables |
+| `Duet/Cand1.lean` … `Duet/Cand23.lean` | For each of 23 candidates: its smallest non-degenerate model (3 or 4 elements, from `work/check/profile_candidates.json`) satisfies the theory, and the theory implies none of the six degenerate laws `x·y = x`, `x·y = y`, `x∘y = x`, `x∘y = y`, `x·y = x∘y`, `x·y = y∘x` (Cand1 and Cand2: five) | `decide` on the tables (packed `Nat` literals from 24 Nov) |
+| `Duet/A9295908.lean` | Candidate `a9295908`: T is equivalent to its form C (`T_iff_C`); with · = ∧ and x∘y = (y→x)→y every generalized Heyting algebra is a model (`heyting_model`); a 3-element model where · is not associative (`not_assoc`) | general proofs; `decide` only for the 3-element model |
+| `Duet/T55cb2c91.lean` | Candidate `55cb2c91`: its form C implies T (`C_implies_T`), and the ·-reducts of C are exactly the operations of `Reduct` (`reduct_iff`) | general proofs, for every type, written by hand |
+| `Duet/Delta.lean` | The core of `10c98c4b`: Δ-bijective pairs (prior art: Rump; Bonatto, Kinyon, Stanovský, Vojtěchovský; Dehornoy), the absorption laws under it, squares injective, commutativity only on the diagonal | general proofs, no `decide` |
+
+`Duet.lean` imports all 27 modules.
 
 Check (Lean 4.35.0 in the `soup-lean` image; Mathlib v4.35.0 from a compiled Lake project, mounted read-only):
 

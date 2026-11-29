@@ -32,6 +32,9 @@ by the whole theory but by no single law of it.
 ## Environment
 
 - Mac: 11 cores. Podman machine sized with `podman machine set --cpus 11 --memory 12288`.
+- Never run a Podman prune command (`podman system prune`, `image prune`, ...) without asking the user. On 29 Nov 2026
+  the user removed 1,900 old unnamed images; named images, containers, volumes and the 22–29 Nov build cache survived.
+  If an expected image is missing, tell the user before rebuilding or replacing it.
 - Image: `Containerfile` (python:3.13.18-slim; numpy 2.5.3, numba 0.68.1, z3-solver 5.4.1.0, pytest 9.0.1).
   z3 effort numbers depend on the z3 version: keep it pinned and never compare across versions.
   z3-solver 5.4.1.0 has an aarch64 wheel; the Mac reproduces absorption = 494, so effort numbers in
@@ -389,6 +392,30 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       to a gate that propagates "known" through dedupe classes.
     - Pitfall: a notes script run as `python3 /notes/x.py` puts `notes/` first on sys.path, and `notes/coverage.py`
       shadows the module numba imports. Pipe it in instead: `podman run -i ... soup python3 - < notes/x.py`.
+  - 29 Nov (external review of bd131ec, plus Wenlin Zhang's reply; REPORT "Review of bd131ec"; plan and verdicts in
+    `notes/review_bd131ec.md`; checks in `notes/review_bd131ec_checks.py`):
+    - **Verdicts:** 10 of 12 claims hold, 2 half right.
+      - Level 5 is 259–262, corrected from 257: two unknown pairs are separated by model counts.
+      - C3's hits come from 2 of 7 structures; the interval over structures is 0–17%.
+      - Only 2 of C3's 5 level-7 fragments would reach any run's top-20 cut.
+      - 7 of the 11 have a Boolean model: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). 55cb2c91, 1d0a5211, 742cc445 and 97a7dfcf
+        have only degenerate 2-element models.
+    - **Wenlin Zhang** ([AlyciaBHZ](https://github.com/AlyciaBHZ); the user OKs her name in the repo) counted
+      de0c0cf3's models: n^(n(n−1)/2) per labelled TSQ base, and n^(k−m) for 3818b88f, where m is the number of
+      non-idempotent elements. Checked on every base n ≤ 6. She says it came from her team's system (Mathesis), so it
+      counts only through our check. Level 8 stays at 11.
+    - **Approved:** Phase 0 (corrections, front matter; done). Phases 1–3 are preregistered in PREREGISTRATION.md
+      "Review of bd131ec":
+      - Held's list first;
+      - then Mark (commutator and Lie-ring models), Sep (a model search before "unknown"), Gap (distance to the
+        2-element variety), Det (B2 on a fresh random sample) and SCV (SC of the variety);
+      - then Blind (an error rate for level 8);
+      - then Held (C3 on held-out structures and varieties).
+
+      Phase 4 is outreach, with drafts outside the repo. X13 is deferred until the gate is calibrated.
+    - **Paper:** no page reserve is left (STYLE.md); every addition names what it displaces.
+    - **Pitfall:** "python3" in a Bash command on the Mac is host Python, even for `--version` or an empty heredoc. It
+      slipped in twice on 29 Nov. Write host commands without it.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

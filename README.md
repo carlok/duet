@@ -98,7 +98,7 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   run's share, the families and laws that are new or emerging, and an accumulation curve.
 - **[Candidates studied closely](docs/candidates.md).** Thirteen so far. Two turned out to be known: a fragment of
   Heyting algebras, and X12's top theory `71fd2cc6`, a commutative g-dimonoid (a 2014 notion) with one more law. Eleven
-  are unidentified. The two to show an expert first:
+  are unidentified; seven of them have a model by set operations. The two to show an expert first:
   - `55cb2c91`: ∘ is a partial swap of ·, and with · = ∘ only one-element models are left;
   - `3818b88f`: a triple system with a selector operation, which turns out to be nearly free. X7's `de0c0cf3` is
     the same idea with one law fewer.
@@ -108,30 +108,40 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   the scoring loop.
 - **[Running it, and where to look](docs/running.md).**
 
-## Where it stands (27 Nov 2026)
+## Where it stands (29 Nov 2026)
 
-- **Latest:** X12 (preregistered), the first run since T4 with a control arm. Arm `fusion6`, which adds pressure toward
-  rare families, ran 8 hours beside `fusion5`, 2 searchers and 2 verifiers each. Six of eight predictions held.
-  - At equal sample size, fusion6's verified theories span twice as many families (131 against 63), and 69 of its
-    families are new to every earlier run (fusion5: 4). There are now 241 families.
-  - The open question was whether that diversity costs quality. It did not: 55.6% of fusion6's verified theories have a
-    positive score, against 47.5%, and its best score is the highest of either arm.
-  - It did not give better candidates: 3 of its 20 are disconnected against 8, and 4 reach level 7 against 6.
-  - Its price is the rescore, 38% of searcher time on an archive 13 times larger. The preregistered bound was 15%.
-  - Level 0 passed 200M (201.6M), level 7 is 79, level 8 is still 9.
-- **Found after the run:** a verifier bug. z3 proofs had a resource limit but no wall-time limit, and some ran for
-  hours without reaching it. Two of fusion5's verifiers spent their last 5 to 7 hours on one proof each, and fusion6
-  lost about 4.6 hours to one task that crashed its verifiers again and again. So the two arms got unequal verifier
-  time (deviation 13). Verifier V8 caps every z3 proof in time.
-- **Since then:** X11's top two candidates, `1f430506` and `1238c063`, were studied, and neither is identified, so
-  level 8 is now 11. They share a law, and in both every square is a left identity of ·, while ∘ is only a
-  commutative choice of values that · constrains. They differ only in which choices are allowed.
-- **Before that:** X11 moved the disguise screen into the search, and found that the searchers stop pushing once the
-  verified scores rise: the verifiers are the bottleneck.
-- **Next:**
-  - V8 in the next run, and a cheaper rescore for `fusion6` (a sample of the archive, or less often as it grows);
-  - a push gate that follows the queue, or fewer searchers and more verifiers;
-  - a specialist's eye on the unidentified candidates, starting with `55cb2c91` and `3818b88f`.
+- **Latest: how much the gate is worth.** Since X12 nothing new has run in the search. Two external reviews (of
+  279157e and of bd131ec) asked how far the automatic checks can be trusted. The answers are all post hoc, and the
+  measurements were preregistered (`REPORT.md`, newest first):
+  - **C3, a false-novelty rate.** Fragments of seven known structures were sent through the same gate. 5 of 65 reached
+    level 7, all from groups with the commutator and from Lie rings, which our probes lack. That is 2 of the 7
+    structures; over structures, the interval is 0–17%. Past the named theories, 5 of 12 fragments reach level 7,
+    against 77 of 316 candidates. **So level 7 does not separate on its own, and the claim rests on level 8.**
+  - **R2.** Under term interpretations, 79 of 120 random theories are fragments of a classical structure, and so are 7
+    of the eleven. Being a fragment does not make a theory known.
+  - **N2,** N1 with the gate's gaps closed, moves little: level 6 is 164 and level 7 is 77. Level 5 is 259–262 after a
+    correction (two pairs separated by model counts).
+  - **Free.** The catalogue's operations are less free than random ones only because one operation determines the
+    other in 8 of 13 entries. That finding came after looking, so it is now being replicated on a fresh sample.
+- **The eleven, read again:**
+  - Seven of the eleven have a model by set operations: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). The other four have none.
+  - Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) counted the models of the triple-system pair in closed
+    form: n^(n(n−1)/2) per labelled base of n elements, fewer for `3818b88f`. We checked it on every base up to 6
+    elements.
+- **The last run, X12** (preregistered, with a control arm). Pressure toward rare families doubled the families at
+  equal size (131 against 63) and kept the scores (55.6% against 47.5% positive). It gave no better candidates and cost
+  38% of searcher time. Its z3 proofs had no time limit, so the two arms got unequal verifier time (deviation 13). The
+  fix is verifier V8.
+- **Next** (approved 29 Nov; preregistration before each computation):
+  1. A held-out list of known structures, fixed first.
+  2. Commutator and Lie-ring models as classical models (Mark); a model search before a pair is called unknown (Sep);
+     a graded distance to the 2-element models (Gap); the determined property on a fresh random sample (Det); SC as a
+     property of the variety (SCV).
+  3. A blind test of the close look, so that level 8 gets an error rate (Blind).
+  4. The corrected gate on the held-out structures (Held).
+  5. Questions for specialists, phrased with the set-operation readings.
+
+  X13 (V8 and a cheaper rescore) is ready but waits until the gate is calibrated.
 
 ## License
 
