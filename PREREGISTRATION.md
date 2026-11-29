@@ -2,6 +2,73 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Blind12: a blind study of the twelve (written 29 Nov 2026, 19:24 UTC, approved by the user, before anything is built)
+
+**Question.** Blind measured the close look on theories already known. Blind12 asks the direct question: given only a
+disguised form, does a fresh studier identify any of the twelve theories at level 8? Post hoc; nothing here enters the
+search (rule 6).
+
+**The set**, fixed now: the twelve at level 8 on 29 Nov 2026, in the funnel's order: `1f430506`, `1238c063`,
+`bc43fd42`, `de0c0cf3`, `d0e963d9`, `d14ced44`, `3818b88f`, `55cb2c91`, `1d0a5211`, `742cc445`, `97a7dfcf`, `71fd2cc6`.
+`71fd2cc6` was already Blind's s8. It is studied again with a new disguise, so that the set is the whole level.
+
+**The disguise.** Blind's procedure (`soup.blind.disguise`), unchanged:
+- Candidates: the theory's union-corpus-implied laws of order ≤ 4, minus its own laws.
+- Greedy cover with at most 8 laws. E checks it, 60 s per law, in at most 5 rounds. A law of T that E cannot prove from
+  the result is added back. Then the result is shortened.
+- The seed is **3011**:
+  - the relabelling is one of the 7 that are not the identity, drawn with `random.Random(3011 + i)` for the i-th theory
+    in the order above;
+  - the 12 studies are numbered in an order shuffled with `random.Random(3011)`.
+- How many laws each disguise shares with the theory as written is reported.
+
+**The studier.** As in Blind:
+- a fresh Claude Code session per theory, in its own empty folder outside the repository, under the parent folder the
+  user chose for Blind;
+- the brief `prompts/blind.md`, plus the sentence of deviation 21: ignore the app's shared-notes folder, and do not list,
+  read or write any folder but its own;
+- the image `eqprovers` and Lean 4.35 without Mathlib, with web access;
+- 2 hours of wall time each, at most 3 at once. Each batch starts on the user's word, since the app starts such sessions
+  only then.
+
+**The transcript check.** As in Blind:
+- `soup.blind scan`, with the twelve keys added to its patterns;
+- every hit is read, and so is every web query and every command that leaves the study's folder.
+
+The twelve are described publicly in the repository and its docs, so the check also looks for pages of the repository
+reached through a search. A study that reached the project is void, and it is rerun once, as s4b was.
+
+**What counts as an identification.** Blind's rule, including deviation 20 (lemma chains, every step proved by E within
+300 s):
+- an equivalence with a structure named in the published literature, or a fragment of one under term definitions of
+  `*` and `#`;
+- the axioms must match the cited source;
+- the terms must be non-degenerate;
+- a fragment of Boolean rings, Boolean algebras or distributive lattices does not count.
+
+One addition, fixed now, from Blind's `f5fcd26b`: **the terms must be non-degenerate on a subdirectly irreducible member
+of the named class.** The studier names one. It is checked by computing its congruences in the structure's own
+signature (for a finite member of at most 8 elements), or by a cited result. A fragment whose only witnesses are products
+of degenerate models does not count.
+
+**Related, not identified.** A theory shown to be a proper subvariety or supervariety of a named variety (as with
+`71fd2cc6`) is reported as related, with its E check. It does not count as an identification.
+
+**Outcomes.**
+- Per theory: the verdict, the relation, the E check, the hand checks, the transcript check and the minutes used.
+  Beside them, whether the studier's description matches the memo's key structure (descriptive, read by hand).
+- The count of identifications, with Clopper–Pearson. No threshold: nothing is predicted.
+- An identification enters the ledger, and that theory leaves level 8.
+- A related finding is entered under the ledger table, not as a row.
+
+**Budget:** 12 studies, at most 24 h of agent time, 3 at once, at most 4 prover jobs at once. Nothing runs beside a
+stream run.
+
+**Caveats, known now.**
+- The same model did the original close looks.
+- The memos are public. The disguise and the transcript check guard against them being found, but a search on a
+  structure's description could still reach them.
+
 ## Review of bd131ec: Held's list, Mark, Sep, Gap, Det, SCV, Blind, Held (written 29 Nov 2026, 10:55 UTC, approved by the user, before anything is computed)
 
 Post hoc, from the external review of bd131ec. The verdicts are in REPORT, "Review of bd131ec", and the drafts in
