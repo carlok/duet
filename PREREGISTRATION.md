@@ -1795,3 +1795,17 @@ No random theory and no T4 theory had been profiled.
     - **Reported both ways.** s3 is shown under the single-run rule (not identified) and under the chain rule
       (identified). This was decided after s3's result, which is one of the two unstudied theories, not one of the 7
       known ones. The threshold on the 7 is judged both ways too.
+21. **Blind: the app's shared-notes line, and a rerun of s4 (written 29 Nov 2026, 16:58 UTC, after s1–s6 were
+    checked, before s7–s9 started; the user chose the rerun).**
+    - **The cause.** The desktop app adds a line to every session's brief. It names a shared notes folder for the
+      sessions started from this one, and says to read the siblings' notes there. All six studies listed that folder,
+      which held one file, a note of 22 Nov on the one-operation census. s4 also read the note. It has image tags,
+      commits and REPORT sections, but nothing on s4's theory. Under the rule of the transcript check, s4 is void.
+    - No study wrote to the folder, so no study saw another's findings. For s1–s3, s5 and s6, seeing a file name is not
+      counted as reaching the project.
+    - **The change.** The briefs of s7–s9 and of the rerun get one more sentence: ignore that folder, and do not list,
+      read or write it. TASK.md is unchanged.
+    - **The rerun.** s4 is studied once more, as s4b, by a fresh session in a new folder, with the same disguised
+      theory. It runs after s7–s9, so that at most 3 run at once.
+      - s4 stays void in the record, and s4b takes its place in the count.
+      - The count is also reported with s4 counted as a miss, and with s4 counted as it was answered.
