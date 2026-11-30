@@ -2,6 +2,39 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Night of 30 Nov to 1 Dec 2026: the Cores extension, then a stage-c drain of X12-f6 (written 30 Nov 2026, 21:00 UTC, approved by the user, before either starts)
+
+Both run after Cores ends, one after the other, with nothing else of this project beside them. The user's other
+projects may run alongside.
+
+**1. The Cores extension (descriptive).**
+- `python -m soup.cores run --select others --out cores_others.json --jobs 4 --wall 14400`.
+- Every theory with a proved emergent law that F1 does not call structured: 4,519 theories (2,038 known, 1,893
+  diagonal, 588 argument-ignoring) and 13,737 (theory, law) pairs.
+- The method and E budget are Cores' own, and the cache is shared.
+- **Reported:**
+  - core sizes per primary family;
+  - the top cores of diagonal and argument-ignoring theories;
+  - the share of structured theories' cores that also occur in other families.
+- No prediction is made. C1–C3 stay on the structured run alone.
+
+**2. A stage-c drain of X12-f6.**
+- `SOUP_DATA=/data/x12-f6 python -m soup.sweep_c --jobs 3 --timeout 5400`, inside a 6 h `timeout`.
+- Stage c with the default verifier settings (E with 2M processed clauses and certified saturations, Mace4 up to
+  size 10, a long z3 run) on each of the 75 results with an open claim. Each result runs in its own child, killed
+  after 1.5 h.
+- Results and countermodels are written to `work/x12-f6`. A rerun resumes.
+- X12 ran with stage c off, so this is the step it deferred, not a new search.
+- **Reported:**
+  - how many claims are settled (proved, refuted by a finite model, refuted by a certified saturation), still open,
+    or crashed;
+  - how many results were not reached before the 6 h cap.
+
+  Earlier stage c settled 0 of about 27 claims (X10) and 3 of about 28 (X11), so few are expected to settle.
+- Families and the funnel pick up the changes at the next `taxonomy build` and regeneration, not tonight.
+
+**Budget:** extension 4 h of wall time, drain 6 h, at most 4 jobs (3 in the drain).
+
 ## Cores: why synergy happens, catalogued across families (written 30 Nov 2026, 20:53 UTC, approved by the user, before the run)
 
 **Question.** After Reach, the project's lasting result is the taxonomy (241 structured families). The user chose to

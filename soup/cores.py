@@ -102,6 +102,13 @@ def structured(runs=None):
     return out
 
 
+def others(runs=None):
+    """The extension (PREREGISTRATION.md "Night of 30 Nov"): every theory with a proved emergent law that F1 does not
+    call structured (diagonal, argument-ignoring, known). Descriptive only; C1-C3 stay on the structured run."""
+    fam = json.load(open(data('check', 'families.json')))['theories']
+    return [t for t in fam if t['primary'] != 'structured' and t['proved'] and (runs is None or t['run'] in runs)]
+
+
 def one(infile, outfile, cachefile):
     from .taxonomy import union_corpus
     items = json.load(open(infile))
@@ -123,10 +130,10 @@ def one(infile, outfile, cachefile):
     json.dump({'theories': res, 'cache_new': new, 'load_secs': round(t_load, 1)}, open(outfile, 'w'))
 
 
-def run(jobs, wall, batch, runs=None, limit=None):
-    items = structured(runs)
+def run(jobs, wall, batch, runs=None, limit=None, select='structured', outname='cores.json'):
+    items = structured(runs) if select == 'structured' else others(runs)
     if limit: items = items[:limit]
-    path = data('check', 'cores.json')
+    path = data('check', outname)
     out = json.load(open(path)) if path.exists() else {'params': {'e_secs': E_SECS, 'e_processed': E_PROCESSED,
                                                                   'train': TRAIN, 'held': HELD}, 'theories': {}}
     cpath = data('check', 'cores_cache.json')
@@ -237,8 +244,11 @@ def main():
     ap.add_argument('--jobs', type=int, default=4); ap.add_argument('--wall', type=int, default=28_800)
     ap.add_argument('--batch', type=int, default=150); ap.add_argument('--runs'); ap.add_argument('--limit', type=int)
     ap.add_argument('--infile'); ap.add_argument('--outfile'); ap.add_argument('--cachefile')
+    ap.add_argument('--select', choices=['structured', 'others'], default='structured')
+    ap.add_argument('--out', default='cores.json', help='output file under check/')
     a = ap.parse_args()
-    if a.cmd == 'run': run(a.jobs, a.wall, a.batch, a.runs.split(',') if a.runs else None, a.limit)
+    if a.cmd == 'run':
+        run(a.jobs, a.wall, a.batch, a.runs.split(',') if a.runs else None, a.limit, a.select, a.out)
     elif a.cmd == 'one': one(a.infile, a.outfile, a.cachefile)
     else: report()
 
