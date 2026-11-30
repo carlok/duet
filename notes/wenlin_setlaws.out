@@ -1,0 +1,28 @@
+1. bc43fd42, d0e963d9, d14ced44 (set model: x∖y, y∖x)
+   set model (positive control): overlap True, x∘y = y·x True
+   bc43fd42: set model satisfies T True
+     E: T proves x·(y·y) = x: proved; T + overlap proves x∘y = y·x: proved
+     her 3-element model: T holds True; x∘y = y·x False; overlap False; B(0,2) = 1, A(2,0) = 2
+     T alone and x∘y = y·x (Mace4): countermodel on 2 elements (re-checked: T holds True, law fails True)
+   d0e963d9: set model satisfies T True
+     E: T proves x·(y·y) = x: proved; T + overlap proves x∘y = y·x: proved
+     her 3-element model: T holds True; x∘y = y·x False; overlap False; B(0,2) = 1, A(2,0) = 2
+     T alone and x∘y = y·x (Mace4): countermodel on 2 elements (re-checked: T holds True, law fails True)
+   d14ced44: set model satisfies T True
+     E: T proves x·(y·y) = x: proved; T + overlap proves x∘y = y·x: proved
+     her 3-element model: T holds True; x∘y = y·x False; overlap False; B(0,2) = 1, A(2,0) = 2
+     T alone and x∘y = y·x (Mace4): countermodel on 2 elements (re-checked: T holds True, law fails True)
+2. 1f430506, 1238c063 (set model: y∖x, ∩)
+   1f430506: set model satisfies T True
+     set model satisfies ∘ idempotent: True; E on T: unknown; ∘ idempotent: countermodel on 2 elements (re-checked: T holds True, law fails True)
+     set model satisfies ∘ associative: True; E on T: unknown; ∘ associative: countermodel on 2 elements (re-checked: T holds True, law fails True)
+   1238c063: set model satisfies T True
+     set model satisfies ∘ idempotent: True; E on T: unknown; ∘ idempotent: countermodel on 2 elements (re-checked: T holds True, law fails True)
+     set model satisfies ∘ associative: True; E on T: unknown; ∘ associative: countermodel on 2 elements (re-checked: T holds True, law fails True)
+3. 3818b88f, de0c0cf3 (set model: △, ∪)
+   3818b88f: set model satisfies T True
+     set model satisfies · associative: True; E on T: countersatisfiable; · associative: countermodel on 3 elements (re-checked: T holds True, law fails True)
+     set model satisfies ∘ commutative: True; E on T: countersatisfiable; ∘ commutative: countermodel on 3 elements (re-checked: T holds True, law fails True)
+   de0c0cf3: set model satisfies T True
+     set model satisfies · associative: True; E on T: countersatisfiable; · associative: countermodel on 3 elements (re-checked: T holds True, law fails True)
+     set model satisfies ∘ commutative: True; E on T: countersatisfiable; ∘ commutative: countermodel on 2 elements (re-checked: T holds True, law fails True)

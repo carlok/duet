@@ -1,0 +1,107 @@
+Library: 193 SI members, tiers {'S': 64, 'P': 49, 'U': 80}, built 30 Nov 2026, 16:55 UTC
+  by primary class: {'AG': {'S': 4}, 'BA': {'P': 1}, 'BR': {'P': 1}, 'C3R': {'U': 1, 'P': 2}, 'CR': {'S': 2, 'U': 2, 'P': 2}, 'DL': {'P': 1}, 'DM': {'S': 1}, 'G': {'S': 5}, 'HA': {'P': 7, 'U': 1}, 'Hp': {'P': 10, 'U': 23}, 'IA': {'U': 2, 'P': 1}, 'KL': {'S': 1}, 'LIE': {'S': 6, 'U': 4}, 'MV': {'P': 5}, 'OL': {'S': 1, 'P': 1}, 'PDL': {'S': 2}, 'PS': {'S': 2, 'P': 1}, 'Qd': {'P': 14, 'S': 6}, 'Qg': {'S': 18, 'P': 1, 'U': 47}, 'Rk': {'P': 1, 'S': 10}, 'STS': {'P': 1}, 'TSQ': {'S': 6}}
+
+controls: 16 theories, not run 0, verdicts {'A': 16}
+  1238c06359d6 A            PS3 [S] me(c(x),y) | me(x,y) tier2 PS:proved
+  d0e963d9e23b A            PS3 [S] me(c(y),x) | me(c(x),y) tier2 PS:proved
+  3818b88fd08c A            TSQ7 [S] m(m(m(m(x,x),y),m(m(x,x),m(x,y))),m(m(m(x,y),m(y,y)),m(m(y,y),x))) | m(m(m(m(x,x),y),x),m(m(m(x,x),m(x,x)),m(m(x,x),m(x,y)))) tier2 TSQ:no
+  d14ced44a493 A            PS3 [S] me(c(y),x) | me(c(x),y) tier2 PS:proved
+  1f4305064aac A            PS3 [S] me(c(x),y) | me(x,y) tier2 PS:proved
+  97a7dfcf720e A            aff2(F2) [S] br(br(x,y),x) | a(br(a(x,y),br(x,y)),br(x,y)) tier2 LIE:no
+  bc43fd42ec31 A            PS3 [S] me(c(y),x) | me(c(x),y) tier2 PS:proved
+  742cc4456e55 A            aff2(F2) [S] a(a(br(x,y),x),br(br(x,y),y)) | a(a(br(x,y),x),br(br(x,y),x)) tier2 LIE:no
+  de0c0cf3db11 A            heis(F2) [S] a(x,y) | a(br(x,y),y) tier2 LIE:no
+  a92959080e71 A            MO2 [S] j(x,y) | j(me(c(x),y),me(x,y)) tier2 OL:no
+  e1d5daf12ea6 A            PDL3 [S] j(me(c(x),y),me(c(y),x)) | c(j(c(j(x,y)),me(x,y))) tier2 PDL:no
+  639d9680babd A            heis(F2) [S] br(x,y) | a(x,y) tier2 LIE:proved
+  c9cf1e4f1e93 A            heis(F2) [S] a(x,y) | br(x,y) tier2 LIE:proved
+  2d6ed89f964e A            heis(F2) [S] a(x,y) | br(x,y) tier2 LIE:proved
+  be7706c1f055 A            heis(F2) [S] a(x,y) | br(x,y) tier2 LIE:proved
+  3784b2fa0d13 A            heis(F2) [S] a(x,y) | br(x,y) tier2 LIE:proved
+
+n2: 77 theories, not run 0, verdicts {'A': 75, 'B': 2}
+  1f4305064aac A            PS3 [S] me(c(x),y) | me(x,y) tier2 PS:proved
+  1238c06359d6 A            PS3 [S] me(c(x),y) | me(x,y) tier2 PS:proved
+  bc43fd42ec31 A            PS3 [S] me(c(y),x) | me(c(x),y) tier2 PS:proved
+  de0c0cf3db11 A            heis(F2) [S] a(x,y) | a(br(x,y),y) tier2 LIE:no
+  d0e963d9e23b A            PS3 [S] me(c(y),x) | me(c(x),y) tier2 PS:proved
+  d14ced44a493 A            PS3 [S] me(c(y),x) | me(c(x),y) tier2 PS:proved
+  3818b88fd08c A            TSQ7 [S] m(m(m(m(x,x),y),m(m(x,x),m(x,y))),m(m(m(x,y),m(y,y)),m(m(y,y),x))) | m(m(m(m(x,x),y),x),m(m(m(x,x),m(x,x)),m(m(x,x),m(x,y)))) tier2 TSQ:no
+  55cb2c911dbd A            Qg4.16 [S] m(m(x,x),m(y,y)) | m(x,m(y,y)) tier2 Qg:no
+  1d0a52116d51 A            Qg4.16 [S] m(y,m(x,x)) | m(m(y,y),m(x,x)) tier2 Qg:no
+  742cc4456e55 A            aff2(F2) [S] a(a(br(x,y),x),br(br(x,y),y)) | a(a(br(x,y),x),br(br(x,y),x)) tier2 LIE:no
+  5614e5df9204 A            heis(F2) [S] a(br(x,y),x) | br(x,y) tier2 LIE:no
+  ffe8444dc40a A            heis(F2) [S] a(br(x,y),x) | br(x,y) tier2 LIE:no
+  ec36621c9b3c A            heis(F2) [S] a(br(x,y),x) | br(x,y) tier2 LIE:no
+  3eecc7a6963c A            heis(F2) [S] a(x,y) | br(x,y) tier2 LIE:no
+  1b4215006aef A            PS3 [S] me(x,y) | me(c(x),y) tier2 PS:proved
+  18acb21461ae A            Qg5.5 [S] m(m(x,y),y) | m(m(m(x,y),y),x) tier2 Qg:no
+  3b20fedd43b4 A            MO2 [S] j(c(y),x) | j(j(c(y),me(x,y)),me(c(x),y)) tier2 OL:proved
+  97a7dfcf720e A            aff2(F2) [S] br(br(x,y),x) | a(br(a(x,y),br(x,y)),br(x,y)) tier2 LIE:no
+  cbc2f02dd332 A            TSQ6 [S] m(m(x,y),m(y,y)) | m(m(x,x),m(x,y)) tier2 TSQ:no
+  b171c8f9c5fd A            K3 [S] j(c(j(c(x),j(x,y))),j(me(c(y),y),me(x,y))) | j(me(c(x),x),me(c(y),y)) tier2 KL:no, DM:no
+  8854c7053870 A            TSQ6 [S] m(m(x,y),m(y,y)) | m(m(x,x),m(x,y)) tier2 TSQ:no
+  b651ba2fa7d1 A            aff2(F2) [S] a(a(a(x,y),br(x,y)),br(br(x,y),x)) | a(br(a(x,y),br(x,y)),a(x,y)) tier2 LIE:no
+  5013265c8450 A            PDL3 [S] j(me(c(x),y),me(c(y),x)) | c(j(c(j(x,y)),me(x,y))) tier2 PDL:no
+  5aef07329e60 A            Qg4.16 [S] m(y,m(y,x)) | m(m(y,y),m(y,x)) tier2 Qg:no
+  2376df7b4e24 A            MO2 [S] c(j(c(x),me(x,y))) | me(j(c(x),y),me(c(y),j(x,y))) tier2 OL:proved
+  7ec7f8f5dc65 A            aff2(F2) [S] a(br(br(x,y),y),br(x,y)) | a(br(a(x,y),br(x,y)),br(x,y)) tier2 LIE:no
+  3186abb9dac0 A            PDL3 [S] j(c(j(x,y)),x) | j(c(j(x,y)),j(x,y)) tier2 PDL:proved
+  86387c77348a A            PDL3 [S] j(c(j(x,y)),x) | j(c(j(x,y)),j(x,y)) tier2 PDL:proved
+  edf5a9f8a517 A            heis(F2) [S] br(x,y) | a(br(x,y),y) tier2 LIE:no
+  4ce437a900a2 A            K3 [S] j(c(me(x,y)),j(x,y)) | me(c(j(x,y)),me(x,y)) tier2 KL:proved
+  4eb53095dd28 A            K3 [S] j(c(j(c(x),j(x,y))),j(me(c(y),y),me(x,y))) | j(me(c(x),x),me(c(y),y)) tier2 KL:proved
+  f79a509755a3 A            Qg5.5 [S] m(m(x,y),y) | m(m(m(x,y),m(y,x)),x) tier2 Qg:no
+  e1d5daf12ea6 A            PDL3 [S] j(me(c(x),y),me(c(y),x)) | c(j(c(j(x,y)),me(x,y))) tier2 PDL:no
+  5a36795a36c4 A            PDL3 [S] j(c(j(x,y)),x) | j(c(j(x,y)),j(x,y)) tier2 PDL:proved
+  6f1f03501b3f A            PDL3 [S] c(j(c(j(x,y)),me(x,y))) | j(me(c(x),y),me(c(y),x)) tier2 PDL:no
+  e1dabf0ea983 A            MO2 [S] j(c(y),x) | j(j(c(y),me(x,y)),me(c(x),y)) tier2 OL:no
+  e92a33ca8155 A            PDL3 [S] c(j(c(j(x,y)),me(x,y))) | j(me(c(x),y),me(c(y),x)) tier2 PDL:no
+  d2488e780f16 A            PDL3 [S] j(c(j(x,y)),x) | j(c(j(x,y)),j(x,y)) tier2 PDL:proved
+  b8f7ebec5048 A            PDL5.1 [S] c(j(c(j(x,y)),me(x,y))) | j(c(j(c(x),y)),c(j(c(y),x))) tier2 PDL:proved
+  b6c572604ba4 A            heis(F2) [S] br(x,y) | a(x,y) tier2 LIE:no
+  1ab10df1a511 A            PDL3 [S] j(me(c(x),y),me(c(y),x)) | j(c(j(c(x),y)),me(c(x),y)) tier2 PDL:no
+  decef51db4bd A            heis(F2) [S] a(x,y) | a(br(x,y),y) tier2 LIE:no
+  be0a88a8742e A            MO2 [S] j(j(c(y),me(x,y)),me(c(x),y)) | j(c(y),x) tier2 OL:proved
+  a89630276ee1 A            MO2 [S] j(me(c(y),x),me(x,y)) | j(me(c(y),j(x,y)),x) tier2 OL:no
+  3b3b1176e18a A            aff2(F2) [S] a(br(a(x,y),br(x,y)),br(x,y)) | br(br(x,y),y) tier2 LIE:no
+  8a73db2bb722 A            Z/4 [S] a(a(a(m(y,y),m(x,y)),m(x,y)),m(x,x)) | a(a(a(a(a(a(a(y,y),m(y,y)),x),x),m(x,y)),m(x,y)),m(x,x)) tier2 CR:no, R:no
+  68f2adfbd38c A            MO2 [S] j(j(c(j(x,y)),me(x,y)),j(me(c(x),y),me(c(y),x))) | j(c(y),x) tier2 OL:no
+  478ee5daa691 A            MO2 [S] j(j(c(j(x,y)),me(x,y)),j(me(c(x),y),me(c(y),x))) | j(c(y),x) tier2 OL:no
+  94d69dd2441c A            aff2(F2) [S] br(br(x,y),y) | a(br(a(x,y),br(x,y)),br(x,y)) tier2 LIE:no
+  d3dd46a72e66 A            PS3 [S] c(c(me(x,y))) | me(c(c(y)),x) tier2 PS:proved
+  fb7e2e5bdd23 A            TSQ6 [S] m(m(m(x,x),y),m(m(y,y),x)) | m(m(x,x),m(x,y)) tier2 TSQ:no
+  c73d174c630a A            aff2(F2) [S] br(br(x,y),y) | a(br(a(x,y),br(x,y)),br(x,y)) tier2 LIE:no
+  8f7c4dcf6ce6 A            heis(F2) [S] a(x,y) | a(a(x,y),br(x,y)) tier2 LIE:no
+  2123ee93e532 A            TSQ6 [S] m(m(x,y),m(x,y)) | m(m(x,y),m(y,y)) tier2 TSQ:no
+  a35cf10e8e89 A            TSQ6 [S] m(m(x,y),m(x,y)) | m(m(x,y),m(y,y)) tier2 TSQ:no
+  f5fcd26bd526 A            MO2 [S] j(j(c(j(x,y)),me(x,y)),j(me(c(x),y),me(c(y),x))) | j(c(x),y) tier2 OL:no
+  ec877ad608c7 A            K3 [S] j(me(c(x),x),me(c(y),y)) | j(c(j(c(x),j(x,y))),j(me(c(y),y),me(x,y))) tier2 KL:no, DM:no
+  0440c364bd29 A            F2[e] [S] a(y,x) | a(a(a(y,m(y,y)),x),m(m(m(x,x),y),y)) tier2 CR:no, R:no
+  1fffef07b9f6 A            TSQ6 [S] m(m(x,y),m(y,y)) | m(m(x,y),m(x,y)) tier2 TSQ:no
+  6c306a3646b2 A            PDL5.1 [S] j(c(me(c(x),y)),c(me(c(y),x))) | j(c(c(j(x,y))),c(x)) tier2 PDL:proved
+  cdfa08ba5c48 A            MO2 [S] j(j(c(j(x,y)),me(x,y)),j(me(c(x),y),me(c(y),x))) | j(c(x),y) tier2 OL:no
+  88be88660daa A            TSQ6 [S] m(m(x,y),m(x,y)) | m(m(x,y),m(y,y)) tier2 TSQ:no
+  700b8f93e7bb B            Hp4.3 [P] m(h(h(m(y,y),m(x,x)),m(h(y,x),h(y,x))),h(h(h(x,y),x),x)) | m(h(h(m(x,x),y),h(x,y)),h(h(m(y,y),m(x,x)),m(h(y,x),h(y,x))))
+  9f28c816b64c A            heis(F2) [S] a(x,y) | a(a(x,y),br(x,y)) tier2 LIE:no
+  d82738a224d6 A            MO2 [S] j(j(c(j(x,y)),me(x,y)),j(me(c(x),y),me(c(y),x))) | j(j(c(x),me(x,y)),me(c(y),x)) tier2 OL:no
+  b2bb6498b9a5 A            F2[e] [S] a(y,x) | a(a(m(y,y),x),m(m(m(x,x),y),y)) tier2 CR:no, R:no
+  6f8293714159 A            K3 [S] j(c(me(x,y)),j(x,y)) | j(c(y),j(x,y)) tier2 KL:proved
+  83e82b8fec92 A            PDL3 [S] c(j(c(j(x,y)),me(x,y))) | j(me(c(x),y),me(c(y),x)) tier2 PDL:no
+  fff58b833fe2 A            PDL5.1 [S] j(c(me(c(x),y)),c(me(c(y),x))) | j(c(c(j(x,y))),c(me(c(x),y))) tier2 PDL:proved
+  204aea15e583 A            PDL5.1 [S] j(c(c(j(x,y))),c(j(x,y))) | j(c(c(j(x,y))),c(me(c(x),y))) tier2 PDL:no
+  3301abf0c95f A            PDL5.1 [S] j(c(c(j(x,y))),c(j(x,y))) | j(c(c(j(x,y))),c(me(c(x),y))) tier2 PDL:no
+  b1cf6dc08594 A            PDL3 [S] j(me(c(x),y),me(c(y),x)) | c(j(c(j(x,y)),me(x,y))) tier2 PDL:no
+  288d3f1bfb8f A            PDL5.1 [S] j(c(c(j(x,y))),c(j(x,y))) | j(c(c(j(x,y))),c(me(c(x),y))) tier2 PDL:no
+  2c9e9108c81c A            PDL5.1 [S] j(c(c(j(x,y))),c(x)) | j(c(c(j(x,y))),c(me(c(x),y))) tier2 PDL:no
+  f1f505758d98 A            PDL5.1 [S] j(c(c(j(x,y))),c(j(x,y))) | j(c(me(c(x),y)),c(me(c(y),x))) tier2 PDL:proved
+  33eca86a16e2 A            PDL5.1 [S] j(c(me(c(x),y)),c(me(c(y),x))) | j(c(c(j(x,y))),c(x)) tier2 PDL:proved
+  7c476118a80e B            CR4.1 [P] a(a(m(m(m(x,y),y),y),m(x,x)),m(m(m(m(x,x),y),y),y)) | a(a(a(a(a(a(a(a(a(a(y,m(y,y)),m(x,y)),m(m(x,y),y)),m(m(x,x),y)),m(m(m(x,x),y),y)),m(m(m(m(x,x),y),y),y)),m(m(x,x),x)),m(m(m(x,x),x),y)),m(m(m(m(x,x),x),y),y)),m(m(m(m(m(x,x),x),y),y),y))
+
+null: 120 theories, not run 0, verdicts {'A': 117, 'B': 3}
+
+Gate: controls in A or B 16 of 16 (passes; needs 15). A-recall 16 of 16 (95% 0.79-1.00).
+N2 level 7, primary (77 minus controls): n = 67; Reach_A 65 (97%, 95% 0.90-1.00); Reach_A+B 67 (100%, 95% 0.95-1.00)
+N2 level 7, all 77: n = 77; Reach_A 75 (97%, 95% 0.91-1.00); Reach_A+B 77 (100%, 95% 0.95-1.00)
+Random (T3): n = 120; Reach_A 117 (98%); A+B 120. Fisher (primary vs random, A): p = 1
+Decision guideline: against X13 as prepared (Reach_A >= 50%, or not below the base rate). The user decides.

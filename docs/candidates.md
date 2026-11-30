@@ -20,6 +20,13 @@ So a specialist can read the seven as weakenings of a familiar pair on sets, and
 the seven, the next question is which laws of the set pair the theory does not imply. That is the planned "Gap"
 measurement (PREREGISTRATION.md, "Review of bd131ec").
 
+**Which set laws they lack** (Wenlin Zhang, by email, 30 Nov 2026; machine-checked, `notes/wenlin_setlaws.py`):
+- The three difference candidates lack the overlap law x·(x·y) = y·(y·x), which on sets is u∖(u∖v) = v∖(v∖u). With
+  it, each proves x∘y = y·x, so ∘ becomes the transpose of · (E). Without it, ∘ is not determined: a 3-element model
+  of all three has ∘(0,2) = 1 while 2·0 = 2.
+- `1f430506` and `1238c063` prove neither idempotence nor associativity of ∘.
+- `3818b88f` and `de0c0cf3` prove neither associativity of · nor commutativity of ∘.
+
 **The automatic marks have a measured leak.** Fragments of seven known structures reached level 7 in 5 of 65 cases
 (REPORT, "C3"). So these candidates rest on the close look. A blind test of it (REPORT, "Blind") gave fresh sessions
 nine disguised theories. They named 6 of the 7 known ones, and described the seventh, `71fd2cc6`, exactly as the
@@ -44,9 +51,15 @@ one is an equivalence. Each study, like each memo below, found that the theory i
 | `de0c0cf3` | totally symmetric quasigroups | xy | y((xx)((xy)(xy))) | 24 |
 
 Two stay at level 8: `71fd2cc6` (found again to be commutative g-dimonoids plus one law) and `1d0a5211` (no fragment
-found). Fragments are a low bar: R2 found them for 16% of random theories, with terms of at most 3 symbols. The
-Jónsson–Tarski one counts by the rule as written, but those algebras realize every coordinate selection, so it says
-little more than that the theory has a non-degenerate model.
+found by its study). The Jónsson–Tarski one counts by the rule as written, but those algebras realize every coordinate
+selection, so it says little more than that the theory has a non-degenerate model.
+
+**Fragments are nearly universal (Reach, 30 Nov 2026; REPORT, "Reach").** With terms of any length, 75 of the 77
+theories at level 7 and 117 of 120 random theories have a model in a small structured algebra of a named class, for
+example the 3-element p-semilattice, MO2, or the 8-element Heisenberg Lie ring over 𝔽₂. `1d0a5211` has one too, on a
+4-element quasigroup. So a fragment is no evidence that a theory is known, and a missing classical model was evidence
+of novelty only because our probes used short terms. What would count is an equivalence with a named variety, and
+none has been found for any of the twelve.
 
 ## X6's top entries (N1 ranks 1, 3, 4, 5), and X7's `de0c0cf3` (rank 2)
 
@@ -71,7 +84,7 @@ T = {x·(x·y) = y, (x·y)∘y = x∘y, (((x·x)∘x)·y)·y = x}.
 - **Against `3818b88f`:** with `∘` reversed, `3818b88f` implies T, but not the other way. `3818b88f`'s extra law
   fails on a 3-element model of T, and E saturates on it.
 - **Models:** ∘ is even freer: 65,536 models on 4 elements, against `3818b88f`'s 1,024. In closed form (Wenlin
-  Zhang, [AlyciaBHZ](https://github.com/AlyciaBHZ), by email, 29 Nov 2026): a labelled base with n elements, m of
+  Zhang, [AlyciaBHZ](https://github.com/AlyciaBHZ), and Haobo Ma (ChronoAI), by email, 29 Nov 2026): a labelled base with n elements, m of
   them not idempotent, carries n^k models of T with k = n(n−1)/2, and n^(k−m) of `3818b88f`. We checked this on every
   base up to 6 elements (`notes/review_bd131ec_checks.py`, part 3). Her pointer for the base: Raines and Rodger,
   Discrete Math. 176 (1997).
@@ -167,6 +180,8 @@ Memo: [`notes/55cb2c91.md`](../notes/55cb2c91.md).
 - **Shadow.** With `x · y = x ∘ y`, only one-element models are left. Not identified.
 - **Blind12.** Not identified again. The study reduced the theory to the same two laws (E both ways) and found no
   fragment. It stays at level 8.
+- **Reach.** It has a model on a 4-element quasigroup, with x · y = y(xx) and x ∘ y = (yy)(xx). As with almost every
+  theory, that is a fragment of var(Q), not a name.
 
 Memo: [`notes/1d0a5211.md`](../notes/1d0a5211.md).
 

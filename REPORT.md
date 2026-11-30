@@ -2,6 +2,113 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## The laws the set models add (Wenlin Zhang's observations, 30 Nov 2026; post hoc)
+
+We had asked the correspondent which laws of its set pair each theory with a set model does not imply (Review of
+bd131ec, Phase 4). Her answer by email on 30 Nov is checked here, with E for the implications and Mace4 for the
+non-implications; every countermodel was re-checked with `law_vector` (`notes/wenlin_setlaws.py`, `.out`). A = · and
+B = ∘, as in the paper's Table 2. All three claims hold.
+- **The three difference candidates** (`bc43fd42`, `d0e963d9`, `d14ced44`; on sets x∖y and y∖x).
+  - They share x·(y·z) = x·(z∘y): y·z and z∘y index the same column of ·.
+  - The overlap law x·(x·y) = y·(y·x), which on sets is u∖(u∖v) = v∖(v∖u), makes distinct elements index distinct
+    columns, because every square is a right identity of · (E, from each theory).
+  - So each theory plus the overlap law proves x∘y = y·x (E, all three).
+  - Without it the transposition fails. Her 3-element model satisfies all three theories, with B(0,2) = 1 and
+    A(2,0) = 2, and Mace4 finds a 2-element model too.
+  - **What separates these three from a one-operation theory with ∘ the transpose of · is exactly one set law they
+    lack.**
+- **The reversed-difference/intersection pair** (`1f430506`, `1238c063`): neither proves that ∘ is idempotent or
+  associative. The countermodels have 2 elements.
+- **The selector pair** (`3818b88f`, `de0c0cf3`): neither proves that · is associative or that ∘ is commutative. The
+  countermodels have 2–3 elements, and E saturates.
+- **The set models** satisfy every law above (positive controls). As she says, these are differences from the set
+  operations, not names for the theories.
+- **Credit.** At her request, the closed-form count of the selector pair's models is now credited to "Wenlin Zhang and
+  Haobo Ma (ChronoAI), by email". This changes the README, the docs, the memo `notes/de0c0cf3.md`, the intro and the
+  paper.
+
+## Reach: classical models of level 7, with long terms (30 Nov 2026; preregistered, post hoc)
+
+**Question.** Blind12's fragments came from terms longer than R2's cap of 3 symbols, in classes R2 lacks. How many of
+N2's 77 level-7 theories have such a model, and are they different from random theories? The answer decides whether
+X13 (prepared) is worth running: the user chose "calibrate, then decide". Preregistered in PREREGISTRATION.md, "Reach"
+(4efeb7a), with the library frozen before any target was read.
+- **The library** (`soup.reach library`, hash `ab50843b…`). It has 193 subdirectly irreducible members of 23 classes:
+  R2's 12, plus p-semilattices, distributive p-algebras, interior algebras, ortholattices, De Morgan and Kleene
+  algebras, MV-algebras, totally symmetric and Steiner quasigroups, commutative rings with 3x = 0, and Lie rings. 33 are
+  hand-built, and 160 come from Mace4 on 2–6 elements.
+- **The tier of each member** (`soup.clone`), from its binary term operations closed by term depth:
+  - 64 structured (S): some binary operation that preserves the subuniverses, isomorphisms and congruences is not a
+    term;
+  - 49 weak (P): all such operations are terms. These are the 2-element primal algebras, the finite fields, the MV and
+    Heyting chains, 2²⊕1 and O6;
+  - 80 unresolved (U, counted as weak): mostly capped closures of quasigroups and hoops.
+- **The search** (`soup.reach run`). For each theory as written and each member, every ordered pair of essentially
+  binary term operations is tried, with one-operation laws first and the bridges with early exit. Verdict A: a model in
+  an S member. Verdict B: models only in weak members.
+
+**Result: such models are nearly universal, and level 7 is no different from random theories.**
+
+| set | n | A | B | A, 95% | A extends to the whole class (E) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| controls | 16 | 16 | 0 | 0.79–1.00 | 10 |
+| N2's level 7 minus the controls (primary) | 67 | 65 | 2 | 0.90–1.00 | 17 |
+| N2's level 7, all | 77 | 75 | 2 | 0.91–1.00 | 22 |
+| T3's random theories | 120 | 117 | 3 | 0.93–0.99 | (not run) |
+
+- **Primary set against random, on A:** two-sided Fisher p = 1.
+- **Every hit was re-checked** with a second evaluator (`soup.mark.holds`, `law_vector`, `is_nondeg`): 213 of 213 are
+  true and non-degenerate (`notes/reach_recheck.out`).
+- **The gate passed:** all 16 controls are A, against a gate of 15 in A or B.
+- **The algebras are small,** with 3–8 elements.
+  - On level 7 the commonest are the 3- and 5-element distributive p-algebras, the 8-element Heisenberg Lie ring over
+    𝔽₂, MO2 and the 3-element p-semilattice.
+  - On random theories they are the 3-element p-semilattice, the Heisenberg ring, a 3-element quandle and ℤ/3 as a Lie
+    ring.
+  - The median search took 0.5 s per theory and the slowest 216 s; no budget cut a verdict.
+  - The B hits are on hoops and a 4-element ring, all weak.
+- **Tier 2** (E, then Vampire, from the class axioms; 60 s per law). The 22 models that extend do so in p-semilattices
+  (7), distributive p-algebras (9), ortholattices (3) and Kleene algebras (3). The other 53 level-7 models hold in the
+  variety of their one small algebra only. Among the controls, 5 extend to p-semilattices and 5 to Lie rings.
+- **The two left at level 8.** `1d0a5211` has a model on a 4-element quasigroup, with x · y = y(xx) and
+  x ∘ y = (yy)(xx). `71fd2cc6` is not in N2's level 7, because the gate drops it at level 6.
+- **Blind12's witnesses, by tier.**
+  - S: t1 and t4 (the 3-element p-semilattice), t7 (MO2), t8 (S₃), t11 (ℤ/4) and t12 (TSQ6).
+  - Weak: t3 (𝔽₃, primal) and t9 (the Heyting 3-chain).
+  - U: t2 (the Sierpiński interior algebra, whose closure stopped at its wall).
+  - t6 has no finite witness.
+  - Reach itself found every Blind12 theory on an S member.
+
+**What it shows.** With terms of any length, a model in a small structured classical algebra is something almost every
+theory with small non-degenerate models has: 98% of the random theories and 97% of level 7. So neither "a fragment of a
+named class" (Blind12's rule, ledger rows 15–24) nor "a classical model" (N1's level-7 key) is evidence about novelty.
+A missing classical model looked like evidence only because our probes used short terms. What would still count as
+known is an equivalence with a named variety, and none has been found for any of the twelve.
+
+**Decision guideline** (preregistered; the user decides): **against X13 as prepared**, since Reach_A is at least 50% of
+the primary set and not below the random rate. Reach cannot serve as a gate key either, because it marks nearly
+everything. The "no classical model" criterion has to go, not be sharpened.
+
+**Caveats.**
+- A hit is a model of T in var(A), not a description of T.
+- "Structured" depends on the invariants used. Above 6 elements fewer are used, which can only overcount A. U members
+  count as weak, which can only undercount it. Only 2 of 77 and 3 of 120 theories are B, so the tier rule hardly
+  matters here.
+- The random theories are T3's 120, whose sizes do not match level 7's.
+- **The Mac slept after the main runs.** The VM clock fell 1 h 53 min behind and then jumped. The main runs had already
+  ended, every verdict within seconds. The first tier-2 run's 1-hour cap for level 7 ended normally (69 real minutes for
+  both sets), and the remaining 11 theories were resumed within the 2-hour budget (87 minutes in all).
+- The library file marks every Mace4 size as cut, because of a parsing bug fixed before the preregistration. The
+  preregistration records this, and `work/check/reach_mace4_states.json` has the correct states.
+
+**Commands.**
+- `python -m soup.reach library --jobs 4` (`work/check/reach_library_build.log`), then
+  `python -m soup.reach run --set controls|n2|null --jobs 4` (`work/check/reach_{controls,main}.log`) and
+  `python -m soup.reach prove --set controls|n2 --jobs 4` (`work/check/reach_prove{,2}.log`).
+- These were run in `soup:fn`, with `soup/` mounted read-only and `-e PYTHONPATH=/app`.
+- Summary: `notes/reach_summary.py` (`.out`). Re-check: `notes/reach_recheck.py` (`.out`).
+- Data: `work/check/reach_{library,controls,n2,null}.json`, `reach_clones/`, `reach_mace4_states.json`.
+
 ## Blind12: a blind study of the twelve (29–30 Nov 2026; preregistered, post hoc; deviations 24 and 25)
 
 **Question.** Blind measured the close look on theories already known. Blind12 asks the direct question: given only a
@@ -99,6 +206,11 @@ Terms are given as (*, #). Every transcript is clean. t6, t8, t9, t11 and t12 sa
 - **Two checker bugs** (deviation 24) rejected t6 and t9 at first. They are fixed, with a test, and both claims hold.
 - **Prover jobs over the budget** (deviation 25). Studies left jobs running, and one batch had six containers at once.
   No study ran out of time, and every check here ran after the containers had stopped.
+- **Weak witnesses** (added after Reach, post hoc, as its preregistration asked). t3's witness 𝔽₃ is primal, and t9's
+  Heyting 3-chain is weak: every binary operation that preserves its invariants is a term operation. So those two
+  fragments say little more than that the theory has a small model. t2's Sierpiński algebra is unresolved. The other
+  finite witnesses are structured. Reach found every Blind12 theory on a structured algebra anyway, which shows how
+  weak the bar is.
 
 **Commands.**
 - `podman run --rm -v "$PWD/work:/data" -v "$PWD/notes:/notes:ro" soup python3 -m soup.blind build --set twelve`
@@ -472,8 +584,9 @@ The full verdict table, with costs, is in `notes/review_bd131ec.md`.
   0.16–0.28, below every run's cut, which ranges from 0.448 (x10) to 1.413 (t4-prior). C3 skipped the top-20 cut, so
   its rate is for fragments the search would mostly not have put forward.
 
-**Sel: Wenlin Zhang's count, machine-checked.** Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) wrote by
-email on 29 Nov. Her claim:
+**Sel: the count of Wenlin Zhang and Haobo Ma (ChronoAI), machine-checked.** Wenlin Zhang
+([AlyciaBHZ](https://github.com/AlyciaBHZ)) wrote by email on 29 Nov. On 30 Nov she asked that the formula be credited
+to "Wenlin Zhang and Haobo Ma (ChronoAI), by email". The claim:
 - Fix the totally symmetric quasigroup and write `de0c0cf3`'s ∘ reversed. In each row x, the selector is constant on
   the orbits of y ↦ x·y, and the orbit of x takes the value x.
 - That leaves k = n(n−1)/2 free choices on an n-element base, so a labelled base carries n^k models.

@@ -46,10 +46,11 @@ y∘y = y. On 4 elements almost any such choice is a model: 4,096 per TS-quasigr
 - The two candidates form the first two-member family in the F1 statistic (`docs/families.md`): a TSQ, with an
   idempotent ∘ constant on the blocks.
 
-## The count in closed form (Wenlin Zhang, 29 Nov 2026; machine-checked)
+## The count in closed form (Wenlin Zhang and Haobo Ma (ChronoAI), by email, 29 Nov 2026; machine-checked)
 
-Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) gave the count by email. She says it came from her team's
-system, so it is recorded here only through the check below.
+Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) gave the count by email, and on 30 Nov asked that it be
+credited to "Wenlin Zhang and Haobo Ma (ChronoAI), by email". She says it came from her team's system, so it is
+recorded here only through the check below.
 
 Write ∘ reversed, x∘′y = y∘x. In row x, the map y ↦ x·y is an involution. T says:
 - x∘′ is constant on its orbits {y, x·y};

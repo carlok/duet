@@ -95,6 +95,7 @@ by the whole theory but by no single law of it.
 | `free.py` | B3: how free one operation is once the other is fixed (choice entropy H, rectangularity ρ on 3 and 4 elements, a translation certificate by E); `--parts counts|certificate` splits off the prover part |
 | `fn.py` | C3: a false-novelty rate; `generate` makes fragments of 7 known structures outside R1 and R2 that pass the cheap test, `setup --dir` queues them for a verifier run; with that directory as `SOUP_DATA`, `split` (300 s per candidate) and `gate` (level and stop per fragment, Clopper–Pearson interval) after `notes/fn_pipeline.sh`'s steps |
 | `sc.py` | C4: the single-cell hypothesis SC, a syntactic classification of N1's or N2's candidates |
+| `clone.py`, `reach.py` | Reach (30 Nov): `clone.clo2` closes a finite algebra's binary term operations by depth (fast paths for groups and commutative rings; capped closures keep a transpose-closed prefix), with congruences, SI and the tier P/S/U (`clone.tier`: P when every invariant-preserving binary operation is a term). `reach.py`: 23 classes (R2's 12 + `ENTRIES2`), hand-built and Mace4 members, the frozen library (`reach library`, `reach hash`), numba pair search (`run --set controls\|n2\|null`, one child per theory), tier-2 proofs (`prove`) |
 | `mark.py`, `sep.py`, `gap.py`, `det.py`, `scv.py`, `stats.py` | Phase 1 of the review of bd131ec (REPORT, post hoc): Mark (13 fixed commutator and Lie-ring models, vectorized `holds`, hits under the 8 relabellings); Sep (Mace4 2–6 then Vampire FMB on the unknown dedupe pairs); Gap (L2(T) from the 256 two-element pairs, gap against the union corpus, a greedy corpus-level cover; `prove` checks it on a sample, deviation 19); Det (Padoa: finite certificate n ≤ 3, then E and Vampire on the doubled theory, `doubled` writes the TPTP with h); SCV (SC presentation among corpus-implied laws, greedy, then E both ways); `stats` Mann–Whitney and two-sided Fisher |
 | `novelty.py` | N1 (preregistered): gate (works, nothing identifies it, one per dedupe class) and order (off-diagonal law, no classical model, not related, sizes, axiom size, score); writes `notes/candidates_table.md` (known / not known) and, with `--readme`, the README's live block between `<!-- candidates:start -->` and `<!-- candidates:end -->`. Rerun after every run's checks |
 | `catalogue.py`, `rediscover.py` | R1: 13 known two-operation structures (10 of T3 + doppelsemigroups, weakly associative lattices, Δ-bijective pairs marked `post_hoc`); which of them each verified theory is a fragment, subvariety or equivalent of, under the 8 relabellings (model filter, then E). Post hoc only, never in the search (rule 6). `--summary [--candidates]` |
@@ -402,7 +403,7 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       - 7 of the 11 have a Boolean model: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). 55cb2c91, 1d0a5211, 742cc445 and 97a7dfcf
         have only degenerate 2-element models.
     - **Wenlin Zhang** ([AlyciaBHZ](https://github.com/AlyciaBHZ); the user OKs her name in the repo) counted
-      de0c0cf3's models: n^(n(n−1)/2) per labelled TSQ base, and n^(k−m) for 3818b88f, where m is the number of
+      de0c0cf3's models (credit since 30 Nov, at her request: "Wenlin Zhang and Haobo Ma (ChronoAI), by email"): n^(n(n−1)/2) per labelled TSQ base, and n^(k−m) for 3818b88f, where m is the number of
       non-idempotent elements. Checked on every base n ≤ 6. She says it came from her team's system (Mathesis), so it
       counts only through our check. Level 8 stays at 11.
     - **Approved:** Phase 0 (corrections, front matter; done). Phases 1–3 are preregistered in PREREGISTRATION.md
@@ -509,6 +510,26 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       missed), structured 3,415, still 241 families, Chao1 305, E 96.6% of 18,819 properties. **Pitfall: `taxonomy
       build` without `-v "$PWD/notes:/notes:ro"` reads an empty ledger and says nothing.** It now prints the ledger key
       count (27) and warns at 0.
+  - 30 Nov, evening (REPORT "Reach" and "The laws the set models add"):
+    - **Reach** (preregistered 4efeb7a, library hash ab50843b; `soup/clone.py`, `soup/reach.py`): with terms of any
+      length, **75 of N2's 77 level-7 theories and 117 of 120 random theories have a model in a structured (not
+      primal-like) small classical algebra**, Fisher p = 1; controls 16/16. All 213 hits re-checked
+      (`notes/reach_recheck.out`). The models sit on 3–8 elements (p-semilattice 3-chain, small p-algebras, MO2,
+      heis(𝔽₂), small quasigroups). Tier 2: E extends 22 of the 75 level-7 models (17 of 65 primary) to the whole class
+      (PDL 9, PS 7, OL 3, KL 3); the rest hold in var(A) only. So "fragment" and "classical model" carry no evidence of being known or new; only an
+      equivalence would. **Preregistered guideline: against X13 as prepared.** The user's next choice: patterns across
+      the 241 families, or closing.
+    - Tiers: H3, H4, 2²⊕1 (Heyting), O6, the finite fields and MV chains are weak (P); PS3, PDL3, K3, MO2, S₃, ℤ/4,
+      TSQ6/7, the small Lie rings are structured (S). Blind12's t3 (𝔽₃) and t9 (H3) witnesses are weak, t2's
+      (Sierpiński) unresolved.
+    - **Wenlin Zhang's set laws** (email 30 Nov, all three checked by E and Mace4, `notes/wenlin_setlaws.py`): the
+      overlap law x·(x·y) = y·(y·x) makes the three difference candidates prove x∘y = y·x; the other two pairs lack
+      idempotence/associativity of ∘, resp. associativity of · and commutativity of ∘. Credit for the count now "Wenlin
+      Zhang and Haobo Ma (ChronoAI), by email". Reply draft outside the repo; the user replies when they choose.
+    - **Pitfall: Mace4's exit reason.** A size searched to the end ends `exit (all_models)` (or `exit (exhausted)` with
+      no model); a cap ends `exit (max_models)` or `(max_seconds)`. `interp.models` now reads stdout and stderr for this.
+    - **Pitfall: the Mac slept mid-session** and the VM clock fell 1 h 53 min behind, so a container started then showed
+      "Up 2 hours". Compare `date -u` with `podman machine ssh date -u` before trusting any wall-time cap.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

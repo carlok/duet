@@ -158,7 +158,7 @@ constant $x\op x$. Last column: where a blind restudy found the laws to hold und
 In the first two, $\op$ is a totally symmetric quasigroup, that is a triple system with blocks $\{x,y,x\op y\}$, and
 $\cop$ depends only on one argument and the block through both: a selector on point--block pairs. The second is the
 larger variety: it contains the first with $\cop$ reversed, and has $n^{n(n-1)/2}$ models on a labelled base of $n$
-elements (Wenlin Zhang, by email; checked for $n\le6$). The next three
+elements (Wenlin Zhang and Haobo Ma (ChronoAI), by email; checked for $n\le6$). The next three
 share a core: every square is a right identity of $\op$, and $x\op(y\op z)=x\op(z\cop y)$. In \texttt{55cb2c91},
 $\cop$ acts as a partial swap $y\op x\mapsto x\op y$, forced where it is defined and free elsewhere. \texttt{1d0a5211} splits Stein's first law $x(xy)=yx$ across the two
 operations. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law that fails in the
@@ -171,9 +171,10 @@ found no source for any of the twelve.
 A preregistered blind restudy then gave each theory, disguised, to a fresh session with the provers and the web for
 two hours. By its rule ten are identified (95\% interval 0.52--0.98): the laws hold in a named class under two term
 definitions, proved by E and non-degenerate on a subdirectly irreducible member. None is an equivalence; every study
-found, as we had, that the theory itself is no named variety. Fragments are a low bar: 79 of 120 random theories are
-fragments of a classical structure under terms of at most three symbols, and 5 of 65 fragments of known structures
-passed our automatic marks. The restudy's terms are mostly longer than our probes reach. Level~8 now holds two.
+found, as we had, that the theory itself is no named variety. Fragments are a low bar. A second preregistered check
+searched 193 small subdirectly irreducible algebras of named classes with terms of any length: 75 of the 77 theories
+at level~7, and 117 of 120 random theories, have a model in one that is not primal-like (some operation preserving its
+invariants is not a term). Level~8 now holds two.
 
 \subsection{Calibration}
 On Z3 5.4.1 the absorption pair implies $x\op x=x$ with effort 494, and the census gives 1, 1, 2 lattices on 2, 3, 4

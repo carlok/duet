@@ -32,7 +32,8 @@ separated by an 8-element model.
 ## Is a selector on a triple system a named structure?
 
 `de0c0cf3` and `3818b88f` are a totally symmetric quasigroup plus an operation that is constant on the blocks, with
-exact model counts (n^(n(n−1)/2) per labelled base; Wenlin Zhang). Neither she nor our searches know a name for the
+exact model counts (n^(n(n−1)/2) per labelled base; Wenlin Zhang and Haobo Ma (ChronoAI), by email). Neither they
+nor our searches know a name for the
 expansion ([`candidates.md`](candidates.md)).
 
 ## A conjunction

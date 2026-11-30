@@ -31,6 +31,10 @@ rediscovery sentence (Section 4.4 has it), the shadows sentence and the model-co
 `docs/candidates.md`), Table 1's 10⁻¹⁸ sentence (the limitations give the ratio), the stops in Table 4's caption
 (`docs/search.md`) and the C3 details (REPORT). Table 3 does not list the ten: Table 2 and the ledger do.)
 
+(After Reach, 30 Nov 2026: the restudy paragraph gives Reach's base rate, 75 of 77 at level 7 and 117 of 120 random
+theories with a model in a structured classical algebra. It replaces R2's 79 of 120 and C3's 5 of 65, which are in
+REPORT, at the same length. A clause in the abstract would have cost a page and was dropped.)
+
 Reserve after the restructure: about a quarter of page 7 (roughly 12 lines). **Reserve on 29 Nov 2026: none.** The
 review of bd131ec added a Boolean column to Table 2, an N2 column to Table 1, the count formula for the first two
 theories and a paragraph on what the automatic marks are worth. To make room, these were shortened: Table 4's cells,

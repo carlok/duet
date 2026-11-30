@@ -111,7 +111,18 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
 
 ## Where it stands (30 Nov 2026)
 
-- **Latest: Blind12, a blind study of the twelve (29–30 Nov; preregistered).** Each theory at level 8 went to a fresh
+- **Latest: Reach, how common such models are (30 Nov; preregistered).** Blind12's fragments (below) used terms longer
+  than our checks try. Reach searched 193 small subdirectly irreducible algebras of named classes, including lattice
+  types, rings, groups, quasigroups and Lie rings, with terms of any length. The library was frozen first.
+  - **75 of the 77 theories at level 7, and 117 of 120 random theories, have a model in such an algebra that is
+    structured** (not primal-like). Level 7 and random theories do not differ (Fisher p = 1). All 213 hits re-check.
+  - The algebras have 3–8 elements: the 3-element p-semilattice, MO2, the 8-element Heisenberg Lie ring over 𝔽₂. Even
+    `1d0a5211`, one of the two left at level 8, has a model on a 4-element quasigroup. E extends 22 of the 75 level-7
+    models to their whole named class.
+  - **So "has a classical model" and "is a fragment" do not separate our candidates from random theories.** What would
+    count as known is an equivalence with a named variety, and none has been found for any of the twelve. The
+    preregistered guideline is against running X13 as prepared.
+- **Blind12, a blind study of the twelve (29–30 Nov; preregistered).** Each theory at level 8 went to a fresh
   session, disguised, with provers, Lean and the web for two hours.
   - **10 of the 12 are identified by the preregistered rule** (95% 52–98%). Every one is a fragment: the laws hold
     in a named class under two term definitions, checked by E and on a subdirectly irreducible member. None is an
@@ -119,9 +130,8 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   - The two left are `71fd2cc6` (commutative g-dimonoids plus one law, as Blind found) and `1d0a5211`. **Level 8 is
     now 2.**
   - The studies' own descriptions of the theories agree with our memos (10 fully, 2 in part).
-  - So the twelve are still unnamed as varieties, but ten of them have a natural model. Fragments are a low bar: R2
-    found them for 16% of random theories with very short terms. The terms found here are mostly longer than our
-    probes reach (group words, polynomials of degree 2 and 3, a 6-operation quasigroup term).
+  - So the twelve are still unnamed as varieties, but ten of them have a natural model. Fragments are a low bar, as
+    Reach then measured (above).
 - **How much the gate is worth.** Since X12 nothing new has run in the search. Two external reviews (of
   279157e and of bd131ec) asked how far the automatic checks can be trusted. The answers are all post hoc, and the
   measurements were preregistered (`REPORT.md`, newest first):
@@ -163,9 +173,11 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
 - **The twelve, read again (before Blind12):**
   - Seven of the twelve have a model by set operations: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). The other five, `71fd2cc6`
     among them, have none.
-  - Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) counted the models of the triple-system pair in closed
-    form: n^(n(n−1)/2) per labelled base of n elements, fewer for `3818b88f`. We checked it on every base up to 6
-    elements.
+  - Wenlin Zhang ([AlyciaBHZ](https://github.com/AlyciaBHZ)) and Haobo Ma (ChronoAI), by email, counted the models of
+    the triple-system pair in closed form: n^(n(n−1)/2) per labelled base of n elements, fewer for `3818b88f`. We
+    checked it on every base up to 6 elements. On 30 Nov Wenlin Zhang also showed which set laws the candidates
+    lack. For the three difference candidates, one law (x·(x·y) = y·(y·x)) is exactly what would make ∘ the
+    transpose of · (checked by E and Mace4; REPORT).
 - **The last run, X12** (preregistered, with a control arm). Pressure toward rare families doubled the families at
   equal size (131 against 63) and kept the scores (55.6% against 47.5% positive). It gave no better candidates and cost
   38% of searcher time. Its z3 proofs had no time limit, so the two arms got unequal verifier time (deviation 13). The
@@ -178,8 +190,11 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   4. ~~The corrected gate on the held-out structures (Held)~~: done (REPORT, "Held"). It did not reach the corrected
      part of the gate.
   5. Questions for specialists, phrased with the set-operation readings and the laws each theory lacks.
+  6. ~~Calibrate the "classical model" mark with long terms (Reach)~~: done (REPORT, "Reach"). It does not separate
+     level 7 from random theories.
 
-  X13 (V8 and a cheaper rescore) is ready but waits until the gate is calibrated.
+  X13 (V8 and a cheaper rescore) is not run as prepared, per Reach's preregistered guideline. The open choice is
+  between patterns and conjectures across the 241 families, and closing.
 - **Archive.**
   - The repository is saved by [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/carlok/duet):
     snapshot
