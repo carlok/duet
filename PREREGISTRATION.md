@@ -2,6 +2,56 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Cores: why synergy happens, catalogued across families (written 30 Nov 2026, 20:53 UTC, approved by the user, before the run)
+
+**Question.** After Reach, the project's lasting result is the taxonomy (241 structured families). The user chose to
+pivot to patterns, then conjectures (30 Nov). A regularity mined across theories describes the search's sample, not
+algebra, so the unit here is a theorem.
+- **A core** of a theory T for one of its proved emergent laws L is a minimal subset S of T, with |S| ≥ 2 and S ⊢ L.
+- A core that recurs across families is a cross-family statement about a mechanism of synergy.
+- Post hoc; nothing enters the search (rule 6).
+
+**Method** (`soup/cores.py`):
+- **Theories:** every structured theory of F1 (`check/families.json`) with a proved emergent law, 3,415.
+- **Search:** the subsets of T are tried by size, and supersets of cores already found are skipped.
+  - The union-corpus filter refutes S when a corpus model satisfies S and not L. This is exact.
+  - Otherwise E runs for 10 s with 500,000 processed clauses. "proved" makes S a core and a saturation refutes it.
+    Anything else leaves S "unknown", and a core with an unknown proper subset is flagged as not certainly minimal.
+- **Canonical form:** results are cached by the canonical (S, L), the least over the 8 relabellings.
+- **Running:** one child process per batch of 150 theories, 4 at once.
+- **Dry run:** 20 training theories (t4-noprior to x4), set aside as `work/check/cores_dryrun.json`. Loading the
+  union corpus took 252 s per batch; the theories took 1.3 s each on average, with 1.1 E calls per (theory, law)
+  pair. Every pair had a core, of size 2 or 3. Expected time: 1.5–2 h.
+
+**Sets.** The unit is a (theory, emergent law) pair.
+- Training: the runs up to X10.
+- Held out: X11, X12-f5 and X12-f6.
+
+**Predictions:**
+- **C1 (coverage).** At least 50% of held-out pairs are explained: the theory contains, up to relabelling, a training
+  core with the same L. That is, some subset S of T has canon(S, L) among the training cores, which needs no prover.
+  Reported with a Clopper–Pearson interval. A prediction, with real uncertainty.
+- **C2 (concentration, descriptive).** The share of training pairs explained by the 20 commonest training cores.
+- **C3 (family pressure and new mechanisms).** The share of held-out pairs explained by no training core is higher
+  in X12-f6 (family pressure) than in X12-f5 (control). Two-sided Fisher test, p < 0.05.
+
+**Controls:** the lattice absorption pair gives the core {x·(x∘y) = x, x∘(x·y) = x} ⊢ x·x = x, and `1f430506`'s two
+laws are the core of (x·x)·y = y. Both pass in `tests/test_cores.py`. `1f430506` is an X11 theory, so this test read
+one held-out theory before this entry. It does not touch C1–C3, whose thresholds were fixed in the approved plan.
+
+**After the run:**
+- a second check: E at 60 s on a random 5% of the reported cores, and Vampire on another 5%;
+- a sample of the corpus refutations re-checked with `law_vector`;
+- the outcomes in `notes/cores_summary.py` (`.out`) and REPORT "Cores".
+
+**Budget:** 8 h of wall time, at most 4 jobs. Pairs not reached are reported as unchecked. Nothing beside a stream run.
+
+**Caveats, known now:**
+- cores are minimal within the theory's own laws, not over all laws;
+- E at 10 s can miss a proof (z3 proved some early claims), so pairs with no core found are counted apart;
+- the split is by run, not random, and later runs inherit the corpus of earlier ones;
+- the theories are the search's sample.
+
 ## Reach: classical models of level 7, with long terms (written 30 Nov 2026, 16:58 UTC, approved by the user, after the library was built and before any target theory was read)
 
 **Question.** Blind12 found 10 of the twelve at level 8 to be fragments of named classes, with terms longer than R2's
