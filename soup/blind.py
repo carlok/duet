@@ -203,6 +203,12 @@ def _fofs(lines, prefix):
     return out
 
 
+def _upvars(t):
+    """The terms are binary (! [X,Y] : s(X,Y) = star), so only a lone x or y is a variable. Any other letter is a
+    function symbol or a constant and stays (answers have named an operation w and a constant z)."""
+    return re.sub(r'\b([xy])\b(?!\s*\()', lambda m: m.group(1).upper(), t)
+
+
 def check_answer(r, ans, secs=300):
     """E checks of one claim. Returns per-law statuses; 'holds' only if every law is proved."""
     from .provers import prove_e
@@ -219,7 +225,7 @@ def check_answer(r, ans, secs=300):
     if rel == 'fragment':
         fr = ans['fragment']
         K = _fofs(fr['axioms'], 'k')
-        star, hsh = (re.sub(r'\b([xyzwuv])\b', lambda m: m.group(1).upper(), fr[n]) for n in ('star', 'hash'))
+        star, hsh = (_upvars(fr[n]) for n in ('star', 'hash'))
         defs = [f'fof(def_s,axiom,! [X,Y] : (blind_s(X,Y) = {star})).',
                 f'fof(def_h,axiom,! [X,Y] : (blind_h(X,Y) = {hsh})).']
         ren = lambda g: re.sub(r'\bh\(', 'blind_h(', re.sub(r'\bs\(', 'blind_s(', g))
@@ -235,7 +241,7 @@ def check_chain(r, ans, chain, secs=300):
     each law of the theory as shown, from all of them or from chain['goal_uses'][k] (k = 1, 2, ...)."""
     from .provers import prove_e
     fr = ans['fragment']
-    up = lambda t: re.sub(r'\b([xyzwuv])\b', lambda m: m.group(1).upper(), t)
+    up = _upvars
     db = {}
     for line in fr['axioms']:
         m = re.fullmatch(r'\s*fof\(\s*([^,\s]+)\s*,\s*\w+\s*,(.*)\)\.\s*', line, re.S)

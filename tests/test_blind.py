@@ -35,6 +35,21 @@ def test_check_answer_fragment_and_equivalence():
     assert blind.check_answer(r, same, secs=10)['holds']
 
 
+def test_check_answer_keeps_one_letter_function_symbols_and_constants():
+    # The terms are binary (! [X,Y] : s(X,Y) = star), so only x and y are variables. An answer may name an operation
+    # w or a constant z; the old regex turned w( into W( and z into an unbound Z.
+    assert blind._upvars('w(p1(x),p1(p1(y)))') == 'w(p1(X),p1(p1(Y)))'
+    assert blind._upvars('i(i(i(x,z),z),y)') == 'i(i(i(X,z),z),Y)'
+    assert blind._upvars('u (x, v)') == 'u (X, v)'
+    r = {'shown': [ABS1, ABS2]}
+    renamed = [a.replace('j(', 'w(') for a in LATTICE]
+    good = {'relation': 'fragment', 'fragment': {'axioms': renamed, 'star': 'w(x,y)', 'hash': 'm(x,y)'}}
+    assert blind.check_answer(r, good, secs=10)['holds']
+    bottom = LATTICE + ['fof(a7,axiom,! [X] : j(X,z) = X).']
+    good = {'relation': 'fragment', 'fragment': {'axioms': bottom, 'star': 'j(j(x,z),y)', 'hash': 'm(x,y)'}}
+    assert blind.check_answer(r, good, secs=10)['holds']
+
+
 def test_disguise_of_the_absorption_pair_is_equivalent_and_new():
     from soup.core import Corpus
     from soup.scv import all_rows
