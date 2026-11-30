@@ -76,7 +76,17 @@ Terms are given as (*, #). Every transcript is clean. t6, t8, t9, t11 and t12 sa
   the witnesses (`notes/blind12_ledger_terms.py`; all 9 finite ones satisfy T as written). t5's re-finding is noted
   under the table.
 - The funnel's level 8 is 2 (`1d0a5211`, `71fd2cc6`). Level 7 stays 78: N1 and N2 freeze their ledger sets in code, as
-  preregistered, so the new rows do not change them. F1 labels these ten "known" at the next `taxonomy build`.
+  preregistered, so the new rows do not change them.
+- **F1 rebuilt (30 Nov, 14:18 UTC; `work/check/taxonomy_blind12.log`).** The ten are now "known" (ledger).
+  - So are ten earlier ledger theories, from rows 6–12 and 14 (`a9295908`, `31d6d970`, the X5 Steiner disguises,
+    `e1d5daf1` and others). The 27 Nov build never labelled them, because it did not see the ledger: most likely the
+    notes folder was not mounted, and the ledger then reads as empty without a warning. The build now prints how many
+    ledger keys it read (27).
+  - Known 2,034 → 2,054, diagonal 1,900 → 1,893, argument-ignoring 590 → 588, structured 3,426 → 3,415.
+  - Structured families are still 241 (none lost, none new), and the Chao1 index is still 305. One diagonal theory
+    (`9e7810ae`) lost "flex" from its label, because the union corpus has grown to 62,966 structures.
+  - E confirms 96.6% of the structured theories' 18,819 corpus-implied properties. The paper said 18,971, a number no
+    build output shows; it now says 18,819.
 - The README, `docs/candidates.md`, the intro and the paper follow. In the paper, Table 2 keeps the twelve and names
   each fragment's class, and Table 1's level 8 is 2. It is still 7 pages; `tex/STYLE.md` says what made room.
 

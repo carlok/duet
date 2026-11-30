@@ -505,6 +505,10 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       (it printed level 8 without `71fd2cc6`). Mount the current `soup/` (`-v "$PWD/soup:/app/soup:ro"`) or rebuild.
     - **Pitfall: zsh does not word-split `$p`.** `set -- $p` in a loop gave one argument and copied nothing. Write the
       pairs out.
+    - **F1 rebuilt after Blind12** (14:18 UTC): known 2,054 (the ten, plus ten earlier ledger theories the 27 Nov build
+      missed), structured 3,415, still 241 families, Chao1 305, E 96.6% of 18,819 properties. **Pitfall: `taxonomy
+      build` without `-v "$PWD/notes:/notes:ro"` reads an empty ledger and says nothing.** It now prints the ledger key
+      count (27) and warns at 0.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

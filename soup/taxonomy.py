@@ -163,6 +163,9 @@ def build(data='/data', notes='/notes', confirm=False, jobs=8, secs=10):
     t0 = time.time()
     C = union_corpus(data); print(f'union corpus: {len(C)} found structures ({time.time() - t0:.0f} s)', flush=True)
     KR, LK = known_relations(data), ledger_keys(notes)
+    # an unmounted notes folder reads as an empty ledger, silently: the 27 Nov 2026 build labelled no ledger theory
+    print(f'ledger: {len(LK)} keys from {os.path.join(notes, "rediscovery.md")}', flush=True)
+    if not LK: print('  WARNING: no ledger keys; is the notes folder mounted?', flush=True)
     out = []
     for d, r in results(data):
         T = sorted({int(t) for t in r['T']})
