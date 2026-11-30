@@ -2,7 +2,7 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
-## Night of 30 Nov to 1 Dec 2026: the Cores extension, then a stage-c drain of X12-f6 (written 30 Nov 2026, 21:00 UTC, approved by the user, before either starts)
+## Night of 30 Nov to 1 Dec 2026: the Cores extension, then a stage-c drain of X12-f6 (written 30 Nov 2026, 20:55 UTC, approved by the user, before either starts; the time first read 21:00, an estimate, corrected from the commit time)
 
 Both run after Cores ends, one after the other, with nothing else of this project beside them. The user's other
 projects may run alongside.
