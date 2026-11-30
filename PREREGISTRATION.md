@@ -2,6 +2,91 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Reach: classical models of level 7, with long terms (written 30 Nov 2026, 16:58 UTC, approved by the user, after the library was built and before any target theory was read)
+
+**Question.** Blind12 found 10 of the twelve at level 8 to be fragments of named classes, with terms longer than R2's
+cap of 3 symbols and in classes R2 lacks. How many of N2's 77 level-7 theories have such a model, and in what kind of
+algebra? The answer decides whether X13 (prepared, never run) is worth running: the user chose "calibrate, then
+decide" on 30 Nov. Post hoc; nothing here enters the search (rule 6).
+
+**Why the kind of algebra matters.** In a primal algebra (a finite field, the 2-element Boolean algebra) every binary
+operation is a term operation, so a fragment there says no more than that T has a small non-degenerate model.
+Blind12's t3 witness, 𝔽₃, is primal; the Heyting chains are close to it. Reach separates structured algebras from weak
+ones.
+
+**The library, frozen:** SHA-256 `ab50843b9b1fd9d6260f699da7c0eebe88838142de3fe5d2c77fe8bcf06ce9b8` (`python -m soup.reach hash`), code `soup/clone.py` and `soup/reach.py`.
+- **Classes:** R2's twelve, plus pseudocomplemented semilattices, distributive p-algebras, interior algebras,
+  ortholattices, De Morgan and Kleene algebras, MV-algebras, totally symmetric and Steiner quasigroups, commutative
+  rings with 3x = 0, and Lie rings. Each is an axiom set in its own signature, checked on every member.
+- **Members:** Mace4 models on 2–6 elements (200 per size, 60 s; at most 20 subdirectly irreducible members per class
+  and size), and 33 hand-built algebras: S₃, D4, D5, A4, Q8; ℤ/4, ℤ/8, ℤ/9, 𝔽₂[ε], 𝔽₃[ε], 𝔽₉; the Heyting chains H3,
+  H4 and 2²⊕1; the 3-element p-semilattice, p-algebra and Kleene chain; Ł3–Ł6; MO2, O6; the interior algebra of the
+  Sierpiński space; the 4-element De Morgan algebra; two non-medial totally symmetric quasigroups (orders 6 and 7); six
+  Lie rings. They are merged up to isomorphism, and only subdirectly irreducible ones are kept: 193 members,
+  64 S, 49 P and 80 U.
+- **Clone and tier** (`soup.clone`): the binary term operations, closed by term depth (cap 2^17; 60 s for Mace4
+  members, 600 s for hand-built ones; a capped closure keeps its partial last depth and is closed under transpose).
+  - **P (weak):** every binary operation that preserves the subuniverses Sg(a, b), the isomorphisms between
+    subuniverses (n ≤ 6; automorphisms up to n = 8) and the congruences is a term operation; or by theorem (finite
+    fields, MV chains).
+  - **S (structured):** such an operation outside the clone was found.
+  - **U:** the closure was capped, or the search for an outside operation ran out of time (30 s). U counts as weak.
+
+**The search, per theory T as written** (`soup.reach run`):
+- T's one-operation laws prune each operation's candidates, the clone's essentially binary operations. Ordered pairs
+  are then scanned for the bridge laws, with early exit. A hit is a model of T on the member with both operations
+  essentially binary and different, so T is a fragment of var(A). The clone is closed under transpose, so ordered pairs
+  cover the 8 relabellings.
+- Pass 1 scans the S members, smallest candidate sets first, and stops at the first hit. Pass 2 scans the weak members
+  only when pass 1 found nothing.
+- Budgets: 10 s per member, 60 s per class, 600 s per theory. One child process per theory, 4 at once.
+- **Verdicts:** A, a model in an S member; B, models only in weak members; C, none found ("exhausted" when every scan
+  was complete over a complete clone, "cut" otherwise).
+- **Tier 2,** for A only: E, then Vampire, prove each law of T with the terms from the axioms of the member's classes
+  (60 s each; the full output is kept). Otherwise the hit holds in var(A) only.
+
+**Sets, in this order:**
+1. **Controls (16):** Blind12's 9 finite identifications (`1238c063`, `d0e963d9`, `3818b88f`, `d14ced44`, `1f430506`,
+   `97a7dfcf`, `bc43fd42`, `742cc445`, `de0c0cf3`), `a9295908`, `e1d5daf1`, and C3's 5 level-7 fragments.
+2. **N2's level 7 (77).** The primary set is the 77 minus the controls among them.
+3. **T3's 120 random theories,** the base rate.
+
+**Gate:** at least 15 of the 16 controls in A or B. Otherwise stop, debug, and record a deviation before sets 2 and 3.
+
+**Outcomes:**
+- per theory: the verdict, the hit (member, class, tier, terms), the scans and cuts, tier 2;
+- Reach_A and Reach_A∪B on the primary set and on all 77, with Clopper–Pearson intervals, beside R2's 26 of 77;
+- the same on the 120 random theories, and a two-sided Fisher test of Reach_A, primary set against random;
+- A-recall on the controls (descriptive);
+- which Blind12 witnesses are weak, noted under Blind12's caveats.
+
+**Decision guideline** (the user decides):
+- **Against X13 as prepared:** Reach_A ≥ 50% of the primary set, or not below the random rate (p ≥ 0.05, or a higher
+  share). Reach then goes into the gate before any run (N3).
+- **For X13:** Reach_A ≤ 20% of the primary set and below the random rate with p < 0.05.
+- **Otherwise:** X13 is optional, with Reach as a post-run screen.
+
+**Budget:** 12 h of wall time for the three sets, tier 2 ≤ 2 h, at most 4 jobs. Nothing beside a stream run;
+`podman ps` before and after the start.
+
+**Caveats, known now:**
+- A hit is a model of T in var(A), not a description of T.
+- "Structured" depends on the invariants used. Above n = 6 the isomorphisms between proper subuniverses are left out
+  (above n = 8 also the automorphisms), which makes S easier to reach, so A can only be overcounted there.
+- U counts as weak, so hits in the 80 U members count as B.
+  - 8 of them are hand-built. ℤ/8, ℤ/9, 𝔽₃[ε], aff2(𝔽₅) and sl2(𝔽₃) have capped closures.
+  - The Sierpiński interior algebra (Blind12's t2 witness) and aff2(𝔽₃) stopped at the 600 s wall at 4⁸ and 3¹⁰
+    operations, so their closures are probably complete but unconfirmed.
+  - heis(𝔽₃) has a complete clone of 27 operations, but the search for an outside operation timed out.
+  - The other 72 come from Mace4: 47 quasigroups, 23 hoops, 1 Heyting algebra, 1 interior algebra.
+- A "C cut" is not a non-existence result: the budgets stop the scan.
+- The Mace4 members are a sample: 200 models per size and at most 20 SI members per class and size. The 200-model cap
+  cut DL at sizes 5–6, Hp at 6, Qd at 6, and Rk and Qg at 5–6; every other size was searched to the end
+  (`work/check/reach_mace4_states.json`). The library file marks every size "cut", because the build read Mace4's exit
+  reason wrongly (fixed in `soup.interp.models` before this entry; the models are the same).
+- The closures of capped members depend on wall time, so a rebuild can give a different library. The hash fixes this
+  one.
+
 ## Blind12: a blind study of the twelve (written 29 Nov 2026, 19:24 UTC, approved by the user, before anything is built)
 
 **Question.** Blind measured the close look on theories already known. Blind12 asks the direct question: given only a

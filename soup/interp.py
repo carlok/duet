@@ -110,13 +110,22 @@ def evalt(t, M, n):
 
 # ---- Mace4 in an entry's signature
 
-def models(entry, sizes=range(2, 7), per=200, secs=120):
-    E = ENTRIES[entry]
+def models(entry, sizes=range(2, 7), per=200, secs=120, report=None):
+    """Mace4 models of an entry (a key of ENTRIES, or an entry dict as soup.reach passes). report: a dict that gets,
+    per size, whether Mace4 stopped at the model cap or the time limit ('cut') or finished the size ('exhausted')."""
+    E = entry if isinstance(entry, dict) else ENTRIES[entry]
     src = 'formulas(assumptions).\n' + '\n'.join(a + '.' for a in E['ax']) + '\nend_of_list.\n'
     out = []
     for n in sizes:
         r = subprocess.run(['mace4', '-n', str(n), '-N', str(n), '-m', str(per), '-t', str(secs), '-b', '500'],
                            input=src, capture_output=True, text=True, timeout=secs + 60)
+        if report is not None:
+            found = r.stdout.count('interpretation(')
+            both = r.stdout + r.stderr
+            # Mace4's exit: (all_models) or (exhausted) when the size was searched to the end; (max_models) or
+            # (max_seconds) when a cap stopped it
+            done = 'exit (all_models)' in both or 'exit (exhausted)' in both
+            report[n] = {'models': found, 'state': 'exhausted' if done else 'cut'}
         for block in r.stdout.split('interpretation(')[1:]:
             M = {}
             for m in re.finditer(r'function\((\w+)(\(([_,]*)\))?,\s*\[([\d,\s]+)\]\)', block):
@@ -154,11 +163,18 @@ def translate(law_tree, t1, t2):
     return f'{show(go(L))} = {show(go(R))}'
 
 
-def prove(entry, goal, secs):
+def prove(entry, goal, secs, keep=None):
+    """E, then Vampire, on goal from the entry's axioms (a key of ENTRIES or an entry dict). keep: a list that gets
+    each prover's full result (soup.reach keeps the output of every outcome it reports)."""
     from .provers import prove_e, prove_vampire
-    src = '\n'.join(fof(a, f'a{k}', 'axiom') for k, a in enumerate(ENTRIES[entry]['ax'])) + '\n' + fof(goal, 'g', 'conjecture') + '\n'
-    if prove_e([], src, processed_limit=1_000_000, cpu_limit=secs)['status'] == 'proved': return True
-    return prove_vampire([], src, cpu_limit=secs)['status'] == 'proved'
+    ax = (entry if isinstance(entry, dict) else ENTRIES[entry])['ax']
+    src = '\n'.join(fof(a, f'a{k}', 'axiom') for k, a in enumerate(ax)) + '\n' + fof(goal, 'g', 'conjecture') + '\n'
+    r = prove_e([], src, processed_limit=1_000_000, cpu_limit=secs)
+    if keep is not None: keep.append({'prover': 'E', **{k: v for k, v in r.items() if isinstance(v, (str, int, float))}})
+    if r['status'] == 'proved': return True
+    r = prove_vampire([], src, cpu_limit=secs) if keep is None else prove_vampire([], src, cpu_limit=secs, keep_output=True)
+    if keep is not None: keep.append({'prover': 'Vampire', **{k: v for k, v in r.items() if isinstance(v, (str, int, float))}})
+    return r['status'] == 'proved'
 
 
 def classes(entry, Ms, jobs):
