@@ -1,0 +1,27 @@
+distributivity x∘(y·z)=(x∘y)·(x∘z): law index None (None = not in the table of order <= 4)
+distributivity (x·y)∘z=(x∘z)·(y∘z): law index None (None = not in the table of order <= 4)
+bisemilattice: 866 laws true on its Mace4 models
+lattice: 4334 laws true on its Mace4 models
+338 E jobs
+
+| Structure | True bridges | Hold in every bisemilattice | Hold in every lattice | Hold in neither |
+| --- | ---: | ---: | ---: | ---: |
+| jordan | 27 | 27 | 27 | 0 |
+| prelie | 14 | 14 | 14 | 0 |
+| novikov | 14 | 14 | 14 | 0 |
+| alternative | 14 | 14 | 14 | 0 |
+| mv | 84 | 36 | 84 | 0 |
+| conjugation | 167 | 107 | 116 | 51 |
+
+jordan: examples in lattices only: []
+jordan: examples in neither: []
+prelie: examples in lattices only: []
+prelie: examples in neither: []
+novikov: examples in lattices only: []
+novikov: examples in neither: []
+alternative: examples in lattices only: []
+alternative: examples in neither: []
+mv: examples in lattices only: ['x · (y · (x ∘ y)) = x · y', 'x · (y · (x ∘ y)) = y · x', 'x · (y · (y ∘ x)) = x · y']
+mv: examples in neither: []
+conjugation: examples in lattices only: ['x · (x ∘ y) = x ∘ (x · y)', '(x ∘ y) · x = x ∘ (y · x)', 'x · ((y · x) ∘ y) = y · x']
+conjugation: examples in neither: ['x · (x ∘ y) = y · x', 'x · y = y ∘ (y · x)', '(x · y) ∘ x = y ∘ x']

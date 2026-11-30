@@ -1912,3 +1912,17 @@ No random theory and no T4 theory had been profiled.
       contention. The 2 h and 45 min caps per structure, and the verifier's 2 h cap, are wall time: under contention
       they allow fewer draws, which can only lower the number of fragments kept. Any shortfall is reported per
       structure.
+23. **Held: a prover job of another project ran beside it (written 30 Nov 2026, 02:37 UTC, after the run, found while
+    checking it).**
+    - **The cause.** A container of another of the user's projects started at 21:01 UTC, 12 minutes after Held's
+      generation began, and ran prover jobs through the whole run. At 02:30 UTC it was using about 7.3 cores and 5.8 GB.
+      It is not this project's, so it was left running. One of deviation 22's study containers was also still busy
+      then, at about 0.9 cores.
+    - **The effect.** As in deviation 22, E and Vampire run under CPU-time limits. No wall cap cut anything short:
+      - every structure kept its 10 fragments and 5 dense fragments;
+      - every pushed task had a result 68 minutes into the verifier's 2 hours;
+      - the memory rule did not fire (lowest MemAvailable 1,305 MB).
+
+      V8's z3 caps are wall time, so under contention a z3 check in stages a and b could have stopped sooner. Only one
+      fragment has an open claim (`aa5d1081`, level 1). Its stage b took 133 s, of which FMB and the linear screen took
+      65 s, so its z3 call did not reach the 120 s cap.

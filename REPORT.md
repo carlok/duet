@@ -2,6 +2,105 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Held: the corrected gate on held-out structures (Phase 3 of the review of bd131ec; 29–30 Nov 2026; preregistered, post hoc; deviations 22 and 23)
+
+**Question.** C3 sent fragments of seven known structures through the gate, and 5 of 65 reached level 7. Mark then
+added models of the two structures that let them through. Measuring the corrected gate on C3's own structures would
+test it on what it was tuned on. So Held runs C3's pipeline on six other structures, fixed before Mark ran
+(PREREGISTRATION.md, "Held's list", "Held", and "Held: details fixed before generation").
+- **The structures:**
+  - Jordan rings (x + y, x∘y);
+  - left-symmetric (pre-Lie) rings (x + y, x∘y);
+  - Novikov rings (x + y, x∘y);
+  - alternative rings (x + y, xy);
+  - MV-algebras (x ⊕ y, x ⊙ y);
+  - groups with conjugation (xy, x⁻¹yx).
+
+  Every one had a true bridge, so no reserve was used.
+- **Per structure:**
+  - 10 fragments of 2–4 laws, from C3's generator (`soup.fn.generate`);
+  - 5 dense fragments of 6 laws, each law chosen to add the most corpus-implied true laws.
+- **Code:**
+  - `soup/held.py`, with tests in `tests/test_held.py`;
+  - the whole run is `notes/held_run.sh`, logged to `notes/held_run.out`;
+  - image `soup:held` = 3ebd4af89963, built from 2e04868.
+- **Times (UTC):**
+  - generation 20:49–23:17;
+  - verifier run 23:19–01:20: V8, 2 verifiers, no searchers, no stage c. Every result was in by 00:28; the run then
+    sat idle until its 2 h cap.
+  - post-run pipeline and gate 01:20–02:29.
+
+  In all, 5 h 40 min of the 12 h budget.
+- **Run directory:** `work/held`, a fork of the union corpus (60,702 structures). Stage a added 1,379 structures. The
+  lowest MemAvailable was 1,305 MB.
+
+| Structure | Models (2–6) | True laws (bridges) | Draws | Pass the cheap test | Kept | Generation | Levels reached |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Jordan rings | 76 | 72 (27) | 28 + 5 | 10 + 5 | 10 + 5 | 96 s + 37 s | 1: 1, 2: 14 |
+| pre-Lie rings | 101 | 46 (14) | 44 + 9 | 15 + 5 | 10 + 5 | 568 s + 766 s | 1: 2, 2: 13 |
+| Novikov rings | 96 | 48 (14) | 51 + 10 | 16 + 5 | 10 + 5 | 624 s + 706 s | 1: 3, 2: 12 |
+| alternative rings | 78 | 51 (14) | 68 + 18 | 16 + 5 | 10 + 5 | 618 s + 678 s | 1: 4, 2: 11 |
+| MV-algebras | 19 | 147 (84) | 17 + 5 | 10 + 5 | 10 + 5 | 60 s + 48 s | 1: 4, 2: 11 |
+| groups with conjugation | 15 | 217 (167) | 412 + 5 | 46 + 5 | 10 + 5 | 3,702 s + 2,736 s | 1: 5, 6: 10 |
+
+"a + b" means random fragments plus dense ones. For dense fragments, a draw is one attempt at a 6-law set.
+
+**Result: 0 of 90 fragments reach level 7** (Clopper–Pearson 95% 0–4.0%; bootstrap over structures 0–0).
+- **By kind:** fragments 0 of 60 (0–6.0%); dense fragments 0 of 30 (0–11.6%).
+- **With Mark's models:** the same. There is nothing at level 7 for them to remove.
+- **Duplicates:** the 90 are 89 distinct theories. One fragment, `92cc9a00`, was drawn for both pre-Lie and
+  alternative rings, and it counts once in each.
+- **Where they stopped:**
+  - level 1 (score 0): 19.
+    - 7 have every claim refuted.
+    - 7 have no claim left after the countermodels stage a added.
+    - 4 were screened as split by V4.
+    - 1 still has a claim open, with stage c off.
+  - level 2 (a fragment of a named theory): 61.
+    - The 50 from the four ring structures are fragments of both lattices and bisemilattices.
+    - The 11 from MV-algebras are fragments of lattices only.
+  - level 6 (a classical model): 10, all from groups with conjugation.
+  - none at levels 0, 3, 4, 5 or 7.
+- **Against C3:** C3 had 5 of 65 (2.5–17.0%). Past the named-theory check, Held has 10 fragments and none reaches
+  level 7 (0–30.8%). C3 had 12 there, and 5 of them reached level 7 (15–72%).
+
+**Why so few get past level 2** (post hoc, not preregistered).
+- **The ring structures** (`notes/held_extra.py`, `.out`):
+  - The law that ties a ring's two operations together is distributivity. It has 5 operations, so it is not in the
+    law table, which stops at order 4.
+  - All 69 bridges true on the four ring structures' Mace4 models (27, 14, 14 and 14) hold in every bisemilattice:
+    two semilattices on one set, with no law linking them. So these bridges say nothing about how the operations
+    interact.
+  - The method: a bridge counts as holding in a class when it is true on the class's Mace4 models (sizes 2–6) and E
+    proves it from the class's axioms, 30 s per law; 338 E jobs.
+- **MV-algebras:** all 84 true bridges hold in every lattice, and 36 of them in every bisemilattice. An example that
+  holds in lattices only is x·(y·(x∘y)) = x·y, with · = ⊕ and ∘ = ⊙.
+- **For comparison, groups with conjugation:** of 167 true bridges, 116 hold in every lattice (107 of them in every
+  bisemilattice), and 51 in neither. One of the 51 is x·(x∘y) = y·x.
+- **Groups with conjugation** (`notes/held_conj.py`, `.out`): every one of the 10 level-6 fragments holds on a pair
+  of group-derived operations on S₃ in the probe library, such as (yx, x⁻¹yx) or (xy, y⁻¹xy). For four of them, the
+  only classical models are such pairs, plus one affine ℤ/6 pair. So the probe library already held this structure.
+
+**What Held shows.** On these six structures the gate let nothing through. But every fragment was stopped by a filter
+older than N2 and Mark: the score, the named-theory check, or the classical probes. So Held does not test the part of
+the gate that was corrected. The question C3 left open is still open: how often do fragments get through when the
+structure's operations are not in the probes and its linking laws fit in the table?
+
+**Caveats.**
+- **The list was not checked against the probe library.** The preregistration excluded the catalogue, R2's library
+  and C3's seven structures. But the probe library's classical part already had groups with conjugation on S₃, under
+  several relabellings.
+- **Order 4 leaves out the laws that tie a ring together.** Nobody saw this before the run. The ring structures could
+  give only fragments whose bridges need no link between the operations.
+- **Containers ran beside it** (deviations 22 and 23):
+  - four leftover study containers;
+  - a prover job of another project, at about 7 cores and 5.8 GB by the end.
+
+  E and Vampire run under CPU-time limits, and no wall cap cut anything short: every structure kept its 10 and 5, and
+  the verifier finished in 68 of its 120 minutes.
+- **6 structures and 90 fragments.** The bootstrap interval is 0–0 because no structure had a hit. It says nothing
+  about structures outside the list.
+
 ## Blind: an error rate for the close look (Phase 2 of the review of bd131ec; 29 Nov 2026; preregistered, post hoc; deviations 20 and 21)
 
 **Question.** Level 8 rests on a close look by hand: E, a plain reading, models, the literature. How often does that

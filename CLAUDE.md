@@ -461,6 +461,23 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     - **Pitfall: studies leave containers running and can kill each other's.** s9 ran `podman kill` on every `eqprovers`
       container. Stopping a study's container needs the user (the classifier refuses it).
     - **Pitfall: macOS tar adds `._name` AppleDouble files.** Use `COPYFILE_DISABLE=1 tar`, and filter `._*` when reading.
+    - **Blind12** (preregistered fbffe86, code 55a7071; `soup.blind --set twelve`, seed 3011, key
+      `work/check/blind12_set.json`, studies in a second folder outside the repo). t1–t3 studied on 29 Nov; t4–t12 wait,
+      and each batch of 3 needs the user's own message. No result is published until all twelve end: later studies
+      have web access, and the transcript scan is the only guard.
+  - 30 Nov, night (REPORT "Held"; deviations 22, 23):
+    - **Held** (Phase 3; `soup/held.py`, `notes/held_run.sh` and `.out`, data `work/held`, image `soup:held` =
+      3ebd4af89963): C3's pipeline on Jordan, pre-Lie, Novikov and alternative rings, MV-algebras and groups with
+      conjugation, 10 fragments + 5 dense fragments each. **0 of 90 reach level 7** (0–4.0%). Stops: level 1 19,
+      level 2 61 (lattice fragments), level 6 10 (conjugation, classical model). So only filters older than N2 and Mark
+      were used, and Held does not test the corrections.
+    - **Why** (post hoc, `notes/held_extra.py`, `notes/held_conj.py`): distributivity has order 5, so the rings' true
+      bridges of order ≤ 4 need no link between the operations. Groups with conjugation were in the probe library
+      already (S₃ pairs such as y⁻¹xy).
+    - **Pitfall: check a held-out list against the probe library too,** not only the catalogues. And check that the
+      structure's linking laws have order ≤ 4, or its fragments can only be weak.
+    - **Pitfall: other projects' containers start beside a run.** One (about 7 cores, 5.8 GB) started 12 minutes into
+      Held (deviation 23). Check `podman ps` after a run's start as well as before, and record what is found.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

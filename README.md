@@ -109,7 +109,7 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   the scoring loop.
 - **[Running it, and where to look](docs/running.md).**
 
-## Where it stands (29 Nov 2026)
+## Where it stands (30 Nov 2026)
 
 - **Latest: how much the gate is worth.** Since X12 nothing new has run in the search. Two external reviews (of
   279157e and of bd131ec) asked how far the automatic checks can be trusted. The answers are all post hoc, and the
@@ -141,6 +141,14 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     the ledger.
   - The eleven then at level 8 were not in the set. Caveats: the same model did the original looks, and five of the
     seven known theories come from groups or Lie rings, which are easier to recognise than the theories at level 8.
+- **Held (29–30 Nov), C3 again on six structures fixed before Mark:** Jordan, pre-Lie, Novikov and alternative rings,
+  MV-algebras, and groups with conjugation.
+  - **0 of 90 fragments reach level 7** (95% 0–4%).
+  - But the older filters stopped all 90: the score, the named-theory check, or the classical probes. So the part of
+    the gate that N2 and Mark corrected was not tested.
+  - The rings' fragments are mostly lattice fragments, because distributivity has order 5 and is not in the law
+    table.
+  - Groups with conjugation turned out to be in the probe library already, on S₃.
 - **The twelve, read again:**
   - Seven of the twelve have a model by set operations: (△, ∪), (x∖y, y∖x) or (y∖x, ∩). The other five, `71fd2cc6`
     among them, have none.
@@ -154,8 +162,9 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
 - **Next** (approved and preregistered 29 Nov):
   1. ~~The held-out list; Mark, Sep, Gap, Det, SCV~~: done (REPORT, "Phase 1 of the review of bd131ec").
   2. ~~A blind test of the close look, so that level 8 gets an error rate (Blind)~~: done (REPORT, "Blind").
-  3. A blind study of the twelve themselves, disguised the same way (to be preregistered).
-  4. The corrected gate on the held-out structures (Held).
+  3. A blind study of the twelve themselves, disguised the same way (preregistered as "Blind12"; running).
+  4. ~~The corrected gate on the held-out structures (Held)~~: done (REPORT, "Held"). It did not reach the corrected
+     part of the gate.
   5. Questions for specialists, phrased with the set-operation readings and the laws each theory lacks.
 
   X13 (V8 and a cheaper rescore) is ready but waits until the gate is calibrated.

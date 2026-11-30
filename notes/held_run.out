@@ -1,0 +1,364 @@
+start 20:49:10 UTC
+== 20:49:10 generate (soup.held generate --jobs 3)
+jordan: 76 models, 72 true (27 bridges); random 10 kept (kept, 96 s); dense 5 kept (kept, 37 s)
+novikov: 96 models, 48 true (14 bridges); random 10 kept (kept, 624 s); dense 5 kept (kept, 706 s)
+prelie: 101 models, 46 true (14 bridges); random 10 kept (kept, 568 s); dense 5 kept (kept, 766 s)
+mv: 19 models, 147 true (84 bridges); random 10 kept (kept, 60 s); dense 5 kept (kept, 48 s)
+alternative: 78 models, 51 true (14 bridges); random 10 kept (kept, 618 s); dense 5 kept (kept, 678 s)
+conjugation: 15 models, 217 true (167 bridges); random 10 kept (kept, 3702 s); dense 5 kept (kept, 2736 s)
+90 fragments in all -> check/held_fragments.json
+== 23:17:01 run directory work/held: matrix linked, main corpus copied, then every run's corpus (cp -n)
+/data/held: matrix linked, corpus copied (4252 structures)
+corpus files in work/held/corpus:    60702
+90 fragments pushed to held/queue
+== 23:19:43 verifier run (V8, 2 verifiers, no searchers, no stage c, budget 7200 s)
+verifier exit 0; results:       89; pending:        0
+== 01:20:35 soup.fragments
+71 theories (/data/held/results/*.json): 61 fragments of a named theory, 0 undecided, 10 fragments of none
+  lattice: 61 fragments, 0 undecided
+  skew lattice: 0 fragments, 0 undecided
+  dimonoid: 0 fragments, 0 undecided
+  absorption pair: 0 fragments, 0 undecided
+  left quasigroup: 0 fragments, 0 undecided
+  right quasigroup: 0 fragments, 0 undecided
+  bisemilattice: 50 fragments, 0 undecided
+  right absorption pair: 0 fragments, 0 undecided
+  idempotent left quasigroup: 0 fragments, 0 undecided
+  idempotent right quasigroup: 0 fragments, 0 undecided
+law validity checks: {'valid': 335, 'invalid': 923, 'undecided': 2}
+1.000 -              x · (y · z) = y · (z · x) & x · (y · z) = z · (y · x) & x ∘ (y ∘ z) = y ∘ (z ∘ x) & (x ∘ y) ∘ z = y ∘ (x ∘ z)   -> lattice
+0.958 -              x · y = y · x & x · (y · z) = y · (x · z) & x ∘ (y ∘ z) = y ∘ (z ∘ x) & (x · x) ∘ x = x ∘ (x · x) & x · ((x ∘   -> lattice
+0.859 -              x · (y · z) = y · (x · z) & (x ∘ y) ∘ y = y ∘ (y ∘ x) & (x ∘ y) ∘ z = y ∘ (z ∘ x) & x · (y · (y ∘ x)) = x · y   -> lattice
+0.825 -              (x · x) · y = x · (y · x) & (x · y) · z = y · (x · z) & (x ∘ y) · (x · y) = x · y & ((x · y) ∘ y) ∘ x = y ∘ x  -> lattice
+0.674 -              x · (y · y) = x · y & (x ∘ y) · x = x ∘ (y · x) & ((x ∘ y) · x) · y = x ∘ y & ((x · x) ∘ y) · x = y ∘ x & x ·   -> none
+0.589 -              (x · y) · z = x · (z · y) & (x ∘ y) ∘ z = y ∘ (z ∘ x) & x · ((x ∘ y) · y) = x · y & (x · y) · (x ∘ y) = y · x  -> lattice
+0.434 -              x · y = y · x & x · (y · z) = y · (z · x) & (x ∘ y) ∘ z = (y ∘ z) ∘ x & (x ∘ y) · (x · y) = y · x & (x ∘ y) ·   -> lattice
+0.395 -              x · (x ∘ y) = y ∘ x & x · (x ∘ y) = y ∘ (x · x)  -> none
+0.390 -              x · (y ∘ y) = x · y & x ∘ (x · (x · y)) = x ∘ y  -> none
+0.337 -              (x ∘ y) · y = y · (x · y) & x ∘ ((x · x) · y) = y ∘ x & (x · x) · (y · y) = x · y & (x · x) · (x ∘ y) = y ∘ x   -> none
+0.328 -              x · (y · y) = x · y & x · (x ∘ x) = x ∘ (x · x) & x · (y ∘ x) = x ∘ (y · y) & x · (y ∘ x) = (x · y) ∘ x & (x ∘  -> none
+0.240 -              x · (y · z) = y · (x · z) & x ∘ (x · y) = x ∘ (y · x) & (x · y) · x = x · (x · y) & (x · y) · z = y · (x · z)  -> lattice, bisemilattice
+0.235 -              x · (y · z) = y · (z · x) & (x · x) · y = y · (x · x) & (x ∘ y) ∘ z = y ∘ (z ∘ x) & x · (y · (y ∘ x)) = y · x   -> lattice
+0.206 -              x · (y · y) = x · y & x ∘ (y · (x · x)) = y ∘ x & x ∘ ((x · x) · x) = x ∘ x & (x ∘ (y · x)) · y = x ∘ y  -> none
+0.183 -              x = x & x · (y ∘ x) = y · x & x · (y ∘ x) = y · (x ∘ x) & ((x ∘ x) ∘ x) ∘ y = x ∘ y  -> none
+0.180 -              x · (y ∘ z) = x · (z ∘ y) & (x ∘ y) · y = y · (x ∘ y) & (x · y) ∘ y = y ∘ (y · x) & (x ∘ x) ∘ y = x ∘ (y ∘ x)  -> lattice, bisemilattice
+0.180 -              x · (y · z) = z · (y · x) & (x · y) · z = x · (y · z) & (x · y) ∘ y = y ∘ (y · x) & (x · x) ∘ y = y ∘ (x · x)  -> lattice, bisemilattice
+0.180 -              x · (y ∘ y) = y · (x ∘ x) & (x ∘ x) · y = x · (y ∘ y) & (x · y) ∘ y = y ∘ (y · x)  -> lattice, bisemilattice
+0.180 -              x · (y ∘ z) = x · (z ∘ y) & (x ∘ y) · x = x · (x ∘ y)  -> lattice, bisemilattice
+0.180 -              x · (y · x) = y · (x · x) & (x · x) ∘ y = y ∘ (x · x) & (x ∘ y) ∘ y = y ∘ (x ∘ y) & (x ∘ y) ∘ z = (y ∘ z) ∘ x  -> lattice, bisemilattice
+== 01:31:07 soup.dossier candidates --sources . --top 100000
+12 candidates written to check/candidates.json
+== 01:31:15 soup.profile --set candidates --jobs 3
+12 theories to profile; 0 done before
+{"calib_name": null, "key": "c13c143d326a0351", "laws": ["x · (x ∘ y) = y ∘ x", "x · (x ∘ y) = y ∘ (x · x)"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 36.6}
+{"calib_name": null, "key": "c68ed33fe82ffd93", "laws": ["x · (y ∘ y) = x · y", "x ∘ (x · (x · y)) = x ∘ y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 69.9}
+{"calib_name": null, "key": "7c32271e210629bd", "laws": ["x · (y · y) = x · y", "(x ∘ y) · x = x ∘ (y · x)", "((x ∘ y) · x) · y = x ∘ y", "((x · x) ∘ y) · x = y ∘ x", "x · ((x · (x · x)) · x) = x", "x · (((x · x) ∘ x) · x) = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 76.5}
+{"calib_name": null, "key": "1da6c4fc230d1373", "laws": ["(x ∘ y) · y = y · (x · y)", "x ∘ ((x · x) · y) = y ∘ x", "(x · x) · (y · y) = x · y", "(x · x) · (x ∘ y) = y ∘ x", "((x · x) ∘ y) · x = y · x", "((x · x) ∘ (x · x)) · x = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 71.5}
+{"calib_name": null, "key": "1e2f45c1aa18701d", "laws": ["x · (y · y) = x · y", "x · (x ∘ x) = x ∘ (x · x)", "x · (y ∘ x) = x ∘ (y · y)", "x · (y ∘ x) = (x · y) ∘ x", "(x ∘ y) · (y · y) = x · y", "x · (x · ((x · x) · x)) = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 75.6}
+{"calib_name": null, "key": "1c6c4db9f162f1a5", "laws": ["x · (y · y) = x · y", "x ∘ (y · (x · x)) = y ∘ x", "x ∘ ((x · x) · x) = x ∘ x", "(x ∘ (y · x)) · y = x ∘ y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 76.1}
+{"calib_name": null, "key": "18b1def59ba8ce3a", "laws": ["x = x", "x · (y ∘ x) = y · x", "x · (y ∘ x) = y · (x ∘ x)", "((x ∘ x) ∘ x) ∘ y = x ∘ y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 74.5}
+{"calib_name": null, "key": "fd03b80b0df510f8", "laws": ["x · (x ∘ (x · x)) = x", "x · (y · y) = x · (x ∘ y)", "(x · y) · y = x · (y ∘ y)", "x ∘ (y · (x · x)) = y ∘ x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 69.4}
+{"calib_name": null, "key": "73cb19be34c0f8bc", "laws": ["x · (y ∘ (y ∘ y)) = x · y", "x · y = (y ∘ y) ∘ (y · x)", "(x · x) ∘ ((x · x) ∘ x) = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": false, "duality": false}, "status": null, "secs": 75.0}
+{"calib_name": null, "key": "7c06463eeeafff3d", "laws": ["x · x = x", "x · (x · x) = x", "x · (x ∘ x) = x ∘ x", "(x ∘ y) · z = y · (x · z)", "x · ((x · x) ∘ y) = y ∘ x", "(x ∘ ((x ∘ x) · x)) · x = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 66.8}
+{"calib_name": null, "key": "T1", "laws": ["(x·x)∘x = x", "((x·(y·z))∘z)·y = y"], "features": {"malcev_term": false, "finite_free2": false, "convergent": false, "spectrum3": true, "duality": false}, "status": null, "secs": 67.9}
+{"calib_name": null, "key": "T2", "laws": ["x∘(y·(y∘x)) = x", "x·((x∘x)·y) = x"], "features": {"malcev_term": false, "finite_free2": false, "convergent": true, "spectrum3": false, "duality": false}, "status": null, "secs": 182.1}
+done 12
+== 01:38:35 soup.hidden --set candidates
+7c32271e .          models 2485 definitional False | -
+c13c143d .          models 3721 definitional False | -
+c68ed33f .          models 5143 definitional False | -
+1da6c4fc .          models 2659 definitional False | -
+1e2f45c1 .          models 2573 definitional False | -
+1c6c4db9 .          models 3532 definitional False | -
+18b1def5 .          models 5045 definitional False | -
+73cb19be .          models 4044 definitional False | -
+fd03b80b .          models 2821 definitional False | -
+7c06463e .          models 2025 definitional False | -
+T1       pilot      models 3234 definitional False | -
+T2       pilot      models   16 definitional False | -
+== 01:41:02 soup.hidden --set candidates --param
+7c32271e .          models  411 definitional False | -
+c13c143d .          models  547 definitional False | -
+c68ed33f .          models  488 definitional False | -
+1da6c4fc .          models  326 definitional False | -
+1e2f45c1 .          models  346 definitional False | -
+1c6c4db9 .          models  425 definitional False | -
+18b1def5 .          models  492 definitional False | -
+73cb19be .          models  549 definitional False | -
+fd03b80b .          models  376 definitional False | -
+7c06463e .          models  414 definitional False | -
+T1       pilot      models  458 definitional False | -
+T2       pilot      models   16 definitional False | -
+== 01:44:13 soup.relabel --set candidates
+7c32271e .          implies - | fragment of - | equivalent -
+c13c143d .          implies - | fragment of - | equivalent -
+c68ed33f .          implies - | fragment of - | equivalent -
+1da6c4fc .          implies - | fragment of - | equivalent -
+1e2f45c1 .          implies - | fragment of - | equivalent -
+1c6c4db9 .          implies - | fragment of - | equivalent -
+18b1def5 .          implies - | fragment of - | equivalent -
+73cb19be .          implies - | fragment of - | equivalent -
+fd03b80b .          implies - | fragment of - | equivalent -
+7c06463e .          implies - | fragment of - | equivalent -
+T1       pilot      implies - | fragment of - | equivalent -
+T2       pilot      implies - | fragment of - | equivalent -
+== 01:52:40 soup.rediscover --sources . --jobs 3
+59 catalogue variants; Mace4 models of each on 2-4 elements ...
+8122 catalogue models
+.: 89 theories, 498 relations, 805 E jobs, 0 unknown, 1071.0 s
+| entry | post hoc | . frag / sub / eq |
+| --- | --- | --- |
+| lattice |  | 61 / 0 / 0 |
+| skew lattice |  | 0 / 0 / 0 |
+| dimonoid |  | 0 / 0 / 0 |
+| absorption pair |  | 0 / 0 / 0 |
+| left quasigroup |  | 0 / 0 / 0 |
+| right quasigroup |  | 0 / 0 / 0 |
+| bisemilattice |  | 50 / 0 / 0 |
+| right absorption pair |  | 0 / 0 / 0 |
+| idempotent left quasigroup |  | 0 / 0 / 0 |
+| idempotent right quasigroup |  | 0 / 0 / 0 |
+| doppelsemigroup |  | 0 / 0 / 0 |
+| weakly associative lattice |  | 20 / 0 / 0 |
+| Delta-bijective pair | yes | 0 / 0 / 0 |
+| g-dimonoid | yes | 0 / 0 / 0 |
+| commutative g-dimonoid | yes | 31 / 0 / 0 |
+
+Rediscovered (fragment or equivalent, at least once): 4 of 15; without post hoc entries 3 of 12
+Not rediscovered: skew lattice, dimonoid, absorption pair, left quasigroup, right quasigroup, right absorption pair, idempotent left quasigroup, idempotent right quasigroup, doppelsemigroup, Delta-bijective pair, g-dimonoid
+.: 89 theories, 805 E jobs, 0 unknown, 0 skipped at the wall cap
+== 02:10:51 soup.fn split
+10 candidates: split 0, not split 10, undecided 0
+== 02:11:10 soup.dedupe --union --out dedupe2 --jobs 3
+union corpus: 62081 found structures
+12 candidates, 0 never compared (no model in the union corpus); 66 pairs separated by a model, 0 pairs left with 0 (pair, relabelling) items (518 s)
+equivalent pairs 0, unknown 0, separated 66; level 5 between 12 and 12 varieties (0 classes with more than one member)
+== 02:19:55 soup.novelty2 --stage pre
+N2 pre: 10 pass C1-C3; 0 carry a flag; 16 proved claims to confirm
+== 02:20:04 soup.decide --jobs 2
+0 split decisions, 0 R1 relations to decide
+{"split": {"True": 0, "False": 0, "None": 0}, "r1": {"known": 0, "not": 0, "undecided": 0}}
+== 02:20:11 soup.reprove --jobs 2
+10 candidates, 16 proved claims, 16 to do
+  16/16 done; confirmed 16 of 16 (1 s)
+unconfirmed: 0 claims in 0 candidates
+== 02:20:15 soup.held gate
+{
+ "fragment / N2": {
+  "level7": 0,
+  "n": 60,
+  "rate": 0.0,
+  "clopper_pearson": [
+   0.0,
+   0.05962949228616693
+  ],
+  "bootstrap_structures": [
+   0.0,
+   0.0
+  ],
+  "per_structure": {
+   "alternative": "0/10",
+   "conjugation": "0/10",
+   "jordan": "0/10",
+   "mv": "0/10",
+   "novikov": "0/10",
+   "prelie": "0/10"
+  }
+ },
+ "fragment / N2 + Mark": {
+  "level7": 0,
+  "n": 60,
+  "rate": 0.0,
+  "clopper_pearson": [
+   0.0,
+   0.05962949228616693
+  ],
+  "bootstrap_structures": [
+   0.0,
+   0.0
+  ],
+  "per_structure": {
+   "alternative": "0/10",
+   "conjugation": "0/10",
+   "jordan": "0/10",
+   "mv": "0/10",
+   "novikov": "0/10",
+   "prelie": "0/10"
+  }
+ },
+ "dense / N2": {
+  "level7": 0,
+  "n": 30,
+  "rate": 0.0,
+  "clopper_pearson": [
+   0.0,
+   0.11570330822202773
+  ],
+  "bootstrap_structures": [
+   0.0,
+   0.0
+  ],
+  "per_structure": {
+   "alternative": "0/5",
+   "conjugation": "0/5",
+   "jordan": "0/5",
+   "mv": "0/5",
+   "novikov": "0/5",
+   "prelie": "0/5"
+  }
+ },
+ "dense / N2 + Mark": {
+  "level7": 0,
+  "n": 30,
+  "rate": 0.0,
+  "clopper_pearson": [
+   0.0,
+   0.11570330822202773
+  ],
+  "bootstrap_structures": [
+   0.0,
+   0.0
+  ],
+  "per_structure": {
+   "alternative": "0/5",
+   "conjugation": "0/5",
+   "jordan": "0/5",
+   "mv": "0/5",
+   "novikov": "0/5",
+   "prelie": "0/5"
+  }
+ },
+ "all / N2": {
+  "level7": 0,
+  "n": 90,
+  "rate": 0.0,
+  "clopper_pearson": [
+   0.0,
+   0.04015891961577461
+  ],
+  "bootstrap_structures": [
+   0.0,
+   0.0
+  ],
+  "per_structure": {
+   "alternative": "0/15",
+   "conjugation": "0/15",
+   "jordan": "0/15",
+   "mv": "0/15",
+   "novikov": "0/15",
+   "prelie": "0/15"
+  }
+ },
+ "all / N2 + Mark": {
+  "level7": 0,
+  "n": 90,
+  "rate": 0.0,
+  "clopper_pearson": [
+   0.0,
+   0.04015891961577461
+  ],
+  "bootstrap_structures": [
+   0.0,
+   0.0
+  ],
+  "per_structure": {
+   "alternative": "0/15",
+   "conjugation": "0/15",
+   "jordan": "0/15",
+   "mv": "0/15",
+   "novikov": "0/15",
+   "prelie": "0/15"
+  }
+ }
+}
+  50010456 jordan       fragment level 2: fragment of lattice, bisemilattice
+  19397d1a jordan       fragment level 2: fragment of lattice, bisemilattice
+  5c281ab2 jordan       fragment level 2: fragment of lattice, bisemilattice
+  0e9ec93f jordan       fragment level 2: fragment of lattice, bisemilattice
+  a5d7c3eb jordan       fragment level 2: fragment of lattice, bisemilattice
+  1c75d53b jordan       fragment level 1: score 0 (every claim refuted)
+  04a108b7 jordan       fragment level 2: fragment of lattice, bisemilattice
+  f74d4ff2 jordan       fragment level 2: fragment of lattice, bisemilattice
+  04e3f91e jordan       fragment level 2: fragment of lattice, bisemilattice
+  fd1c541c jordan       fragment level 2: fragment of lattice, bisemilattice
+  c72f0e5c jordan       dense    level 2: fragment of lattice, bisemilattice
+  a67250e5 jordan       dense    level 2: fragment of lattice, bisemilattice
+  020fcb9d jordan       dense    level 2: fragment of lattice, bisemilattice
+  05bc73d7 jordan       dense    level 2: fragment of lattice, bisemilattice
+  78bb60a3 jordan       dense    level 2: fragment of lattice, bisemilattice
+  86a9c1d3 prelie       fragment level 2: fragment of lattice, bisemilattice
+  3141d0ea prelie       fragment level 2: fragment of lattice, bisemilattice
+  835f6597 prelie       fragment level 2: fragment of lattice, bisemilattice
+  7e1d44a2 prelie       fragment level 2: fragment of lattice, bisemilattice
+  6cb85943 prelie       fragment level 2: fragment of lattice, bisemilattice
+  1a9c2d7f prelie       fragment level 2: fragment of lattice, bisemilattice
+  92cc9a00 prelie       fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  5ebda852 prelie       fragment level 2: fragment of lattice, bisemilattice
+  f2f4e1ab prelie       fragment level 1: score 0 (every claim refuted)
+  d7e3fa37 prelie       fragment level 2: fragment of lattice, bisemilattice
+  5cca0cf9 prelie       dense    level 2: fragment of lattice, bisemilattice
+  83f31afa prelie       dense    level 2: fragment of lattice, bisemilattice
+  217412e6 prelie       dense    level 2: fragment of lattice, bisemilattice
+  380268bc prelie       dense    level 2: fragment of lattice, bisemilattice
+  dc661811 prelie       dense    level 2: fragment of lattice, bisemilattice
+  e72d28a0 novikov      fragment level 2: fragment of lattice, bisemilattice
+  29230721 novikov      fragment level 2: fragment of lattice, bisemilattice
+  7892299b novikov      fragment level 2: fragment of lattice, bisemilattice
+  1f84ac72 novikov      fragment level 2: fragment of lattice, bisemilattice
+  05d58d6a novikov      fragment level 2: fragment of lattice, bisemilattice
+  5c6573fc novikov      fragment level 1: score 0 (V4: split)
+  b738d506 novikov      fragment level 2: fragment of lattice, bisemilattice
+  b2b152e2 novikov      fragment level 2: fragment of lattice, bisemilattice
+  b11c0dd6 novikov      fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  5387cdf4 novikov      fragment level 2: fragment of lattice, bisemilattice
+  8eb0d9d0 novikov      dense    level 2: fragment of lattice, bisemilattice
+  9e73e1bd novikov      dense    level 2: fragment of lattice, bisemilattice
+  0cc84c35 novikov      dense    level 1: score 0 (V4: split)
+  2a6e1cca novikov      dense    level 2: fragment of lattice, bisemilattice
+  8ea6be48 novikov      dense    level 2: fragment of lattice, bisemilattice
+  3ab120aa alternative  fragment level 2: fragment of lattice, bisemilattice
+  fc6cd444 alternative  fragment level 2: fragment of lattice, bisemilattice
+  52229cea alternative  fragment level 2: fragment of lattice, bisemilattice
+  55386013 alternative  fragment level 2: fragment of lattice, bisemilattice
+  7282456b alternative  fragment level 2: fragment of lattice, bisemilattice
+  92cc9a00 alternative  fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  5deb3bfb alternative  fragment level 1: score 0 (every claim refuted)
+  58cd1e0d alternative  fragment level 2: fragment of lattice, bisemilattice
+  687522f6 alternative  fragment level 2: fragment of lattice, bisemilattice
+  5df4bc7f alternative  fragment level 2: fragment of lattice, bisemilattice
+  ca829221 alternative  dense    level 1: score 0 (V4: split)
+  517f7e83 alternative  dense    level 2: fragment of lattice, bisemilattice
+  e7a0ff37 alternative  dense    level 2: fragment of lattice, bisemilattice
+  47b44576 alternative  dense    level 1: score 0 (V4: split)
+  22c87447 alternative  dense    level 2: fragment of lattice, bisemilattice
+  ca52dba4 mv           fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  e28416c7 mv           fragment level 2: fragment of lattice
+  609875a1 mv           fragment level 1: score 0 (every claim refuted)
+  e78c45b8 mv           fragment level 2: fragment of lattice
+  a4978420 mv           fragment level 1: score 0 (every claim refuted)
+  1d69906f mv           fragment level 2: fragment of lattice
+  acf66274 mv           fragment level 1: score 0 (every claim refuted)
+  639b7eb0 mv           fragment level 2: fragment of lattice
+  2b0f4503 mv           fragment level 2: fragment of lattice
+  bef6cf51 mv           fragment level 2: fragment of lattice
+  098d155b mv           dense    level 2: fragment of lattice
+  e49270e3 mv           dense    level 2: fragment of lattice
+  c56df1f3 mv           dense    level 2: fragment of lattice
+  bef1f58d mv           dense    level 2: fragment of lattice
+  04a0932c mv           dense    level 2: fragment of lattice
+  8a6b6d94 conjugation  fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  fd03b80b conjugation  fragment level 6: a classical model
+  fe0b6f2c conjugation  fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  1bca2b4f conjugation  fragment level 1: score 0 (every claim refuted)
+  e50e980a conjugation  fragment level 1: score 0 (no claim: the corpus, grown in stage a, left no off-diagonal gain)
+  c68ed33f conjugation  fragment level 6: a classical model
+  18b1def5 conjugation  fragment level 6: a classical model
+  73cb19be conjugation  fragment level 6: a classical model
+  c13c143d conjugation  fragment level 6: a classical model
+  1c6c4db9 conjugation  fragment level 6: a classical model
+  aa5d1081 conjugation  dense    level 1: score 0 (no claim proved; some open)
+  1e2f45c1 conjugation  dense    level 6: a classical model
+  7c06463e conjugation  dense    level 6: a classical model
+  7c32271e conjugation  dense    level 6: a classical model
+  1da6c4fc conjugation  dense    level 6: a classical model
+== 02:29:16 done

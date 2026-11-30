@@ -1,0 +1,12 @@
+fd03b80b conjugation  fragment 2 classical models, 1 of them S3 pairs ['S3.yx|S3.x^-1yx']; first names ['S3.yx|S3.x^-1yx', 'aff6[2,2,2]|aff6[3,1,0]']
+c68ed33f conjugation  fragment 146 classical models, 11 of them S3 pairs ['S3.x^-1yx|S3.xy', 'S3.x^-1yx|S3.xy^-1', 'S3.x^-1yx|S3.y^-1xy', 'S3.x^-1yx|S3.yx']; first names ['B2.join|F4[1,1,0]', 'B2.join|F4[1,2,1]', 'B2.join|F4[1,3,3]', 'B2.join|V4.x^-1y']
+18b1def5 conjugation  fragment 49 classical models, 5 of them S3 pairs ['S3.y^-1xy|S3.xy', 'S3.yx^-1y|S3.x^-1y', 'S3.yx^-1y|S3.xy^-1', 'S3.yxy^-1|S3.x^-1y^-1']; first names ['F4[2,3,0]|F4[1,3,0]', 'F4[2,3,0]|F4[1,3,1]', 'F4[2,3,0]|F4[1,3,3]', 'F4[2,3,0]|F4[2,1,1]']
+73cb19be conjugation  fragment 82 classical models, 4 of them S3 pairs ['S3.x^-1y|S3.xy^-1', 'S3.y^-1xy|S3.x^-1y^-1', 'S3.y^-1xy|S3.yx', 'S3.yxy^-1|S3.xy']; first names ['F4[1,1,0]|F4[2,2,3]', 'F4[1,1,0]|F4[3,3,2]', 'F4[1,1,0]|aff4[2,2,0]', 'F4[1,1,0]|aff4[2,2,3]']
+c13c143d conjugation  fragment 5 classical models, 3 of them S3 pairs ['S3.x^-1y^-1|S3.y^-1xy', 'S3.xy|S3.yxy^-1', 'S3.yx|S3.y^-1xy']; first names ['B2.join|max4', 'S3.x^-1y^-1|S3.y^-1xy', 'S3.xy|S3.yxy^-1', 'S3.yx|S3.y^-1xy']
+1c6c4db9 conjugation  fragment 4 classical models, 3 of them S3 pairs ['S3.x^-1y^-1|S3.yxy^-1', 'S3.xy|S3.y^-1xy', 'S3.yx|S3.yxy^-1']; first names ['F4[3,2,0]|F4[2,3,0]', 'S3.x^-1y^-1|S3.yxy^-1', 'S3.xy|S3.y^-1xy', 'S3.yx|S3.yxy^-1']
+1e2f45c1 conjugation  dense    1 classical models, 1 of them S3 pairs ['S3.yx|S3.x^-1yx']; first names ['S3.yx|S3.x^-1yx']
+7c06463e conjugation  dense    2 classical models, 2 of them S3 pairs ['S3.xy|S3.yxy^-1', 'S3.yx|S3.y^-1xy']; first names ['S3.xy|S3.yxy^-1', 'S3.yx|S3.y^-1xy']
+7c32271e conjugation  dense    4 classical models, 3 of them S3 pairs ['S3.x^-1y^-1|S3.yxy^-1', 'S3.xy|S3.y^-1xy', 'S3.yx|S3.yxy^-1']; first names ['F4[3,2,0]|F4[2,3,0]', 'S3.x^-1y^-1|S3.yxy^-1', 'S3.xy|S3.y^-1xy', 'S3.yx|S3.yxy^-1']
+1da6c4fc conjugation  dense    2 classical models, 2 of them S3 pairs ['S3.xy|S3.yxy^-1', 'S3.yx|S3.y^-1xy']; first names ['S3.xy|S3.yxy^-1', 'S3.yx|S3.y^-1xy']
+
+probes stopping the most fragments: [('F4[3,2,0]|F4[2,3,0]', 3), ('S3.xy|S3.yxy^-1', 3), ('S3.yx|S3.y^-1xy', 3), ('S3.yx|S3.x^-1yx', 2), ('F4[2,3,0]|F4[1,3,0]', 2), ('F4[2,3,0]|F4[1,3,1]', 2), ('F4[2,3,0]|F4[1,3,3]', 2), ('F4[3,2,0]|F4[1,2,3]', 2)]
