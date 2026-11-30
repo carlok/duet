@@ -1,0 +1,6 @@
+t7, ortholattice MO2 (t7, 1f430506): laws hold [True, True, True]; non-degenerate True; congruences 2, subdirectly irreducible True
+   * = [[0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0], [2, 2, 0, 0, 0, 0], [3, 0, 0, 0, 3, 0], [4, 0, 0, 4, 0, 0], [5, 2, 1, 4, 3, 0]]  # = [[0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 1], [0, 0, 2, 0, 0, 2], [0, 0, 0, 3, 0, 3], [0, 0, 0, 0, 4, 4], [0, 1, 2, 3, 4, 5]]
+t8, symmetric group S3 (t8, 97a7dfcf): laws hold [True, True, True]; non-degenerate True; congruences 3, subdirectly irreducible True
+   * = [[0, 0, 0, 0, 0, 0], [0, 0, 4, 0, 0, 3], [0, 3, 0, 0, 0, 4], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 4, 3, 0, 0, 0]]  # = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 4, 3, 0], [0, 0, 0, 4, 3, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 4, 3, 0]]
+t9, Heyting 3-chain (t9, bc43fd42): laws hold [True, True]; non-degenerate True; congruences 3, subdirectly irreducible True
+   * = [[2, 2, 2], [0, 2, 2], [0, 1, 2]]  # = [[2, 2, 2], [0, 1, 2], [0, 1, 2]]

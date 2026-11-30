@@ -25,6 +25,29 @@ measurement (PREREGISTRATION.md, "Review of bd131ec").
 nine disguised theories. They named 6 of the 7 known ones, and described the seventh, `71fd2cc6`, exactly as the
 ledger does. Those 7 were easier than these candidates.
 
+**Blind12 (30 Nov 2026): ten of the twelve are fragments of named classes** (REPORT, "Blind12"). Each theory went to a
+fresh session in a disguised form. By the preregistered rule, ten are identified as fragments: the laws hold in a named
+class under the terms below, E proves it, and the terms are non-degenerate on a subdirectly irreducible member. Not
+one is an equivalence. Each study, like each memo below, found that the theory itself is no named variety.
+
+| theory | named class | x · y | x ∘ y | ledger |
+| --- | --- | --- | --- | --- |
+| `1238c063` | pseudocomplemented semilattices | y ∧ x* | x ∧ y | 15 |
+| `d0e963d9` | interior (S4) algebras | □y → x | □(□x → y) | 16 |
+| `3818b88f` | rings of characteristic 3 | −(x + y) | x + (x − y)² | 17 |
+| `d14ced44` | pseudocomplemented semilattices | x ∧ y* | (y ∧ x*)** | 18 |
+| `55cb2c91` | Jónsson–Tarski algebras | ⟨p₁x, p₁p₁y⟩ | ⟨⟨p₂x, p₂p₁y⟩, p₁p₁x⟩ | 19 |
+| `1f430506` | ortholattices | y ∧ x′ | x ∧ y | 20 |
+| `97a7dfcf` | the group variety of S₃ | xy²x⁻¹y⁻² | (yx)²((xy)²)⁻¹ | 21 |
+| `bc43fd42` | Heyting algebras | ¬¬y → x | x → y | 22 |
+| `742cc445` | the ring ℤ/4ℤ | x + (x+y)(y+y²) | x + (x+y)(x+x²) | 23 |
+| `de0c0cf3` | totally symmetric quasigroups | xy | y((xx)((xy)(xy))) | 24 |
+
+Two stay at level 8: `71fd2cc6` (found again to be commutative g-dimonoids plus one law) and `1d0a5211` (no fragment
+found). Fragments are a low bar: R2 found them for 16% of random theories, with terms of at most 3 symbols. The
+Jónsson–Tarski one counts by the rule as written, but those algebras realize every coordinate selection, so it says
+little more than that the theory has a non-degenerate model.
+
 ## X6's top entries (N1 ranks 1, 3, 4, 5), and X7's `de0c0cf3` (rank 2)
 
 - **`3818b88f`: a triple system with a selector.** It is equivalent to a totally symmetric quasigroup `·`
@@ -36,7 +59,9 @@ ledger does. Those 7 were easier than these candidates.
   every square is a right identity for `·`, and left multiplication cannot tell `y · z` from `z ∘ y`. With `·` =
   `∘` each becomes the left-zero band.
 
-None is identified. Memo: [`notes/x6_top4.md`](../notes/x6_top4.md).
+The close look identified none of them. Blind12 found a fragment for each: `3818b88f` in rings of characteristic 3,
+`d0e963d9` in interior algebras, `d14ced44` in pseudocomplemented semilattices, `bc43fd42` in Heyting algebras
+(ledger rows 17, 16, 18, 22). Memo: [`notes/x6_top4.md`](../notes/x6_top4.md).
 
 ## `de0c0cf3` (X7, N1 rank 2): `3818b88f` with one law fewer
 
@@ -52,9 +77,9 @@ T = {x·(x·y) = y, (x·y)∘y = x∘y, (((x·x)∘x)·y)·y = x}.
   Discrete Math. 176 (1997).
 - **Shadow:** with `·` = `∘`, only one-element models remain.
 
-So it is not identified, and weak. With `3818b88f` it forms the first two-member family of the
-[families statistic](families.md). It is not a ledger row, because neither theory is identified. Memo:
-[`notes/de0c0cf3.md`](../notes/de0c0cf3.md).
+The close look did not identify it. With `3818b88f` it forms the first two-member family of the
+[families statistic](families.md). Blind12 found it a fragment of totally symmetric quasigroups, with `∘` a 6-operation
+term that is a projection on the medial ones (ledger row 24). Memo: [`notes/de0c0cf3.md`](../notes/de0c0cf3.md).
 
 ## `1f430506` (X11, N1 rank 1): squares are left identities, and ∘ is a commutative choice
 
@@ -69,7 +94,8 @@ So it is not identified, and weak. With `3818b88f` it forms the first two-member
   - Of `∘` alone it implies only commutativity.
   - With `x · y = x ∘ y`, only one-element models are left, and an associative `·` collapses to `x · y = y`.
 - **Literature.** Equation 31 is studied for semigroups and quasigroups, and neither fits here. No source was found for
-  the whole theory. Not identified.
+  the whole theory.
+- **Blind12.** A fragment of ortholattices, with `x · y = y ∧ x′` and `x ∘ y = x ∧ y` (ledger row 20).
 - **Sibling.** `1238c063` (N1 rank 2) shares the first law and both emergent laws, but it is a different variety.
 
 Memo: [`notes/1f430506.md`](../notes/1f430506.md).
@@ -87,7 +113,8 @@ Memo: [`notes/1f430506.md`](../notes/1f430506.md).
   `(x · x) · y = y`}. On 2 and 3 elements all three have the same models (12 and 1,491). On 4 every model of V
   satisfies one of the two second laws; on 5 one satisfies neither.
 - **Literature.** With the operations identified, the second law is ETP Equation 2533, which has no name. No source was
-  found for the theory. Not identified.
+  found for the theory.
+- **Blind12.** A fragment of pseudocomplemented semilattices, with `x · y = y ∧ x*` and `x ∘ y = x ∧ y` (ledger row 15).
 
 Memo: [`notes/1238c063.md`](../notes/1238c063.md).
 
@@ -110,11 +137,12 @@ T = {x·y = y·x, x∘(x·y) = y∘x, (x∘y)·z = y·(z·x)}.
   the commutative ones Zhuchok and Zhuchok 2015; counts of small ones, Gavrylkiv 2026). The middle axiom fails in most
   models of T, which is why our catalogue, which has dimonoids, found no relation.
 - No source was found for the description of the models by twins.
+- **Blind12** found the same relation again, without a hint (E both ways, 10/10). It stays at level 8.
 
 ∘ is a selector on classes defined by ·, as in `3818b88f` and `de0c0cf3`, where it chooses on the blocks of a triple
 system. Memo: [`notes/71fd2cc6.md`](../notes/71fd2cc6.md).
 
-## `55cb2c91` (N1 rank 6): not identified, and the nearest thing to the jazz aim so far
+## `55cb2c91` (N1 rank 6): the nearest thing to the jazz aim so far
 
 - **The claim.** Two laws, `x · (x ∘ y) = x` and `x · y = ((y · z) · x) ∘ x`. Together they imply
   `(x · y) · y = x · y`.
@@ -125,6 +153,8 @@ system. Memo: [`notes/71fd2cc6.md`](../notes/71fd2cc6.md).
 - **Its one-operation shadow is trivial.** With `x · y = x ∘ y`, only one-element models are left.
 - **Literature.** Related in pieces only: ETP Equations 327 and 378, and Waldhauser's idempotent case. No source was
   found for the whole theory.
+- **Blind12.** A fragment of Jónsson–Tarski algebras (a bijection A ≅ A × A), counted by the rule as written (ledger
+  row 19). Those algebras realize every coordinate selection, so this adds little to the reading above.
 
 Memo: [`notes/55cb2c91.md`](../notes/55cb2c91.md).
 
@@ -135,6 +165,8 @@ Memo: [`notes/55cb2c91.md`](../notes/55cb2c91.md).
   gives `(x · y) ∘ y = y`.
 - **Synergy.** The emergent law `x · (x ∘ (y · x)) = x` takes two rewriting steps: real, but shallow.
 - **Shadow.** With `x · y = x ∘ y`, only one-element models are left. Not identified.
+- **Blind12.** Not identified again. The study reduced the theory to the same two laws (E both ways) and found no
+  fragment. It stays at level 8.
 
 Memo: [`notes/1d0a5211.md`](../notes/1d0a5211.md).
 
@@ -158,6 +190,7 @@ Memo: [`notes/a9295908.md`](../notes/a9295908.md).
 - **∘ is never associative.** With ∘ associative, the theory collapses to `·` = `∘` (E). That rules out every
   band-based family: skew lattices, quasilattices, paralattices.
 - **Literature.** No source found.
+- **Blind12.** A fragment of the ring ℤ/4ℤ, with terms of degree 3 (ledger row 23).
 
 Memo: [`notes/742cc445.md`](../notes/742cc445.md).
 
@@ -167,6 +200,7 @@ Memo: [`notes/742cc445.md`](../notes/742cc445.md).
   `x · (y ∘ x) = x ∘ y`.
 - **Shadow.** With `·` = `∘` it is a null semigroup.
 - **Literature.** No source found.
+- **Blind12.** A fragment of the group variety generated by S₃, with `x · y = [x, y²]` (ledger row 21).
 
 Memo: [`notes/97a7dfcf.md`](../notes/97a7dfcf.md). The light look at rank 6, `7ec7f8f5` (the same nilpotent family), is
 in [`notes/n1_ranks4-6.md`](../notes/n1_ranks4-6.md).

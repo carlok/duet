@@ -16,7 +16,7 @@
 \newenvironment{steps}{\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}}{\end{enumerate}}
 
 \title{Searching for synergy between two binary operations:\\
-an open-ended search over small equational theories\\[4pt]\large Draft, 27 November 2026}
+an open-ended search over small equational theories\\[4pt]\large Draft, 30 November 2026}
 \author{Carlo Perassi}
 \date{}
 
@@ -30,9 +30,10 @@ They are what remains of 202 million cheap evaluations after a sequence of stric
 (Table~\ref{tab:funnel}), from verification by finite-model search and the provers E, Vampire, Mace4 and Z3 (11{,}908
 theories) to study by hand. Every implication reported has a prover proof, and every non-implication a finite model,
 a checked convergent rewrite system or a model on $\mathbb{Z}$. The theories have 2 to 6 laws of order at most~4,
-proposed by a quality-diversity search scored on 12{,}509 finite structures. The same pipeline rediscovers lattice
-bases, absorption pairs, fragments of Heyting algebras and of p-algebras, and Steiner loops in disguise. The
-verified theories fall into 241 families, still rising; against a control arm, pressure toward rare families doubled
+proposed by a quality-diversity search scored on 12{,}509 finite structures. A preregistered blind restudy found ten
+of the twelve to hold in a named class under term definitions, among them Heyting algebras, ortholattices and
+$\mathbb{Z}/4\mathbb{Z}$; none is equivalent to a named variety. The verified theories fall into 241 families, still
+rising; against a control arm, pressure toward rare families doubled
 the families found without lowering the scores. None of the twelve is claimed new.
 \end{abstract}
 
@@ -111,7 +112,7 @@ The pipeline:
 
 \subsection{The funnel and the twelve}
 Table~\ref{tab:funnel} follows every theory the search has looked at, over all runs up to 27 November 2026.
-Table~\ref{tab:eleven} lists the twelve theories at its bottom.
+Table~\ref{tab:eleven} lists the twelve theories that reached its bottom.
 
 \begin{table}[!htb]\centering\small
 \begin{tabular}{rrrl}\toprule
@@ -124,57 +125,55 @@ level & theories & N2 & what survives \\\midrule
 5 & 262 & 260--262 & distinct varieties (equivalence by E, both ways) \\
 6 & 170 & 164 & no check identifies it (split, term, relabelling, catalogue) \\
 7 & 78 & 77 & off-diagonal synergy, no classical model, nothing related \\
-8 & 12 & 12 & studied closely by hand, still unidentified \\\bottomrule
+8 & 2 & 2 & studied closely, unidentified after a blind restudy \\\bottomrule
 \end{tabular}
-\caption{The funnel (\texttt{soup.funnel}). Level~0 is $1.1\times10^{-18}$ of the $1.8\times10^{26}$ sets of up to
-six laws. N2 (post hoc) closes gaps in the gate. A classical model is one among the structured probes on 3 to 6
-elements.}\label{tab:funnel}
+\caption{The funnel (\texttt{soup.funnel}). N2 (post hoc) closes gaps in the gate. A classical model is one among
+the structured probes on 3 to 6 elements.}\label{tab:funnel}
 \end{table}
 
 \begin{table}[!htb]\centering\small
-\begin{tabular}{@{}lp{0.71\textwidth}l@{}}\toprule
-key & laws & $(\op,\cop)$ on $2^X$ \\\midrule
+\begin{tabular}{@{}lp{0.69\textwidth}l@{}}\toprule
+key & laws & a fragment of \\\midrule
 \texttt{3818b88f} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op x)\cop x=x$, $x\cop(x\op y)=x\cop y$ &
-  $(\triangle,\cup)$ \\
-\texttt{de0c0cf3} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op y)\cop y=x\cop y$ & $(\triangle,\cup)$ \\
-\texttt{bc43fd42} & $x\op(y\op z)=x\op(z\cop y)$, $x\op(((y\cop y)\op z)\op w)=x$ & $(x{\setminus}y,\,y{\setminus}x)$ \\
+  rings, char.~3 \\
+\texttt{de0c0cf3} & $x\op y=y\op x$, $x\op(x\op y)=y$, $x\cop x=x$, $(x\op y)\cop y=x\cop y$ & TS quasigroups \\
+\texttt{bc43fd42} & $x\op(y\op z)=x\op(z\cop y)$, $x\op(((y\cop y)\op z)\op w)=x$ & Heyting algebras \\
 \texttt{d0e963d9} & $x\op(y\cop y)=x$, $x\op((x\op y)\op x)=x$, $x\op(y\op z)=x\op(z\cop y)$ &
-  $(x{\setminus}y,\,y{\setminus}x)$ \\
+  interior algebras \\
 \texttt{d14ced44} & $x\op(y\cop y)=x$, $x\op(y\op z)=x\op(z\cop y)$, $x\op((x\op y)\cop y)=x\op y$ &
-  $(x{\setminus}y,\,y{\setminus}x)$ \\
-\texttt{55cb2c91} & $x\op(y\op z)=x\op y$, $x\op(x\cop y)=x$, $x\op y=(y\op x)\cop x$ & none \\
-\texttt{1d0a5211} & $x\op(x\cop y)=y\cop x$, $(x\cop(y\op z))\cop z=z$ & none \\
-\texttt{742cc445} & $x\op(y\cop(x\cop z))=x$, $x\cop((x\cop y)\op(z\cop x))=x$ & none \\
-\texttt{1f430506} & $(x\op y)\op(x\cop z)=z\cop x$, $((x\cop y)\op(z\op z))\op x=x$ & $(y{\setminus}x,\,\cap)$ \\
-\texttt{1238c063} & $(x\op y)\op(x\cop z)=z\cop x$, $(x\op((x\cop y)\op x))\op y=y$ & $(y{\setminus}x,\,\cap)$ \\
-\texttt{71fd2cc6} & $x\op y=y\op x$, $x\cop(x\op y)=y\cop x$, $(x\cop y)\op z=y\op(z\op x)$ & none \\
-\texttt{97a7dfcf} & $x\op x=0$, $(x\op y)\op z=0$, $x\cop(y\op z)=0$, $x\op(y\cop x)=x\cop y$ & none \\
+  p-semilattices \\
+\texttt{55cb2c91} & $x\op(y\op z)=x\op y$, $x\op(x\cop y)=x$, $x\op y=(y\op x)\cop x$ & J\'onsson--Tarski \\
+\texttt{1d0a5211} & $x\op(x\cop y)=y\cop x$, $(x\cop(y\op z))\cop z=z$ & none found \\
+\texttt{742cc445} & $x\op(y\cop(x\cop z))=x$, $x\cop((x\cop y)\op(z\cop x))=x$ & $\mathbb{Z}/4\mathbb{Z}$ \\
+\texttt{1f430506} & $(x\op y)\op(x\cop z)=z\cop x$, $((x\cop y)\op(z\op z))\op x=x$ & ortholattices \\
+\texttt{1238c063} & $(x\op y)\op(x\cop z)=z\cop x$, $(x\op((x\cop y)\op x))\op y=y$ & p-semilattices \\
+\texttt{71fd2cc6} & $x\op y=y\op x$, $x\cop(x\op y)=y\cop x$, $(x\cop y)\op z=y\op(z\op x)$ & none found \\
+\texttt{97a7dfcf} & $x\op x=0$, $(x\op y)\op z=0$, $x\cop(y\op z)=0$, $x\op(y\cop x)=x\cop y$ & $\mathrm{var}(S_3)$ \\
 \bottomrule\end{tabular}
-\caption{The twelve unidentified theories (\texttt{docs/candidates.md}): the axioms, or a form E proves equivalent to them
-both ways; in the last row, 0 is the constant $x\op x$. Last column: a model by set operations, from the 2-element
-models (each also has its De Morgan dual); ``none'': only degenerate ones.}\label{tab:eleven}
+\caption{The twelve studied closely (\texttt{docs/candidates.md}): axioms, or a form E proves equivalent; 0 is the
+constant $x\op x$. Last column: where a blind restudy found the laws to hold under two term definitions (ledger rows
+15--24); none is an equivalence.}\label{tab:eleven}
 \end{table}
 
 In the first two, $\op$ is a totally symmetric quasigroup, that is a triple system with blocks $\{x,y,x\op y\}$, and
 $\cop$ depends only on one argument and the block through both: a selector on point--block pairs. The second is the
-larger variety: it contains the first with $\cop$ reversed. On a labelled base of $n$ elements, $m$ of them not
-idempotent, the second has $n^{k}$ models with $k=n(n-1)/2$, and the first $n^{k-m}$ (Wenlin Zhang, by email; checked
-on every base with $n\le6$). The next three
+larger variety: it contains the first with $\cop$ reversed, and has $n^{n(n-1)/2}$ models on a labelled base of $n$
+elements (Wenlin Zhang, by email; checked for $n\le6$). The next three
 share a core: every square is a right identity of $\op$, and $x\op(y\op z)=x\op(z\cop y)$. In \texttt{55cb2c91},
 $\cop$ acts as a partial swap $y\op x\mapsto x\op y$, forced where it is defined and free elsewhere. \texttt{1d0a5211} splits Stein's first law $x(xy)=yx$ across the two
 operations. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law that fails in the
 2-element lattice, and an associative $\cop$ forces $\op=\cop$. In the next two, which share a law, every square is a
 \emph{left} identity of $\op$, and $\cop$ is any commutative choice of values from sets that $\op$ determines; only the
 sets differ. \texttt{71fd2cc6} is a commutative $g$-dimonoid~\cite{movsisyan2014,zhuchok2015} with
-$x\cop(x\cop y)=x\cop y$, a subvariety the blind test does not count. \texttt{97a7dfcf} is nilpotent. With the two
-operations set equal, nine of the twelve have only one-element models or become a left-zero band or a null semigroup.
-Web searches found no
-source for any of the twelve. This is weak evidence; identifying them needs specialists in the relevant literatures.
+$x\cop(x\cop y)=x\cop y$, a subvariety the blind rule does not count. \texttt{97a7dfcf} is nilpotent. Web searches
+found no source for any of the twelve.
 
-The automatic marks do not separate on their own. Post hoc, 5 of 65 fragments of seven known structures reached
-level~7 (5 of 12 past the named theories, against 77 of 316 candidates), all from structures the probes lack, and
-79 of 120 random theories, like 7 of the 11 tested, are fragments of a classical structure under a term interpretation.
-The result rests on level~8.
+A preregistered blind restudy then gave each theory, disguised, to a fresh session with the provers and the web for
+two hours. By its rule ten are identified (95\% interval 0.52--0.98): the laws hold in a named class under two term
+definitions, proved by E and non-degenerate on a subdirectly irreducible member. None is an equivalence; every study
+found, as we had, that the theory itself is no named variety. Fragments are a low bar: 79 of 120 random theories are
+fragments of a classical structure under terms of at most three symbols, and 5 of 65 fragments of known structures
+passed our automatic marks. The restudy's terms are mostly longer than our probes reach. Level~8 now holds two.
 
 \subsection{Calibration}
 On Z3 5.4.1 the absorption pair implies $x\op x=x$ with effort 494, and the census gives 1, 1, 2 lattices on 2, 3, 4
@@ -247,8 +246,7 @@ X12 & control; family pressure & 17.1/10.5 & 4/68 & at equal size 63 against 131
   positive ($p=0.004$); 8 against 3 disconnected; rescoring 38\% of search time \\
 \bottomrule\end{tabular}
 \caption{What each change taught: cheap evaluations (millions) and new structured families (F1, against every earlier
-run) per run. Every run from X4 on was preregistered; X6 to X9 and the first block of X10 were stopped by their memory
-rule, and in X12 Z3 proofs with no time limit held verifiers for hours (\texttt{docs/search.md}).}\label{tab:runs}
+run) per run. Every run from X4 on was preregistered; stops and stalls are in \texttt{docs/search.md}.}\label{tab:runs}
 \end{table}
 
 \subsection{Families}
@@ -271,7 +269,7 @@ estimate~\cite{stads2018}.
   claims).
 \item ``Not named'' rests on checks against ten named theories, a catalogue of 15 structures and 12 classical
   structures under term interpretations, and on web searches, which missed the Yang--Baxter source on the first pass.
-  In a blind test the close look found 6 of 7 known theories, all easier than those at level~8.
+  Blind, the close look found 6 of 7 known theories.
 \item The explored share is small ($2.02\times10^{8}$ cheap evaluations against $1.8\times10^{26}$ law sets) and not
   random: the search started in the most-studied part of two-operation algebra, so rediscovery there is expected, and
   finding nothing new would not show that nothing new exists.

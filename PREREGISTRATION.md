@@ -1926,3 +1926,33 @@ No random theory and no T4 theory had been profiled.
       V8's z3 caps are wall time, so under contention a z3 check in stages a and b could have stopped sooner. Only one
       fragment has an open claim (`aa5d1081`, level 1). Its stage b took 133 s, of which FMB and the linear screen took
       65 s, so its z3 call did not reach the 120 s cap.
+24. **Blind12: two bugs in the checker's variable rule (written 30 Nov 2026, 12:26 UTC, after all twelve checks; the
+    bugs were found during batches 2 and 3, when the checker disagreed with a study's own E runs).**
+    - **The cause.** `soup.blind` writes the claimed terms into TPTP and turns their variables into upper case. The old
+      rule upper-cased every lone x, y, z, w, u, v.
+      - t6's terms use an operation named `w`, which became the variable `W(`, so E answered "countersatisfiable". E on
+        t6's own problem files gave Theorem.
+      - t9's hash term uses a constant `z` (the 0 of a Heyting algebra), which became an unbound `Z`, so the check
+        returned an error.
+    - **The fix.** The terms are binary (`! [X,Y] : s(X,Y) = star`), so only a lone x or y not followed by `(` is a
+      variable (`soup.blind._upvars`, in both `check_answer` and `check_chain`). The test added to `tests/test_blind.py` covers
+      both cases. t6 and t9 were re-checked, and both hold. For every other answer, of Blind (s1–s9, s4b) and of Blind12,
+      the old and the new rule give the same strings, so no other result changes.
+25. **Blind12: more prover jobs than the budget, and two runaway model dumps (written 30 Nov 2026, 12:26 UTC, after all
+    twelve studies).**
+    - **The cause.** The budget allows at most 4 prover jobs at once. Studies left jobs running after they ended:
+      - t1 and t3 left unbounded Mace4 model counts (they also ran beside Held, deviation 22). t1's wrote a 15.2 GB file,
+        and it ran until its container was stopped at the user's request, for maintenance, at 06:45 UTC on 30 Nov.
+      - In batch 4, at 11:38 UTC, six study containers ran at once. Two were t10's, which had ended at 11:19. Four were
+        t11's, still working. The permission classifier refuses `podman stop` on study containers from this session.
+        At 12:10 UTC the user approved stopping all six. t10's model dump had reached 1.18 GB by then.
+      - A container of another of the user's projects used about 5 cores beside batch 4. It was left running.
+    - **The effect.** The studies had 2 hours of wall time each, and they ended within 14–78 minutes, so no study ran
+      out of time. Contention can only have shortened what a study tried. Every check here ran after the study
+      containers had stopped, and E runs under CPU-time limits.
+      - t11 stopped two of its own runs by command name (`runE`, `fragsearch`). No other study's commands matched those
+        names.
+      - Stopping t11's last container woke it, and it corrected one row of its notes: a direct E run on law 2 had ended
+        with ResourceOut, not been killed. Its answer.json (11:37 UTC) is unchanged.
+    - **The dumps.** At the user's request, every study file over 5 MB was cut to its first and last 64 KiB, with a
+      header giving the original size (`*.headtail.txt` in the study folders, outside the repository).

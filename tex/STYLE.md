@@ -24,6 +24,13 @@ keep the `\small` they have always had. Room comes from less prose, not smaller 
 came in. Room came from Table 3's old four-line row, the Gavrylkiv citation (the two 2014–2015 sources define the
 structure) and three shorter bibliography entries: the ETP access date, ESARM's long title and the Wolfram URL.)
 
+(After Blind12, 30 Nov 2026: Table 2's last column now names the class each theory is a fragment of, in place of the
+set-operation models; level 8 in Table 1 is 2; the abstract has one sentence on the restudy; a paragraph on it
+replaced the paragraph on the automatic marks. Room came from the column itself (no law cell wraps now), the abstract's
+rediscovery sentence (Section 4.4 has it), the shadows sentence and the model-count formula's second half (both in
+`docs/candidates.md`), Table 1's 10⁻¹⁸ sentence (the limitations give the ratio), the stops in Table 4's caption
+(`docs/search.md`) and the C3 details (REPORT). Table 3 does not list the ten: Table 2 and the ledger do.)
+
 Reserve after the restructure: about a quarter of page 7 (roughly 12 lines). **Reserve on 29 Nov 2026: none.** The
 review of bd131ec added a Boolean column to Table 2, an N2 column to Table 1, the count formula for the first two
 theories and a paragraph on what the automatic marks are worth. To make room, these were shortened: Table 4's cells,

@@ -1,0 +1,18 @@
+t1 1238c063 rev· rev∘  T as written holds [True, True]; non-degenerate True
+    T: (x · y) · (x ∘ z) = z ∘ x; (x · ((x ∘ y) · x)) · y = y
+t2 d0e963d9 rev· swap  T as written holds [True, True, True]; non-degenerate True
+    T: x · (y ∘ y) = x; x · ((x · y) · x) = x; x · (y · z) = x · (z ∘ y)
+t3 3818b88f rev· swap  T as written holds [True, True, True, True, True]; non-degenerate True
+    T: x · (x · y) = y; (x · y) · y = x; x ∘ (x · y) = x ∘ y; (x · x) ∘ (x ∘ x) = x; (x · (x · x)) ∘ x = x
+t4 d14ced44 rev· swap  T as written holds [True, True, True]; non-degenerate True
+    T: x · (y ∘ y) = x; x · (y · z) = x · (z ∘ y); x · ((x · y) ∘ y) = x · y
+t7 1f430506 rev·       T as written holds [True, True]; non-degenerate True
+    T: (x · y) · (x ∘ z) = z ∘ x; ((x ∘ y) · (z · z)) · x = x
+t8 97a7dfcf rev∘ swap  T as written holds [True, True, True]; non-degenerate True
+    T: x · x = y · y; x · (y ∘ x) = x ∘ y; (x · y) · z = y ∘ (z · y)
+t9 bc43fd42 rev· swap  T as written holds [True, True]; non-degenerate True
+    T: x · (y · z) = x · (z ∘ y); x · (((y ∘ y) · z) · w) = x
+t11 742cc445 swap       T as written holds [True, True]; non-degenerate True
+    T: x · (y ∘ (x ∘ z)) = x; x ∘ ((x ∘ y) · (z ∘ x)) = x
+t12 de0c0cf3 rev∘       T as written holds [True, True, True]; non-degenerate True
+    T: x · (x · y) = y; (x · y) ∘ y = x ∘ y; (((x · x) ∘ x) · y) · y = x

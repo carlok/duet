@@ -1,0 +1,8 @@
+t4, p-semilattice 3-chain (t4, d14ced44): laws hold [True, True, True]; non-degenerate True; congruences 3, subdirectly irreducible True
+   * = [[0, 2, 2], [0, 0, 0], [0, 0, 0]]  # = [[0, 1, 2], [0, 0, 0], [0, 0, 0]]
+t6 (55cb2c91), JT + (# ignores x) proves A = B: proved
+t6 (55cb2c91), JT + (# ignores y) proves A = B: proved
+t6 (55cb2c91), JT + (* ignores x) proves A = B: proved
+t6 (55cb2c91), JT + (* ignores y) proves A = B: proved
+t6 (55cb2c91), JT + (* = #) proves A = B: proved
+t6 (55cb2c91), JT alone proves A = B (expected: not proved): countersatisfiable

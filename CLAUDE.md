@@ -462,9 +462,8 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       container. Stopping a study's container needs the user (the classifier refuses it).
     - **Pitfall: macOS tar adds `._name` AppleDouble files.** Use `COPYFILE_DISABLE=1 tar`, and filter `._*` when reading.
     - **Blind12** (preregistered fbffe86, code 55a7071; `soup.blind --set twelve`, seed 3011, key
-      `work/check/blind12_set.json`, studies in a second folder outside the repo). t1–t3 studied on 29 Nov; t4–t12 wait,
-      and each batch of 3 needs the user's own message. No result is published until all twelve end: later studies
-      have web access, and the transcript scan is the only guard.
+      `work/check/blind12_set.json`, studies in a second folder outside the repo). Studied 29–30 Nov in four batches of
+      3, each started by the user's own message; result in the 30 Nov entry below.
   - 30 Nov, night (REPORT "Held"; deviations 22, 23):
     - **Held** (Phase 3; `soup/held.py`, `notes/held_run.sh` and `.out`, data `work/held`, image `soup:held` =
       3ebd4af89963): C3's pipeline on Jordan, pre-Lie, Novikov and alternative rings, MV-algebras and groups with
@@ -478,6 +477,34 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       structure's linking laws have order ≤ 4, or its fragments can only be weak.
     - **Pitfall: other projects' containers start beside a run.** One (about 7 cores, 5.8 GB) started 12 minutes into
       Held (deviation 23). Check `podman ps` after a run's start as well as before, and record what is found.
+  - 30 Nov, day (REPORT "Blind12"; deviations 24, 25; scripts `notes/blind12_*.py`, since `work/check/*` is ignored):
+    - **Blind12: 10 of the 12 identified by the rule as written (95% 0.52–0.98), all as fragments, none an
+      equivalence.** Every study, like every memo, found T itself no named variety. The studies' readings of T match the
+      memos (10 fully, 2 in part).
+      - The classes: p-semilattices (1238c063, d14ced44), interior algebras (d0e963d9), rings of characteristic 3
+        (3818b88f), Jónsson–Tarski (55cb2c91, counted by the user's "Rule as written"), ortholattices (1f430506),
+        var(S₃) (97a7dfcf, a 29-step chain), Heyting (bc43fd42), ℤ/4ℤ (742cc445, a chain; law 1 only from the tables),
+        TSQs (de0c0cf3).
+      - Not identified: `71fd2cc6` (t5 found commutative g-dimonoids plus one law again, E 10/10) and `1d0a5211` (t10
+        reduced it to the memo's two laws, E 4/4, no fragment).
+    - **Applied on the user's "Yes, apply them":** ledger rows 15–24, so **funnel level 8 is 2** (level 7 stays 78: N1
+      and N2 freeze their ledger sets in code). The README, `docs/candidates.md`, the intro and the paper follow. The
+      paper's Table 2 keeps the twelve, with a "fragment of" column in place of the set-operation one; still 7 pages
+      (`tex/STYLE.md` lists what made room).
+    - Fragments are a low bar (R2: 16% of random theories under 3-symbol terms); most terms found here are longer
+      (group words, polynomials of degree 2–3, a 6-operation TSQ term), which is the likely reason the gate missed
+      them. Not established.
+    - **Pitfall: the checker's variable rule** (deviation 24) upper-cased one-letter function symbols and constants
+      (`w(` in t6, the constant `z` in t9). Only lone x and y are variables now (`soup.blind._upvars`, tested).
+    - **Pitfall: a single E run with every axiom can fail where a subset succeeds.** t11's law 1 was unknown with the
+      ℤ/4ℤ tables plus the ring axioms, and proved in seconds from the tables alone. Give `check_chain` subsets.
+    - **Pitfall: studies leave unbounded Mace4 dumps running** (t1 15.2 GB, t10 1.18 GB) and more prover jobs than the
+      budget (six at once in batch 4, deviation 25). Stopping them needs the user's OK; check `podman ps` and the study
+      folders' sizes after each batch.
+    - **Pitfall: older images lack newer modules.** `soup:fn` predates `soup.blind` and the funnel's withdrawn-row rule
+      (it printed level 8 without `71fd2cc6`). Mount the current `soup/` (`-v "$PWD/soup:/app/soup:ro"`) or rebuild.
+    - **Pitfall: zsh does not word-split `$p`.** `set -- $p` in a loop gave one argument and copied nothing. Write the
+      pairs out.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

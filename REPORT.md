@@ -2,6 +2,106 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Blind12: a blind study of the twelve (29–30 Nov 2026; preregistered, post hoc; deviations 24 and 25)
+
+**Question.** Blind measured the close look on theories already known. Blind12 asks the direct question: given only a
+disguised form, does a fresh studier identify any of the twelve theories at level 8? It was preregistered in
+PREREGISTRATION.md, "Blind12" (fbffe86), before anything was built; the code is 55a7071.
+- **The set:** the twelve at level 8 on 29 Nov. Each is shown as an E-proved equivalent set of its union-corpus-implied
+  laws, under a relabelling that is not the identity (seed 3011), with the operations written `*` and `#`.
+  - 8 of the 12 share one law with the theory as written. t2 and t12 share two of three.
+  - t6 and t9 are shown with both of their laws, so for them the disguise is the relabelling alone.
+- **The studier:** as in Blind. A fresh Claude Code session per theory, in its own empty folder outside the
+  repository, with the brief `prompts/blind.md` and deviation 21's sentence. The tools were the image `eqprovers` and
+  Lean 4.35 without Mathlib, with web access. Each had 2 hours, at most 3 ran at once, and there were four batches,
+  from 29 Nov 20:04 to 30 Nov 11:45 UTC.
+- **The check:**
+  - `soup.blind check` re-proves every claim with E, 300 s per law. Chains count under deviation 20 (t8, t11).
+  - The subdirectly irreducible witness is checked by computing its congruences (`notes/blind12_si_*.py`).
+  - `soup.blind scan` covers every transcript. Every hit was read, as was every web query and every command that left
+    the study's folder.
+
+**Result: by the rule as written, 10 of the 12 are identified (95% 0.52–0.98). All ten are fragments; none is an
+equivalence.** The two not identified are `71fd2cc6` and `1d0a5211`.
+
+| Study | Theory | Answer | E here | SI witness | Minutes |
+| --- | --- | --- | --- | --- | ---: |
+| t1 | `1238c063` | fragment of p-semilattices: x∧y*, x∧y | 2/2 | the 3-chain | 27 |
+| t2 | `d0e963d9` | fragment of interior (S4) algebras: □(¬□x∨y), ¬□x∨y | 3/3 | the Sierpiński space's algebra | 39 |
+| t3 | `3818b88f` | fragment of rings of characteristic 3: x+(x−y)², −(x+y) | 4/4 | 𝔽₃ | 25 |
+| t4 | `d14ced44` | fragment of p-semilattices: (y∧x*)**, y∧x* | 3/3 | the 3-chain | 36 |
+| t5 | `71fd2cc6` | **not identified**: commutative g-dimonoids plus one law | (equivalence 10/10) | – | 22 |
+| t6 | `55cb2c91` | fragment of Jónsson–Tarski algebras | 2/2 | by a cited result | 33 |
+| t7 | `1f430506` | fragment of ortholattices: x∧y′, x∧y | 3/3 | MO2 | 16 |
+| t8 | `97a7dfcf` | fragment of the group variety of S₃: (xy)²((yx)²)⁻¹, xy²x⁻¹y⁻² | 1/3; chain 3/3 | S₃ | 47 |
+| t9 | `bc43fd42` | fragment of Heyting algebras: x→y, ¬¬x→y | 2/2 | the 3-chain | 20 |
+| t10 | `1d0a5211` | **not identified** | (presentation 4/4) | – | 52 |
+| t11 | `742cc445` | fragment of the ring ℤ/4ℤ: x+(x+y)(x+x²), x+(x+y)(y+y²) | 0/2; chain 2/2 | ℤ/4ℤ | 78 |
+| t12 | `de0c0cf3` | fragment of totally symmetric quasigroups: xy, x((yy)((xy)(xy))) | 3/3 | a non-medial TSQ of order 6 | 14 |
+
+Terms are given as (*, #). Every transcript is clean. t6, t8, t9, t11 and t12 saw this project's image tags in
+`podman images` output, which shows names only.
+
+- **What they found is a model, not a description.** Every study that identified its theory also wrote that T itself
+  is not equivalent to any named variety it could find. The rule counts a fragment, so these ten leave level 8, but
+  none of the twelve turned out to be a known variety.
+- **The descriptions match the memos.** Each study's reading of T itself, translated through the relabelling, agrees
+  with the memo's key structure in 10 cases and in part in 2 (t1, t10), with no contradictions. This is descriptive:
+  a subagent of this session read each pair, and the comparisons were spot-checked on t5 and t12.
+  - t5 found again what Blind's s8 and ledger row 13 found: T ⟺ commutative g-dimonoids plus one law (E both ways
+    here, 10/10).
+  - t10 reduced `1d0a5211` to the memo's two laws (E both ways, 4/4), but not to the Stein reading.
+- **Fragments are a low bar.** In R2, beyond the Boolean cases, 16% of random theories were fragments of a catalogue
+  entry under terms of at most 3 symbols. With two hours, provers and the web, a studier found one for 10 of these 12.
+  Many of the terms are longer than R2's cap: group words of length 8 and 6 in S₃, polynomials of degree 3 in ℤ/4ℤ and
+  2 in 𝔽₃, a 6-operation TSQ term, and Jónsson–Tarski words. Why the gate (N1, N2, Mark) did not find these models is
+  not established. Likely reasons, as in C3, are term length and signatures the probes lack (pseudocomplements,
+  orthocomplements, Jónsson–Tarski pairs).
+- **The witness rule held, but it is weak against this kind of answer.**
+  - t1 and t7's terms also make Boolean-algebra fragments, and on a Boolean algebra t4's and t9's two terms coincide.
+    In each case the witness is a non-Boolean subdirectly irreducible member.
+  - t8 and t11 are fragments of one finite structure each (S₃, ℤ/4ℤ) and the variety it generates.
+  - t6 counts by the rule as written (the user's decision, 30 Nov). Jónsson–Tarski algebras realize every
+    coordinate-selection operation, so a fragment there says little more than that T has a non-degenerate model.
+    Without t6 the count is 9 of 12 (0.43–0.95).
+
+**Two readings, both reported.**
+- **By the rule as written:** 10 of 12 are identified. Under the preregistration, they enter the ledger and leave
+  level 8, which then holds two theories, `71fd2cc6` and `1d0a5211`.
+- **As varieties:** none of the twelve was found equivalent to a named variety, and every study said so. As
+  varieties, the twelve are still unnamed. What Blind12 adds is a natural model for ten of them.
+
+**Applied (30 Nov 2026, the user's decision: "Yes, apply them").**
+- The ten are ledger rows 15–24 (`notes/rediscovery.md`), with their terms translated back to · and ∘ and checked on
+  the witnesses (`notes/blind12_ledger_terms.py`; all 9 finite ones satisfy T as written). t5's re-finding is noted
+  under the table.
+- The funnel's level 8 is 2 (`1d0a5211`, `71fd2cc6`). Level 7 stays 78: N1 and N2 freeze their ledger sets in code, as
+  preregistered, so the new rows do not change them. F1 labels these ten "known" at the next `taxonomy build`.
+- The README, `docs/candidates.md`, the intro and the paper follow. In the paper, Table 2 keeps the twelve and names
+  each fragment's class, and Table 1's level 8 is 2. It is still 7 pages; `tex/STYLE.md` says what made room.
+
+**Caveats.**
+- **The same model family.** The studier is the model that wrote the memos, so the agreement with the memos measures
+  recall without the hint, not an independent reading.
+- **Web access, with public memos.** The scan found no repository page, no key and no project name. All 36 searches and
+  35 fetches were mathematical, and no study used a subagent.
+- **n = 12,** all of them theories the search ranked highest, so they are not a sample of anything wider.
+- **Two checker bugs** (deviation 24) rejected t6 and t9 at first. They are fixed, with a test, and both claims hold.
+- **Prover jobs over the budget** (deviation 25). Studies left jobs running, and one batch had six containers at once.
+  No study ran out of time, and every check here ran after the containers had stopped.
+
+**Commands.**
+- `podman run --rm -v "$PWD/work:/data" -v "$PWD/notes:/notes:ro" soup python3 -m soup.blind build --set twelve`
+  (`work/check/blind12_build.log`), then `soup.blind export --set twelve`, untarred into the study folders.
+- The answers and transcripts were sent as tars on stdin to `soup.blind check --set twelve` and `soup.blind scan --set
+  twelve`, with no container mounting a study folder. Chains: `notes/blind12_chain_t8.py` and
+  `notes/blind12_chain_t11.py`. Presentations: `notes/blind12_presentation_t5.py` and `notes/blind12_presentation_t10.py`.
+- SI: `notes/blind12_si_t1_t3.py` (rebuilt from its output, which it reproduces), `_t4_t6`, `_t7_t9` and `_t10_t12`,
+  each with its `.out`.
+- Summary: `podman run --rm -i -v "$PWD/work:/data" soup python3 - < notes/blind12_summary.py > notes/blind12_summary.out`.
+- Data: `work/check/blind12_{set,checks,chain_t11,times,summary}.json` and `blind12_scan_*.json`. The studies' folders
+  and transcripts stay outside the repository.
+
 ## Held: the corrected gate on held-out structures (Phase 3 of the review of bd131ec; 29–30 Nov 2026; preregistered, post hoc; deviations 22 and 23)
 
 **Question.** C3 sent fragments of seven known structures through the gate, and 5 of 65 reached level 7. Mark then

@@ -1,0 +1,6 @@
+t1, p-semilattice 3-chain (t1, 1238c063): laws hold [True, True]; non-degenerate True; congruences 3, subdirectly irreducible True
+   * = [[0, 0, 0], [1, 0, 0], [2, 0, 0]]  # = [[0, 0, 0], [0, 1, 1], [0, 1, 2]]
+t2, Sierpinski interior algebra (t2, d0e963d9): laws hold [True, True, True]; non-degenerate True; congruences 3, subdirectly irreducible True
+   * = [[3, 3, 3, 3], [0, 3, 0, 3], [3, 3, 3, 3], [0, 1, 0, 3]]  # = [[3, 3, 3, 3], [2, 3, 2, 3], [3, 3, 3, 3], [0, 1, 2, 3]]
+t3, field F3 (t3, 3818b88f): laws hold [True, True, True, True]; non-degenerate True; congruences 2, subdirectly irreducible True
+   * = [[0, 1, 1], [2, 1, 2], [0, 0, 2]]  # = [[0, 2, 1], [2, 1, 0], [1, 0, 2]]
