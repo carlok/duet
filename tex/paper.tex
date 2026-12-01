@@ -53,7 +53,7 @@ checked by provers, finds structure a mathematician would call interesting, and 
 already named. No language model takes part in the search or its scoring. The new part is the combination
 (Section~\ref{sec:related}; \texttt{notes/metafield.md} in the repository): an open-ended search whose individuals
 are \emph{sets} of laws in \emph{two} operations, with synergy as its objective and every claim verified, and a
-taxonomy of the theories it finds. Conjectures across families would come next; none is stated here.
+taxonomy of the theories it finds. No conjecture across families is stated.
 
 \section{Related work}\label{sec:related}
 
@@ -255,10 +255,10 @@ A preregistered post hoc statistic, F1, puts each verified theory in one family,
 disguise, known (a proved relation to a catalogue entry or the ledger), no proved synergy, diagonal,
 argument-ignoring, or \emph{structured}. A structured theory is labelled by which of eleven one-operation properties
 each operation has (commutative, associative, idempotent, constant squares, and so on), up to relabelling; E confirms
-96.6\% of the 18{,}819 property claims. Structured theories are under 1\% of the early runs and about half of most
-later ones. New families keep appearing
-(Table~\ref{tab:runs}). Chao1 gives 305, but the search skips what it has seen, so this is a descriptive index, not an
-estimate~\cite{stads2018}.
+96.6\% of the 18{,}823 property claims. New families keep appearing (Table~\ref{tab:runs}). Chao1 gives 305, but the
+search skips what it has seen, so this is a descriptive index, not an estimate~\cite{stads2018}. In 82\% of 5{,}306
+pairs of a structured theory and an emergent law, every minimal subset of the theory's laws proving the law (by E)
+contains a bridge. Later runs reach the same laws by new subsets (5\% reused; a preregistered 50\% coverage was 15.7\%).
 
 \section{Limitations}
 \begin{itemize}
@@ -266,8 +266,6 @@ estimate~\cite{stads2018}.
   non-implications need 7 to 32 elements~\cite{quadratula,parsimagma}. Hence the countermodel search and proof
   before any claim is scored.
 \item The queue verifies only what the surrogate ranks high, and comparisons between arms inherit that selection.
-  Prover effort is a weak measure of difficulty (Spearman 0.37 between Z3's effort and E's proof length over 640
-  claims).
 \item ``Not named'' rests on checks against ten named theories, a catalogue of 15 structures and 12 classical
   structures under term interpretations, and on web searches, which missed the Yang--Baxter source on the first pass.
   Blind, the close look found 6 of 7 known theories.
@@ -277,7 +275,8 @@ estimate~\cite{stads2018}.
 \end{itemize}
 
 \section*{Status, reproducibility, and how this work was made}
-Stage~c, the long prover runs, remains the weak stage: since T4 it has settled about 10 of 151 claims. Every run uses
+The project closed on 1~December 2026. Stage~c, the long prover runs, was the weak stage: from T4 on it settled about
+14 of 216 claims. Every run uses
 a container with pinned versions (Z3 5.4.1, E 3.2.5, Vampire 5.1.0, Prover9/Mace4 LADR-2026-8A, Twee 2.7.1, built
 from source); code, preregistrations, run journals and every number with its command are at
 \url{https://github.com/carlok/duet}, and \texttt{intro/} introduces the subject from scratch. The result files and

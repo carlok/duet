@@ -227,4 +227,4 @@ in [`notes/n1_ranks4-6.md`](../notes/n1_ranks4-6.md).
 - **`10c98c4b`.** Its core is a Δ-bijective pair, from the Yang–Baxter literature.
 - **`e1d5daf1`** (ledger row 14; Blind). A fragment of distributive p-algebras: x·y = (x∧y*)∨(x*∧y**), x∘y = (y·x)**.
 
-Next: [open problems](open-problems.md).
+Next: [patterns across the runs and families](patterns.md).

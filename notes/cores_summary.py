@@ -21,8 +21,13 @@ D = '/data/check/'
 def cp(k, n, a=0.05):
     """Clopper-Pearson interval, by bisection on the binomial tail."""
     if n == 0: return (0.0, 1.0)
+    def term(p, i):              # binomial pmf in log space (n here is in the thousands)
+        if p <= 0: return 1.0 if i == 0 else 0.0
+        if p >= 1: return 1.0 if i == n else 0.0
+        return math.exp(math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1)
+                        + i * math.log(p) + (n - i) * math.log1p(-p))
     def tail_ge(p, k):
-        return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
+        return sum(term(p, i) for i in range(k, n + 1))
     def solve(f):
         lo, hi = 0.0, 1.0
         for _ in range(200):

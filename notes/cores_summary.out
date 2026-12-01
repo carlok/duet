@@ -1,0 +1,126 @@
+== Cores: structured theories (preregistered outcomes) ==
+theories 3415, not run 0; pairs 5306: training 3665, held out 1641
+pairs with no core found: 2; pairs with a core not certainly minimal (an unknown proper subset): 387
+E calls in all: 5609; unknown subsets in all: 1281
+distinct cores: training 2393, all 3545; sizes (all) {2: 1618, 3: 1427, 4: 437, 5: 60, 6: 3}
+
+C1 coverage (predicted >= 50%): 257 of 1641 (15.7%), 95% 0.139-0.175
+   x11: 112 of 498 (22.5%), 95% 0.189-0.264
+   x12-f5: 84 of 454 (18.5%), 95% 0.150-0.224
+   x12-f6: 61 of 689 (8.9%), 95% 0.068-0.112
+C2 concentration (descriptive): the 20 commonest training cores explain 603 of 3665 (16.5%), 95% 0.153-0.177 training pairs
+C3 unexplained held-out pairs (predicted higher in x12-f6, Fisher p < 0.05): x12-f6 628 of 689 (91.1%), 95% 0.888-0.932; x12-f5 370 of 454 (81.5%), 95% 0.776-0.850; two-sided Fisher p = 2.9e-06
+
+== Post hoc: what C1 depends on (not preregistered) ==
+coverage of each run by the cores of all earlier runs (chronological order; the first session first):
+   t4-noprior  0 of 2 (0.0%)
+   x1          0 of 4 (0.0%)
+   x2          1 of 7 (14.3%)
+   x3          0 of 4 (0.0%)
+   x4          0 of 67 (0.0%)
+   x5          39 of 264 (14.8%)
+   x6          133 of 854 (15.6%)
+   x7          88 of 869 (10.1%)
+   x8          33 of 269 (12.3%)
+   x9          395 of 1195 (33.1%)
+   x10         40 of 130 (30.8%)
+   x11         112 of 498 (22.5%)
+   x12-f5      107 of 454 (23.6%)
+   x12-f6      77 of 689 (11.2%)
+distinct held-out cores that are also training cores: 58 of 1210 (4.8%)
+held-out theories with at least one explained pair: 169 of 972 (17.4%)
+held-out pairs whose law L (up to relabelling) is the law of some training core: 1590 of 1641 (96.9%)
+
+== Post hoc: does the core need a bridge? ==
+   training: every core has a bridge 2952 of 3665 (80.5%); no core 2 of 3665 (0.1%); no core has a bridge 662 of 3665 (18.1%); some cores with a bridge, some without 49 of 3665 (1.3%)
+   held out: every core has a bridge 1409 of 1641 (85.9%); no core has a bridge 214 of 1641 (13.0%); some cores with a bridge, some without 18 of 1641 (1.1%)
+   all: every core has a bridge 4361 of 5306 (82.2%); no core 2 of 5306 (0.0%); no core has a bridge 876 of 5306 (16.5%); some cores with a bridge, some without 67 of 5306 (1.3%)
+   distinct cores: bridge 3336 of 3545 (94.1%); one-op 158 of 3545 (4.5%); two one-op laws 51 of 3545 (1.4%)
+   L a bridge, every core has a bridge: 2564
+   L a bridge, no core: 2
+   L a bridge, no core has a bridge: 126
+   L a bridge, some cores with a bridge, some without: 13
+   L one-op, every core has a bridge: 1797
+   L one-op, no core has a bridge: 750
+   L one-op, some cores with a bridge, some without: 54
+   theories whose every emergent law has a core without a bridge: 407 of 3415 (11.9%); some laws but not all: 133
+
+== Top 20 training cores (theories, families, kind) ==
+   137 theories,  24 families, one-op          x · y = y · x ; x · (x · y) = y  ⊢  x · (x · x) = y · (x · y)
+   100 theories,  23 families, one-op          x · y = y · x ; x · (x · y) = y  ⊢  x · (y · x) = y
+    46 theories,   1 families, one-op          x · y = y · x ; x · (y · x) = y · y  ⊢  x · (x · y) = y · y
+    46 theories,   1 families, one-op          x · y = y · x ; x · (y · x) = y · y  ⊢  x · (x · x) = y · (y · x)
+    27 theories,   9 families, one-op          x · (x · y) = y ; (x · y) · y = x  ⊢  x · y = y · x
+    26 theories,  10 families, one-op          x · (x · y) = y ; (x · y) · y = x  ⊢  x · (x · x) = y · (x · y)
+    24 theories,   3 families, bridge          x · (x · y) = y ; x · (y ∘ (x ∘ y)) = x · x  ⊢  x · (x · x) = (y ∘ x) ∘ y
+    23 theories,   6 families, two one-op laws x · y = y · x ; x ∘ y = y ∘ x  ⊢  (x ∘ y) · y = y · (y ∘ x)
+    22 theories,   2 families, bridge          x · (x · y) = y ; x · (y ∘ (x ∘ y)) = x · x  ⊢  (x ∘ y) ∘ x = y
+    21 theories,   5 families, bridge          x · y = y · x ; (x ∘ y) ∘ (y · (y ∘ x)) = y  ⊢  (x ∘ y) ∘ ((y ∘ x) · y) = y
+    19 theories,   1 families, bridge          x · y = y · x ; x ∘ (y · y) = x  ⊢  x · (y ∘ (x · x)) = y · x
+    18 theories,   9 families, one-op          x · y = y · x ; x · (x · y) = y  ⊢  (x · x) · x = (y · x) · y
+    16 theories,   6 families, bridge          x · (x ∘ (x ∘ y)) = x ∘ y ; (((x · y) · x) · y) ∘ x = x  ⊢  (((x · y) · x) · y) · x = x
+    15 theories,  11 families, one-op          x · y = y · x ; x · (y · x) = y  ⊢  x · (x · y) = y
+    14 theories,   2 families, one-op          x · y = y · x ; x · (x · y) = y · y  ⊢  x · (y · x) = y · y
+    14 theories,   2 families, one-op          x · y = y · x ; x · (x · y) = y · y  ⊢  x · (x · x) = y · (x · y)
+    14 theories,   2 families, bridge          x · y = y · x ; x · (y · x) = y ∘ y  ⊢  x · (x · x) = y · (y · x)
+    13 theories,   9 families, one-op          x · y = y · x ; x · (y · x) = y  ⊢  x · (x · x) = y · (y · x)
+    13 theories,   3 families, bridge          x · y = y · x ; x ∘ (y · (y · x)) = x  ⊢  x ∘ (y · (x · y)) = x
+    13 theories,   2 families, bridge          x · y = y · x ; x · ((x ∘ y) · x) = x · y  ⊢  x · (x · (x ∘ y)) = x · y
+
+== Top 10 training cores with a bridge ==
+    24 theories,   3 families: x · (x · y) = y ; x · (y ∘ (x ∘ y)) = x · x  ⊢  x · (x · x) = (y ∘ x) ∘ y
+    22 theories,   2 families: x · (x · y) = y ; x · (y ∘ (x ∘ y)) = x · x  ⊢  (x ∘ y) ∘ x = y
+    21 theories,   5 families: x · y = y · x ; (x ∘ y) ∘ (y · (y ∘ x)) = y  ⊢  (x ∘ y) ∘ ((y ∘ x) · y) = y
+    19 theories,   1 families: x · y = y · x ; x ∘ (y · y) = x  ⊢  x · (y ∘ (x · x)) = y · x
+    16 theories,   6 families: x · (x ∘ (x ∘ y)) = x ∘ y ; (((x · y) · x) · y) ∘ x = x  ⊢  (((x · y) · x) · y) · x = x
+    14 theories,   2 families: x · y = y · x ; x · (y · x) = y ∘ y  ⊢  x · (x · x) = y · (y · x)
+    13 theories,   3 families: x · y = y · x ; x ∘ (y · (y · x)) = x  ⊢  x ∘ (y · (x · y)) = x
+    13 theories,   2 families: x · y = y · x ; x · ((x ∘ y) · x) = x · y  ⊢  x · (x · (x ∘ y)) = x · y
+    12 theories,   3 families: x · y = y · x ; x · (y ∘ (x · x)) = y ∘ x  ⊢  (x ∘ (y · y)) · y = x ∘ y
+    12 theories,   2 families: x · y = y · x ; x · ((y ∘ x) ∘ (x ∘ y)) = x  ⊢  ((x ∘ y) ∘ (y ∘ x)) · y = y
+
+== The 10 training cores in the most families ==
+   24 families,  137 theories, one-op          x · y = y · x ; x · (x · y) = y  ⊢  x · (x · x) = y · (x · y)
+   23 families,  100 theories, one-op          x · y = y · x ; x · (x · y) = y  ⊢  x · (y · x) = y
+   11 families,   15 theories, one-op          x · y = y · x ; x · (y · x) = y  ⊢  x · (x · y) = y
+   10 families,   26 theories, one-op          x · (x · y) = y ; (x · y) · y = x  ⊢  x · (x · x) = y · (x · y)
+    9 families,   12 theories, one-op          x · (x · y) = y ; (x · y) · x = y  ⊢  x · y = y · x
+    9 families,   18 theories, one-op          x · y = y · x ; x · (x · y) = y  ⊢  (x · x) · x = (y · x) · y
+    9 families,   13 theories, one-op          x · y = y · x ; x · (y · x) = y  ⊢  x · (x · x) = y · (y · x)
+    9 families,   27 theories, one-op          x · (x · y) = y ; (x · y) · y = x  ⊢  x · y = y · x
+    7 families,    8 theories, one-op          x · (x · y) = y ; x · (y · x) = y  ⊢  x · y = y · x
+    6 families,    7 theories, bridge          x · y = y · x ; x · y = x ∘ (x · y)  ⊢  x · y = y ∘ (x · y)
+
+== The extension: theories with synergy that F1 does not call structured (descriptive) ==
+theories 4519, not run 0; pairs 13737
+   argument-ignoring: theories 588, pairs 1025, no core 6, not certainly minimal 54; core sizes {2: 681, 3: 656, 4: 112, 5: 6}; every core has a bridge 872; no core 6; no core has a bridge 101; some cores with a bridge, some without 46
+   diagonal: theories 1893, pairs 5566, no core 1, not certainly minimal 254; core sizes {2: 6598, 3: 2569, 4: 184, 5: 5}; every core has a bridge 5025; no core 1; no core has a bridge 153; some cores with a bridge, some without 387
+   known: theories 2038, pairs 7146, no core 0, not certainly minimal 1036; core sizes {2: 10073, 3: 9612, 4: 1065, 5: 46, 6: 1}; every core has a bridge 6369; no core has a bridge 178; some cores with a bridge, some without 599
+
+   top 10 cores of diagonal theories (theories):
+     114  two one-op laws x · x = x ; x ∘ x = x  ⊢  x · x = x ∘ x
+      52  two one-op laws x · x = x ; x ∘ x = x  ⊢  x · (x · x) = x · (x ∘ x)
+      38  two one-op laws x · x = x ; x ∘ x = x  ⊢  x · (x · x) = x ∘ x
+      29  bridge          x · x = x ; x · x = x ∘ x  ⊢  x ∘ x = x
+      28  bridge          x · x = x ; (x · y) ∘ (y · z) = y  ⊢  x · x = x ∘ x
+      26  bridge          x · x = x ; (x ∘ y) · (y ∘ z) = y  ⊢  x · x = x ∘ x
+      26  bridge          x · x = x ; (x ∘ y) · (y ∘ z) = y  ⊢  x · (x · x) = x · (x ∘ x)
+      26  bridge          x · x = x ; (x · y) ∘ (y · z) = y  ⊢  x ∘ x = x
+      25  bridge          x · x = x ; (x ∘ y) · (y ∘ z) = y  ⊢  x ∘ x = x
+      23  bridge          x · x = x ; x · x = x ∘ x  ⊢  x · (x ∘ x) = x
+
+   top 10 cores of argument-ignoring theories (theories):
+      19  bridge          x · (y · x) = z · z ; (x ∘ y) · x = y ∘ x  ⊢  x · (y ∘ x) = x · x
+      16  one-op          x · y = y · x ; x · (x · y) = z · z  ⊢  x · (y · x) = x · x
+      16  one-op          x · y = y · x ; x · (x · y) = z · z  ⊢  x · (x · x) = x · (y · x)
+      14  bridge          x · (x ∘ y) = y ∘ x ; (x · y) · z = w · (w · x)  ⊢  x · (x · x) = x · (y ∘ x)
+      14  bridge          x · x = y ∘ y ; x · (y · x) = y ∘ y ; (x ∘ y) · x = y ∘ x  ⊢  x · (y ∘ x) = x · x
+      14  bridge          x · (y · x) = z · z ; (x ∘ y) · x = y ∘ x  ⊢  x · (x · x) = x · (y ∘ x)
+      12  bridge          x · y = y · x ; x · (x · y) = z ∘ (x · z)  ⊢  (x · x) · x = (y · x) · x
+      12  bridge          x · x = y ∘ y ; x · (y · x) = y ∘ y ; (x ∘ y) · x = y ∘ x  ⊢  x · (x · x) = x · (y ∘ x)
+      11  one-op          x · y = y · x ; x · (x · y) = z · z  ⊢  (x · y) · y = x · x
+       9  bridge          x · (y · z) = y ∘ y ; (x ∘ y) · x = y ∘ x  ⊢  x · (x · x) = x · (x ∘ y)
+
+   distinct structured cores that also occur in other families: 23 of 3545 (0.6%)
+   structured pairs with a core that also occurs in other families: 126 of 5306 (2.4%)
+   E calls in the extension: 22554

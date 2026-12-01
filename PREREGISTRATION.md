@@ -2124,3 +2124,17 @@ No random theory and no T4 theory had been profiled.
         with ResourceOut, not been killed. Its answer.json (11:37 UTC) is unchanged.
     - **The dumps.** At the user's request, every study file over 5 MB was cut to its first and last 64 KiB, with a
       header giving the original size (`*.headtail.txt` in the study folders, outside the repository).
+26. **The night of 30 Nov: a report beside the extension, and a pause during the drain (written 1 Dec 2026, 09:10
+    UTC, after both runs).**
+    - **The report.** The night entry says nothing else of this project runs beside the extension and the drain. At
+      22:16 UTC, one minute into the extension, `python -m soup.cores report` ran for about two minutes: one process,
+      reading the finished `check/cores.json`, no prover. It cannot change the extension's results. E runs under a
+      CPU-time limit and a processed-clause limit, and the extension's own log shows no crash.
+    - **The pause.** The Mac slept for about 1 h 49 min during the drain, and the Podman VM paused with it. The 6 h
+      `timeout` counts the VM's own running time, so the drain got its 6 h of computing but ended at 09:00 UTC, not
+      07:11. Three results record 7,767–8,758 s, above the 5,400 s per-result kill, because their wall-clock times
+      include the pause. The per-result kill uses a monotonic clock that did not count the pause (the container's own
+      elapsed time read 4 h 43 min at 07:43 UTC, against 6 h 32 min of wall time), the one kill (`105bb919`) came
+      before it, and the E and Mace4 limits count CPU time. So no result was cut short by the pause.
+    - The user's other projects ran beside Cores and the first hours of the extension (three containers at about one
+      core each), which the night entry allowed.

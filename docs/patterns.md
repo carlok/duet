@@ -1,0 +1,73 @@
+# Patterns across the runs and families
+
+[← README](../README.md)
+
+What the project found at the end (1 Dec 2026), beyond single theories. Each pattern has its numbers in
+[`REPORT.md`](../REPORT.md), under the section named. Most describe the search's own sample, a small and biased corner
+of the space. Only the cores are theorems, and only Reach, Det and C3 of Cores are calibrated tests. No conjecture is
+stated.
+
+## 1. Direction mattered more than volume
+
+The runs up to X3, with a prior toward dualities, made 51.0M cheap evaluations and found 6 structured families. The
+fusion arms X4–X7 made 12.5M and found 116. X8 and X9 then added 51.5M and only 28 families. Steering the search
+away from what it already finds was worth more than running it longer (paper, Table 4; REPORT "X8 + x8b").
+
+## 2. The search falls into attractors, one after another
+
+Each screen moved the search to the next easy way to score:
+- **The diagonal** (T4–X3): 97% of scored theories prove a law in one variable, and none proves emergent
+  associativity. In Cores, its commonest mechanism is two idempotences meeting: x·x = x with x∘x = x gives
+  x·x = x∘x (114 theories).
+- **Squares as one-sided identities** (X4): laws like x·(x·y) = x·x.
+- **Steiner loops in disguise** (X5): 19 of the top 20.
+- **A parameter disguise** (X10): half of 578 verified theories match one term, x∘y = x·((z·z)·(y·(z∘z))).
+- **The Steiner corner stays** after the disguises are skipped (X11's largest family). Its laws give the two commonest
+  cores of all:
+  commutativity with x·(x·y) = y, the laws of totally symmetric quasigroups (137 and 100 theories, 24 and 23
+  families).
+
+## 3. Pressure toward rare families works, at a cost
+
+Against a control arm, X12's family pressure doubled the families at equal size (131 against 63) and kept the
+scores (55.6% against 47.5% positive, p = 0.004). Its theories also reach their emergent laws by routes the earlier
+runs never used more often: 91% against 82% (Cores, C3, p = 3 × 10⁻⁶). It did not give better candidates by the
+automatic marks, and it cost 38% of searcher time (REPORT "X12", "Cores").
+
+## 4. Synergy runs through the bridge, by routes that rarely recur
+
+From minimal proving subsets (cores) of about 19,000 (theory, law) pairs, each proved by E (REPORT "Cores"):
+- 94% of the structured theories' distinct cores contain a bridge, and in 82% of their pairs every core does. In 12%
+  of structured theories the synergy sits in one operation and the bridge adds nothing to it.
+- **The laws recur, the routes do not.** 97% of the later runs' emergent laws are proved by some earlier core, but
+  only 5% of their cores are earlier cores. Each run reaches the same laws mostly by its own routes. That is why a
+  catalogue of early mechanisms did not predict later ones (C1 failed: 16% against the 50% predicted).
+- Mechanisms are specific to their family type: 0.6% of the structured theories' cores also occur among the
+  diagonal, argument-ignoring or known theories.
+- Caveat: cores are syntactic, so an equivalent law written differently counts as a new route.
+
+## 5. New families keep appearing
+
+241 structured families, still rising at the last run (X12-f6 added 68). Chao1 gives 305, but only as a descriptive
+index, since the search skips what it has seen. The laws emerging most across runs: x·(y·x) = y, x·(x·x) = y·(x·y)
+and commutativity ([families](families.md)).
+
+## 6. Having a classical model is common; being a named variety is not
+
+- **Reach:** 75 of the 77 theories at level 7, and 117 of 120 random theories, have a model in a structured small
+  algebra of a named class (Fisher p = 1).
+- **Blind12:** fresh sessions identified 10 of the 12 most-studied theories as fragments of named classes (Heyting and
+  interior algebras, ortholattices, ℤ/4ℤ, S₃, ...), and none as equivalent to a named variety.
+- **R2:** 79 of 120 random theories are fragments of a classical structure under terms of 3 symbols.
+- **Det:** what does mark named theories is that one operation determines the other: 7 of 13 catalogue entries,
+  8 of 120 random theories (p = 6 × 10⁻⁵), none of the 77 at level 7.
+
+So "fragment of a named class" says little about whether a theory is known. Only an equivalence would, and none was
+found for the two theories still at level 8.
+
+## 7. The long prover runs settle little
+
+Stage c, the long E, Mace4 and z3 runs on claims left open, settled about 14 of 216 claims from T4 to the end (the
+X12-f6 drain: 4 of 65). The open claims are listed in [open problems](open-problems.md).
+
+Next: [open problems](open-problems.md).

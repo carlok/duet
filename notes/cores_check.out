@@ -1,0 +1,13 @@
+distinct cores 3545; E sample 177, Vampire sample 177 (disjoint)
+E at 60 s: proved 177
+Vampire at 60 s: proved 176, unknown 1
+  not proved: ('Vampire', '13462,44635|158', 'unknown', 60.1)
+
+law_vector re-check of corpus refutations
+union corpus: 62967 found structures, loaded in 128 s
+sampled pairs 200; with a corpus-refuted subset 189 (none 11); witness re-checked from its tables: 189 of 189
+
+retry of the one Vampire unknown (13462,44635|158), run by hand after the script:
+x * ((y # z) * y) = z * x ;  (x # y) # (x * (y * x)) = x  |-  (x # y) # y = x
+Vampire --mode casc, 120 s: unknown
+E, 60 s: proved

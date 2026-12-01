@@ -35,6 +35,12 @@ rediscovery sentence (Section 4.4 has it), the shadows sentence and the model-co
 theories with a model in a structured classical algebra. It replaces R2's 79 of 120 and C3's 5 of 65, which are in
 REPORT, at the same length. A clause in the abstract would have cost a page and was dropped.)
 
+(At the close, 1 Dec 2026: the families paragraph has two sentences on Cores (82% of pairs need a bridge in every
+minimal proving subset; 5% of later subsets reused, C1 15.7% against 50%), and the status paragraph says the project
+closed, with stage c's tally at 14 of 216. Room came from the question's "conjectures would come next" clause (now
+"no conjecture is stated"), the families paragraph's sentence on structured shares (Table 4 and `docs/families.md`
+have them) and the limitations' Spearman sentence on prover effort (REPORT has it).)
+
 Reserve after the restructure: about a quarter of page 7 (roughly 12 lines). **Reserve on 29 Nov 2026: none.** The
 review of bd131ec added a Boolean column to Table 2, an N2 column to Table 1, the count formula for the first two
 theories and a paragraph on what the automatic marks are worth. To make room, these were shortened: Table 4's cells,

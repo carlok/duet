@@ -96,6 +96,7 @@ by the whole theory but by no single law of it.
 | `fn.py` | C3: a false-novelty rate; `generate` makes fragments of 7 known structures outside R1 and R2 that pass the cheap test, `setup --dir` queues them for a verifier run; with that directory as `SOUP_DATA`, `split` (300 s per candidate) and `gate` (level and stop per fragment, Clopper–Pearson interval) after `notes/fn_pipeline.sh`'s steps |
 | `sc.py` | C4: the single-cell hypothesis SC, a syntactic classification of N1's or N2's candidates |
 | `clone.py`, `reach.py` | Reach (30 Nov): `clone.clo2` closes a finite algebra's binary term operations by depth (fast paths for groups and commutative rings; capped closures keep a transpose-closed prefix), with congruences, SI and the tier P/S/U (`clone.tier`: P when every invariant-preserving binary operation is a term). `reach.py`: 23 classes (R2's 12 + `ENTRIES2`), hand-built and Mace4 members, the frozen library (`reach library`, `reach hash`), numba pair search (`run --set controls\|n2\|null`, one child per theory), tier-2 proofs (`prove`) |
+| `cores.py` | Cores (30 Nov–1 Dec, preregistered): minimal proving subsets ("cores") of each (theory, emergent law) pair, the union-corpus filter then E (10 s, 500k clauses), cached by the canonical (S, L) under the 8 relabellings in `check/cores_cache.json`; `run --select structured\|others --out ...` (one child per batch of 150), `report` (C1–C3), `explained` |
 | `mark.py`, `sep.py`, `gap.py`, `det.py`, `scv.py`, `stats.py` | Phase 1 of the review of bd131ec (REPORT, post hoc): Mark (13 fixed commutator and Lie-ring models, vectorized `holds`, hits under the 8 relabellings); Sep (Mace4 2–6 then Vampire FMB on the unknown dedupe pairs); Gap (L2(T) from the 256 two-element pairs, gap against the union corpus, a greedy corpus-level cover; `prove` checks it on a sample, deviation 19); Det (Padoa: finite certificate n ≤ 3, then E and Vampire on the doubled theory, `doubled` writes the TPTP with h); SCV (SC presentation among corpus-implied laws, greedy, then E both ways); `stats` Mann–Whitney and two-sided Fisher |
 | `novelty.py` | N1 (preregistered): gate (works, nothing identifies it, one per dedupe class) and order (off-diagonal law, no classical model, not related, sizes, axiom size, score); writes `notes/candidates_table.md` (known / not known) and, with `--readme`, the README's live block between `<!-- candidates:start -->` and `<!-- candidates:end -->`. Rerun after every run's checks |
 | `catalogue.py`, `rediscover.py` | R1: 13 known two-operation structures (10 of T3 + doppelsemigroups, weakly associative lattices, Δ-bijective pairs marked `post_hoc`); which of them each verified theory is a fragment, subvariety or equivalent of, under the 8 relabellings (model filter, then E). Post hoc only, never in the search (rule 6). `--summary [--candidates]` |
@@ -530,6 +531,23 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       no model); a cap ends `exit (max_models)` or `(max_seconds)`. `interp.models` now reads stdout and stderr for this.
     - **Pitfall: the Mac slept mid-session** and the VM clock fell 1 h 53 min behind, so a container started then showed
       "Up 2 hours". Compare `date -u` with `podman machine ssh date -u` before trusting any wall-time cap.
+  - **1 Dec: the project is CLOSED** (the user: "Yes, close"; REPORT "Closing", "Cores", "A stage-c drain of X12-f6";
+    `docs/patterns.md`; deviation 26). Nothing runs from here unless the user reopens it.
+    - **Cores** (preregistered 5b1c987; `soup/cores.py`, `notes/cores_summary.py`, `notes/cores_check.py`): every
+      minimal subset of a theory's laws proving each emergent law (corpus filter, then E 10 s / 500k clauses), 3,415
+      structured theories, 5,306 pairs, 3,545 distinct cores. **C1 fails** (15.7% of held-out pairs contain a training
+      core, against ≥ 50%), C2 16.5%, **C3 holds** (unexplained 91.1% in X12-f6 against 81.5% in X12-f5, p = 2.9e-6).
+      Post hoc: 96.9% of held-out laws are some training core's law, but only 4.8% of held-out cores are training cores
+      (same laws, new routes). 94.1% of cores and 82.2% of pairs need a bridge; 12 of the top 20 cores have none (the
+      top two are the TSQ laws). Extension (4,519 other theories) descriptive; 0.6% of structured cores occur elsewhere.
+      Second checks: E 177/177, Vampire 176/177 (the miss proved by E again), law_vector 189/189.
+    - **Stage-c drain of X12-f6:** 37 of 75 results reached in 6 h of VM time; of 65 claims 3 proved, 1 refuted (size
+      10), 2 uncertified E saturations, 59 open. Families and funnel regenerated after it: level 2 7,935, structured
+      3,416, still 241 families.
+    - Paper: 7 pages, Cores in two sentences of the families paragraph, "closed" in the status paragraph
+      (`tex/STYLE.md`).
+    - **Pitfall: the per-result `timeout` in `sweep_c` uses a monotonic clock, which does not count a VM pause; its
+      recorded `secs` (wall clock) do.** Three drain results show 7,767–8,758 s against a 5,400 s kill.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

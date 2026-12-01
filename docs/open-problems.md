@@ -3,7 +3,26 @@
 [← README](../README.md)
 
 Each one defeated E, Vampire, Prover9 and finite-model search in our budgets. A proof, a finite countermodel, or an
-infinite one with a checkable construction settles it.
+infinite one with a checkable construction settles it. The first one is a question for specialists.
+
+## The two theories left at level 8: named varieties or not?
+
+The project closed (1 Dec 2026) with two theories that no check, close look or blind study identified
+([`candidates.md`](candidates.md)):
+- **`71fd2cc6`:** commutative g-dimonoids (Movsisyan et al. 2014; Zhuchok and Zhuchok 2015) plus x∘(x∘y) = x∘y,
+  proved equivalent by E both ways. Is this expansion studied under some name?
+- **`1d0a5211`:** x·(x∘y) = y∘x and (x∘(y·z))∘z = z. With one operation, the first law is Stein's law x(xy) = yx.
+  Blind12 found no fragment of a named class; Reach found a model on a 4-element quasigroup, as it does for almost
+  every theory.
+
+Having a model in a named class is common, even for random theories (REPORT, "Reach"). What would settle either
+theory is an equivalence with a named variety, or a reason to think there is none.
+
+## Claims stage c left open
+
+X12-f6's drain left 59 claims open and 38 results not reached (REPORT, "A stage-c drain of X12-f6"). They and the
+open claims of earlier runs are in the result files: `work/*/results/`, released up to 29 Nov 2026 in
+`data-2026-11-29`.
 
 ## S12
 

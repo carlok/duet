@@ -2,6 +2,119 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Closing (1 Dec 2026)
+
+The project closed on 1 Dec 2026, by the user's decision, after Cores and the stage-c drain below. The final state:
+- **The funnel** (`soup.funnel`, regenerated after the drain): 201.6M cheap evaluations, 11,908 verified theories,
+  7,935 with a proved emergent law, 78 at level 7 and 2 at level 8 (`1d0a5211`, `71fd2cc6`). No theory is claimed
+  new.
+- **The families** (`soup.taxonomy build --confirm`, same time): 3,416 structured theories in 241 families. E confirms
+  96.6% of the corpus-implied properties.
+- **The patterns found:** [`docs/patterns.md`](docs/patterns.md) collects them, each with its section here.
+- **Left open:** [`docs/open-problems.md`](docs/open-problems.md), with the two theories still at level 8 first.
+- X13 was not run (Reach's guideline), and the conjecture step was not taken (Cores, C1).
+
+## Cores: why synergy happens (30 Nov–1 Dec 2026; preregistered, post hoc; deviation 26)
+
+**Question.** Which of a theory's own laws prove each of its emergent laws, and do the same mechanisms recur across
+runs and families? A *core* of a theory T for a proved emergent law L is a minimal S ⊆ T with |S| ≥ 2 and S ⊢ L. It is
+a theorem, not a regularity of the sample. Preregistered in PREREGISTRATION.md, "Cores" (5b1c987), and the extension
+in "Night of 30 Nov to 1 Dec 2026" (5675170, time corrected in 2bda539).
+- **Method** (`soup/cores.py`, `tests/test_cores.py`). For each (theory, L) pair, the subsets of T are tried by size,
+  skipping supersets of cores found. The union-corpus filter refutes a subset when a corpus model satisfies S and not
+  L. Otherwise E runs for 10 s and 500,000 processed clauses. Results are cached by the canonical form of (S, L) under
+  the 8 relabellings.
+- **Sets.** Training: the structured theories of the runs up to X10. Held out: X11, X12-f5 and X12-f6.
+- **Runs** (image `soup:fn` with `soup/` mounted, 4 jobs):
+  - structured theories: `python -m soup.cores run --jobs 4`, 30 Nov 20:52–22:15 UTC (4,942 s). 3,415 theories, 5,306
+    pairs (training 3,665, held out 1,641), 5,609 E calls, none left unrun;
+  - the extension: `python -m soup.cores run --select others --out cores_others.json --jobs 4 --wall 14400`, 22:15–01:11
+    UTC (10,586 s). 4,519 theories, 13,737 pairs, 22,554 E calls, none left unrun.
+- **Outcomes:** `notes/cores_summary.py` (`.out`). The second checks: `notes/cores_check.py` (`.out`).
+
+**Result: C1 fails, C3 holds.**
+
+| outcome | prediction | result | verdict |
+| --- | --- | --- | --- |
+| C1, coverage | ≥ 50% of held-out pairs contain a training core with the same law | 257 of 1,641, 15.7% (95% 13.9–17.5%); x11 22.5%, x12-f5 18.5%, x12-f6 8.9% | fails |
+| C2, concentration | descriptive | the 20 commonest training cores explain 603 of 3,665 training pairs, 16.5% (15.3–17.7%) | — |
+| C3, family pressure | the unexplained share is higher in X12-f6 than in X12-f5, Fisher p < 0.05 | 628 of 689 (91.1%) against 370 of 454 (81.5%), p = 2.9 × 10⁻⁶ | holds |
+
+- Every pair but 2 has a core. 387 pairs (7.3%) have a core with an E-unknown proper subset, so their minimality is
+  not certain; 1,281 subsets were unknown in all.
+- 3,545 distinct cores, 2,393 of them in training. Sizes: 2 laws 1,618; 3 laws 1,427; 4 laws 437; 5 laws 60; 6 laws 3.
+- Controls: the absorption pair and `1f430506` give the expected cores (`tests/test_cores.py`).
+
+**Second checks** (preregistered; seed 3101):
+- E at 60 s, no clause limit, on a random 5% of the distinct cores: 177 of 177 proved.
+- Vampire at 60 s on a disjoint 5%: 176 of 177 proved. The other, x·((y∘z)·y) = z·x with (x∘y)∘(x·(y·x)) = x ⊢
+  (x∘y)∘y = x, stays unknown with Vampire's casc mode at 120 s; E proves it again in 60 s.
+- 200 random pairs, 189 of them with a subset the corpus filter refuted: the witness model, re-evaluated from its own
+  tables with `law_vector`, satisfies S and fails L in 189 of 189.
+
+**Post hoc** (not preregistered; same script):
+- **Why C1 fails: the same laws, by new routes.** 96.9% of held-out pairs have an emergent law that some training core
+  proves (up to relabelling), but only 58 of the 1,210 distinct held-out cores (4.8%) are training cores. Low reuse is
+  not special to the held-out runs. Each run's coverage by the cores of all earlier runs is 0–16% up to X8, 33% in X9
+  (which drained X8's queue), 31% in X10, 22–24% in X11 and X12-f5, and 11% in X12-f6.
+- **Most mechanisms need the bridge.** 94.1% of distinct cores contain a bridge, and in 82.2% of pairs every core does.
+  In 16.5% of pairs (876) no core has one, mostly when L itself is in one operation (750). For 407 structured theories
+  (11.9%) every emergent law has a core without a bridge: their synergy sits in one operation, and the fusion adds
+  nothing to it.
+- **The most frequent cores are those without a bridge.** 12 of the 20 commonest training cores, and 9 of the 10 in the
+  most families, have none. The top two are the laws of totally symmetric quasigroups: x·y = y·x with x·(x·y) = y
+  gives x·(x·x) = y·(x·y) (137 theories, 24 families) and x·(y·x) = y (100 theories, 23 families). This is the
+  Steiner corner the runs kept returning to (X5, X10). The commonest core with a bridge is x·(x·y) = y with
+  x·(y∘(x∘y)) = x·x ⊢ x·(x·x) = (y∘x)∘y (24 theories, 3 families).
+
+**The extension (descriptive, preregistered).** Core sizes count cores, of which a pair may have several.
+
+| primary family | theories | pairs | no core | core sizes 2 / 3 / 4 / 5 / 6 | pairs with no core that has a bridge |
+| --- | ---: | ---: | ---: | --- | ---: |
+| known | 2,038 | 7,146 | 0 | 10,073 / 9,612 / 1,065 / 46 / 1 | 178 |
+| diagonal | 1,893 | 5,566 | 1 | 6,598 / 2,569 / 184 / 5 / 0 | 153 |
+| argument-ignoring | 588 | 1,025 | 6 | 681 / 656 / 112 / 6 / 0 | 101 |
+
+- **Diagonal theories:** the commonest core is x·x = x with x∘x = x ⊢ x·x = x∘x (114 theories). The diagonal attractor
+  of the early runs is two idempotences meeting, with no bridge needed.
+- **Argument-ignoring theories:** the commonest is x·(y·x) = z·z with (x∘y)·x = y∘x ⊢ x·(y∘x) = x·x (19 theories).
+- **Shared with structured theories:** 23 of the 3,545 structured cores (0.6%) occur in another family, in 126 of the
+  5,306 structured pairs (2.4%).
+
+**Caveats.**
+- Cores are syntactic. Two cores whose laws are equivalent but written differently count as different, so a "new
+  route" can be an old one rewritten. C3 may partly measure that fusion6 visits more distinct law sets, which is what
+  it is built to do.
+- Cores are minimal within the theory's own laws, at E's 10 s budget (387 pairs uncertain).
+- The split is by run, not random, and the theories are the search's sample.
+- Cores ran on the families of 30 Nov. The drain (below) moved one more theory into "structured", which is not in it.
+- Deviation 26: a two-minute report ran beside the extension.
+
+**Reading.** In the structured theories, synergy almost always runs through a bridge, and the mechanisms rarely
+recur: each run reaches the same emergent laws by routes mostly its own. That is why a catalogue of early cores does
+not predict later ones, and it leaves no footing for the conjecture step planned on top of it. Pressure toward rare
+families finds more new routes.
+
+## A stage-c drain of X12-f6 (1 Dec 2026; preregistered; deviation 26)
+
+X12 ran with stage c off. This is the step it deferred, preregistered in "Night of 30 Nov to 1 Dec 2026".
+- **Run:** `SOUP_DATA=/data/x12-f6 timeout 21600 python3 -m soup.sweep_c --jobs 3 --timeout 5400` (image `soup:fn`
+  with `soup/` mounted), 01:11–09:00 UTC. That is 6 h of VM time: the Mac slept for 1 h 49 min (deviation 26). Table:
+  `SOUP_DATA=/data/x12-f6 python3 -m soup.sweep_c --summary`; log `work/x12-f6/check/sweep_c_night.log`.
+- **Reached:** 37 of the 75 results with an open claim. 36 were swept, 1 was killed at 5,400 s (`105bb919`), and 38
+  were not reached. A rerun resumes.
+- **The 65 claims of the 36:**
+  - 3 proved by E (`39148a0f`, 55 steps; `2ebc5b76`, two claims, 101 steps);
+  - 1 refuted by a 10-element Mace4 model (`44879f10`, x∘(x∘y) = y);
+  - 2 with an E saturation but no certificate ("false (E saturation, uncertified)", `01c4c261`), counted apart, not
+    as refuted;
+  - 59 open, with Mace4 complete to sizes 4–10.
+
+  So 4 of 65 settled for certain (X10: 0 of about 27; X11: 3 of about 28). Median time per result: 1,658 s.
+- **Downstream** (`soup.taxonomy build --confirm`, 4 new E checks; `soup.funnel`): level 2 went from 7,934 to 7,935, and
+  "structured" from 3,415 to 3,416 (one theory gained a proved emergent law). The family count stays at 241, and levels
+  3–8 are unchanged: each run's candidate list is fixed.
+
 ## The laws the set models add (Wenlin Zhang's observations, 30 Nov 2026; post hoc)
 
 We had asked the correspondent which laws of its set pair each theory with a set model does not imply (Review of
