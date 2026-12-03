@@ -12,11 +12,27 @@ Post hoc; nothing here enters the search.
 Samples: R1's 13 entries, 120 new random theories (soup.calib.jobs(30, 2911), random part; T3 used seed 11), and
 N2's 77 level-7 theories (descriptive). Test: Fisher, two-sided, on "∘ or · determined", unknown counted as not
 determined, p < 0.01; a sensitivity check without the unknowns beside it.
+
+Det scan (3 Dec 2026, post-close; PREREGISTRATION.md "Det scan"): the same test on every structured theory of
+check/families.json, one per theory_key.
+
+    python -m soup.det scan --jobs 4 --secs S --wall W   -> check/det_scan.jsonl (one line per theory, resumable)
+    python -m soup.det scan --limit 20 --from-end --timing-only   -> check/det_scan_dry.jsonl, times only on stdout
+    python -m soup.det confirm [--jobs 2]   -> check/det_scan_hits.json: each determined theory again at 120 s, plus
+                                               soup.hidden and soup.hidden_param, one child process per theory
+
+Order: one seeded theory per family first (families in seeded order), then the rest in seeded order, so a partial
+run still covers every family. The budget is VM running time (time.monotonic()): a clock step by chrony after a Mac
+sleep does not cut it, and a pause does not count. No theory starts after it.
 """
 import argparse
 import json
+import os
+import random
 import subprocess
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import sys
+import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
 
 import numpy as np
 
@@ -128,13 +144,157 @@ def run(jobs=3, secs=120):
     return rows
 
 
+SEED = 3201
+
+
+def order(items, seed=SEED):
+    """items: dicts with 'key' and 'family'. One seeded item per family first (families in seeded order), then the
+    rest in seeded order. The input order does not matter: items are sorted by key first."""
+    rng = random.Random(seed)
+    items = sorted(items, key=lambda t: t['key'])
+    by_fam = {}
+    for t in items: by_fam.setdefault(t['family'], []).append(t)
+    fams = sorted(by_fam)
+    rng.shuffle(fams)
+    head = [rng.choice(by_fam[f]) for f in fams]
+    hk = {t['key'] for t in head}
+    rest = [t for t in items if t['key'] not in hk]
+    rng.shuffle(rest)
+    return head + rest
+
+
+def scan_items(seed=SEED):
+    """The structured theories of check/families.json, one per theory_key (the first in file order), in scan order."""
+    from .duality import theory_key
+    from .paths import data
+    F = json.load(open(data('check', 'families.json')))['theories']
+    first = {}
+    for t in F:
+        if t['primary'] != 'structured': continue
+        k = theory_key(t['T'])
+        if k not in first:
+            first[k] = {'key': k, 'result_key': t['key'], 'run': t['run'], 'family': t['family'], 'T': sorted(t['T'])}
+    return order(list(first.values()), seed)
+
+
+def done_keys(path):
+    """Keys already in a scan file (JSON lines); unreadable lines are skipped."""
+    if not os.path.exists(path): return set()
+    out = set()
+    for line in open(path):
+        try: out.add(json.loads(line)['key'])
+        except (ValueError, KeyError, TypeError): pass
+    return out
+
+
+def _utc():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+
+def _one(item, secs):
+    t0, start = time.monotonic(), _utc()
+    try:
+        r = theory(item['T'], secs)
+    except Exception as e:                                   # one failed theory must not stop the scan
+        r = {'circ_by_dot': None, 'dot_by_circ': None, 'overall': 'error', 'error': repr(e)[:300]}
+    return dict(item, **r, secs=round(time.monotonic() - t0, 1), start=start, end=_utc())
+
+
+def scan(jobs=4, secs=30, wall=28800, limit=None, from_end=False, timing_only=False, path=None):
+    from .paths import data, ensure
+    ensure('check')
+    items = scan_items()
+    if from_end: items = items[::-1]
+    path = path or str(data('check', 'det_scan_dry.jsonl' if timing_only else 'det_scan.jsonl'))
+    done = done_keys(path)
+    todo = [t for t in items if t['key'] not in done]
+    if limit: todo = todo[:limit]
+    t0 = time.monotonic()
+    print(f"{_utc()} scan: {len(items)} theories, {len(done)} done, {len(todo)} to do; jobs {jobs}, secs {secs}, "
+          f"wall {wall} s -> {path}", flush=True)
+    it, live, n = iter(todo), set(), 0
+    with ThreadPoolExecutor(jobs) as ex, open(path, 'a') as fh:
+        def fill():
+            while len(live) < jobs and time.monotonic() < t0 + wall:
+                t = next(it, None)
+                if t is None: return
+                live.add(ex.submit(_one, t, secs))
+        fill()
+        while live:
+            fin, _ = wait(live, return_when=FIRST_COMPLETED)
+            for f in fin:
+                live.discard(f)
+                r = f.result()
+                n += 1
+                fh.write(json.dumps(r) + '\n')
+                fh.flush()
+                if timing_only:
+                    print(f"  {n:4d} {r['secs']:7.1f} s", flush=True)
+                else:
+                    g, h = r['circ_by_dot'] or {}, r['dot_by_circ'] or {}
+                    print(f"  {n:4d} {r['key']} {r['overall']:14s} ∘|·: {g.get('status')} ({g.get('by')}); "
+                          f"·|∘: {h.get('status')} ({h.get('by')}) {r['secs']:.0f} s", flush=True)
+            fill()
+    left = len(todo) - n
+    print(f"{_utc()} scan ended: {n} done this call, {left} not started (wall budget), "
+          f"{time.monotonic() - t0:.0f} s", flush=True)
+    return n, left
+
+
+def confirm_one(T):
+    from .hidden import hidden, hidden_param
+    return {'det120': theory(T, secs=120), 'hidden': hidden(T), 'hidden_param': hidden_param(T)}
+
+
+def confirm(jobs=2, timeout=5400):
+    """Each determined scan theory in its own child process (python -m soup.det confirm-one), resumable."""
+    from .paths import data
+    rows = [json.loads(line) for line in open(data('check', 'det_scan.jsonl'))]
+    hits = [r for r in rows if r['overall'] == 'determined']
+    out = data('check', 'det_scan_hits.json')
+    res = json.load(open(out)) if os.path.exists(out) else []
+    done = {r['key'] for r in res}
+    todo = [r for r in hits if r['key'] not in done]
+    print(f"{_utc()} confirm: {len(hits)} determined, {len(done)} done, {len(todo)} to do", flush=True)
+
+    def child(r):
+        try:
+            p = subprocess.run([sys.executable, '-m', 'soup.det', 'confirm-one', '--laws', json.dumps(r['T'])],
+                               capture_output=True, text=True, timeout=timeout)
+            c = json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 else \
+                {'error': f'exit {p.returncode}: {p.stderr[-300:]}'}
+        except subprocess.TimeoutExpired:
+            c = {'error': f'timeout {timeout} s'}
+        except (ValueError, IndexError) as e:
+            c = {'error': repr(e)[:300]}
+        return {k: r[k] for k in ('key', 'result_key', 'run', 'family', 'T')} | c
+
+    with ThreadPoolExecutor(jobs) as ex:
+        for k, f in enumerate(as_completed([ex.submit(child, r) for r in todo]), 1):
+            c = f.result()
+            res.append(c)
+            json.dump(res, open(out, 'w'), indent=1)
+            d = c.get('det120', {}).get('overall')
+            print(f"  {k:3d} {c['key']} det120 {d}; hidden {c.get('hidden', {}).get('definitional')}; "
+                  f"param {c.get('hidden_param', {}).get('definitional')} {c.get('error', '')}", flush=True)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['run'])
+    ap.add_argument('cmd', choices=['run', 'scan', 'confirm', 'confirm-one'])
     ap.add_argument('--jobs', type=int, default=3)
     ap.add_argument('--secs', type=int, default=120)
+    ap.add_argument('--wall', type=int, default=28800)
+    ap.add_argument('--limit', type=int)
+    ap.add_argument('--from-end', action='store_true')
+    ap.add_argument('--timing-only', action='store_true')
+    ap.add_argument('--laws', help='confirm-one: the theory as a JSON list of law indices')
     a = ap.parse_args()
-    run(a.jobs, a.secs)
+    if a.cmd == 'run': run(a.jobs, a.secs)
+    elif a.cmd == 'scan': scan(a.jobs, a.secs, a.wall, a.limit, a.from_end, a.timing_only)
+    elif a.cmd == 'confirm': confirm(a.jobs)
+    else: print(json.dumps(confirm_one(json.loads(a.laws))))
 
 
 if __name__ == '__main__':

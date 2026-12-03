@@ -2,6 +2,67 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Det scan: does one operation determine the other, in every structured theory? (written 3 Dec 2026, 07:18 UTC, approved by the user, before the run; post-close)
+
+The project closed on 1 Dec. The user asked for one more run "just in case you find something" and chose this one.
+It is a post-close addendum: the funnel, the families and the paper stay as they are unless a result displaces
+something.
+
+**Question.** Det separated named theories from random ones on a fresh sample: catalogue 7/13, random 8/120, Fisher p =
+6.3e-5. No N2 level-7 theory was determined (0/77, 9 unknown). A structured theory where one operation fixes the other
+with no short term for it has the quasigroup pattern (the divisions are fixed but are not terms in the
+multiplication), which is the mark of a named theory. Are there any?
+
+**Set.** The 3,416 structured theories of `check/families.json` (built after the X12-f6 drain): 3,401 distinct
+`theory_key`s, the first theory of each in file order, in 241 families. "Structured" already leaves out R1- and
+ledger-known theories and stage a's disguises (split, division, parameter).
+
+**Method** (`soup.det scan`, code at the commit of this entry):
+- **Per direction, as in Phase 1:**
+  - a finite certificate on the exhaustive Mace4 models with n ≤ 3 (cap 5,000 models, 60 s);
+  - otherwise E (1M processed clauses), then Vampire, S seconds each, on the doubled theory;
+  - otherwise unknown.
+- **A theory** is determined if either direction is.
+- **S = 30 s.** The rule was fixed before the dry run: S = 60 if the projected time for all 3,401 at 4 jobs is
+  ≤ 8 h, otherwise 30, or 20 if one per family is still projected over 2 h at 30. The dry run timed the last 20 in
+  scan order with statuses hidden (`--timing-only`, S = 60): 0 errors, 15 of 20 under 0.2 s, 5 at 107–248 s, mean
+  42.5 s. That projects 10.0 h for all 3,401 and 0.71 h for one per family (an upper bound at 30), so S = 30.
+- **Clocks at the start:** the VM clock was 1 h 53 min behind the Mac's after a sleep; chrony will step it. Times
+  in the scan file are VM time until then; the budget does not depend on them.
+- **Order:** seed 3201. The families are shuffled, one theory per family goes first (241), then the rest in seeded
+  order. A partial run still covers every family.
+- **Budget:** 8 h of VM running time (`time.monotonic()`, so a chrony step after a Mac sleep does not cut it), 4
+  jobs, so at most 4 prover processes. No theory starts after the budget. Theories not reached are reported as
+  unchecked.
+- **After the scan, not beside it:** `soup.det confirm`. Each determined theory runs in its own child process:
+  - Det again at 120 s;
+  - `soup.hidden` (terms in the other operation of size ≤ 5, Mace4 models on 2–4 elements, E 30 s);
+  - `soup.hidden_param`.
+
+**Predictions:**
+- **D1:** the determined share among the scanned theories is below the random sample's 8/120 (6.7%). Reported with a
+  Clopper–Pearson interval; it holds if the point estimate is below 6.7%.
+- **D2:** at least 80% of the determined theories have a term definition from `hidden` or `hidden_param`. That makes
+  them disguised definitions, one-operation theories.
+- **D3 (exploratory, no prediction):** the theories determined at both S and 120 s with no term definition found.
+  - Ordered by family size (rarest first), then by the number of laws, then by the number of operation symbols.
+  - The top 3 get a close look, using the `a9295908` template: E for structure, a plain reading, the reducts'
+    one-operation varieties, and a targeted literature search.
+  - None is called new without the literature and equivalence checks (rule 4). At most "named-looking".
+
+**Checks:**
+- 20 sampled certificates (seed 3202) are re-checked on their tables (`split.holds`).
+- Every determined theory is re-run at 120 s by `confirm`.
+- Script: `notes/det_scan_summary.py`, written before the run.
+
+**Caveats known now:**
+- S is below Phase 1's 120 s, so there will be more unknowns; unknown counts as not determined.
+- Certificates come only from n ≤ 3.
+- Determination (Padoa) is not term-definability, and `hidden` looks only at short terms.
+- The set is the search's own sample.
+- Other projects' containers may run beside it (one web app at the start); `podman ps` is checked at the start
+  and 10 minutes in.
+
 ## Night of 30 Nov to 1 Dec 2026: the Cores extension, then a stage-c drain of X12-f6 (written 30 Nov 2026, 20:55 UTC, approved by the user, before either starts; the time first read 21:00, an estimate, corrected from the commit time)
 
 Both run after Cores ends, one after the other, with nothing else of this project beside them. The user's other
