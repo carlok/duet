@@ -2,6 +2,87 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Det scan: does one operation determine the other? (3 Dec 2026; preregistered, post-close; deviation 27)
+
+After the close, the user asked for one more night run "just in case you find something". Det was the one mark that
+separated named theories from random ones on a fresh sample (catalogue 7/13, random 8/120; "Phase 1" below). A
+structured theory where one operation fixes the other with no term for it would have the quasigroup pattern. The scan
+looked for such theories among all of them. Nothing else changes: the funnel, the families and the paper stay as they
+were.
+
+**Run** (`soup.det scan --jobs 4 --secs 30 --wall 28800`, seed 3201, image `soup:fn` with `soup/` mounted read-only):
+- **Coverage:** all 3,401 distinct structured theories, in all 241 families. It took 20,496 s of VM time (22.7
+  job-hours, 0 errors). One theory per family went first.
+- **Outcomes:** 26 determined, 2,437 not determined and 938 unknown (27.6%).
+- **Routes per direction** (`notes/det_scan_summary.out`):
+  - ∘ fixed by ·: certificate 2,317, E saturation 494, unknown 573, E proof 17.
+  - · fixed by ∘: certificate 2,072, E saturation 552, Vampire saturation 5, unknown 762, E proof 10.
+  - Certificates come from Mace4 models with n ≤ 3. 20 sampled certificates re-check on their tables (20/20).
+- **Confirm** (`soup.det confirm --jobs 2`): all 26 are determined again at 120 s. `soup.hidden` and
+  `hidden_param` were run on each.
+
+**Predictions** (`notes/det_scan_summary.py`, written before the run):
+
+| | prediction | result | verdict |
+|---|---|---|---|
+| D1 | determined share below the random sample's 6.7% | 26/3,401 = 0.8% (95% CI 0.5–1.1%); 1.1% of the 2,463 decided | holds |
+| D2 | ≥ 80% of the determined have a term definition | 1/26 (`7e9c798d`, the parameter disguise of X8) | fails |
+| D3 | determined at 30 s and 120 s, no term found (exploratory) | 25 theories, 14 of them from X7 | 25 |
+
+**Why D2 failed: division disguises** (post hoc; `notes/det_d3_division.py`, `notes/det_d3_residue.py` and
+`notes/det_6c18_assoc.py`, with their `.out`). In 24 of the 25 theories, one law says that a composite of translations is the identity, as in
+`4064da52`: (x·y)·((x∘y)·z) = z. Such a law fixes the other operation as the inverse of a translation. A quasigroup's
+divisions express that inverse. A term in the multiplication alone does not, because the inverse of a permutation is a
+power of it whose exponent depends on the model. `soup.hidden` tries terms in one operation only.
+- **The check:** on the Mace4 models with 2–5 elements, search the fixed operation, its left division a\b and its
+  right division b/a for a term of at most 3 symbols equal to the determined operation. Then run E (30 s) on T plus the
+  four quasigroup axioms for the fixed operation.
+- **19 of the 25 are proved.** In these, the fixed operation is a Latin square on every model with 2–5 elements.
+  - In 18, the term is x∘y = x / (x·(x·y)), or the same with the operations swapped.
+  - In `5c484051` it is x∘y = x\(x\(x/y)).
+  - So on its quasigroup models each of the 19 is a one-quasigroup theory in which ∘ is defined, like a group's
+    inverse. Stage a's division screen (V4) catches only ∘ = x\y or x/y under the 8 relabellings, so these passed it.
+    So did `7e9c798d`: E proves its · = x/(x∘(x∘y)) as well.
+- **4 hold on every model with 2–5 elements but are not proved:** `6f87fe8b`, `e4451427`, `7f55d3ca`, `68c5926e`.
+  Neither E nor Vampire (casc, 300 s each) proves the term. These theories have 0–2 models per size from 2 to 6.
+  `e4451427`'s other direction has no term either.
+- **2 have almost no quasigroup models:**
+  - **`6c18738a`** (X7): x·y = y·x, x∘y = y∘x, x·(y∘x) = y∘x, x·y = (y·y)∘x. None of its 333 models on 2–5 elements
+    is Latin. Plain reading (by hand from T and the E-proved (x·x)∘x = x·x): let s(x) = x·x. Then s(x) = s(x)∘x
+    lies in the ideal x∘S and is an identity element on it (s(x)∘(y∘x) = y∘x), and x·y = s(x)∘y.
+    - Determination is the uniqueness of that identity. If s and s′ both qualify, each is in the other's ideal, so
+      s∘s′ = s′ and s′∘s = s, and commutativity gives s = s′.
+    - With ∘ associative the theory collapses: E proves x∘x = x·x and x·y = x∘y (`notes/det_6c18_assoc.py`). So
+      every non-degenerate model has a non-associative ∘.
+    - Model counts on 2–6 elements: 2, 7, 33, 294+, 1,007+ (+ = capped or timed out).
+  - **`48c8f156`** (X12-f6): x·(y·y) = x, (x·(y·z))·(z∘y) = x, ((x·x)∘y)·(y·x) = x. 2 of its 142 models on 2–5
+    elements are Latin, and in those ∘ = ·.
+    - E proves (y·x)·x = y, so every right translation of · is an involution. The second law then gives
+      R_{z∘y} = R_{y·z}.
+    - · is determined by ∘, not the reverse. No reading of how yet.
+    - Model counts on 2–6 elements: 2, 1, 138, 1, 4,997+.
+- **The preregistered close look** (top 3 by family size, laws, symbols): `5c484051` is a division disguise (above),
+  and `68c5926e` probably is (unproved). `48c8f156` is open. Two targeted web searches (commutative groupoids whose
+  principal ideals have identities; groupoids with (yx)x = y and x(yy) = x) found no source. That is weak evidence:
+  rule 4 and the coverage framing apply. Neither theory is called new.
+
+**What it means:**
+- Determination is rare among the structured theories: 0.8%, against 6.7% for random theories and 7 of 13 named ones.
+  So the search's structured theories do not carry Det's mark of named theories.
+- Most of the few that do are quasigroup theories with the other operation defined from the divisions. That is a gap
+  in stage a's division screen, not a find.
+- Two determined theories remain with no quasigroup models and no identification. They are listed in
+  [`docs/open-problems.md`](docs/open-problems.md).
+
+**Caveats:**
+- S = 30 s leaves 27.6% unknown, and the preregistration counts them as not determined.
+- Certificates come from n ≤ 3 only.
+- The division check is post hoc. Its terms are tested on models up to 5 elements, and E adds the quasigroup axioms,
+  so a proof covers the quasigroup models of T only.
+- The set is the search's own sample.
+- Deviation 27: another project's two containers ran for about 2 h, unmeasured (unknown 28.4% in that window against
+  26.5% outside), and the Mac slept for about 1 h 41 min. The budget counts VM time.
+
 ## Closing (1 Dec 2026)
 
 The project closed on 1 Dec 2026, by the user's decision, after Cores and the stage-c drain below. The final state:

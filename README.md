@@ -120,7 +120,16 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   the twelve studied closely hold in a named class, but none is equivalent to one. The last run was X12. What the
   runs show together is in [`docs/patterns.md`](docs/patterns.md), and what is left in
   [`docs/open-problems.md`](docs/open-problems.md).
-- **Last: Cores, why synergy happens (30 Nov–1 Dec; preregistered).** For each structured theory and emergent law, E
+- **After the close: the Det scan (3 Dec; preregistered).** In named theories one operation often fixes the other
+  (Det, below). One night run tested all 3,401 structured theories for it. Only 26 (0.8%) are determined, against
+  6.7% of random theories.
+  - Short terms explain 1 of the 26, against the 80% predicted.
+  - 19 more are quasigroup theories in disguise. E proves the other operation is a term in the quasigroup and its
+    divisions, mostly x∘y = x / (x·(x·y)). Stage a's division screen catches only plain divisions.
+  - 4 probably are too (the term holds on all their small models, unproved).
+  - 2 have no such reading and are open: `6c18738a` and `48c8f156`. In `6c18738a`, x·x is the identity element of
+    the ideal x∘S. Neither is called new (REPORT, "Det scan").
+- **Cores, why synergy happens (30 Nov–1 Dec; preregistered).** For each structured theory and emergent law, E
   found every minimal subset of the theory's laws that proves it: 3,545 distinct cores over 5,306 pairs, checked
   again by E and Vampire on samples.
   - **The prediction that early mechanisms explain later runs failed:** 15.7% of the held-out pairs against the 50%

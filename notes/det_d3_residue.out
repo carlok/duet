@@ -1,0 +1,48 @@
+A. Division terms, E 300 s then Vampire casc 300 s (T + quasigroup axioms for the fixed operation):
+  6f87fe8b  ∘ = (x \ x) \ (y \ y):  E unknown, Vampire unknown
+  e4451427  ∘ = (x · x) / (y · y):  E unknown, Vampire unknown
+  7f55d3ca  ∘ = x / (x · (x · y)):  E unknown, Vampire unknown
+  68c5926e  ∘ = x / (x · (x · y)):  E unknown, Vampire unknown
+
+B. The theories still unexplained:
+
+  6c18738a622dc1e8 (x7), family ·: comm, flex | ∘: comm, flex
+      x * y = y * x
+      x # y = y # x
+      x * (y # x) = y # x
+      x * y = (y * y) # x
+    models on 2-6 elements (up to isomorphism; + = capped or timed out): 2, 7, 33, 294+, 1007+
+    E proves: ·:comm; ·:flex; ∘:comm; ∘:flex; (x · x) · (x · x) = x · x; (x ∘ x) ∘ (x ∘ x) = x ∘ x; x ∘ (x · x) = x · x; (x · x) ∘ x = x · x; x · (x ∘ x) = x ∘ x; (x ∘ x) · x = x ∘ x; (x · x) ∘ y = (y · y) ∘ x; x · y = (x · y) ∘ (x · y); x ∘ y = (x ∘ y) · (x ∘ y)
+
+  48c8f156c328f9b9 (x12-f6), family ·: - | ∘: sq-left-id, left-inv, flex
+      x * (y * y) = x
+      (x * (y * z)) * (z # y) = x
+      ((x * x) # y) * (y * x) = x
+    models on 2-6 elements (up to isomorphism; + = capped or timed out): 2, 1, 138, 1, 4997+
+    E proves: ·:sq-right-id; ·:right-inv; ·:flex; (x · x) · (x · x) = x · x; (x ∘ x) ∘ (x ∘ x) = x ∘ x
+
+  6f87fe8be46a2dcd (x7), family ·: - | ∘: -
+      x * (y # (y * x)) = x
+      (x * y) * (x * x) = y
+    models on 2-6 elements (up to isomorphism; + = capped or timed out): 0, 2, 2, 0, 0
+    E proves: none of the laws tried
+
+  e44514273e567a8d (x11), family ·: TSQ, flex | ∘: left-inv
+      x * (y # (x * x)) = y
+      x # ((y # y) * x) = y
+      (x # y) # (y * (y * x)) = y
+    models on 2-6 elements (up to isomorphism; + = capped or timed out): 0, 2, 0, 1, 0
+    E proves: ·:left-inv; ∘:comm; ∘:left-inv; ∘:right-inv; ∘:flex; x ∘ (x · x) = x · x; (x · x) ∘ x = x · x; (x ∘ x) · x = x ∘ x
+
+  7f55d3cadb2f1717 (x8), family ·: - | ∘: -
+      x * (y * (z * (y # z))) = x
+      ((x * y) * x) * (x # x) = y
+    models on 2-6 elements (up to isomorphism; + = capped or timed out): 1, 1, 2, 2, 2+
+    E proves: none of the laws tried
+
+  68c5926eddeb9b88 (x9), family ·: - | ∘: left-inv
+      (x # x) * y = y * (x # x)
+      (x # x) * (x * (y * x)) = y
+      (x * (y # x)) * (y * z) = z
+    models on 2-6 elements (up to isomorphism; + = capped or timed out): 1, 1, 2, 1, 1
+    E proves: none of the laws tried

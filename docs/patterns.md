@@ -60,7 +60,9 @@ and commutativity ([families](families.md)).
   interior algebras, ortholattices, ℤ/4ℤ, S₃, ...), and none as equivalent to a named variety.
 - **R2:** 79 of 120 random theories are fragments of a classical structure under terms of 3 symbols.
 - **Det:** what does mark named theories is that one operation determines the other: 7 of 13 catalogue entries,
-  8 of 120 random theories (p = 6 × 10⁻⁵), none of the 77 at level 7.
+  8 of 120 random theories (p = 6 × 10⁻⁵), none of the 77 at level 7. After the close, the Det scan tested every
+  structured theory: 26 of 3,401 (0.8%) are determined. 19 of those are quasigroup theories with the other operation
+  defined from the divisions, and 2 are open (REPORT, "Det scan").
 
 So "fragment of a named class" says little about whether a theory is known. Only an equivalence would, and none was
 found for the two theories still at level 8.

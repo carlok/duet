@@ -1,0 +1,57 @@
+Determined theories: 26 (D3 plus 7e9c798d, the parameter disguise)
+With a cancellation law (a variable alone on one side, once on the other): 24
+Determined directions: 27
+  fixed operation Latin on every model 2-5: 25
+  a term with divisions found: 25 ; E proves it (with the quasigroup axioms): 21
+
+7e9c798d x8      ·|∘ cancel 0 Latin     5/5  term (x / (x ∘ (x ∘ y)))  E proved
+eb805390 x12-f5  ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+4af11fd8 x7      ∘|· cancel 2 Latin   10/10  term (x / (x · (x · y)))  E proved
+4064da52 x7      ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+022c577c x7      ∘|· cancel 2 Latin     8/8  term (x / (x · (x · y)))  E proved
+bcef803c x6      ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+52324f23 x7      ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+5c484051 x7      ∘|· cancel 1 Latin     6/6  term (x \ (x \ (x / y)))  E proved
+0de8c52f x9      ∘|· cancel 1 Latin     4/4  term (x / (x · (x · y)))  E proved
+141627bb x7      ·|∘ cancel 1 Latin     8/8  term (x / (x ∘ (x ∘ y)))  E proved
+07ad644a x7      ·|∘ cancel 2 Latin     8/8  term (x / (x ∘ (x ∘ y)))  E proved
+c1a86e76 x7      ·|∘ cancel 2 Latin     8/8  term (x / (x ∘ (x ∘ y)))  E proved
+6c18738a x7      ·|∘ cancel 0 Latin   0/333  term None  E None
+06bfeb87 x7      ·|∘ cancel 1 Latin   10/10  term (x / (x ∘ (x ∘ y)))  E proved
+1aae5ea0 x7      ·|∘ cancel 1 Latin     8/8  term (x / (x ∘ (x ∘ y)))  E proved
+6f87fe8b x7      ∘|· cancel 1 Latin     4/4  term ((x \ x) \ (y \ y))  E unknown
+a5560687 x9      ∘|· cancel 2 Latin   10/10  term (x / (x · (x · y)))  E proved
+e4451427 x11     ∘|· cancel 1 Latin     3/3  term ((x · x) / (y · y))  E unknown
+e4451427 x11     ·|∘ cancel 1 Latin     3/3  term None  E None
+abaeddaf x8      ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+724132cd x11     ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+48c8f156 x12-f6  ·|∘ cancel 2 Latin   2/142  term (x ∘ y)  E proved
+481bf803 x7      ∘|· cancel 1 Latin   10/10  term (x / (x · (x · y)))  E proved
+7f55d3ca x8      ∘|· cancel 2 Latin     6/6  term (x / (x · (x · y)))  E unknown
+49afa490 x7      ·|∘ cancel 1 Latin     8/8  term (x / (x ∘ (x ∘ y)))  E proved
+b9800890 x12-f5  ∘|· cancel 1 Latin     8/8  term (x / (x · (x · y)))  E proved
+68c5926e x9      ∘|· cancel 2 Latin     5/5  term (x / (x · (x · y)))  E unknown
+
+no proved division term: 6c18738a622dc1e8 ·: comm, flex | ∘: comm, flex
+    x * y = y * x
+    x # y = y # x
+    x * (y # x) = y # x
+    x * y = (y * y) # x
+
+no proved division term: 6f87fe8be46a2dcd ·: - | ∘: -
+    x * (y # (y * x)) = x
+    (x * y) * (x * x) = y
+
+no proved division term: e44514273e567a8d ·: TSQ, flex | ∘: left-inv
+    x * (y # (x * x)) = y
+    x # ((y # y) * x) = y
+    (x # y) # (y * (y * x)) = y
+
+no proved division term: 7f55d3cadb2f1717 ·: - | ∘: -
+    x * (y * (z * (y # z))) = x
+    ((x * y) * x) * (x # x) = y
+
+no proved division term: 68c5926eddeb9b88 ·: - | ∘: left-inv
+    (x # x) * y = y * (x # x)
+    (x # x) * (x * (y * x)) = y
+    (x * (y # x)) * (y * z) = z

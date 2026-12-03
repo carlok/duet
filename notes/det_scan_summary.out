@@ -1,0 +1,139 @@
+Det scan: 3401 of 3401 distinct structured theories scanned, 0 not reached.
+Overall: {'not determined': 2437, 'determined': 26, 'unknown': 938}
+Seconds per theory: median 0.0, mean 24.0, max 137, total 22.7 job-hours
+Families covered: 241 of 241
+Scanned per run: {'x5': 158, 'x9': 808, 'x12-f6': 405, 'x6': 640, 'x11': 302, 'x8': 192, 'x12-f5': 265, 'x10': 70, 'x4': 46, 'x7': 506, 'x2': 3, 'x1': 2, 'x3': 2, 't4-noprior': 2}
+
+Routes per direction:
+  circ_by_dot {'not determined / finite certificate': 2317, 'not determined / E saturation': 494, 'unknown / None': 573, 'determined / E': 17}
+  dot_by_circ {'not determined / finite certificate': 2072, 'not determined / E saturation': 552, 'determined / E': 10, 'unknown / None': 762, 'not determined / Vampire saturation': 5}
+
+D1: determined 26/3401 (0.8%), 95% CI 0.5-1.1%, against random 8/120 (6.7%): holds (unknown 938, counted as not determined; errors 0)
+  determined per run: {'x8': 3, 'x7': 14, 'x12-f5': 2, 'x9': 3, 'x6': 1, 'x11': 2, 'x12-f6': 1}
+
+Confirm: 26 of 26 determined theories re-run.
+  at 120 s: {'determined': 26}
+D2: a term definition (hidden or hidden_param) in 1/26 (3.8%): fails (threshold 80%)
+  hidden {'False': 26} hidden_param {'True': 1, 'False': 25}
+
+D3: determined (scan and 120 s) with no term definition found: 25 (0 more determined at scan only)
+  5c484051db0f45de (x7 5c484051db0f45de), family size 8: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: comm, flex | ∘: flex
+     x * y = y * x
+     (x # y) * (y * (x * z)) = z
+  48c8f156c328f9b9 (x12-f6 48c8f156c328f9b9), family size 9: ∘|· unknown (None), ·|∘ determined (E)
+     family ·: - | ∘: sq-left-id, left-inv, flex
+     x * (y * y) = x
+     (x * (y * z)) * (z # y) = x
+     ((x * x) # y) * (y * x) = x
+  68c5926eddeb9b88 (x9 68c5926eddeb9b88), family size 28: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: - | ∘: left-inv
+     (x # x) * y = y * (x # x)
+     (x # x) * (x * (y * x)) = y
+     (x * (y # x)) * (y * z) = z
+  6c18738a622dc1e8 (x7 6c18738a622dc1e8), family size 31: ∘|· not determined (finite certificate), ·|∘ determined (E)
+     family ·: comm, flex | ∘: comm, flex
+     x * y = y * x
+     x # y = y # x
+     x * (y # x) = y # x
+     x * y = (y * y) # x
+  e44514273e567a8d (x11 e44514273e567a8d), family size 39: ∘|· determined (E), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: left-inv
+     x * (y # (x * x)) = y
+     x # ((y # y) * x) = y
+     (x # y) # (y * (y * x)) = y
+  06bfeb878d6d09be (x7 06bfeb878d6d09be), family size 55: ∘|· not determined (finite certificate), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     (x * y) # (z # (x # y)) = z
+  4064da5255785b1e (x7 4064da5255785b1e), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     (x * y) * ((x # y) * z) = z
+  481bf803b8f8cb97 (x7 481bf803b8f8cb97), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     (x * y) * x = x * (x * y)
+     (x * y) * ((x # y) * z) = z
+  4af11fd85ea72e0d (x7 4af11fd85ea72e0d), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * (((x # x) * x) * y) = y
+     (x # y) * (z * (x * y)) = z
+  abaeddaf10b6eba6 (x8 abaeddaf10b6eba6), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     (x * y) * ((z # y) * z) = x
+  b980089049a87e1e (x12-f5 b980089049a87e1e), family size 55: ∘|· determined (E), ·|∘ unknown (None)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * (y # (y * y)) = y * x
+     (x * y) * (z * (y # x)) = z
+  bcef803cd914e696 (x6 bcef803cd914e696), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     x * (((x # y) * y) * z) = z
+  eb8053903790f795 (x12-f5 eb8053903790f795), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     x * ((y * (x # y)) * z) = z
+  022c577c20fa69e4 (x7 022c577c20fa69e4), family size 55: ∘|· determined (E), ·|∘ unknown (None)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * (((x # x) * x) * y) = y
+     (x # y) * (z * (x * y)) = z
+     (x * x) * ((x * x) * x) = x
+  0de8c52f05ea7f6e (x9 0de8c52f05ea7f6e), family size 55: ∘|· determined (E), ·|∘ unknown (None)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     x # ((x * x) * (x # x)) = x
+     (x * y) * ((z # y) * z) = x
+  1aae5ea0af932c59 (x7 1aae5ea0af932c59), family size 55: ∘|· unknown (None), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     (x * y) # (z # (x # y)) = z
+     (x # (x * x)) # (x * x) = x
+  49afa49047311fb5 (x7 49afa49047311fb5), family size 55: ∘|· unknown (None), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     (x * y) # (z # (x # y)) = z
+     (x # x) # ((x # x) # x) = x
+  52324f23de6d443e (x7 52324f23de6d443e), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     x # (x # x) = x
+     (x * (y # z)) * (y * z) = x
+  724132cdea9f8c07 (x11 724132cdea9f8c07), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     x # (x # x) = x
+     (x * (y # x)) * (y * z) = z
+  a5560687538ddbf1 (x9 a5560687538ddbf1), family size 55: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     (x * y) * ((z # y) * z) = x
+     (x * (y # x)) * (y * z) = z
+  c1a86e7640b98faa (x7 c1a86e7640b98faa), family size 55: ∘|· unknown (None), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * (x # x) = x
+     ((x # y) # z) # (x * y) = z
+     (x # (y # (y * y))) # y = x
+  07ad644ad555c0fd (x7 07ad644ad555c0fd), family size 55: ∘|· unknown (None), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * (x # x) = x
+     (x # (x # x)) # (x # x) = x
+     ((x # y) # z) # (x * y) = z
+     (x # (y # (y * y))) # y = x
+  141627bb3a9d4738 (x7 141627bb3a9d4738), family size 55: ∘|· unknown (None), ·|∘ determined (E)
+     family ·: TSQ, flex | ∘: comm, flex
+     x * y = y * x
+     x * (x * x) = x
+     (x * y) # (z # (x # y)) = z
+     (x # (x * x)) # (x * x) = x
+  6f87fe8be46a2dcd (x7 6f87fe8be46a2dcd), family size 160: ∘|· determined (E), ·|∘ unknown (None)
+     family ·: - | ∘: -
+     x * (y # (y * x)) = x
+     (x * y) * (x * x) = y
+  7f55d3cadb2f1717 (x8 7f55d3cadb2f1717), family size 160: ∘|· determined (E), ·|∘ not determined (finite certificate)
+     family ·: - | ∘: -
+     x * (y * (z * (y # z))) = x
+     ((x * y) * x) * (x # x) = y
+
+Certificate re-check (20 sampled, seed 3202): both models satisfy T, the fixed operation is shared, and the other differs.
+  20/20 pass

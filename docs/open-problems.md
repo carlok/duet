@@ -18,6 +18,20 @@ The project closed (1 Dec 2026) with two theories that no check, close look or b
 Having a model in a named class is common, even for random theories (REPORT, "Reach"). What would settle either
 theory is an equivalence with a named variety, or a reason to think there is none.
 
+## Two theories where one operation fixes the other, with no quasigroup behind it
+
+The Det scan after the close (REPORT, "Det scan") found 26 structured theories where one operation determines the
+other. Most are quasigroup theories with the other operation defined from the divisions. Two have almost no Latin
+models and remain:
+- **`6c18738a`:** x·y = y·x, x∘y = y∘x, x·(y∘x) = y∘x, x·y = (y·y)∘x. Here x·x is the identity element of the
+  ideal x∘S, and x·y = (x·x)∘y. Determination is the uniqueness of that identity. With ∘ associative it collapses to
+  · = ∘. Are commutative magmas whose principal ideals contain their own identity studied?
+- **`48c8f156`:** x·(y·y) = x, (x·(y·z))·(z∘y) = x, ((x·x)∘y)·(y·x) = x. Every right translation of · is an
+  involution, and ∘ determines ·. How does it?
+
+Four more (`6f87fe8b`, `e4451427`, `7f55d3ca`, `68c5926e`) have a term in the divisions that holds on every small model
+but that E and Vampire did not prove in 300 s.
+
 ## Claims stage c left open
 
 X12-f6's drain left 59 claims open and 38 results not reached (REPORT, "A stage-c drain of X12-f6"). They and the

@@ -548,6 +548,20 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       (`tex/STYLE.md`).
     - **Pitfall: the per-result `timeout` in `sweep_c` uses a monotonic clock, which does not count a VM pause; its
       recorded `secs` (wall clock) do.** Three drain results show 7,767–8,758 s against a 5,400 s kill.
+  - **3 Dec, post-close: the Det scan** (the user: "a night round push just in case you find something", then "Det
+    scan"; preregistered 9170270; REPORT "Det scan"; deviation 27). The project stays closed; funnel, families, paper
+    unchanged.
+    - **Run:** `soup.det scan` (S = 30 s, 4 jobs, seed 3201) over all 3,401 distinct structured theories, then
+      `soup.det confirm`. Result: 26 determined, 2,437 not, 938 unknown.
+    - **Predictions:** D1 holds (0.8% against random 6.7%). D2 fails: 1 of 26 has a short term (`7e9c798d`).
+    - **D3:** 25. Post hoc, 19 are division disguises: E proves the other operation is a term in the quasigroup and
+      its divisions, mostly x∘y = x/(x·(x·y)). 4 more are probably the same (the term holds on every small model,
+      unproved at 300 s). 2 are open: `6c18738a` (x·x is the identity of the ideal x∘S) and `48c8f156`.
+    - **Pitfall: stage a's division screen and `soup.hidden` miss operations defined through divisions.** The screen
+      tests only ∘ = x\y or x/y; `hidden` tests terms in one operation. Use `notes/det_d3_division.py` (terms in ·, \,
+      / on the Latin models, then E with the quasigroup axioms).
+    - **Pitfall: the Mac slept twice during this session** (1 h 53 min before the scan, 1 h 41 min inside it, then
+      about 4.6 h after confirm). The monotonic budget absorbed it; the JSONL times jump at each chrony step.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

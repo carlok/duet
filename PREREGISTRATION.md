@@ -2199,3 +2199,17 @@ No random theory and no T4 theory had been profiled.
       before it, and the E and Mace4 limits count CPU time. So no result was cut short by the pause.
     - The user's other projects ran beside Cores and the first hours of the extension (three containers at about one
       core each), which the night entry allowed.
+
+27. **Det scan: another project's containers beside it, and a pause (written 3 Dec 2026, 15:25 UTC, after the scan,
+    while `confirm` ran).**
+    - **The containers.** The entry says `podman ps` is checked at the start and 10 minutes in. Both checks showed
+      one web app of another project. Two more containers of another project, a web app and its API, ran from 08:05
+      to 10:07 UTC (VM time). The next check came after they had stopped, so their load was not measured. Post hoc,
+      on the 3,160 theories after the first 241 (seeded random order, so comparable by time): 28.4% unknown among
+      the 1,223 that started in that window, against 26.5% among the 1,937 outside it; mean 23.9 s against 23.4 s.
+      E's limits count CPU time and processed clauses; a contended Vampire run may end unknown sooner.
+    - **The pause.** The Mac slept twice. The first sleep was before the start (the entry records it). The second
+      paused the VM for about 1 h 41 min. The budget counts VM running time, so the scan got 20,496 s of it (5.7 h of
+      the 8 h) and reached all 3,401 theories, but ended at 14:43 UTC, not about 13:00. The per-theory seconds are
+      monotonic and do not count the pause. The start and end times in `check/det_scan.jsonl` are VM wall-clock
+      times and jump at the two chrony steps.
