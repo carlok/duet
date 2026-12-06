@@ -72,9 +72,10 @@ found for the two theories still at level 8.
 Stage c, the long E, Mace4 and z3 runs on claims left open, settled about 14 of 216 claims from T4 to the end (the
 X12-f6 drain: 4 of 65). The open claims are listed in [open problems](open-problems.md).
 
-After the close (6 Dec 2026): six claims with no proof and no finite countermodel hold in every finite model and are
-not theorems. They are the pilot's A–D, one statement about `1d0a5211`, and half of the core of `3e068fa6`. No
-proof search can prove such a claim and no finite search can refute it. Only a saturation or an infinite model
-settles it. The conjecture is that the claims still open are of this kind (REPORT, "The four open theories").
+After the close (6 Dec 2026): seven claims that only infinite models refute hold in every finite model. They are
+the pilot's A–D, S11, one statement about `1d0a5211`, and the missing half of the Δ-bijective core in `3e068fa6`.
+No proof search can prove such a claim and no finite search can refute it. Only a saturation or an infinite model
+settles it. The conjecture is that every claim the project refuted only by an infinite model is of this kind; S1
+and S9 are left to check (REPORT, "The four open theories").
 
 Next: [open problems](open-problems.md).

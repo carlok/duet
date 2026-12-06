@@ -44,10 +44,20 @@ element in the same way (the same row of ·; for `48c8f156` the same column).
 **3. The pilot's A–D are the same case.** Saturations refuted them on 21 Nov ("T2" below), and no finite
 countermodel was ever found. Each holds in every finite model: one law says that a map undoes another, and on a
 finite set it then undoes it on both sides. E proves x·x = x from each theory plus that step (A 12, B 11, C 13,
-D 12 steps). With `3e068fa6` (see "X2") that is six of six.
+D 12 steps).
 
-**Conjecture.** The claims with no proof and no finite countermodel are of this kind. For S12:
-x·x = x∘x holds in every finite model. Not looked at: S1, S9, S11 and the 59 claims of the last stage-c drain.
+**4. S11 is the same case, with an induction.** Its laws make p(x) = x·x and q(x) = x∘x inverse to each other, and
+its three claims say that both are the identity (refuted by a model on ℤ with p(x) = x + 1). The laws prove
+z·p^k(z) = p^k(z) for every k ≥ 1: E proves k = 1 (12 steps) and the step from k − 1 to k (20 steps), with the
+matching statements for ∘. In a finite model p^m is the identity for some m, so z·z = z. Script:
+`notes/survivors_s11.py` (9 of 10 goals; the tenth is the non-theorem). With `3e068fa6` (see "X2") that makes
+seven cases of seven.
+
+**Conjecture.** Every claim the project refuted only by an infinite model holds in every finite model. Left to
+check: S1 and S9 (Mace4 complete to 9 and to 7–8 elements), then S7. It is not a statement about every open claim:
+16 of the 32 survivor claims fell to finite models of 5 to 13 elements. So for S12, x·x = x∘x may be a theorem,
+true in finite models only, or false on a model of 7 or more elements. The 59 claims of the last stage-c drain were
+not looked at.
 
 **Caveats.**
 - Post hoc, one hour, and the four theories were picked by the project's own filters.
@@ -55,10 +65,10 @@ x·x = x∘x holds in every finite model. Not looked at: S1, S9, S11 and the 59 
   pigeonhole one.
 - No literature search. Inflations with a choice function and finite-only implications (the Austin pairs of the
   Equational Theories Project, in one operation) are standard, so nothing here is called new.
-- "Six of six" are the cases whose proofs were short.
+- The seven cases are the ones whose proofs were short.
 
 Commands: `podman run --rm -i -e PYTHONPATH=/app -v "$PWD/work:/data:ro" -v "$PWD/soup:/app/soup:ro" soup:fn
-python3 - < notes/survivors_X.py > notes/survivors_X.out`, for X in `e`, `faith`, `austin`, `lq`, `lq1`, `rho`, and
+python3 - < notes/survivors_X.py > notes/survivors_X.out`, for X in `e`, `faith`, `austin`, `lq`, `lq1`, `rho`, `s11`, and
 with `-e NMAX=4` for `counts`.
 
 ## Det scan: does one operation determine the other? (3 Dec 2026; preregistered, post-close; deviation 27)

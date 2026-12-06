@@ -135,10 +135,11 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     semilattice, a Steiner loop and a 2-semilattice with ∘ = ·. The second operation is a choice made where the
     first cannot tell elements apart.
   - In `1d0a5211`, "if ∘ has left division, both operations are projections" holds in every finite model and fails
-    in a model on the rationals. The pilot's implications A–D are the same case: true in every finite model, and
-    not theorems.
-  - Conjecture: the claims with no proof and no finite countermodel are of this kind, S12 among
-    them (REPORT, "The four open theories"; [`notes/survivors.md`](notes/survivors.md)).
+    in a model on the rationals. The pilot's implications A–D and S11 are the same case: true in every finite
+    model, and not theorems.
+  - Conjecture: every claim the project refuted only by an infinite model holds in every finite model (seven of
+    seven checked; S1 and S9 are left). Whether S12's last claim is of this kind is open (REPORT, "The four open
+    theories"; [`notes/survivors.md`](notes/survivors.md)).
 - **Cores, why synergy happens (30 Nov–1 Dec; preregistered).** For each structured theory and emergent law, E
   found every minimal subset of the theory's laws that proves it: 3,545 distinct cores over 5,306 pairs, checked
   again by E and Vampire on samples.

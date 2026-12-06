@@ -14,6 +14,7 @@ Checks (each `.py` has its output in the `.out` of the same name):
   z3 on the model over the rationals (7 of 7 statements).
 - `notes/survivors_lq.py`, `notes/survivors_lq1.py`: the searches that found neither a proof nor a model.
 - `notes/survivors_rho.py`: the last section.
+- `notes/survivors_s11.py`: E on S11's finite-only proof (9 of 10 goals proved, the tenth is the non-theorem).
 
 ## 1. Without twins, three of the four are one-operation theories
 
@@ -115,24 +116,32 @@ a theorem, and no finite countermodel was ever found. Each holds in every finite
   Put c = x∘x in place of x, and w = x: c∘(x·c) = x, and x·c = x by law 1, so (x∘x)∘x = x. Law 3 with y = x then
   gives x·x = x.
 
-E proves each goal from the laws plus the finite step (11–13 steps). In one operation such pairs are the Austin
-pairs of the Equational Theories Project. `3e068fa6` was a sixth case, noted on 22 Nov (REPORT, "X2").
+E proves each goal from the laws plus the finite step (11–13 steps).
+
+**S11 is the same, with an induction.** Its six laws (`prompts/survivors.md`) make p(x) = x·x and q(x) = x∘x
+inverse to each other, and its three claims say that both are the identity. The model on the integers has
+p(x) = x + 1. For every k ≥ 1 the laws prove z·p^k(z) = p^k(z): E proves the case k = 1 and the step from k − 1 to
+k, together with the matching statements for ∘. In a finite model p^m is the identity for some m, and the statement
+for k = m is z·z = z. So all three claims hold in every finite model.
+
+In one operation such pairs are the Austin pairs of the Equational Theories Project. `3e068fa6` was an earlier
+case, noted on 22 Nov (REPORT, "X2"). That makes seven: A–D, S11, the statement about `1d0a5211`, and `3e068fa6`.
 
 ## 3. Conjecture
 
-**The claims with no proof and no finite countermodel are of this kind: true in every finite
-model, and not theorems.** Six of six looked at so far are. Concretely:
-- **S12.** x·x = x∘x holds in every finite model of S12 (laws in `docs/open-problems.md`). Known: no finite
-  countermodel on 2–6 elements, the 10-element model satisfies it, and four provers found no proof in 2 h each.
-  Whether it is a theorem is a second question.
-- **S1, S9, S11** have only infinite countermodels so far (piecewise-linear, on ℤ). Does each hold in every finite
-  model? Not looked at.
-- The 59 claims the last stage-c drain left open: not looked at.
+**Every claim the project refuted only by an infinite model holds in every finite model.** Seven of the seven
+looked at do. Two are left to check: S1 and S9 (laws in `prompts/survivors.md`; piecewise-linear countermodels on
+ℤ; Mace4 complete to 9 and to 7–8 elements). S7 rests on a sampled hand proof and would come after.
 
-A pigeonhole proof settles the finite half. A saturation, or a piecewise-linear model on ℤ or on the rationals,
-settles the other. A search that wanted to test this would add one step: for every law of the form
-"this map undoes that one", add the reverse as an axiom and run E again. A claim proved that way is true in
-every finite model, and no finite search will ever refute it.
+The conjecture is not that every stubborn claim is of this kind. Of the 32 claims that resisted the first provers,
+16 fell to finite models of 5 to 13 elements. So for **S12** the question stays open three ways: x·x = x∘x may be a
+theorem, true in finite models only, or false on some model of 7 or more elements. Its sibling claim x·x = x looked
+the same until a 10-element model refuted it.
+
+How to test a claim of this kind: for every law that says one map undoes another, add the reverse as an axiom and
+run E again (for S11, use that a permutation of a finite set has finite order). A claim proved that way is true in
+every finite model, and no finite search will ever refute it. A saturation, or a piecewise-linear model on ℤ or on
+the rationals, settles the other half.
 
 ## What this does not cover
 
@@ -150,5 +159,5 @@ theory that holds in rings with x³ = x. A low ρ can also come from cells tied 
 - No literature search. Inflations of semigroups and choice functions on them are standard, and so are
   finite-only implications, so the mechanisms are probably folklore. The theories are described, not identified:
   funnel, ledger and paper are unchanged.
-- "Six of six" is a small sample, picked because the proofs were short.
+- Seven cases are a small sample, and they are the ones whose proofs were short.
 - The four theories were picked by the project's own filters, and the look was made after seeing them.

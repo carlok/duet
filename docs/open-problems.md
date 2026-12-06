@@ -56,8 +56,8 @@ Do `x·(y∘(y∘(x∘y))) = x`, `x∘(y·(y·(x·y))) = x`, `(((x∘y)∘x)∘x
 - Neither Vampire FMB nor Mace4 finds a countermodel to `x·x = x∘x` on ≤ 6 elements.
 - E, Vampire, Prover9 and Twee found no proof. The longest runs were 2 h each (23 Nov 2026, REPORT "T6").
 - With `x·y = x∘y` the laws become ETP Equations 437 and 3115. Whether they imply `x = x◇x` is also open.
-- Conjecture (6 Dec 2026): `x·x = x∘x` holds in every finite model, as A–D below do. Whether it is a theorem is a
-  separate question.
+- Three outcomes are possible (6 Dec 2026): a theorem, true in every finite model only (as A–D and S11 below), or
+  false on a model of 7 or more elements. The sibling claim `x·x = x` looked the same until the 10-element model.
 
 ## Infinite-only non-implications
 
@@ -66,8 +66,12 @@ are all infinite. They are candidates for the TPTP library's non-theorem problem
 - **A–D hold in every finite model** (6 Dec 2026, [`notes/survivors.md`](../notes/survivors.md)). In each, one law
   says that a map undoes another, and on a finite set it then undoes it on both sides. So their countermodels are
   necessarily infinite. The same holds for one statement about `1d0a5211`, with an explicit model on the rationals.
-- **S1, S9 and S11:** only infinite countermodels are known. Does each hold in every finite model?
-- **Conjecture:** the claims with no proof and no finite countermodel are of this kind.
+- **S11 holds in every finite model** too. There x·x is a permutation p, the laws prove z·p^k(z) = p^k(z) for every
+  k, and on a finite set some p^m is the identity.
+- **S1 and S9:** only piecewise-linear countermodels on ℤ are known, and Mace4 is complete to 9 and to 7–8
+  elements. Does each hold in every finite model? S7's countermodel rests on a sampled hand proof.
+- **Conjecture:** every claim the project refuted only by an infinite model holds in every finite model (seven of
+  seven checked).
 
 ## Three pairs of candidates: one variety or two?
 

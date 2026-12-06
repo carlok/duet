@@ -567,12 +567,14 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     funnel, ledger, families and paper unchanged.
     - **Without twins** (a·z = b·z for all z) `71fd2cc6`, `48c8f156` and `6c18738a` are semilattices, Steiner loops
       and 2-semilattices with ∘ = · (E, both ways). Each has a description of all its models with a product count,
-      matched as sets on 2–4 elements.
+      matched as sets on 2–4 elements (`71fd2cc6`'s on 27 Nov, by enumeration).
     - **`1d0a5211`:** · is the left division of ∘ read backwards where a quotient exists, free elsewhere. "Left
       division gives projections" holds in every finite model (pigeonhole) and fails on ℚ (x∘y = y if x + y ≥ 0,
       else (y − 3x)/4; z3).
-    - **A–D hold in every finite model** (one law says a map undoes another; finite, so on both sides). Conjecture:
-      S12's x·x = x∘x too. S1, S9, S11 not looked at.
+    - **A–D and S11 hold in every finite model.** A–D: one law says a map undoes another; finite, so on both sides.
+      S11: p(x) = x·x is a permutation, the laws give z·p^k(z) = p^k(z) by induction, and p has finite order.
+    - **Conjecture:** every claim refuted only by an infinite model is of this kind (7 of 7; S1, S9, then S7 are
+      left). S12's x·x = x∘x is a question, not part of it: 16 survivor claims fell to finite models of 5–13 elements.
     - **Pitfall: a claim with no proof and no finite countermodel may be true in every finite model.** Test it: for
       each law of the form "this map undoes that one", add the reverse as an axiom and run E
       (`notes/survivors_austin.py`). If E then proves the claim, no finite search will refute it.
