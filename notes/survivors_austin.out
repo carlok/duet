@@ -1,0 +1,21 @@
+Part 1: E
+proved             LQ |- (u∘y)∘(y∘u) = y∘u  (7 steps)
+proved             LQ |- p∘q = q gives q∘p = p  (11 steps)
+proved             LQ |- p∘q = q gives (x∘p)∘q = q  (13 steps)
+proved             LQ |- ((y\q)∘y)∘q = q  (10 steps)
+proved             LQ + FIN |- x∘y = y  (13 steps)
+unknown            LQ |- x∘y = y (no FIN; not a theorem, by Part 2)
+proved             A + FIN |- x·x = x  (12 steps)
+proved             B + FIN |- x·x = x  (11 steps)
+proved             C + FIN |- x·x = x  (13 steps)
+proved             D + FIN |- x·x = x  (12 steps)
+
+Part 2: z3, the model on the rationals
+holds for all reals    A: x·(x∘y) = y∘x
+holds for all reals    B: (x∘(y·z))∘z = z
+holds for all reals    x∘(x\y) = y
+holds for all reals    x\(x∘y) = y
+holds for all reals    L1: (x∘(u∘y))∘(y∘u) = y∘u
+holds for all reals    x·y = (x\y)∘x
+holds for all reals    x∘y >= y
+(-1)∘0 = 3/4  (-1)·0 = 2

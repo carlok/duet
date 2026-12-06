@@ -562,6 +562,23 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       / on the Latin models, then E with the quasigroup axioms).
     - **Pitfall: the Mac slept twice during this session** (1 h 53 min before the scan, 1 h 41 min inside it, then
       about 4.6 h after confirm). The monotonic budget absorbed it; the JSONL times jump at each chrony step.
+  - **6 Dec, post-close: a last look at the four open theories** (the user: "a final thought ... to close replying to
+    Wenlin", one hour; post hoc; REPORT "The four open theories"; `notes/survivors.md`). The project stays closed;
+    funnel, ledger, families and paper unchanged.
+    - **Without twins** (a·z = b·z for all z) `71fd2cc6`, `48c8f156` and `6c18738a` are semilattices, Steiner loops
+      and 2-semilattices with ∘ = · (E, both ways). Each has a description of all its models with a product count,
+      matched as sets on 2–4 elements.
+    - **`1d0a5211`:** · is the left division of ∘ read backwards where a quotient exists, free elsewhere. "Left
+      division gives projections" holds in every finite model (pigeonhole) and fails on ℚ (x∘y = y if x + y ≥ 0,
+      else (y − 3x)/4; z3).
+    - **A–D hold in every finite model** (one law says a map undoes another; finite, so on both sides). Conjecture:
+      S12's x·x = x∘x too. S1, S9, S11 not looked at.
+    - **Pitfall: a claim with no proof and no finite countermodel may be true in every finite model.** Test it: for
+      each law of the form "this map undoes that one", add the reverse as an axiom and run E
+      (`notes/survivors_austin.py`). If E then proves the claim, no finite search will refute it.
+    - **Pitfall: `awk` reads `\x27` followed by hex digits as one long escape** (it ate `71fd2cc6`). Insert text
+      with `sed "/pattern/r file"`. `soup.provers` needs `/data` mounted even for a pure prover script.
+    - The reply draft for Wenlin is outside the repo; the user sends it.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

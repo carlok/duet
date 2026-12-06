@@ -2,6 +2,65 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## The four open theories, and claims true only in finite models (6 Dec 2026; post hoc, post-close)
+
+The user asked for a last look at the theories still open, for the closing reply to Wenlin Zhang: about an hour, a
+result and a conjecture. Not preregistered. The funnel, the ledger, the families and the paper stay as they were.
+Memo with the statements and proofs: `notes/survivors.md`.
+
+**Set.** The two theories at level 8 (`71fd2cc6`, `1d0a5211`) and the two the Det scan left open (`6c18738a`,
+`48c8f156`).
+
+**1. Without twins, three of the four are one-operation theories.** Two elements are twins when they multiply every
+element in the same way (the same row of ·; for `48c8f156` the same column).
+
+| Theory | What · cannot see | Models without twins (E, both ways) |
+| --- | --- | --- |
+| `71fd2cc6` | x∘y is a twin of x·y | semilattices with ∘ = · |
+| `48c8f156` | z∘y is a column twin of y·z | Steiner loops with ∘ = · |
+| `6c18738a` | x·x is a twin of x | 2-semilattices with ∘ = · |
+| `1d0a5211` | not twins | 80 of its 838 models on 4 elements have no twins |
+
+- E: 20 of 20 goals (`notes/survivors_faith.py`, 60 s each) and 17 of 20 (`notes/survivors_e.py`); the 3 left are
+  point 2.
+- Each theory has a description of all its models with a count that is a product over cells, like the count of
+  Wenlin Zhang and Haobo Ma for `de0c0cf3`. The descriptions give exactly the models Mace4 finds on 2, 3 and 4
+  elements (`notes/survivors_counts.py`, complete enumerations): `6c18738a` 4, 32, 600 labelled models; `48c8f156`
+  3, 1, 3,077; `1d0a5211` 1, 43, 19,453, with the count of · equal to the product on each of the 1, 25 and 1,833
+  tables of ∘.
+- `48c8f156` is equivalent to { x·(y·y) = x, (y·x)·x = y, x·(z∘y) = x·(y·z), (x·x)∘y = x·(y·x) } (E, both ways).
+- In `1d0a5211`, · is the left division of ∘ read backwards wherever a quotient exists, and free elsewhere. If every
+  column of · is onto, the model has one element (E), so · is never a quasigroup.
+
+**2. In `1d0a5211`, "left division makes it trivial" is true in every finite model and false in an infinite one.**
+- Finite: if every row of ∘ is a permutation, then x∘y = y and x·y = x. The proof is three E lemmas and one
+  pigeonhole step; E proves the conclusion from the laws plus that step (13 steps).
+- Infinite: on the rationals, x∘y = y if x + y ≥ 0 and (y − 3x)/4 otherwise, x·y = x if x + y ≥ 0 and −2x − 3y
+  otherwise. z3 proves A, B and the left division x\y for all reals (7 of 7 statements), and (−1)∘0 = 3/4.
+- Before the proof: E and Vampire found nothing in 300 s and in 600 s, and Mace4 found no other model on 2–8
+  elements (size 9 unfinished in 600 s and in 900 s). Scripts: `notes/survivors_austin.py`, `notes/survivors_lq.py`,
+  `notes/survivors_lq1.py`.
+
+**3. The pilot's A–D are the same case.** Saturations refuted them on 21 Nov ("T2" below), and no finite
+countermodel was ever found. Each holds in every finite model: one law says that a map undoes another, and on a
+finite set it then undoes it on both sides. E proves x·x = x from each theory plus that step (A 12, B 11, C 13,
+D 12 steps). With `3e068fa6` (see "X2") that is six of six.
+
+**Conjecture.** The claims with no proof and no finite countermodel are of this kind. For S12:
+x·x = x∘x holds in every finite model. Not looked at: S1, S9, S11 and the 59 claims of the last stage-c drain.
+
+**Caveats.**
+- Post hoc, one hour, and the four theories were picked by the project's own filters.
+- The model comparison stops at 4 elements. The finite-only proofs are by hand, with E on every step except the
+  pigeonhole one.
+- No literature search. Inflations with a choice function and finite-only implications (the Austin pairs of the
+  Equational Theories Project, in one operation) are standard, so nothing here is called new.
+- "Six of six" are the cases whose proofs were short.
+
+Commands: `podman run --rm -i -e PYTHONPATH=/app -v "$PWD/work:/data:ro" -v "$PWD/soup:/app/soup:ro" soup:fn
+python3 - < notes/survivors_X.py > notes/survivors_X.out`, for X in `e`, `faith`, `austin`, `lq`, `lq1`, `rho`, and
+with `-e NMAX=4` for `counts`.
+
 ## Det scan: does one operation determine the other? (3 Dec 2026; preregistered, post-close; deviation 27)
 
 After the close, the user asked for one more night run "just in case you find something". Det was the one mark that

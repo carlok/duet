@@ -129,6 +129,16 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   - 4 probably are too (the term holds on all their small models, unproved).
   - 2 have no such reading and are open: `6c18738a` and `48c8f156`. In `6c18738a`, x·x is the identity element of
     the ideal x∘S. Neither is called new (REPORT, "Det scan").
+- **A last look at what was open (6 Dec; post hoc).** The four theories still open (`71fd2cc6`, `1d0a5211`,
+  `6c18738a`, `48c8f156`) now have a description of all their models, matched against every model on 2–4 elements.
+  - Call two elements twins when they multiply everything alike. Without twins, three of the four are a
+    semilattice, a Steiner loop and a 2-semilattice with ∘ = ·. The second operation is a choice made where the
+    first cannot tell elements apart.
+  - In `1d0a5211`, "if ∘ has left division, both operations are projections" holds in every finite model and fails
+    in a model on the rationals. The pilot's implications A–D are the same case: true in every finite model, and
+    not theorems.
+  - Conjecture: the claims with no proof and no finite countermodel are of this kind, S12 among
+    them (REPORT, "The four open theories"; [`notes/survivors.md`](notes/survivors.md)).
 - **Cores, why synergy happens (30 Nov–1 Dec; preregistered).** For each structured theory and emergent law, E
   found every minimal subset of the theory's laws that proves it: 3,545 distinct cores over 5,306 pairs, checked
   again by E and Vampire on samples.

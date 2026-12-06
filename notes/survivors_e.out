@@ -1,0 +1,20 @@
+proved             1d0a5211: T |- (x∘y)∘(y∘x) = y∘x  (10 steps)
+proved             1d0a5211: T |- (z∘(x∘y))∘(y∘x) = y∘x  (9 steps)
+unknown            1d0a5211: T + ∘ has left division |- x∘y = y
+unknown            1d0a5211: T + every row of ∘ is onto |- x∘y = y
+unknown            1d0a5211: T + every row of ∘ is one-to-one |- x∘y = y
+proved             1d0a5211: T + every column of · is onto |- x∘y = y  (10 steps)
+proved             1d0a5211: T + x∘y = y |- x·y = x  (9 steps)
+proved             6c18738a: T |- x·y = (x·x)∘y  (12 steps)
+proved             6c18738a: T |- (x∘y)·(x∘y) = x∘y  (22 steps)
+proved             6c18738a: T |- (x∘y)·z = (x∘y)∘z  (20 steps)
+proved             6c18738a: T |- (x∘y)∘(x∘y) = x∘y  (18 steps)
+proved             6c18738a: T |- p∘(p∘z) = p∘z for p = x∘y  (18 steps)
+proved             6c18738a: T |- x∘(y∘z) = (x·x)∘(y∘z)  (20 steps)
+proved             6c18738a: T |- (x·x)∘(x∘y) = x∘y  (16 steps)
+proved             6c18738a: T |- x·y = (x·x)∘(y·y)  (16 steps)
+proved             48c8f156: T |- (y·x)·x = y  (12 steps)
+proved             48c8f156: T |- x·(z∘y) = x·(y·z)  (13 steps)
+proved             48c8f156: T |- (x·x)∘y = x·(y·x)  (15 steps)
+proved             48c8f156: T' |- law 2  (8 steps)
+proved             48c8f156: T' |- law 3  (8 steps)

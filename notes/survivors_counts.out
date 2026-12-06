@@ -1,0 +1,38 @@
+1. 1d0a5211: x·(x∘y) = y∘x, (x∘(y·z))∘z = z
+  n=2: 1 models up to isomorphism (complete: True), 1 labelled, 1 distinct ∘; bases where the count of · differs from the product: 0; every ∘ table tried: 1 admit a ·, 1 models predicted
+    free cells per ∘: {0: 1}
+    r(x,y) = (x∘y, y∘x) is a Yang-Baxter map: 1 of 1
+    r(x,y) = (y∘x, x∘y) is a Yang-Baxter map: 1 of 1
+    some z with x∘z = z for all x: 1 of 1
+    some y with y∘u = u for all u: 1 of 1
+    every row of ∘ a permutation: 1 of 1
+    every column of · a permutation: 1 of 1
+    ∘ is the second projection: 1 of 1
+  n=3: 8 models up to isomorphism (complete: True), 43 labelled, 25 distinct ∘; bases where the count of · differs from the product: 0; every ∘ table tried: 25 admit a ·, 43 models predicted
+    free cells per ∘: {0: 1, 1: 12, 2: 6, 3: 6}
+    r(x,y) = (x∘y, y∘x) is a Yang-Baxter map: 4 of 8
+    r(x,y) = (y∘x, x∘y) is a Yang-Baxter map: 4 of 8
+    some z with x∘z = z for all x: 8 of 8
+    some y with y∘u = u for all u: 6 of 8
+    every row of ∘ a permutation: 1 of 8
+    every column of · a permutation: 1 of 8
+    ∘ is the second projection: 1 of 8
+  n=4: 838 models up to isomorphism (complete: True), 19453 labelled, 1833 distinct ∘; bases where the count of · differs from the product: 0
+    free cells per ∘: {0: 1, 1: 48, 2: 312, 3: 488, 4: 528, 5: 264, 6: 156, 7: 24, 8: 12}
+    r(x,y) = (x∘y, y∘x) is a Yang-Baxter map: 71 of 838
+    r(x,y) = (y∘x, x∘y) is a Yang-Baxter map: 62 of 838
+    some z with x∘z = z for all x: 651 of 838
+    some y with y∘u = u for all u: 420 of 838
+    every row of ∘ a permutation: 1 of 838
+    every column of · a permutation: 1 of 838
+    ∘ is the second projection: 1 of 838
+
+2. 6c18738a: x·y = y·x, x∘y = y∘x, x·(y∘x) = y∘x, x·y = (y·y)∘x
+  n=2: 2 models up to isomorphism (complete: True), 4 labelled; the description gives 4; same set: True; non-degenerate (· ≠ ∘): 0
+  n=3: 7 models up to isomorphism (complete: True), 32 labelled; the description gives 32; same set: True; non-degenerate (· ≠ ∘): 6
+  n=4: 33 models up to isomorphism (complete: True), 600 labelled; the description gives 600; same set: True; non-degenerate (· ≠ ∘): 228
+
+3. 48c8f156: x·(y·y) = x, (x·(y·z))·(z∘y) = x, ((x·x)∘y)·(y·x) = x
+  n=2: 2 models up to isomorphism (complete: True), 3 labelled; the description gives 3; same set: True; non-degenerate (· ≠ ∘ and · ≠ ∘ reversed): 0
+  n=3: 1 models up to isomorphism (complete: True), 1 labelled; the description gives 1; same set: True; non-degenerate (· ≠ ∘ and · ≠ ∘ reversed): 0
+  n=4: 138 models up to isomorphism (complete: True), 3077 labelled; the description gives 3077; same set: True; non-degenerate (· ≠ ∘ and · ≠ ∘ reversed): 3060

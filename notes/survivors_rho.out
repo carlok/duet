@@ -1,0 +1,48 @@
+77 theories with data
+rho = 1: 26
+0.85 <= rho < 1: 16
+0.5 <= rho < 0.85: 26
+rho < 0.5: 9
+
+rho < 0.5, lowest first (rho, direction, size, models at that size, incomplete, capped):
+f5fcd26b  0.045  dot_given_circ n4  models 1238  incomplete False  capped 0
+    x * y = y * x
+    x * x = x # (x # x)
+    (x * (y * x)) # x = x
+    (x * (y * y)) * y = x * x
+edf5a9f8  0.046  dot_given_circ n4  models 1531152  incomplete False  capped 0
+    x * (y * x) = y * y
+    (x # (y # (y * y))) # z = z
+    (x # ((y # y) # y)) # y = y
+4ce437a9  0.241  circ_given_dot n4  models 121  incomplete False  capped 0
+    (x * y) * z = x * (y * z)
+    (x # y) * (x # y) = x * y
+    (x * x) # (y * y) = y # x
+fb7e2e5b  0.258  dot_given_circ n4  models 496  incomplete False  capped 0
+    x * (x * y) = y
+    (x * y) * x = (x * x) # y
+    (x # (y # (x * y))) # z = z
+3b20fedd  0.274  circ_given_dot n4  models 43820  incomplete False  capped 0
+    x * (x # x) = x
+    x * x = y # (x # y)
+    x * (((y * x) # z) * y) = x
+be0a88a8  0.287  circ_given_dot n4  models 85393  incomplete False  capped 0
+    x * (y * x) = y # y
+    x # (((y # x) * z) # y) = x
+e1dabf0e  0.400  dot_given_circ n4  models 7847  incomplete False  capped 0
+    x * (y # y) = x
+    x * x = (x # y) # y
+    x * (y * (z * y)) = x * y
+    x * ((y # z) # (x * z)) = x
+f1f50575  0.427  circ_given_dot n4  models 14  incomplete False  capped 0
+    x * y = y * x
+    x # y = y # x
+    x * (x # x) = x # x
+    x * (y # z) = x # (z * y)
+    x * (y * z) = (x # z) # y
+    (x * y) # y = z # (z # z)
+d82738a2  0.486  dot_given_circ n4  models 222  incomplete False  capped 0
+    x * y = y * x
+    x * (y * x) = y # (y # z)
+    x * (y * z) = (x * w) # w
+    x * x = (y # (z # x)) # x

@@ -18,16 +18,24 @@ The project closed (1 Dec 2026) with two theories that no check, close look or b
 Having a model in a named class is common, even for random theories (REPORT, "Reach"). What would settle either
 theory is an equivalence with a named variety, or a reason to think there is none.
 
+Both now have a description of all their models ([`notes/survivors.md`](../notes/survivors.md), 6 Dec 2026).
+Without twins (elements that multiply everything alike) `71fd2cc6` is a semilattice with · = ∘. In `1d0a5211`, · is
+the left division of ∘ read backwards where a quotient exists, and free elsewhere. With all quotients, a finite model
+is a pair of projections, and an infinite one need not be.
+
 ## Two theories where one operation fixes the other, with no quasigroup behind it
 
 The Det scan after the close (REPORT, "Det scan") found 26 structured theories where one operation determines the
 other. Most are quasigroup theories with the other operation defined from the divisions. Two have almost no Latin
 models and remain:
 - **`6c18738a`:** x·y = y·x, x∘y = y∘x, x·(y∘x) = y∘x, x·y = (y·y)∘x. Here x·x is the identity element of the
-  ideal x∘S, and x·y = (x·x)∘y. Determination is the uniqueness of that identity. With ∘ associative it collapses to
-  · = ∘. Are commutative magmas whose principal ideals contain their own identity studied?
+  ideal x∘S, and x·y = (x·x)∘y. Determination is the uniqueness of that identity. All its models are now described
+  ([`notes/survivors.md`](../notes/survivors.md)): a 2-semilattice (the values of ∘) plus further elements that
+  multiply like their squares, with ∘ free on pairs of them. Without those elements it is a 2-semilattice with
+  · = ∘. Is this construction studied?
 - **`48c8f156`:** x·(y·y) = x, (x·(y·z))·(z∘y) = x, ((x·x)∘y)·(y·x) = x. Every right translation of · is an
-  involution, and ∘ determines ·. How does it?
+  involution, and z∘y multiplies on the right like y·z. All its models are described in the same memo. Without
+  twins it is a Steiner loop with · = ∘. ∘ determines ·, and no term for that is known.
 
 Four more (`6f87fe8b`, `e4451427`, `7f55d3ca`, `68c5926e`) have a term in the divisions that holds on every small model
 but that E and Vampire did not prove in 300 s.
@@ -48,11 +56,18 @@ Do `x·(y∘(y∘(x∘y))) = x`, `x∘(y·(y·(x·y))) = x`, `(((x∘y)∘x)∘x
 - Neither Vampire FMB nor Mace4 finds a countermodel to `x·x = x∘x` on ≤ 6 elements.
 - E, Vampire, Prover9 and Twee found no proof. The longest runs were 2 h each (23 Nov 2026, REPORT "T6").
 - With `x·y = x∘y` the laws become ETP Equations 437 and 3115. Whether they imply `x = x◇x` is also open.
+- Conjecture (6 Dec 2026): `x·x = x∘x` holds in every finite model, as A–D below do. Whether it is a theorem is a
+  separate question.
 
 ## Infinite-only non-implications
 
-A–D, S1, S9 and S11 in [`REPORT.md`](../REPORT.md). Their countermodels are certified, but they are necessarily
-infinite. They are candidates for the TPTP library's non-theorem problems.
+A–D, S1, S9 and S11 in [`REPORT.md`](../REPORT.md): claims that are not theorems, with certified countermodels that
+are all infinite. They are candidates for the TPTP library's non-theorem problems.
+- **A–D hold in every finite model** (6 Dec 2026, [`notes/survivors.md`](../notes/survivors.md)). In each, one law
+  says that a map undoes another, and on a finite set it then undoes it on both sides. So their countermodels are
+  necessarily infinite. The same holds for one statement about `1d0a5211`, with an explicit model on the rationals.
+- **S1, S9 and S11:** only infinite countermodels are known. Does each hold in every finite model?
+- **Conjecture:** the claims with no proof and no finite countermodel are of this kind.
 
 ## Three pairs of candidates: one variety or two?
 

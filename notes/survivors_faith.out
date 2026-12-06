@@ -1,0 +1,26 @@
+Part 1: E
+proved             71fd2cc6: T |- (x∘y)·z = (x·y)·z  (28 steps)
+proved             71fd2cc6: T + no row twins |- x∘y = x·y  (32 steps)
+proved             71fd2cc6: T + no row twins |- x·x = x  (59 steps)
+proved             71fd2cc6: T |- x·(y·z) = (x·y)·z  (31 steps)
+proved             71fd2cc6: semilattice with ∘ = · |- law 2  (15 steps)
+proved             71fd2cc6: semilattice with ∘ = · |- law 3  (13 steps)
+proved             48c8f156: T + no column twins |- x∘y = y·x  (19 steps)
+proved             48c8f156: T + no column twins |- x·y = y·x  (22 steps)
+proved             48c8f156: T + no column twins |- x∘y = x·y  (23 steps)
+proved             48c8f156: T + no column twins |- x·(x·y) = y  (20 steps)
+proved             48c8f156: T + no column twins |- x·x = y·y  (10 steps)
+proved             48c8f156: T + no column twins |- (x·x)·y = y  (18 steps)
+proved             48c8f156: Steiner loop with ∘ = · |- law 2  (13 steps)
+proved             48c8f156: Steiner loop with ∘ = · |- law 3  (15 steps)
+proved             6c18738a: T |- (x·x)·z = x·z  (16 steps)
+proved             6c18738a: T + no row twins |- x·x = x  (20 steps)
+proved             6c18738a: T + no row twins |- x·y = x∘y  (25 steps)
+proved             6c18738a: T + no row twins |- x∘(x∘y) = x∘y  (20 steps)
+proved             6c18738a: 2-semilattice with · = ∘ |- x·(y∘x) = y∘x  (12 steps)
+proved             6c18738a: 2-semilattice with · = ∘ |- x·y = (y·y)∘x  (12 steps)
+
+Part 2: 1d0a5211, models up to isomorphism with no row or column twins in · and in ∘
+n=2: 1 models (complete: True), 0 with no twins
+n=3: 8 models (complete: True), 0 with no twins
+n=4: 838 models (complete: True), 80 with no twins
