@@ -151,6 +151,8 @@ T = {x·y = y·x, x∘(x·y) = y∘x, (x∘y)·z = y·(z·x)}.
   models of T, which is why our catalogue, which has dimonoids, found no relation.
 - No source was found for the description of the models by twins.
 - **Blind12** found the same relation again, without a hint (E both ways, 10/10). It stays at level 8.
+- **A natural model (12 Dec).** In any topological space, x·y = □◊x ∧ □◊y and x∘y = ◊(x·y): one region, written as a
+  regular open set and as a regular closed set. E proves the laws in interior algebras ([`notes/settle.md`](../notes/settle.md)).
 
 ∘ is a selector on classes defined by ·, as in `3818b88f` and `de0c0cf3`, where it chooses on the blocks of a triple
 system. Memo: [`notes/71fd2cc6.md`](../notes/71fd2cc6.md).
@@ -182,6 +184,9 @@ Memo: [`notes/55cb2c91.md`](../notes/55cb2c91.md).
   fragment. It stays at level 8.
 - **Reach.** It has a model on a 4-element quasigroup, with x · y = y(xx) and x ∘ y = (yy)(xx). As with almost every
   theory, that is a fragment of var(Q), not a name.
+- **A natural model (12 Dec).** On the reals, x·y = max(x, −y) and x∘y = max(y, (y − x)/2), the nearest-point
+  projection onto x + y ≥ 0. It holds in every abelian lattice-ordered group with halves (E). And `55cb2c91` is this
+  theory plus one law, up to relabelling ([`notes/settle.md`](../notes/settle.md)).
 
 Memo: [`notes/1d0a5211.md`](../notes/1d0a5211.md).
 

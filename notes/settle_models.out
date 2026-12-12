@@ -1,0 +1,37 @@
+Part 1
+  proved   A, B, N |- K: (y·x)∘x = x (9 steps)
+  proved   A, B, N |- M: y∘x = x·(x∘(z∘y)) (9 steps)
+  proved   K, M |- A: x·(x∘y) = y∘x (9 steps)
+  proved   K, M |- B: (x∘(y·z))∘z = z (10 steps)
+  proved   K, M |- N: (z∘y)∘x = y∘x (10 steps)
+  Mace4: a model of A, B without N on 3 elements
+Part 2
+  step c = 1/2: A holds for all reals, B holds for all reals, S holds for all reals, W10 holds for all reals, W01 holds for all reals
+  step c = 2/3: A holds for all reals, B holds for all reals, S holds for all reals, W10 holds for all reals, W01 holds for all reals
+  step c = 3/4: A holds for all reals, B holds for all reals, S holds for all reals, W10 holds for all reals, W01 holds for all reals
+  step c = 9/10: A holds for all reals, B holds for all reals, S holds for all reals, W10 holds for all reals, W01 holds for all reals
+  step c = 1: A FAILS, B FAILS, S holds for all reals, W10 holds for all reals, W01 holds for all reals
+  step c = 1/3: A holds for all reals, B FAILS, S FAILS, W10 FAILS, W01 FAILS
+  x·y = max(x, -y), x∘y = max(y, (y-x)/2): A holds for all reals, B holds for all reals, N FAILS
+Part 3
+  proved   interior algebra |- ◊ is monotone (40 steps)
+  proved   interior algebra |- □ is monotone (7 steps)
+  proved   interior algebra |- x ≤ ◊x (27 steps)
+  proved   interior algebra |- ◊◊x = ◊x (11 steps)
+  proved   interior algebra |- □◊□◊x = □◊x (81 steps)
+  proved   from the lines above |- □◊ is monotone (13 steps)
+  proved   from the lines above |- x·y is open (14 steps)
+  proved   from the lines above |- an open x is below □◊x (13 steps)
+  proved   from the lines above |- x·y ≤ □◊(x·y) (9 steps)
+  proved   from the lines above |- □◊(x·y) ≤ x·y (26 steps)
+  proved   from the lines above |- □◊(x·y) = x·y (11 steps)
+  proved   from the lines above |- □◊◊(x·y) = x·y (14 steps)
+  proved   from the lines above |- law 1: x·y = y·x (13 steps)
+  proved   from the lines above |- law 2: x∘(x·y) = y∘x (20 steps)
+  proved   from the lines above |- law 3: (x∘y)·z = y·(z·x) (23 steps)
+  1 points: 1 topologies, laws hold in 1, · ≠ ∘ in 0
+  2 points: 4 topologies, laws hold in 4, · ≠ ∘ in 0
+  3 points: 29 topologies, laws hold in 29, · ≠ ∘ in 3
+  4 points: 355 topologies, laws hold in 355, · ≠ ∘ in 100
+  witness: opens ∅, a, b, ab, abc (largest proper open set ab, so subdirectly irreducible): a·a = a, a∘a = ac; both essentially binary: True
+  its congruences other than equality all identify: [('a', 'ac'), ('ab', 'abc'), ('b', 'bc'), ('∅', 'c')] (not empty: subdirectly irreducible)

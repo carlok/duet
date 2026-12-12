@@ -1,0 +1,52 @@
+73212 structures; S holds in [8531, 12601, 8346, 9752] by orientation
+
+level 7: 78 theories, 0 with no corpus model; S in some orientation: 9 (11.5%)
+      69  none
+       7  S+W01
+       2  S+W10
+
+structured: 3401 theories, 0 with no corpus model; S in some orientation: 113 (3.3%)
+    3288  none
+      73  S+W01
+      34  S only
+       6  S only / S+W01
+   in 32 families; largest: [('·: - | ∘: comm, flex', 28), ('·: - | ∘: comm, assoc, flex', 10), ('·: - | ∘: comm, idem, flex', 9), ('·: comm, flex | ∘: comm, flex', 7), ('·: comm, idem, flex | ∘: left-inv', 5), ('·: comm, idem, flex | ∘: comm, idem, flex', 4)]
+
+random (T3): 120 theories, 0 with no corpus model; S in some orientation: 6 (5.0%)
+     114  none
+       5  both
+       1  S only
+
+catalogue (R1): 13 theories, 0 with no corpus model; S in some orientation: 3 (23.1%)
+      10  none
+       3  S+W01
+
+level 7, hits:
+   55cb2c911dbd2bc7           · reversed: S+W10
+   1d0a52116d51912a           ∘: S+W10
+   b171c8f9c5fd4c3f           ∘: S+W01; ∘ reversed: S+W01
+   4ce437a900a217de           ·: S+W01; · reversed: S+W01
+   d3dd46a72e6684b3           ·: S+W01; · reversed: S+W01
+   ec877ad608c7b72e           ·: S+W01; · reversed: S+W01
+   b2bb6498b9a595da           ∘ reversed: S+W01
+   6f8293714159e992           ·: S+W01; · reversed: S+W01
+   71fd2cc6                   ∘: S+W01; ∘ reversed: S+W01
+
+random (T3), hits:
+   random-3#66                · reversed: both
+   random-3#68                ∘: both
+   random-5#72                ∘: both
+   random-5#80                ∘: S only; ∘ reversed: S only
+   random-5#84                ∘ reversed: both
+   random-5#91                ∘ reversed: both
+
+catalogue (R1), hits:
+   lattice                    ·: S+W01; · reversed: S+W01; ∘: S+W01; ∘ reversed: S+W01
+   bisemilattice              ·: S+W01; · reversed: S+W01; ∘: S+W01; ∘ reversed: S+W01
+   weakly associative lattice ·: S+W01; · reversed: S+W01; ∘: S+W01; ∘ reversed: S+W01
+
+relabelled laws outside the table: 0
+G2: cosine(1d0a5211, 71fd2cc6) = 0.0256; 2152 of 3003 pairs are at least as similar (top 71.7%); median 0.0735, 95th 0.5865
+   nearest to 1d0a5211: 55cb2c91 0.785, f79a5097 0.439, 742cc445 0.416, a8963027 0.342, 7c476118 0.336, 2376df7b 0.235
+   nearest to 71fd2cc6: 4ce437a9 1.000, d3dd46a7 0.717, ec877ad6 0.695, 6f829371 0.577, 4eb53095 0.458, b171c8f9 0.455
+   rarest shared laws (theories that have them): (x · y) · (y · x) = x · y (9); x · (y ∘ (y · x)) = x · y (12); x · (y · (x ∘ y)) = x · y (13); x · (y ∘ (x · y)) = x · y (14); x · ((x ∘ y) · y) = x · y (16); x · (y · (y ∘ y)) = x · y (48); x · ((y ∘ y) · y) = x · y (48); x · (y ∘ (y · y)) = x · y (50); x · (x · (x ∘ x)) = x · x (64); x · (x ∘ (x · x)) = x · x (65); x · ((x ∘ x) · x) = x · x (67); x · (x · (x · x)) = x · x (73)

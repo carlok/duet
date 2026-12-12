@@ -2,6 +2,52 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Settling: what the two survivors are (12 Dec 2026; post-close; G1 and G2 preregistered, the rest post hoc)
+
+The user asked for a deeper look at the two theories left at level 8, `1d0a5211` and `71fd2cc6`: do they share a
+signature that hints at something unknown? Preregistration: "Settling", commit 74863a3. Memo with statements and proofs:
+`notes/settle.md`. The funnel, the ledger, the families and the paper stay as they were.
+
+**Answer.** No. Each has a natural classical model the project had missed, and apart from one shared law they are not
+alike.
+
+**1. The models.**
+
+| Theory | Model | Class | Check |
+| --- | --- | --- | --- |
+| `1d0a5211` | x·y = max(x, −y), x∘y = max(y, (y − x)/2): nearest-point projection onto x + y ≥ 0 | abelian lattice-ordered groups with halves | z3 on ℝ (`notes/settle_models.py`); E, 14 lemmas, distributivity taken as an axiom (`notes/settle_lgroup.py`) |
+| `71fd2cc6` | x·y = □◊x ∧ □◊y, x∘y = ◊(x·y): one region as a regular open and as a regular closed set | interior algebras | E, 12 lemmas and the 3 laws; all 389 topologies on 1–4 points (`notes/settle_models.py`) |
+
+- For `1d0a5211` the step can be any c from 1/2 up to, not including, 1 (z3 with c a variable). These are the
+  relaxation parameters 1 ≤ 2c < 2 of the relaxation method for linear inequalities.
+- `55cb2c91` is `1d0a5211` plus (z∘y)∘x = y∘x, up to relabelling (E both ways; a 3-element model shows the containment
+  is proper). `55cb2c91` is ledger row 19, so `1d0a5211` was already a fragment of Jónsson–Tarski algebras. The gate
+  compares candidates for equivalence only and could not see it.
+
+**2. The shared law.** Read x∘y as the new state of y after it meets x. Both theories prove S: (x∘y)∘(y∘x) = y∘x, one
+meeting settles a pair. Beyond S, `1d0a5211` proves W10 (my partner's later updates do not unsettle me) and
+`71fd2cc6` proves W01 (mine do not unsettle me towards my partner). Neither proves the other half
+(`notes/settle_e.py`).
+- **Theorem (hand proof, four lines).** S, W10 and W01 hold if and only if one sweep of meetings over the edges of
+  any finite graph, in any order, settles every edge. Brute force agrees on all 16 groupoids on 2 elements and all
+  19,683 on 3 (`notes/settle_theorem.py`: 5 and 229 satisfy both sides).
+- Hilbert algebras (x → y) and commutative BCK-algebras with S (y ⊖ x) satisfy all three (E). In the second class S is
+  the known prelinearity identity of Łukasiewicz BCK-algebras (arXiv:2501.12017). No source was found for the theorem
+  in five searches. It may be folklore.
+
+**3. Predictions.**
+- **G1 holds, narrowly:** 7 of the other 76 level-7 theories have S (9.2%, bound 10%). E at 30 s confirms all 15
+  hits in the 9 theories (`notes/settle_scan.py`, `notes/settle_confirm.py`). Structured: 113 of 3,401; random: 6 of
+  120; catalogue: 3 of 13.
+- **G2 fails:** cosine 0.026 between the two. 2,152 of 3,003 pairs at level 7 are at least as alike.
+
+**4. Exploratory** (`notes/settle_scan2.py`, corpus-implied). 68 of 11,082 distinct verified theories have W10, none
+structured, all from the runs up to X3. E proves 25 containments among the 78 theories; 60 lie inside no other.
+
+**Caveats.** S, W10 and W01 were read off the two theories, so only the base rates were open. "Fragment" is a low bar
+(Reach). No equivalence with a named class is claimed. By Blind12's rule both theories would now count as identified
+and level 8 would be 0; that decision is the user's and has not been taken.
+
 ## The four open theories, and claims true only in finite models (6 Dec 2026; post hoc, post-close)
 
 The user asked for a last look at the theories still open, for the closing reply to Wenlin Zhang: about an hour, a

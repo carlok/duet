@@ -140,6 +140,15 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   - Conjecture: every claim the project refuted only by an infinite model holds in every finite model (seven of
     seven checked; S1 and S9 are left). Whether S12's last claim is of this kind is open (REPORT, "The four open
     theories"; [`notes/survivors.md`](notes/survivors.md)).
+- **What the two survivors are (12 Dec; two predictions preregistered, the rest post hoc).** Each of the two theories
+  left at level 8 turned out to have a natural classical model ([`notes/settle.md`](notes/settle.md)).
+  - `1d0a5211` is projection onto a constraint: x·y = max(x, −y) and x∘y = max(y, (y − x)/2) give the nearest point
+    with x + y ≥ 0. It holds in every abelian lattice-ordered group with halves.
+  - `71fd2cc6` is one region written in two ways, as a regular open set by · and as a regular closed set by ∘.
+  - They share one law: if x∘y is the new state of y after it meets x, one meeting settles a pair. With two companion
+    laws, this says exactly that one sweep over the edges of any finite graph settles it. 9% of level 7 has the shared
+    law, and otherwise the two are not alike. So they are not the tip of something unknown.
+  - Level 8 still lists both: whether these models count as an identification is not decided.
 - **Cores, why synergy happens (30 Nov–1 Dec; preregistered).** For each structured theory and emergent law, E
   found every minimal subset of the theory's laws that proves it: 3,545 distinct cores over 5,306 pairs, checked
   again by E and Vampire on samples.

@@ -581,6 +581,20 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     - **Pitfall: `awk` reads `\x27` followed by hex digits as one long escape** (it ate `71fd2cc6`). Insert text
       with `sed "/pattern/r file"`. `soup.provers` needs `/data` mounted even for a pure prover script.
     - The reply draft for Wenlin is outside the repo; the user sends it.
+  - **12 Dec, post-close: what the two survivors are** (the user: "why don't we try to investigate deeper those
+    two?"; G1 and G2 preregistered 74863a3; REPORT "Settling"; `notes/settle.md`). Funnel, ledger, families and paper
+    unchanged; level 8 is still 2 until the user decides.
+    - **Models:** `1d0a5211` is nearest-point projection onto x + y ≥ 0 (x·y = max(x, −y), x∘y = max(y, (y−x)/2); all
+      abelian l-groups with halves). `71fd2cc6` is x·y = □◊x ∧ □◊y, x∘y = ◊(x·y) in interior algebras. By Blind12's
+      rule both are fragments of named classes.
+    - **`55cb2c91` ⟺ `1d0a5211` + (z∘y)∘x = y∘x** after x·y → y∘x, x∘y → y·x. `soup.dedupe` checks equivalence only;
+      a containment check (25 hold among the 78, `notes/settle_scan2.py`) passes "fragment" upwards.
+    - **Settling laws** S, W10, W01: all three ⟺ one sweep of pairwise updates settles every finite graph (hand proof,
+      brute force on 2–3 elements). G1 holds (9.2% of level 7 has S), G2 fails (the two are not alike beyond S).
+    - **Pitfall: E with a full axiom list** failed again on easy lattice goals (interior algebras, l-groups). Chain
+      small lemmas, each from the few axioms it needs.
+    - **Pitfall: the Podman VM can restart under a run.** It did at 09:10 UTC, coming back with 24 GB instead of 16
+      (not by us). A dropped connection is not a crash of the script: check `podman machine list` first.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

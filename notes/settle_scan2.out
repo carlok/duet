@@ -1,0 +1,102 @@
+Part 1: distinct verified theories, by F1 category
+  known               1717   {'S+W01': 376, 'S': 98, 'both': 20, 'S+W10': 24}   reply law: 4
+  diagonal            1710   {'S+W10': 6, 'S': 40, 'both': 16}   reply law: 48
+  no synergy          2669   {'S+W01': 29, 'both': 1, 'S': 52}   reply law: 16
+  argument-ignoring    577   {'S': 1}   reply law: 223
+  structured          3400   {'S': 40, 'S+W01': 79}   reply law: 64
+  disguise            1009   {'both': 1, 'S': 39, 'S+W01': 2}   reply law: 0
+
+  with W10 (S+W10 or both): 68
+    diagonal          t4-noprior 09184a57 {'· rev': 'both'}  | x · x = x ; (x ∘ x) · ((y · x) · z) = x
+    diagonal          x3       097ac3ff {'·': 'S+W10', '∘': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · (x · x) = x ; x ∘ (x ∘ x) = x ; (x · ((y ∘ z) · y)) · z = z ; (x ∘ ((y · z) ∘ y)) ∘ z = z
+    diagonal          .        1d0a5211 {'∘': 'S+W10'} reply | x · (x ∘ y) = y ∘ x ; (x ∘ (y · z)) ∘ z = z
+    diagonal          x1       248f84e7 {'· rev': 'S+W10'} reply | x · (y ∘ x) = x ; x · (y · z) = x ∘ (y · x)
+    diagonal          t4-noprior 2e6502d8 {'·': 'S', '· rev': 'S', '∘ rev': 'both'}  | (x ∘ x) · (y ∘ y) = y · x ; (x · x) ∘ ((y ∘ x) ∘ z) = x
+    diagonal          x2       371d336e {'∘': 'both'}  | x · x = x ; x ∘ x = x ; x · (y ∘ (y · x)) = x ; (x ∘ (y ∘ z)) · y = y
+    diagonal          x3       3cd20024 {'· rev': 'both'}  | x · (y ∘ x) = x ∘ x ; x · (((y · x) · z) · z) = x
+    diagonal          t4-prior 4553d90a {'· rev': 'both'}  | x · (y · y) = x ; (x ∘ y) · x = y ∘ y ; (x · (y · x)) ∘ (z ∘ z) = x
+    diagonal          x1       4a3bb9de {'· rev': 'both'} reply | x · (y ∘ x) = x ; x · y = x ∘ ((y · x) · z)
+    diagonal          x3       4fa9169f {'·': 'both'}  | x · x = x ; x ∘ (y · (y ∘ x)) = x ; (x · (y · z)) ∘ y = y
+    diagonal          x2       54a1c96b {'· rev': 'both', '∘ rev': 'both'}  | x · ((y · y) · x) = x ; x ∘ ((y ∘ y) ∘ x) = x ; (x · y) · (z · x) = x · y ; (x ∘ y) ∘ (z ∘ x) = x ∘ y ; ((x ∘ x) ∘ x) · (x · y) = x ; ((x · x) · x) ∘ (x ∘ y) = x
+    diagonal          t4-prior 78a51c07 {'· rev': 'both'}  | x · x = x ; x ∘ x = x ; x · ((y · x) · z) = x · x ; x ∘ ((y ∘ (x · y)) · z) = x
+    diagonal          t4-noprior 7ace2672 {'·': 'both'}  | x · x = x ; x ∘ (x · y) = x ; (x · (y · (z · z))) · y = y
+    diagonal          t4-noprior 8b098b51 {'· rev': 'both'}  | x · ((y · x) · z) = x ; (x ∘ y) ∘ (y · x) = y
+    diagonal          t4-prior 94829a88 {'· rev': 'both', '∘ rev': 'S'}  | x · x = y ∘ y ; x · ((y ∘ x) ∘ y) = x ; x ∘ ((y · x) · z) = x
+    diagonal          t4-prior a2530eda {'∘': 'S+W10'}  | x · (x ∘ x) = x ; (x ∘ y) ∘ z = y ∘ z ; ((x ∘ y) ∘ x) · y = y ; ((x · y) · x) ∘ y = y ; ((x · (y ∘ z)) · x) · x = x
+    diagonal          t4-noprior a2f1dec5 {'·': 'S', '· rev': 'S', '∘ rev': 'both'} reply | x · y = y · x ; x ∘ (y · (z ∘ x)) = x ; (x · x) ∘ (x ∘ y) = x
+    diagonal          t4-prior b9faff98 {'· rev': 'S+W10', '∘ rev': 'S'}  | x · x = x ; x ∘ x = x ; x · (y · z) = x · y ; x · (y ∘ (x ∘ y)) = x ; x ∘ (y · (x · y)) = x
+    diagonal          t4-noprior c1760e50 {'·': 'S', '· rev': 'S', '∘': 'both'} reply | x · y = y · x ; x · y = y ∘ (x · y) ; x · (y ∘ (z ∘ x)) = x
+    diagonal          t4-prior e9f96565 {'· rev': 'both', '∘ rev': 'both'}  | x · x = x ∘ x ; x · (x · x) = x ; x ∘ (x ∘ x) = x ; x · ((y · x) · z) = x · x ; x ∘ ((y ∘ x) ∘ z) = x ∘ x
+    diagonal          t4-prior ea6e4fc1 {'· rev': 'S+W10', '∘ rev': 'S'}  | x · x = x ; x · (y · z) = x · y ; x · (x ∘ (x ∘ x)) = x ; x · (y ∘ (x ∘ y)) = x ; x ∘ (y · (x · y)) = x
+    diagonal          t4-noprior ef5dbff1 {'· rev': 'both'}  | x · (y ∘ (z · x)) = x ; (x ∘ x) · (x · y) = x
+    disguise          x3       2f695629 {'·': 'both', '∘': 'both'}  | x · (x ∘ x) = x ; x ∘ (x · x) = x ; (x · (y · z)) · y = y ; (x ∘ (y ∘ z)) ∘ y = y
+    known             t4-prior 000c43d4 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · (y ∘ (x ∘ y)) = x ; x ∘ (y · (x · y)) = x
+    known             x2       09b9a26e {'· rev': 'both', '∘ rev': 'both'}  | x · x = x ; x ∘ x = x ; x · (((y ∘ x) · z) ∘ w) = x ; x ∘ (((y · x) ∘ z) · w) = x
+    known             x2       0e1cfc7e {'·': 'S+W10', '∘': 'S+W10'}  | (x · x) · (x ∘ x) = x ; (x ∘ x) ∘ (x · x) = x ; ((x · x) · (y ∘ z)) · y = y ; ((x ∘ x) ∘ (y · z)) ∘ y = y
+    known             x3       0e4bd29d {'·': 'S+W10', '∘': 'S+W10'}  | x · (x ∘ x) = x ; x ∘ (x · x) = x ; (x ∘ (y · y)) · x = x ; (x · (y ∘ y)) ∘ x = x ; (x · y) · (z ∘ z) = y · z ; (x ∘ y) ∘ (z · z) = y ∘ z
+    known             t4-noprior 10745833 {'· rev': 'S+W10'}  | x · ((y ∘ (x ∘ z)) · w) = x ; x ∘ ((y · (y ∘ z)) · x) = x
+    known             x2       176740b0 {'·': 'S+W10', '∘': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · (x · x) = x ; x ∘ (x ∘ x) = x ; ((x · x) · (y ∘ z)) · y = y ; ((x ∘ x) ∘ (y · z)) ∘ y = y
+    known             x2       19b6b532 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (x ∘ y) = x ∘ (x · z) ; x · ((y ∘ x) · (z · z)) = x ; x ∘ ((y · x) ∘ (z ∘ z)) = x
+    known             x1       1ba3bec3 {'· rev': 'S+W10', '∘': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · ((x ∘ y) · (z · z)) = x ; ((x ∘ x) ∘ (y · z)) ∘ z = z
+    known             .        21b81ee8 {'· rev': 'both', '∘ rev': 'both'}  | x · x = x ; x ∘ x = x ; x · (((y · x) ∘ z) · w) = x ; x ∘ (((y ∘ x) · z) ∘ w) = x
+    known             t4-prior 2f022ec4 {'·': 'both', '∘': 'both'}  | x · (x · x) = x ; x ∘ (x ∘ x) = x ; (x · y) · y = y ; (x ∘ y) ∘ y = y ; (x ∘ (y ∘ z)) · y = y ; (x · (y · z)) ∘ y = y
+    known             t4-prior 3299311c {'· rev': 'both', '∘ rev': 'both'}  | x · (x · x) = x ; x ∘ (x ∘ x) = x ; x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · ((y ∘ x) ∘ z) = x ; x ∘ ((y · x) · z) = x
+    known             t4-noprior 33e94203 {'∘': 'both'}  | x · (y · x) = x ; (x ∘ y) · (y · x) = y ; (x ∘ (y ∘ (z ∘ x))) ∘ z = z
+    known             x2       3a8a1573 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · (x · y) = x ; x ∘ (x ∘ y) = x ; x · ((y ∘ x) · (z · z)) = x ; x ∘ ((y · x) ∘ (z ∘ z)) = x
+    known             x2       3aa99482 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · ((y ∘ x) · x) = x ; x ∘ ((y · x) ∘ x) = x ; x · (x ∘ ((y · y) ∘ x)) = x ; x ∘ (x · ((y ∘ y) · x)) = x ; x · (((y ∘ y) ∘ x) · z) = x ; x ∘ (((y · y) · x) ∘ z) = x
+    known             t4-prior 53b93901 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (x ∘ x) = x ; x ∘ (x · x) = x ; x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; (x ∘ x) · (y ∘ x) = x ; (x · x) ∘ (y · x) = x
+    known             x3       5532f418 {'·': 'both'}  | x · (x ∘ x) = x ; (x ∘ y) · x = x ∘ x ; x ∘ (y · (y ∘ x)) = x ; (x · (y · z)) ∘ y = y
+    known             x1       558f6218 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (x · x) = x ; x ∘ (x ∘ x) = x ; x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · (y ∘ (x ∘ z)) = x ; x ∘ (y · (x · z)) = x
+    known             .        55cb2c91 {'· rev': 'S+W10'} reply | x · (x ∘ y) = x ; x · y = ((y · z) · x) ∘ x
+    known             t4-prior 5f54dd2b {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (x ∘ x) = x ; x ∘ (x · x) = x ; x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · ((y ∘ z) ∘ x) = x ; x ∘ ((y · z) · x) = x
+    known             t4-prior 645211c8 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · (y ∘ (x ∘ y)) = x ; x ∘ (y · (x · y)) = x ; x · (x · ((y ∘ z) · x)) = x
+    known             t4-noprior 6d0067cd {'· rev': 'both'}  | x · (x ∘ y) = x ; (x ∘ y) ∘ (y · x) = y ; (((x · x) · y) ∘ z) ∘ x = x
+    known             t4-noprior 828cf631 {'·': 'S+W10'}  | x · x = x ; x ∘ (x · y) = x ; (x · (y ∘ (z ∘ z))) · z = z
+    known             x3       8831cd1e {'· rev': 'both'}  | x · (y ∘ x) = x ∘ x ; x ∘ ((y · x) · z) = x ; ((x · x) ∘ y) ∘ x = x
+    known             t4-prior 89507bea {'∘': 'both'}  | x · (x · x) = x ; (x ∘ (y ∘ z)) · y = y ; (x · (y · z)) ∘ y = y ; ((x ∘ y) ∘ x) · y = y ; (x · (y ∘ (z ∘ z))) ∘ z = z
+    known             x2       9194d20e {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · ((y ∘ x) · (z · z)) = x ; x ∘ ((y · x) ∘ (z ∘ z)) = x
+    known             t4-prior 9ae45d8d {'· rev': 'both'}  | x · (y · z) = x · y ; (x · x) ∘ y = x ∘ y ; x · ((y · z) ∘ x) = x ; x ∘ ((y · x) · z) = x
+    known             x2       9e51b97f {'·': 'S+W10', '∘': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · ((x ∘ y) · x) = x ; x ∘ ((x · y) ∘ x) = x ; ((x · x) · (y ∘ z)) · y = y ; ((x ∘ x) ∘ (y · z)) ∘ y = y
+    known             x2       9f22b842 {'·': 'S+W10', '∘': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · (x ∘ x) = x ; x ∘ (x · x) = x ; ((x · x) · (y ∘ z)) · y = y ; ((x ∘ x) ∘ (y · z)) ∘ y = y
+    known             x2       aa4dd75f {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · x = x ; x ∘ x = x ; x · x = x ∘ x ; x · ((y ∘ x) · (z · z)) = x ; x ∘ ((y · x) ∘ (z ∘ z)) = x
+    known             x1       ab19f7d9 {'· rev': 'both', '∘ rev': 'both'}  | x · (y ∘ x) = x ; x ∘ (y · x) = x ; (x ∘ (y ∘ x)) · x = x ; (x · (y · x)) ∘ x = x ; x · (((x ∘ y) · z) ∘ w) = x ; x ∘ (((x · y) ∘ z) · w) = x
+    known             t4-prior ae9c23bb {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · (y ∘ (x ∘ y)) = x ; x ∘ (y · (x · y)) = x ; x · (x · ((y ∘ z) · x)) = x ; x ∘ (x ∘ ((y · z) ∘ x)) = x
+    known             x2       b3c7d5ba {'∘ rev': 'S+W10'}  | x · x = x ; x · (y ∘ (x · x)) = x ; x ∘ (((y · x) ∘ z) · w) = x
+    known             x1       b7e321c6 {'· rev': 'both', '∘ rev': 'both'}  | x · ((y ∘ x) ∘ z) = x ; x ∘ ((y · x) · z) = x ; x · (y · z) = x · (y · w) ; x ∘ (y ∘ z) = x ∘ (y ∘ w)
+    known             x3       b974ac7f {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (y ∘ (x ∘ x)) = x ; x ∘ (y · (x · x)) = x ; x · ((y · y) ∘ x) = x ; x ∘ ((y ∘ y) · x) = x ; (x ∘ x) · (y · z) = x · y ; (x · x) ∘ (y ∘ z) = x ∘ y
+    known             x2       bb65d076 {'·': 'both', '∘': 'both'}  | x · (x ∘ x) = x ; x ∘ (x · x) = x ; (x · y) · z = y · z ; (x ∘ y) ∘ z = y ∘ z ; (x ∘ (y ∘ z)) · y = y ; (x · (y · z)) ∘ y = y
+    known             t4-prior bc1d1062 {'· rev': 'both', '∘ rev': 'both'}  | x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; x · ((y ∘ x) ∘ z) = x ; x ∘ ((y · x) · z) = x
+    known             x2       d1d15fcb {'·': 'S+W10', '∘': 'S+W10'}  | (x · x) · (x ∘ x) = x ; ((x · x) · (y ∘ z)) · y = y ; ((x ∘ x) ∘ (y · z)) ∘ y = y
+    known             t4-prior d6116195 {'· rev': 'both', '∘': 'both'}  | x · x = y ∘ y ; x · (y ∘ (x ∘ z)) = x ; ((x · y) · z) ∘ y = y
+    known             t4-prior ef917b31 {'· rev': 'both'}  | x · (y · z) = x · y ; x · ((y ∘ x) ∘ z) = x ; x ∘ ((y · x) · z) = x
+    known             .        f523a381 {'· rev': 'both', '∘ rev': 'both'}  | x · x = x ; x ∘ ((y · x) · z) = x ; x · (((y · x) ∘ z) · w) = x
+    known             x1       f577843d {'· rev': 'both', '∘ rev': 'both'}  | x · ((y ∘ x) · z) = x ∘ x ; x · x = x ∘ ((y · x) ∘ z) ; x · (((y · x) ∘ x) ∘ z) = x ; x ∘ (((y ∘ x) · x) · z) = x
+    known             t4-prior f816f340 {'· rev': 'both', '∘ rev': 'S+W01'}  | x · (x · x) = x ; x ∘ (x ∘ x) = x ; x · (y · z) = x · y ; x · ((y ∘ x) ∘ z) = x ; x ∘ ((y · x) · z) = x
+    known             t4-prior f865989a {'· rev': 'both'}  | x · (x · x) = x ; x · (y · z) = x · y ; x · ((y · z) ∘ x) = x ; x ∘ ((y · x) · z) = x
+    known             x2       fb6753f4 {'· rev': 'S+W10', '∘ rev': 'S+W10'}  | x · (y ∘ x) = x ; x ∘ (y · x) = x ; x · (y · z) = x · y ; x ∘ (y ∘ z) = x ∘ y ; (x ∘ x) · (x ∘ x) = x ; (x · x) ∘ (x · x) = x
+    no synergy        t4-noprior cde77000 {'· rev': 'both'}  | x · ((x ∘ x) · x) = x ; (x · (y ∘ z)) ∘ (x ∘ z) = x
+
+Part 2: containment
+  130 (pair, relabelling) items pass the corpus filter
+  83e82b8f contains 3: e1d5daf1 (swap), 8a73db2b (as written), b8f7ebec (as written)
+  b1cf6dc0 contains 3: e1d5daf1 (as written), 8a73db2b (as written), b8f7ebec (swap)
+  1f430506 contains 2: 86387c77 (rev·), 5a36795a (rev·)
+  de0c0cf3 contains 1: 3818b88f (rev∘)
+  1d0a5211 contains 1: 55cb2c91 (rev· rev∘ swap)
+  ffe8444d contains 1: 5614e5df (as written)
+  be0a88a8 contains 1: 3b20fedd (swap)
+  1238c063 contains 1: 3186abb9 (rev·)
+  86387c77 contains 1: 5a36795a (as written)
+  b8f7ebec contains 1: 8a73db2b (as written)
+  c73d174c contains 1: 3b3b1176 (swap)
+  68f2adfb contains 1: 478ee5da (as written)
+  9f28c816 contains 1: 8f7c4dcf (rev· swap)
+  6f829371 contains 1: ec877ad6 (as written)
+  fb7e2e5b contains 1: 0440c364 (rev∘)
+  2123ee93 contains 1: 88be8866 (as written)
+  decef51d contains 1: b2bb6498 (rev∘)
+  204aea15 contains 1: f1f50575 (as written)
+  3301abf0 contains 1: f1f50575 (as written)
+  288d3f1b contains 1: f1f50575 (as written)
+  not proved in 20 s: 21: 1238c063<1f430506, 1f430506<1238c063, 5a36795a<1238c063, 5a36795a<3186abb9, 5a36795a<5614e5df, 5a36795a<d2488e78, 5a36795a<ffe8444d, 700b8f93<c73d174c, 86387c77<1238c063, 86387c77<5614e5df, 86387c77<ffe8444d, cdfa08ba<b6c57260, d2488e78<1238c063, d2488e78<1f430506, d2488e78<3186abb9, d2488e78<ffe8444d, e1d5daf1<e92a33ca, f1f50575<2c9e9108, f1f50575<33eca86a, f1f50575<6c306a36, f1f50575<d82738a2
+  maximal (inside no other of the 78): 60

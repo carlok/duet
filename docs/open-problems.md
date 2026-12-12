@@ -23,6 +23,11 @@ Without twins (elements that multiply everything alike) `71fd2cc6` is a semilatt
 the left division of ∘ read backwards where a quotient exists, and free elsewhere. With all quotients, a finite model
 is a pair of projections, and an infinite one need not be.
 
+On 12 Dec each got a natural classical model ([`notes/settle.md`](../notes/settle.md)): projection onto x + y ≥ 0 for
+`1d0a5211`, and the regular open and regular closed forms of one region for `71fd2cc6`. So both are fragments of named
+classes. The equivalence question stands. One more came out of it: S, W10 and W01 together say that one sweep of
+pairwise updates settles any finite graph. Does that variety of groupoids have a name?
+
 ## Two theories where one operation fixes the other, with no quasigroup behind it
 
 The Det scan after the close (REPORT, "Det scan") found 26 structured theories where one operation determines the

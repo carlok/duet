@@ -1,0 +1,23 @@
+Part 1
+  2 elements: 16 groupoids, 5 satisfy S, W10, W01; 5 settle the path on 3 vertices; same verdict in 16
+    path on 3: (groupoid, order) pairs that do not settle in one sweep: 0
+    triangle: (groupoid, order) pairs that do not settle in one sweep: 0
+    star on 4: (groupoid, order) pairs that do not settle in one sweep: 0
+    path on 4: (groupoid, order) pairs that do not settle in one sweep: 0
+    square: (groupoid, order) pairs that do not settle in one sweep: 0
+    K4: (groupoid, order) pairs that do not settle in one sweep: 0
+  3 elements: 19683 groupoids, 229 satisfy S, W10, W01; 229 settle the path on 3 vertices; same verdict in 19683
+    path on 3: (groupoid, order) pairs that do not settle in one sweep: 0
+    triangle: (groupoid, order) pairs that do not settle in one sweep: 0
+    star on 4: (groupoid, order) pairs that do not settle in one sweep: 0
+    path on 4: (groupoid, order) pairs that do not settle in one sweep: 0
+    square: (groupoid, order) pairs that do not settle in one sweep: 0
+    K4: (groupoid, order) pairs that do not settle in one sweep: 0
+Part 2
+  2 elements: 1 models up to isomorphism (complete: True); S 1, W10 1, W01 1, of those with x∘y ≠ y somewhere 0
+  3 elements: 8 models up to isomorphism (complete: True); S 8, W10 8, W01 6, of those with x∘y ≠ y somewhere 5; first: ·=[[0, 0, 0], [1, 0, 2], [2, 0, 2]] ∘=[[0, 1, 2], [0, 2, 0], [0, 1, 2]]
+  4 elements: 838 models up to isomorphism (complete: True); S 838, W10 838, W01 271, of those with x∘y ≠ y somewhere 270; first: ·=[[0, 0, 0, 0], [1, 0, 2, 0], [2, 0, 2, 0], [3, 0, 0, 3]] ∘=[[0, 1, 2, 3], [0, 2, 0, 0], [0, 1, 2, 3], [0, 1, 0, 3]]
+Part 3
+  A for every c in [1/2, 1): holds
+  B for every c in [1/2, 1): holds
+  B for some c in (0, 1/2): FAILS
