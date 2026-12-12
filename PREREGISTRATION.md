@@ -2,6 +2,30 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Settling: is it a signature of the two survivors? (written 12 Dec 2026, 08:39 UTC, before the scan; post-close)
+
+The user asked for a deeper look at the two theories left at level 8, and whether they share a signature. Reading x∘y
+as the new state of y after it meets x, the pair update is (x, y) ↦ (y∘x, x∘y). Three laws of one operation:
+- **S:** (x∘y)∘(y∘x) = y∘x. One meeting settles a pair.
+- **W10:** (z∘(x∘y))∘(y∘x) = y∘x. My partner's later updates do not unsettle me.
+- **W01:** (x∘y)∘(z∘(y∘x)) = z∘(y∘x). My later updates do not unsettle me towards my old partner.
+
+**Known before this entry** (`notes/settle_e.out`): `1d0a5211` proves S and W10 and not W01; `71fd2cc6` proves S and W01
+and not W10. The laws were read off the two theories, so "both have S" is no evidence. The base rates are unknown.
+
+**Scan** (`notes/settle_scan.py`). For each theory and each orientation of its operations (·, · reversed, ∘, ∘
+reversed): does every union-corpus model satisfy S, W10, W01? Sets: level 7 of N2 (77) plus `71fd2cc6`; the structured
+theories (distinct keys); T3's 120 random theories; R1's catalogue. E (30 s) then checks S, W10 and W01 for the
+level-7 hits. No search, no change to the funnel.
+
+- **G1.** At most 10% of the other level-7 theories have S in some orientation. If more than 25% do, S is not a
+  signature.
+- **G2.** Over all pairs of the level-7 set, the two survivors are in the top 5% by similarity of their consequences:
+  cosine of the vectors of corpus-implied laws of order ≤ 4, up to the 8 relabellings, each law weighted by
+  log(n / number of theories that have it).
+- **Exploratory, no prediction:** how many theories have S with exactly one half, or with both; which families; the
+  nearest neighbours of each survivor.
+
 ## Det scan: does one operation determine the other, in every structured theory? (written 3 Dec 2026, 07:18 UTC, approved by the user, before the run; post-close)
 
 The project closed on 1 Dec. The user asked for one more run "just in case you find something" and chose this one.
