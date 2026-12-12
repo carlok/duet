@@ -112,6 +112,8 @@ def compute(data='/data', notes='/notes'):
 
 
 OUTSIDE_L7 = []      # level-8 keys from withdrawn ledger rows that the gate drops before level 7 (set by levels)
+NONE8 = ('none. Every theory that reached it is now in the ledger (`notes/rediscovery.md`) as a fragment of a named class, '
+         'and none has been found equivalent to a named variety')
 
 
 ROWS = [
@@ -149,7 +151,7 @@ def block(lv, l8, dist=None):
     out += ['', f'**The space:** {space:.2e} law sets of 1 to 6 laws. Level 0 is {lv[0] / space:.1e} of it '
             f'({100 * lv[0] / space:.1e} %), and an upper bound, since repeats count again.', '',
             milestones(lv[0], dist), '',
-            f'Level 8: {", ".join(f"`{k}`" for k in l8) or "none"}. Not known is not new: no theory here is '
+            f'Level 8: {", ".join(f"`{k}`" for k in l8) or NONE8}. Not known is not new: no theory here is '
             'claimed new, and our literature searches are weak evidence.'
             + (f' {", ".join(f"`{k}`" for k in OUTSIDE_L7)} is counted here although the gate drops it at level 6: '
                'its identification as a subvariety of a catalogue entry was withdrawn after Blind, whose rule counts '

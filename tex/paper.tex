@@ -32,7 +32,8 @@ theories) to study by hand. Every implication reported has a prover proof, and e
 a checked convergent rewrite system or a model on $\mathbb{Z}$. The theories have 2 to 6 laws of order at most~4,
 proposed by a quality-diversity search scored on 12{,}509 finite structures. A preregistered blind restudy found ten
 of the twelve to hold in a named class under term definitions, among them Heyting algebras, ortholattices and
-$\mathbb{Z}/4\mathbb{Z}$; none is equivalent to a named variety. The verified theories fall into 241 families, still
+$\mathbb{Z}/4\mathbb{Z}$, and a later look the other two; none is equivalent to a named variety. The
+verified theories fall into 241 families, still
 rising; against a control arm, pressure toward rare families doubled
 the families found without lowering the scores. None of the twelve is claimed new.
 \end{abstract}
@@ -125,7 +126,7 @@ level & theories & N2 & what survives \\\midrule
 5 & 262 & 260--262 & distinct varieties (equivalence by E, both ways) \\
 6 & 170 & 164 & no check identifies it (split, term, relabelling, catalogue) \\
 7 & 78 & 77 & off-diagonal synergy, no classical model, nothing related \\
-8 & 2 & 2 & studied closely, unidentified after a blind restudy \\\bottomrule
+8 & 0 & 0 & studied closely, unidentified after the restudies \\\bottomrule
 \end{tabular}
 \caption{The funnel (\texttt{soup.funnel}). N2 (post hoc) closes gaps in the gate. A classical model is one among
 the structured probes on 3 to 6 elements.}\label{tab:funnel}
@@ -143,16 +144,16 @@ key & laws & a fragment of \\\midrule
 \texttt{d14ced44} & $x\op(y\cop y)=x$, $x\op(y\op z)=x\op(z\cop y)$, $x\op((x\op y)\cop y)=x\op y$ &
   p-semilattices \\
 \texttt{55cb2c91} & $x\op(y\op z)=x\op y$, $x\op(x\cop y)=x$, $x\op y=(y\op x)\cop x$ & J\'onsson--Tarski \\
-\texttt{1d0a5211} & $x\op(x\cop y)=y\cop x$, $(x\cop(y\op z))\cop z=z$ & none found \\
+\texttt{1d0a5211} & $x\op(x\cop y)=y\cop x$, $(x\cop(y\op z))\cop z=z$ & vector lattices \\
 \texttt{742cc445} & $x\op(y\cop(x\cop z))=x$, $x\cop((x\cop y)\op(z\cop x))=x$ & $\mathbb{Z}/4\mathbb{Z}$ \\
 \texttt{1f430506} & $(x\op y)\op(x\cop z)=z\cop x$, $((x\cop y)\op(z\op z))\op x=x$ & ortholattices \\
 \texttt{1238c063} & $(x\op y)\op(x\cop z)=z\cop x$, $(x\op((x\cop y)\op x))\op y=y$ & p-semilattices \\
-\texttt{71fd2cc6} & $x\op y=y\op x$, $x\cop(x\op y)=y\cop x$, $(x\cop y)\op z=y\op(z\op x)$ & none found \\
+\texttt{71fd2cc6} & $x\op y=y\op x$, $x\cop(x\op y)=y\cop x$, $(x\cop y)\op z=y\op(z\op x)$ & interior algebras \\
 \texttt{97a7dfcf} & $x\op x=0$, $(x\op y)\op z=0$, $x\cop(y\op z)=0$, $x\op(y\cop x)=x\cop y$ & $\mathrm{var}(S_3)$ \\
 \bottomrule\end{tabular}
 \caption{The twelve studied closely (\texttt{docs/candidates.md}): axioms, or a form E proves equivalent; 0 is the
-constant $x\op x$. Last column: where a blind restudy found the laws to hold under two term definitions (ledger rows
-15--24); none is an equivalence.}\label{tab:eleven}
+constant $x\op x$. Last column: where the laws hold under two term definitions, found by a blind restudy (ledger rows
+15--24) or, for \texttt{1d0a5211} and \texttt{71fd2cc6}, a later look (25, 26); none is an equivalence.}\label{tab:eleven}
 \end{table}
 
 In the first two, $\op$ is a totally symmetric quasigroup, that is a triple system with blocks $\{x,y,x\op y\}$, and
@@ -160,12 +161,13 @@ $\cop$ depends only on one argument and the block through both: a selector on po
 larger variety: it contains the first with $\cop$ reversed, and has $n^{n(n-1)/2}$ models on a labelled base of $n$
 elements (Wenlin Zhang and Haobo Ma (ChronoAI), by email; checked for $n\le6$). The next three
 share a core: every square is a right identity of $\op$, and $x\op(y\op z)=x\op(z\cop y)$. In \texttt{55cb2c91},
-$\cop$ acts as a partial swap $y\op x\mapsto x\op y$, forced where it is defined and free elsewhere. \texttt{1d0a5211} splits Stein's first law $x(xy)=yx$ across the two
-operations. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law that fails in the
+$\cop$ acts as a partial swap $y\op x\mapsto x\op y$, forced where it is defined and free elsewhere.
+On the reals \texttt{1d0a5211} is the nearest-point projection onto $x+y\ge0$, with $x\op y=\max(x,-y)$ and
+$x\cop y=\max(y,(y-x)/2)$. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law that fails in the
 2-element lattice, and an associative $\cop$ forces $\op=\cop$. In the next two, which share a law, every square is a
 \emph{left} identity of $\op$, and $\cop$ is any commutative choice of values from sets that $\op$ determines; only the
 sets differ. \texttt{71fd2cc6} is a commutative $g$-dimonoid~\cite{movsisyan2014,zhuchok2015} with
-$x\cop(x\cop y)=x\cop y$, a subvariety the blind rule does not count. \texttt{97a7dfcf} is nilpotent. Web searches
+$x\cop(x\cop y)=x\cop y$; in a topological space it writes one region as a regular open and as a regular closed set. \texttt{97a7dfcf} is nilpotent. Web searches
 found no source for any of the twelve.
 
 A preregistered blind restudy then gave each theory, disguised, to a fresh session with the provers and the web for
@@ -174,7 +176,7 @@ definitions, proved by E and non-degenerate on a subdirectly irreducible member.
 found, as we had, that the theory itself is no named variety. Fragments are a low bar. A second preregistered check
 searched 193 small subdirectly irreducible algebras of named classes with terms of any length: 75 of the 77 theories
 at level~7, and 117 of 120 random theories, have a model in one that is not primal-like (some operation preserving its
-invariants is not a term). Level~8 now holds two.
+invariants is not a term). A later look, not blind, placed the last two, and level~8 is now empty.
 
 \subsection{Calibration}
 On Z3 5.4.1 the absorption pair implies $x\op x=x$ with effort 494, and the census gives 1, 1, 2 lattices on 2, 3, 4

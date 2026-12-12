@@ -6,7 +6,7 @@ Newest first. Every number has the command that produced it. Times in the journa
 
 The user asked for a deeper look at the two theories left at level 8, `1d0a5211` and `71fd2cc6`: do they share a
 signature that hints at something unknown? Preregistration: "Settling", commit 74863a3. Memo with statements and proofs:
-`notes/settle.md`. The funnel, the ledger, the families and the paper stay as they were.
+`notes/settle.md`. Level 8 went from 2 to 0 on the user's decision (point 5).
 
 **Answer.** No. Each has a natural classical model the project had missed, and apart from one shared law they are not
 alike.
@@ -15,7 +15,7 @@ alike.
 
 | Theory | Model | Class | Check |
 | --- | --- | --- | --- |
-| `1d0a5211` | x·y = max(x, −y), x∘y = max(y, (y − x)/2): nearest-point projection onto x + y ≥ 0 | abelian lattice-ordered groups with halves | z3 on ℝ (`notes/settle_models.py`); E, 14 lemmas, distributivity taken as an axiom (`notes/settle_lgroup.py`) |
+| `1d0a5211` | x·y = max(x, −y), x∘y = max(y, (y − x)/2): nearest-point projection onto x + y ≥ 0 | abelian lattice-ordered groups with halves | z3 on ℝ (`notes/settle_models.py`); E from the axioms, a chain of 28 proofs (`notes/settle_lgroup.py`) |
 | `71fd2cc6` | x·y = □◊x ∧ □◊y, x∘y = ◊(x·y): one region as a regular open and as a regular closed set | interior algebras | E, 12 lemmas and the 3 laws; all 389 topologies on 1–4 points (`notes/settle_models.py`) |
 
 - For `1d0a5211` the step can be any c from 1/2 up to, not including, 1 (z3 with c a variable). These are the
@@ -44,9 +44,19 @@ meeting settles a pair. Beyond S, `1d0a5211` proves W10 (my partner's later upda
 **4. Exploratory** (`notes/settle_scan2.py`, corpus-implied). 68 of 11,082 distinct verified theories have W10, none
 structured, all from the runs up to X3. E proves 25 containments among the 78 theories; 60 lie inside no other.
 
+**5. Level 8 is 0** (the user's decision, "Yes, mark both", 12 Dec). By Blind12's rule both theories count as
+identified: ledger rows 25 and 26.
+- For `1d0a5211`, E now proves both laws from the axioms of the class, distributivity included
+  (`notes/settle_lgroup.py`, nothing assumed). E also proves them directly in Jónsson–Tarski algebras, where each way
+  of making the terms degenerate forces a one-element algebra (`notes/settle_ledger.py`, 7 of 7).
+- Blind12's result stays 10 of 12, since this look was made by a session that knew the theories.
+- `soup.funnel`: level 8 went from 2 to 0, levels 0–7 are unchanged (N1 keeps its frozen ledger set).
+  `soup.taxonomy build --confirm`: one theory, `1d0a5211`, moved from diagonal to known. Still 3,416 structured
+  theories in 241 families, Chao1 305.
+- The paper (7 pages) and the introduction (10 pages) follow.
+
 **Caveats.** S, W10 and W01 were read off the two theories, so only the base rates were open. "Fragment" is a low bar
-(Reach). No equivalence with a named class is claimed. By Blind12's rule both theories would now count as identified
-and level 8 would be 0; that decision is the user's and has not been taken.
+(Reach). No equivalence with a named class is claimed. The look was not blind.
 
 ## The four open theories, and claims true only in finite models (6 Dec 2026; post hoc, post-close)
 

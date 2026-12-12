@@ -50,8 +50,16 @@ one is an equivalence. Each study, like each memo below, found that the theory i
 | `742cc445` | the ring ℤ/4ℤ | x + (x+y)(y+y²) | x + (x+y)(x+x²) | 23 |
 | `de0c0cf3` | totally symmetric quasigroups | xy | y((xx)((xy)(xy))) | 24 |
 
-Two stay at level 8: `71fd2cc6` (found again to be commutative g-dimonoids plus one law) and `1d0a5211` (no fragment
-found by its study). The Jónsson–Tarski one counts by the rule as written, but those algebras realize every coordinate
+**12 Dec 2026: the other two, by a second look that was not blind** (REPORT, "Settling"; the user's decision to count
+them). Level 8 is now empty.
+
+| theory | named class | x·y | x∘y | ledger row |
+|---|---|---|---|---|
+| `1d0a5211` | abelian lattice-ordered groups with halves | x ∨ (−y) | y ∨ (y − x)/2 | 25 |
+| `71fd2cc6` | interior (S4) algebras | □◊x ∧ □◊y | ◊(x·y) | 26 |
+
+Blind12 itself found `71fd2cc6` to be commutative g-dimonoids plus one law, again, and no fragment for `1d0a5211`.
+The Jónsson–Tarski one counts by the rule as written, but those algebras realize every coordinate
 selection, so it says little more than that the theory has a non-degenerate model.
 
 **Fragments are nearly universal (Reach, 30 Nov 2026; REPORT, "Reach").** With terms of any length, 75 of the 77
@@ -131,7 +139,7 @@ Memo: [`notes/1f430506.md`](../notes/1f430506.md).
 
 Memo: [`notes/1238c063.md`](../notes/1238c063.md).
 
-## `71fd2cc6` (X12, N1 rank 18, X12's top score): a commutative g-dimonoid with one more law, not identified
+## `71fd2cc6` (X12, N1 rank 18, X12's top score): a commutative g-dimonoid with one more law, a fragment of interior algebras
 
 T = {x·y = y·x, x∘(x·y) = y∘x, (x∘y)·z = y·(z·x)}.
 - **Structure** (E): both operations are commutative semigroups, and both associativities are emergent. Each
@@ -146,13 +154,14 @@ T = {x·y = y·x, x∘(x·y) = y∘x, (x∘y)·z = y·(z·x)}.
 - **A subvariety of a named variety, so not identified.** T is equivalent to the axioms of commutative g-dimonoids
   plus `x ∘ (x ∘ y) = x ∘ y` (E both ways). Ledger row 13 counted this as an identification until 29 Nov 2026. Blind's
   rule counts only an equivalence with a named structure or a fragment of one, so the row is withdrawn and the theory
-  is back at level 8. A blind session found the same relation without a hint (REPORT, "Blind", s8). g-dimonoids are Loday's dimonoids without their middle axiom (Movsisyan, Davidov and Safaryan 2014;
+  went back to level 8 until 12 Dec. A blind session found the same relation without a hint (REPORT, "Blind", s8). g-dimonoids are Loday's dimonoids without their middle axiom (Movsisyan, Davidov and Safaryan 2014;
   the commutative ones Zhuchok and Zhuchok 2015; counts of small ones, Gavrylkiv 2026). The middle axiom fails in most
   models of T, which is why our catalogue, which has dimonoids, found no relation.
 - No source was found for the description of the models by twins.
-- **Blind12** found the same relation again, without a hint (E both ways, 10/10). It stays at level 8.
+- **Blind12** found the same relation again, without a hint (E both ways, 10/10). It stayed at level 8 until 12 Dec.
 - **A natural model (12 Dec).** In any topological space, x·y = □◊x ∧ □◊y and x∘y = ◊(x·y): one region, written as a
-  regular open set and as a regular closed set. E proves the laws in interior algebras ([`notes/settle.md`](../notes/settle.md)).
+  regular open set and as a regular closed set. E proves the laws in interior algebras, so this is a fragment of them
+  (ledger row 26; [`notes/settle.md`](../notes/settle.md)).
 
 ∘ is a selector on classes defined by ·, as in `3818b88f` and `de0c0cf3`, where it chooses on the blocks of a triple
 system. Memo: [`notes/71fd2cc6.md`](../notes/71fd2cc6.md).
@@ -181,12 +190,12 @@ Memo: [`notes/55cb2c91.md`](../notes/55cb2c91.md).
 - **Synergy.** The emergent law `x · (x ∘ (y · x)) = x` takes two rewriting steps: real, but shallow.
 - **Shadow.** With `x · y = x ∘ y`, only one-element models are left. Not identified.
 - **Blind12.** Not identified again. The study reduced the theory to the same two laws (E both ways) and found no
-  fragment. It stays at level 8.
+  fragment. It stayed at level 8 until 12 Dec.
 - **Reach.** It has a model on a 4-element quasigroup, with x · y = y(xx) and x ∘ y = (yy)(xx). As with almost every
   theory, that is a fragment of var(Q), not a name.
 - **A natural model (12 Dec).** On the reals, x·y = max(x, −y) and x∘y = max(y, (y − x)/2), the nearest-point
   projection onto x + y ≥ 0. It holds in every abelian lattice-ordered group with halves (E). And `55cb2c91` is this
-  theory plus one law, up to relabelling ([`notes/settle.md`](../notes/settle.md)).
+  theory plus one law, up to relabelling. Ledger row 25 ([`notes/settle.md`](../notes/settle.md)).
 
 Memo: [`notes/1d0a5211.md`](../notes/1d0a5211.md).
 

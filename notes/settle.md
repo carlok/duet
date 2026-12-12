@@ -29,8 +29,8 @@ The pair (y∘x, x∘y) is the point of the half-plane x + y ≥ 0 nearest to (x
   c = 3/4. In the relaxation method for linear inequalities (Agmon; Motzkin and Schoenberg, 1954) this is a
   relaxation parameter 2c from 1 up to, not including, 2.
 - **Named class.** The terms x ∨ (−y) and y ∨ (y − x)/2 satisfy A and B in every abelian lattice-ordered group with
-  halves, so in every vector lattice (E, 14 lemmas; distributivity of the lattice is a standard theorem, taken as an
-  axiom). On ℝ, a chain and so subdirectly irreducible, both are essentially binary and they differ.
+  halves, so in every vector lattice (E, from the axioms, in a chain of 28 proofs). On ℝ, a chain and so subdirectly
+  irreducible, both are essentially binary and they differ.
 
 **A relative nobody had noticed.** `55cb2c91`, N1's first rank 1, is `1d0a5211` plus one law, after the relabelling
 x·y → y∘x, x∘y → y·x (E, both ways, 9–10 steps):
@@ -122,5 +122,5 @@ passes upwards: if a theory contains a fragment of a named class, it is one too,
 - "Fragment" is a low bar: Reach found structured classical models for almost every theory, random ones included. These
   two models say more than most, because each explains every law of its theory. That is a judgement, not a measurement.
 - No equivalence with a named class is claimed. `1d0a5211` has finite models, and a non-trivial ordered group has none.
-- The ledger and the funnel are unchanged. By Blind12's rule both theories would now count as identified, and level 8
-  would be 0. That is the user's decision, as it was on 30 Nov.
+- By Blind12's rule both theories count as identified, and the user decided so on 12 Dec: ledger rows 25 and 26, and
+  level 8 is 0. This look was not blind, so Blind12's 10 of 12 stands.

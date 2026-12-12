@@ -5,9 +5,10 @@
 Each one defeated E, Vampire, Prover9 and finite-model search in our budgets. A proof, a finite countermodel, or an
 infinite one with a checkable construction settles it. The first one is a question for specialists.
 
-## The two theories left at level 8: named varieties or not?
+## The last two theories at level 8: named varieties or not?
 
-The project closed (1 Dec 2026) with two theories that no check, close look or blind study identified
+The project closed (1 Dec 2026) with two theories that no check, close look or blind study had identified. On 12 Dec
+both turned out to be fragments of named classes (below), so level 8 is empty. Their equivalence question is open
 ([`candidates.md`](candidates.md)):
 - **`71fd2cc6`:** commutative g-dimonoids (Movsisyan et al. 2014; Zhuchok and Zhuchok 2015) plus x∘(x∘y) = x∘y,
   proved equivalent by E both ways. Is this expansion studied under some name?
@@ -24,8 +25,8 @@ the left division of ∘ read backwards where a quotient exists, and free elsewh
 is a pair of projections, and an infinite one need not be.
 
 On 12 Dec each got a natural classical model ([`notes/settle.md`](../notes/settle.md)): projection onto x + y ≥ 0 for
-`1d0a5211`, and the regular open and regular closed forms of one region for `71fd2cc6`. So both are fragments of named
-classes. The equivalence question stands. One more came out of it: S, W10 and W01 together say that one sweep of
+`1d0a5211`, and the regular open and regular closed forms of one region for `71fd2cc6`. They are ledger rows 25 and 26.
+One more question came out of it: S, W10 and W01 together say that one sweep of
 pairwise updates settles any finite graph. Does that variety of groupoids have a name?
 
 ## Two theories where one operation fixes the other, with no quasigroup behind it

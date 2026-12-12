@@ -65,7 +65,7 @@ and commutativity ([families](families.md)).
   defined from the divisions, and 2 are open (REPORT, "Det scan").
 
 So "fragment of a named class" says little about whether a theory is known. Only an equivalence would, and none was
-found for the two theories still at level 8.
+found for any of the twelve theories that reached level 8, the last two included (12 Dec).
 
 ## 7. The long prover runs settle little
 

@@ -41,6 +41,11 @@ closed, with stage c's tally at 14 of 216. Room came from the question's "conjec
 "no conjecture is stated"), the families paragraph's sentence on structured shares (Table 4 and `docs/families.md`
 have them) and the limitations' Spearman sentence on prover effort (REPORT has it).)
 
+(After Settling, 12 Dec 2026: Table 2's last two cells name a class, Table 1's level 8 is 0, and the abstract and the
+restudy paragraph have a clause each on the later look. Table 2 says "vector lattices" for `1d0a5211`: the ledger's
+class is abelian lattice-ordered groups with halves, and every vector lattice is one. Room came from the sentence on
+Stein's law and the clause on the blind rule, both in `docs/candidates.md`.)
+
 Reserve after the restructure: about a quarter of page 7 (roughly 12 lines). **Reserve on 29 Nov 2026: none.** The
 review of bd131ec added a Boolean column to Table 2, an N2 column to Table 1, the count formula for the first two
 theories and a paragraph on what the automatic marks are worth. To make room, these were shortened: Table 4's cells,

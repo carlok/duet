@@ -582,8 +582,9 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       with `sed "/pattern/r file"`. `soup.provers` needs `/data` mounted even for a pure prover script.
     - The reply draft for Wenlin is outside the repo; the user sends it.
   - **12 Dec, post-close: what the two survivors are** (the user: "why don't we try to investigate deeper those
-    two?"; G1 and G2 preregistered 74863a3; REPORT "Settling"; `notes/settle.md`). Funnel, ledger, families and paper
-    unchanged; level 8 is still 2 until the user decides.
+    two?"; G1 and G2 preregistered 74863a3; REPORT "Settling"; `notes/settle.md`).
+    - **Level 8 is 0, on the user's "Yes, mark both":** ledger rows 25 and 26 (level 7 stays 78). The look was not
+      blind, so Blind12 stays 10 of 12. No equivalence with a named variety is known for any of the twelve.
     - **Models:** `1d0a5211` is nearest-point projection onto x + y ≥ 0 (x·y = max(x, −y), x∘y = max(y, (y−x)/2); all
       abelian l-groups with halves). `71fd2cc6` is x·y = □◊x ∧ □◊y, x∘y = ◊(x·y) in interior algebras. By Blind12's
       rule both are fragments of named classes.

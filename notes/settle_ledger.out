@@ -1,0 +1,7 @@
+law A proved 16
+law B proved 14
+if x·y = x∘y, then one element: proved 20
+if · ignores x, then one element: proved 18
+if · ignores y, then one element: proved 17
+if ∘ ignores x, then one element: proved 17
+if ∘ ignores y, then one element: proved 14
