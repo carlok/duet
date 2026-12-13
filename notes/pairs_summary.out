@@ -1,0 +1,82 @@
+pairs 2546731396 = C(NL, 2) True
+classes (0 no model, 1 degenerate only, 2 E empty, 3 guessed synergy): [1641541480, 755959190, 6564777, 142665949]
+P1: class-3 share 5.60192% (142665949); live (class 2+3) share 5.8597%; class 3 among live 95.6009%
+
+by pair type: pairs, class shares (0,1,2,3), class 3 among live
+  0-0              1  1.0000 0.0000 0.0000 0.0000  0.0000
+  0-·           9384  0.6603 0.1348 0.2049 0.0000  0.0000
+  0-∘           9384  0.6603 0.1303 0.2094 0.0000  0.0000
+  0-b         123966  0.6209 0.1641 0.2150 0.0000  0.0000
+  ·-·       11005086  0.7567 0.1823 0.0122 0.0488  0.8006
+  ·-∘       22014864  0.5395 0.3585 0.0169 0.0851  0.8339
+  ·-b      290824236  0.6416 0.2896 0.0037 0.0651  0.9461
+  ∘-∘       11005086  0.7566 0.1816 0.0129 0.0489  0.7919
+  ∘-b      290824236  0.6418 0.2886 0.0036 0.0660  0.9481
+  b-b     1920915153  0.6453 0.2998 0.0020 0.0529  0.9643
+P2: b-b class 3 5.2892% of all, 96.4341% of live; one-op pairs 6.6982% of all, 81.9762% of live -> holds on all: False, on live: True
+   ·-·: 4.8816% of all, 80.0555% of live
+   ·-∘: 8.5084% of all, 83.3927% of live
+   ∘-∘: 4.8936% of all, 79.1928% of live
+
+|E| over class 3: mean 536.3, median 203, p90 1442, p99 4752, max 5228
+|M| over class 3: median 67, |M| = 1: 0.0078, |M| <= 4: 0.0401
+maxord (class 3): [0, 0, 0, 68884, 142597065, 0, 0, 0]
+defn (class 3): [123148068, 19517881]
+nsizes (class 3): [0, 6265797, 8238038, 4460586, 22027237, 101674291]
+surrogate gates (|M| >= 5 and two sizes): 0.9485 of class 3 (135325018)
+
+distinct I(A,B) hashes among class 3: 20986037 of 142665949
+multiplicity: once 12374902 , 2-9 7331003 , 10-99 1165958 , 100+ 114174 ; largest 1377765
+  x1377765: first pair x · x = y · y  |  x · (y ∘ (x ∘ (z · y))) = z
+  x887057: first pair x · x = x  |  x · (y · z) = y ∘ x
+  x413081: first pair x · x = x ∘ x  |  x ∘ (y · (x · z)) = y
+  x403238: first pair x · x = x ∘ x  |  x · (y ∘ (z · x)) = y
+  x324972: first pair x · x = y · y  |  x · (x ∘ (y · (z · y))) = z
+
+laws emergent in some pair: 30538 of 71369; (pair, law) incidences 76508935478 (= sum |E|)
+  order 0 one-op: 2 laws, 0 emergent somewhere, 0 incidences
+  order 1 one-op: 10 laws, 2 emergent somewhere, 15457001 incidences
+  order 2 one-op: 78 laws, 28 emergent somewhere, 268215099 incidences
+  order 2 bridge: 75 laws, 31 emergent somewhere, 155913345 incidences
+  order 3 one-op: 728 laws, 265 emergent somewhere, 751124283 incidences
+  order 3 bridge: 2184 laws, 881 emergent somewhere, 1851864065 incidences
+  order 4 one-op: 8568 laws, 3593 emergent somewhere, 14454430181 incidences
+  order 4 bridge: 59724 laws, 25738 emergent somewhere, 59011931504 incidences
+rarest emergent laws (count, law, first pair):
+  7  x ∘ (y ∘ (z ∘ (z · z))) = x   [x ∘ (x · x) = y ∘ (y · y)  |  x ∘ (y ∘ (x ∘ (x · x))) = x]
+  9  (x ∘ (y · z)) · z = z ∘ z   [x · (x · y) = y · (x · y)  |  (x ∘ (y · y)) · z = z ∘ z]
+  34  (x ∘ y) ∘ (y ∘ (z ∘ y)) = y   [(x ∘ y) ∘ y = y ∘ y  |  (x ∘ x) ∘ (x ∘ (y ∘ x)) = x]
+  50  (x ∘ (y · z)) · w = w ∘ w   [x · (x · y) = x · (y · x)  |  (x ∘ (y · z)) · z = z ∘ z]
+  54  (x · (x ∘ y)) ∘ z = x ∘ y   [x ∘ (y ∘ x) = x ∘ x  |  (x · (x ∘ y)) ∘ x = x ∘ y]
+  54  (x · y) · (y · (z · y)) = y   [(x · y) · y = y · y  |  (x · x) · (x · (y · x)) = x]
+  59  (x ∘ (y ∘ z)) · z = y ∘ z   [x ∘ (x ∘ x) = y ∘ (x ∘ x)  |  (x ∘ (y ∘ x)) · x = y ∘ x]
+  82  ((x ∘ y) ∘ x) ∘ (x ∘ z) = x   [x ∘ (x ∘ y) = x ∘ x  |  ((x ∘ y) ∘ x) ∘ (x · x) = x]
+  83  (x · (y ∘ y)) ∘ (x ∘ z) = x   [x · (x · x) = x · (x · y)  |  (x · (y ∘ y)) ∘ (x ∘ y) = x]
+  86  x · (y ∘ x) = x ∘ (x ∘ z)   [x · (x · x) = x · (y ∘ x)  |  x · (x · x) = x ∘ (x ∘ y)]
+commonest emergent laws:
+  47572498  ((x ∘ x) ∘ x) ∘ x = x ∘ x
+  47198611  ((x · x) · x) · x = x · x
+  46930650  x ∘ (x ∘ (x ∘ x)) = x ∘ x
+  46350803  x · (x · (x · x)) = x · x
+  41420785  (x · (x · x)) ∘ x = x ∘ x
+  41069057  x ∘ ((x · x) · x) = x ∘ x
+  40250861  (x ∘ (x ∘ x)) · x = x · x
+  40085503  x · ((x ∘ x) ∘ x) = x · x
+  39084606  (x · x) · ((x · x) · x) = x
+  38887318  (x · (x · x)) · (x · x) = x
+
+top_E: top 5 (value, pair)
+  5228  x · (x · y) = y ∘ (x ∘ x)  |  (x ∘ (y · (x ∘ x))) · y = x
+  5228  x · (x · y) = y ∘ (x ∘ x)  |  ((x ∘ y) · (x ∘ x)) · y = x
+  5228  x · (y · x) = x ∘ (x ∘ y)  |  x · ((x ∘ y) ∘ (y · y)) = y
+  5228  x · (y · x) = y ∘ (x ∘ x)  |  x · (y ∘ ((y ∘ y) · x)) = y
+  5228  x · (y · x) = y ∘ (x ∘ x)  |  ((x ∘ y) · (x ∘ x)) · y = x
+
+top_4: top 5 (value, pair)
+  5208  x · (x · y) = y ∘ (x ∘ x)  |  (x ∘ (y · (x ∘ x))) · y = x
+  5208  x · (x · y) = y ∘ (x ∘ x)  |  ((x ∘ y) · (x ∘ x)) · y = x
+  5208  x · (y · x) = x ∘ (x ∘ y)  |  x · ((x ∘ y) ∘ (y · y)) = y
+  5208  x · (y · x) = y ∘ (x ∘ x)  |  x · (y ∘ ((y ∘ y) · x)) = y
+  5208  x · (y · x) = y ∘ (x ∘ x)  |  ((x ∘ y) · (x ∘ x)) · y = x
+
+reservoir: 10000 pairs; streams {'packed.u32': 'efc50ad62969bbd5', 'syn_pidx.i64': '68786769b4e33ab4', 'syn_hash.u64': '2f60fa22ce7fc559', 'syn_aux.u64': 'bd1a3be9d42a3595'}

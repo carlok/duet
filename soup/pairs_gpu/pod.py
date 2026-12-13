@@ -98,8 +98,8 @@ def main(argv):
         print(json.dumps({'timeout': True, 'status': st, 'pod': brief(r)}))
     elif cmd == 'list':
         st, r = call('GET', '/pods')
-        items = r.get('data', r) if isinstance(r, dict) else r
-        print(st, json.dumps([brief(p) for p in (items or [])], indent=1)[:4000])
+        items = r.get('pods', r.get('data', [])) if isinstance(r, dict) else r
+        print(st, len(items or []), 'pods', json.dumps([brief(p) for p in (items or [])], indent=1)[:4000])
     elif cmd == 'delete':
         st, r = call('DELETE', f'/pods/{argv[1]}')
         print(st, json.dumps(r))
