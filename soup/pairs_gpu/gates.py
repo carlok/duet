@@ -95,15 +95,19 @@ def expected(jobs):
     t0 = time.time()
     chunks = [[(a, b) for a, b, _ in pairs[i:i + 500]] for i in range(0, len(pairs), 500)]
     res = []
+    global _C
     st = stores()
-    print(f'extra stores: {st}', flush=True)
-    with ProcessPoolExecutor(jobs, initializer=_init, initargs=(st,)) as ex:
+    _init(st)
+    _C = _corpus()                  # built once; the forked workers share it (copy on write)
+    print(f'extra stores: {st}; extra structures loaded: {len(_C.nd)} ({round(time.time() - t0)}s)', flush=True)
+    import multiprocessing
+    with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context('fork')) as ex:
         for r in ex.map(_duet, chunks):
             res.extend(r)
     print(f'duet: {time.time() - t0:.0f}s', flush=True)
     E = [r[7] if r[7] is not None else np.zeros(0, np.int32) for r in res]
     ptr = np.concatenate([[0], np.cumsum([len(e) for e in E])]).astype(np.int64)
-    np.savez(P('gates_expected.npz'), A=np.array([r[0] for r in res], np.int32),
+    np.savez_compressed(P('gates_expected.npz'), A=np.array([r[0] for r in res], np.int32),
              B=np.array([r[1] for r in res], np.int32), src=np.array([p[2] for p in pairs]),
              cls=np.array([r[2] for r in res], np.int8), nm=np.array([r[3] for r in res], np.int32),
              nd=np.array([r[4] for r in res]), nI=np.array([r[5] for r in res], np.int32),

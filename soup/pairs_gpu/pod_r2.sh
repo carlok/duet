@@ -17,7 +17,7 @@ $PY -c "
 import json; a = json.load(open('$D/r1ref/bundle.json')); b = json.load(open('$D/r1/bundle.json'))
 bad = [k for k in a if a[k] != b.get(k)]; print('round 1 bundle arrays differing:', bad); raise SystemExit(1 if bad else 0)"
 PAIRS_ROOT=pairs/r1 $PY -m soup.pairs_gpu.ref implied
-if [ "$(sha256sum $D/r1/I.npy | cut -c1-64)" = "$(cut -c1-64 $D/r1ref/I.sha256)" ]; then echo "round 1 I.npy sha256 equal"; else echo "round 1 I.npy differs"; exit 1; fi
+if [ "$($PY -c "import numpy as np, hashlib; print(hashlib.sha256(np.load('$D/r1/I.npy').tobytes()).hexdigest())")" = "$(cut -c1-64 $D/r1ref/I.sha256)" ]; then echo "round 1 I sha256 (array bytes) equal"; else echo "round 1 I.npy differs"; exit 1; fi
 
 step "regression: new kernel on round 1, all 26 tiles"
 PAIRS_ROOT=pairs/r1 $PY -m soup.pairs_gpu.run regress --manifest pairs/gpu/manifest.json --tiles 26 --out pairs/r1/gpu \
