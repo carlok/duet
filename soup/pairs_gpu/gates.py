@@ -156,7 +156,25 @@ def cpu_gate():
     return sum(bad.values()) == 0
 
 
+def store_gate(check='pairs/check'):
+    """Gate 4 (round 2): every (pair, law) that round 1's prover check refuted has the law out of E(A,B) on this
+    root's bundle. The refuting model is one of its probes, so the law leaves I(A,B); it was outside I(A) and I(B)
+    in round 1, and adding probes only shrinks those."""
+    R = Ref(load(P('bundle.npz')), np.load(P('I.npy')))
+    rows = [json.loads(l) for l in open(data(check) / 'check.jsonl') if l.strip()]
+    ref = [r for r in rows if r.get('outcome') == 'refuted']
+    bad = []
+    for r in ref:
+        _, E = R.E(int(r['A']), int(r['B']))
+        if int(r['L']) in set(np.asarray(E).tolist()):
+            bad.append(r['id'])
+    print(json.dumps({'gate': 4, 'refuted': len(ref), 'law_still_in_E': len(bad), 'first': bad[:5]}))
+    return not bad
+
+
 def main(argv):
+    if argv[0] == 'store':
+        sys.exit(0 if store_gate(argv[argv.index('--check') + 1] if '--check' in argv else 'pairs/check') else 1)
     if argv[0] == 'expected':
         jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else 4
         expected(jobs)

@@ -140,8 +140,14 @@ def main(argv):
                   open(P('stores.json'), 'w'), indent=1)
         print(open(P('stores.json')).read())
     elif cmd == 'build':
-        z = np.load(P('probes.npz'))
-        save(build_from({k: z[k] for k in z.files}))
+        # --src R: read R/probes.npz (default: this root); --base: only its first n_base rows (round 1's probes)
+        src = data(argv[argv.index('--src') + 1]) / 'probes.npz' if '--src' in argv else P('probes.npz')
+        z = np.load(src)
+        z = {k: z[k] for k in z.files}
+        if '--base' in argv:
+            nb = int(z['n_base'])
+            z.update(rows=z['rows'][:nb], nondeg=z['nondeg'][:nb], sizes=z['sizes'][:nb])
+        save(build_from(z))
 
 
 if __name__ == '__main__':

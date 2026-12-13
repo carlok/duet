@@ -2,6 +2,90 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Pairs, round 2: the census again with more probes (written 13 Dec 2026, 20:54 UTC, while round 1's prover check and CPU replication ran; post-close)
+
+The user's "Yes, after the check" approved my question: should the next GPU round re-run the census with the new
+countermodels added to the probes? Round 2 does that in two arms, on the same pairs, classes and outputs as round 1.
+
+**Seen before this entry:**
+- round 1's GPU results (`notes/pairs_summary.out`);
+- the CPU replication's per-tile log up to tile 10 of 51, with no comparison made yet;
+- the prover check's progress: 157 of 2,086 items done at 20:49 UTC, 147 of them refuted (both samples mixed, counted
+  while testing gate 4), 119 models stored.
+
+No per-sample outcome, and no round-2 number of any kind, had been seen.
+
+**Arms** (probes = round 1's 12,509 base probes plus the extra structures, deduplicated by structure key in the order
+listed, as `Corpus.refresh` reads them):
+- **R2a:** plus the round-1 check's countermodels: a frozen copy `work/pairs/r2_store/` of `work/pairs/corpus/`, taken
+  after the check ends (file list and sha256 recorded).
+- **R2b:** plus duet's union corpus (`corpus`, then every other `*/corpus` in sorted order, `pairs/` excluded; this is
+  `taxonomy.union_corpus`, 62,967 distinct structures at writing), then R2a's copy.
+- Structures of 7 or more elements count as "6+" in the size fields. |M| saturates at 16,383 in the packed word; the
+  classes use the exact count, and the gates compare saturated values.
+
+**Code:** `soup/pairs_gpu/` at the commit of this entry.
+- `prep export` writes the probe file on the Mac and `prep build` the bundle anywhere.
+- The kernel's shared-memory stride is per row, and rows wider than the default 48 KB use the opt-in limit with fewer
+  warps per block. Every warp does whole pairs, so the outputs do not depend on that choice.
+- `compare` makes the transition tables. `gates store` is gate 4.
+
+**Gates** (a mismatch stops that arm; the rest as in round 1):
+- **Gate 0:** the CPU reference against duet's `Corpus` over the same stores, on the 43,642 pairs of round 1's gate
+  lists. R2a runs it on the Mac, R2b on the pod (its bundle needs about 15 GB to build).
+- **Gates 1–3** on the pod, as in round 1 (seeds 4104, 4105).
+- **Gate 4 (new):** every (pair, law) the round-1 check refuted has the law out of E(A,B). The refuting model is a probe
+  now, so this tests the pipeline, not a hypothesis.
+- **Regression:** the new kernel on round 1's bundle, rebuilt on the pod from the first 12,509 rows of the probe file,
+  all 26 tiles. All four stream hashes of every tile must equal round 1's GPU manifest. This also gives the pod round
+  1's raw stream for the transition tables.
+
+**Replication:**
+- **R2a:** in full on the Mac's CPU (`sweep_cpu`, 8 threads), as round 1.
+- **R2b:** the first tile of 2 × 10⁷ pairs (rows 0 to about 280, law 0 included), on the pod's GPU and CPU at the same
+  tiling; the hashes must be equal. A full CPU run of R2b would take more than 20 hours on the Mac. This is weaker than
+  round 1's standard, and it is stated here before the run.
+
+**Pod and budget:**
+- A Community 4090 if one is listed, else a Secure one; same image and pinned venv as round 1.
+- Round 2's GPU part is at most $5 (round 1 spent about $0.27, so the request's $10 holds).
+- Stop and report if the benchmark projects more than 3 GPU-hours for both arms, or if the pod has run 3 hours.
+- Terminate the pod after the download. No network volume.
+
+**Outputs:**
+- Per arm, as round 1: the streams, histograms, lists, distinct hashes, per-law counts and the manifest.
+- Transition tables (class before → after, by pair type; |E| fell, same or rose for pairs in class 3 in both): R1 → R2a,
+  R1 → R2b, R2a → R2b.
+
+**Second prover check (R2b only, Mac, after the pod):**
+- **Samples:** S1′ is R2b's top 200 by |E|, S2′ the first 500 of R2b's reservoir (same key function, over R2b's class-3
+  pairs).
+- **Protocol and budget:** as round 1. Law draws use seed 4103 with the pair index, the item order seed 4107. E runs
+  20 s, Mace4 2–8 elements 30 s, FMB 30 s. 4 jobs, 6 h.
+- Its models go to `work/pairs/r2b/corpus/` and its results to `work/pairs/r2b/check/`.
+
+**Predictions:**
+- **Q1.** The class-3 share falls at each step: R2a's is below round 1's 5.602%, and R2b's is below R2a's. This is not
+  automatic: a new probe can take a law out of I(A) and leave it in I(A,B), and a pair with no model can gain one.
+- **Q2.** R2b's class-3 share is at least 10% lower than round 1's, i.e. below 5.04%.
+- **Q3.** Among pairs in class 3 in both round 1 and R2b, |E| falls for more pairs than it rises.
+- **Q4.** The false-synergy rate falls: refuted / checked laws in S1′ is below S1's, and in S2′ below S2's (point
+  estimates, with two-sided Fisher p-values reported). Neither round-1 rate was known at writing.
+- **Exploratory, no prediction:**
+  - the full transition tables;
+  - the pairs entering class 3 from another class;
+  - distinct guessed theories (more probes can split a class as well as remove it);
+  - the laws emergent in some pair (30,538 in round 1);
+  - the |E| and |M| distributions and the top lists.
+
+**Caveats:**
+- duet's corpora are the search's own countermodels, aimed at the claims of the theories it verified, so R2b's probes
+  are not a uniform sample of anything.
+- Isomorphic copies with different tables count twice in |M|; they cannot change I or E.
+- The 2–6-element caveat of round 1 applies only to the base. The extra structures reach 17 elements, but only where a
+  search went.
+- A class-3 pair is still a candidate until a prover confirms it.
+
 ## Pairs: an exhaustive census of level-0 synergy over every pair of laws (written 13 Dec 2026, 19:55 UTC, after the gates and the benchmark, before the sweep; post-close)
 
 The user asked for a GPU census of guessed synergy in every two-law theory, on a RunPod GPU with a $10 budget. It is a

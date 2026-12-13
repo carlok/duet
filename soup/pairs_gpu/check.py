@@ -22,6 +22,11 @@ from datetime import datetime, timezone
 import numpy as np
 
 from ..paths import data
+from .root import P
+
+# round 2 (PREREGISTRATION.md "Pairs, round 2"): PAIRS_ROOT picks the bundle, PAIRS_CHECK and PAIRS_STORE the outputs
+CHECK = os.environ.get('PAIRS_CHECK', 'pairs/check')
+STORE = os.environ.get('PAIRS_STORE', 'pairs/corpus')
 
 N_S1, N_S2, K_LAWS = 200, 500, 3
 SEED_LAWS, SEED_ORDER = 4103, 4107
@@ -51,8 +56,8 @@ def samples(src):
 
 def items(src='pairs/gpu'):
     from .ref import Ref, load
-    b = load(data('pairs/bundle.npz'))
-    R = Ref(b, np.load(data('pairs/I.npy')))
+    b = load(P('bundle.npz'))
+    R = Ref(b, np.load(P('I.npy')))
     s1, s2 = samples(src)
     out, pairs = [], {}
     for name, S in (('S1', s1), ('S2', s2)):
@@ -74,7 +79,7 @@ def items(src='pairs/gpu'):
         uniq.append(it)
     order = np.random.default_rng(SEED_ORDER).permutation(len(uniq))
     uniq = [uniq[i] for i in order]
-    d = data('pairs/check')
+    d = data(CHECK)
     d.mkdir(parents=True, exist_ok=True)
     json.dump({'items': uniq, 'pairs': list(pairs.values()), 'src': src,
                'params': {'N_S1': N_S1, 'N_S2': N_S2, 'K_LAWS': K_LAWS, 'SEED_LAWS': SEED_LAWS,
@@ -91,7 +96,7 @@ def _store(n, F, G, name):
     from ..core import law_vector, is_nondeg, structure_key
     F = np.asarray(F, np.int64); G = np.asarray(G, np.int64)
     k = structure_key(n, F, G)
-    d = data('pairs/corpus')
+    d = data(STORE)
     d.mkdir(parents=True, exist_ok=True)
     path = d / f'{k}.npz'
     if not path.exists():
@@ -147,7 +152,7 @@ def one(it):
 
 
 def run(jobs=4, wall=21600):
-    d = data('pairs/check')
+    d = data(CHECK)
     z = json.load(open(d / 'items.json'))
     path = d / 'check.jsonl'
     done = set()
@@ -195,7 +200,7 @@ def _cp(k, n):
 
 def summary():
     from ..core import law_vector
-    d = data('pairs/check')
+    d = data(CHECK)
     z = json.load(open(d / 'items.json'))
     rows = [json.loads(l) for l in open(d / 'check.jsonl') if l.strip()]
     by_id = {r['id']: r for r in rows}

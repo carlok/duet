@@ -111,3 +111,29 @@ def test_prep_export_build_reproduces_round1_bundle():
     out = prep.build()
     assert set(out) == set(man)
     assert all(prep.sha(v) == man[k]['sha256'] for k, v in out.items())
+
+
+def test_compare_transitions_small():
+    """compare.transitions on a small synthetic pair space equals a direct per-pair count."""
+    from soup.pairs_gpu import agg, compare
+    rng = np.random.default_rng(5)
+    NL = 41
+    lt = rng.integers(0, 4, NL)
+    n = NL * (NL - 1) // 2
+    def rand_packed():
+        nm = rng.integers(0, 3, n).astype(np.uint32)
+        nE = rng.integers(0, 3, n).astype(np.uint32)
+        nd = rng.integers(0, 2, n).astype(np.uint32)
+        return nm | (nE << 14) | (nd << 31)
+    p1, p2 = rand_packed(), rand_packed()
+    tr, mv, enter = compare.transitions(p1, p2, lt, target=97, keep=10)
+    A, B = agg.tile_pairs(0, NL, NL)
+    pt = agg.pair_type(lt[A], lt[B])
+    c1, _, e1 = agg.cls_of(p1)
+    c2, _, e2 = agg.cls_of(p2)
+    want = np.zeros((10, 4, 4), np.int64)
+    np.add.at(want, (pt, c1, c2), 1)
+    assert np.array_equal(tr, want) and tr.sum() == n
+    both = (c1 == 3) & (c2 == 3)
+    assert mv.sum() == both.sum()
+    assert enter == np.flatnonzero((c1 != 3) & (c2 == 3))[:10].tolist()
