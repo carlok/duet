@@ -18,7 +18,8 @@ import numpy as np
 
 from .ref import splitmix64
 
-NMB = 12510          # |M| in 0..12509
+NMB = 12510          # |M| in 0..12509 (round 1); Aggregator(NP=...) sizes it to min(NP, NMCAP) + 1
+NMCAP = 16383        # |M| saturates here in the packed word
 NEB = 1 << 17        # |E| < 2^17
 K_TOP = 1000
 K_RES = 10_000
@@ -74,12 +75,13 @@ def _merge_top(cur, keys, ids, k):
 
 
 class Aggregator:
-    def __init__(self, outdir, ltype, NL):
+    def __init__(self, outdir, ltype, NL, NP=12509):
         self.out = outdir
         os.makedirs(outdir, exist_ok=True)
         self.lt = ltype
         self.NL = NL
-        self.h_nm = np.zeros((10, 4, NMB), np.int64)        # pair type x class x |M|
+        self.NMB = min(NP, NMCAP) + 1
+        self.h_nm = np.zeros((10, 4, self.NMB), np.int64)   # pair type x class x |M| (last bin: NMCAP or more)
         self.h_nE = np.zeros((10, NEB), np.int64)           # pair type x |E| (class 3)
         self.h_aux = {k: np.zeros((10, n), np.int64) for k, n in [('maxord', 8), ('defn', 2), ('nsizes', 6)]}
         self.h_elig = np.zeros((10, 2), np.int64)           # class 3: duet's surrogate gates (|M| >= 5, 2+ sizes)
@@ -111,8 +113,8 @@ class Aggregator:
         pt = pair_type(self.lt[A], self.lt[B])
         del A, B
         c, nm, nE = cls_of(packed)
-        self.h_nm += np.bincount((pt * 4 + c) * NMB + nm.astype(np.int64),
-                                 minlength=10 * 4 * NMB).reshape(10, 4, NMB)
+        self.h_nm += np.bincount((pt * 4 + c) * self.NMB + nm.astype(np.int64),
+                                 minlength=10 * 4 * self.NMB).reshape(10, 4, self.NMB)
         pts = pt[syn]
         nEs = nE[syn].astype(np.int64)
         self.h_nE += np.bincount(pts * NEB + nEs, minlength=10 * NEB).reshape(10, NEB)

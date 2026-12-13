@@ -18,9 +18,34 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from ..paths import data
+from .root import P
 from .ref import Ref, hl_table, load, random_pairs
 
 _C = None
+_STORES = []
+
+
+def _init(stores):
+    global _STORES
+    _STORES = list(stores)
+
+
+def _corpus():
+    """duet's Corpus over the base probes plus the given stores (each deduplicated by key, in order), as
+    taxonomy.union_corpus builds it. No stores: Corpus(None), the round-1 probe set."""
+    from pathlib import Path
+    from ..core import Corpus
+    C = Corpus(None)
+    for d in _STORES:
+        C.store = Path(data(d)); C.refresh()
+    C.store = None
+    return C
+
+
+def stores():
+    """The extra stores of this root (written by prep export), or none."""
+    p = P('stores.json')
+    return json.load(open(p))['stores'] if p.exists() else []
 
 
 def verified_pairs():
@@ -42,13 +67,13 @@ def _duet(job):
     from ..core import Corpus
     from ..data import NONDEG, NL
     if _C is None:
-        _C = Corpus(None)
+        _C = _corpus()
     HL = hl_table(NL)
     out = []
     for A, B in job:
-        base, _ = _C.sat([A, B])
-        nm = int(base.sum())
-        nd = bool((base & NONDEG).any())
+        base, ext = _C.sat([A, B])
+        nm = int(base.sum() + ext.sum())
+        nd = bool((base & NONDEG).any() or (_C.nd & ext).any())
         if nm == 0:
             out.append((A, B, 0, 0, False, 0, 0, None))
             continue
@@ -70,13 +95,15 @@ def expected(jobs):
     t0 = time.time()
     chunks = [[(a, b) for a, b, _ in pairs[i:i + 500]] for i in range(0, len(pairs), 500)]
     res = []
-    with ProcessPoolExecutor(jobs) as ex:
+    st = stores()
+    print(f'extra stores: {st}', flush=True)
+    with ProcessPoolExecutor(jobs, initializer=_init, initargs=(st,)) as ex:
         for r in ex.map(_duet, chunks):
             res.extend(r)
     print(f'duet: {time.time() - t0:.0f}s', flush=True)
     E = [r[7] if r[7] is not None else np.zeros(0, np.int32) for r in res]
     ptr = np.concatenate([[0], np.cumsum([len(e) for e in E])]).astype(np.int64)
-    np.savez(data('pairs/gates_expected.npz'), A=np.array([r[0] for r in res], np.int32),
+    np.savez(P('gates_expected.npz'), A=np.array([r[0] for r in res], np.int32),
              B=np.array([r[1] for r in res], np.int32), src=np.array([p[2] for p in pairs]),
              cls=np.array([r[2] for r in res], np.int8), nm=np.array([r[3] for r in res], np.int32),
              nd=np.array([r[4] for r in res]), nI=np.array([r[5] for r in res], np.int32),
@@ -92,7 +119,7 @@ def compare(z, cls, nm, nd, nI, h, Elists):
         ok = True
         if int(cls[i]) != int(z['cls'][i]):
             bad['cls'] += 1; ok = False
-        if int(nm[i]) != int(z['nm'][i]):
+        if min(int(nm[i]), 16383) != min(int(z["nm"][i]), 16383):     # |M| saturates in the packed word
             bad['nm'] += 1; ok = False
         if bool(nd[i]) != bool(z['nd'][i]):
             bad['nd'] += 1; ok = False
@@ -111,8 +138,8 @@ def compare(z, cls, nm, nd, nI, h, Elists):
 
 
 def cpu_gate():
-    z = load(data('pairs/gates_expected.npz'))
-    R = Ref(load(data('pairs/bundle.npz')), np.load(data('pairs/I.npy')))
+    z = load(P('gates_expected.npz'))
+    R = Ref(load(P('bundle.npz')), np.load(P('I.npy')))
     t0 = time.time()
     rows, Es = [], []
     for a, b in zip(z['A'], z['B']):

@@ -101,3 +101,13 @@ def test_unpair_inverts_pair_index():
     A = np.concatenate([A, [0, 0, NL - 2]]); B = np.concatenate([B, [1, NL - 1, NL - 1]])
     a, b = unpair(pair_index(A, B, NL), NL)
     assert np.array_equal(a, A) and np.array_equal(b, B)
+
+
+def test_prep_export_build_reproduces_round1_bundle():
+    """prep's export -> build path (round 2) on the base probes alone gives round 1's bundle, array by array."""
+    import json
+    from soup.pairs_gpu import prep
+    man = json.load(open(data('pairs/bundle.json')))
+    out = prep.build()
+    assert set(out) == set(man)
+    assert all(prep.sha(v) == man[k]['sha256'] for k, v in out.items())

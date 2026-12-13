@@ -41,7 +41,7 @@ def sweep_tile(a0, a1, n, off, G, LMw, ND, SZ, I, s_ptr, s_idx, HL, bridge, orde
                     continue
                 pos = off[A] - base + (B - A - 1)
                 nE = pair_core(A, B, LMw, ND, SZ, I, s_ptr, s_idx, HL, bridge, order, defn, pop16, m, Ebuf, rec)
-                pk = rec[0] | (nE << 14)
+                pk = min(rec[0], 16383) | (nE << 14)      # |M| saturates at 16383 (14 bits), as on the GPU
                 if rec[1] > 0:
                     pk |= 1 << 31
                 packed[pos] = np.uint32(pk)
@@ -66,18 +66,19 @@ def sweep_tile(a0, a1, n, off, G, LMw, ND, SZ, I, s_ptr, s_idx, HL, bridge, orde
 
 def main(argv):
     from ..paths import data
+    from .root import P
     outname = argv[argv.index('--out') + 1] if '--out' in argv else 'pairs/cpu'
     target = int(float(argv[argv.index('--tile') + 1])) if '--tile' in argv else 50_000_000
     limit = int(argv[argv.index('--tiles') + 1]) if '--tiles' in argv else None
     G = nb.config.NUMBA_NUM_THREADS
     out = data(outname)
-    b = load(data('pairs/bundle.npz'))
-    I = np.load(data('pairs/I.npy'))
+    b = load(P('bundle.npz'))
+    I = np.load(P('I.npy'))
     NL = b['LMw'].shape[0]
     HL = hl_table(NL)
     T, off = agg.tiles(NL, target)
     total = NL * (NL - 1) // 2
-    ag = agg.Aggregator(out, b['ltype'], NL)
+    ag = agg.Aggregator(out, b['ltype'], NL, NP=len(b['perm']))
     cnt = np.zeros((G, 10, NL), np.int64)
     first = np.full((G, NL), FIRST0, np.int64)
     last = np.zeros((G, NL), np.int64)

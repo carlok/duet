@@ -13,12 +13,13 @@ This is ref.pair_core with the subset test moved into the local space; the outpu
 import cupy as cp
 import numpy as np
 
-WMAX = 392          # local words: nA <= 12509 (law 0, x = x, holds in every probe)
+NMCAP = 16383       # |M| saturates here in the packed word (14 bits); the class logic uses the exact count
+SHM_DEFAULT = 48 * 1024
 
 SRC = r'''
 typedef unsigned int u32;
 typedef unsigned long long u64;
-#define WMAX 392
+#define NMCAP 16383
 #define FULL 0xffffffffu
 
 extern "C" __global__ void build_R(const u32* __restrict__ PMw, const int LW, const int* __restrict__ modA,
@@ -54,11 +55,11 @@ extern "C" __global__ void pairs(
 {
     extern __shared__ u32 smem[];
     u32* IA = smem;                    // LW words: A's row of I
-    u32* NDl = IA + LW;                // WMAX
-    u32* SZl = NDl + WMAX;             // 5 * WMAX
-    u32* Msh = SZl + 5 * WMAX;         // nwarps * WMAX
+    const int WA = (nA + 31) >> 5;      // local words; also the stride of the shared arrays below
+    u32* NDl = IA + LW;                // WA
+    u32* SZl = NDl + WA;               // 5 * WA
+    u32* Msh = SZl + 5 * WA;           // nwarps * WA
     const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5, nwarps = blockDim.x >> 5;
-    const int WA = (nA + 31) >> 5;
     const u32* IArow = Iw + (size_t)A * LW;
     for (int i = tid; i < LW; i += blockDim.x) IA[i] = IArow[i];
     for (int c = warp; c < WA; c += nwarps) {
@@ -69,11 +70,11 @@ extern "C" __global__ void pairs(
         if (lane == 0) NDl[c] = bnd;
         for (int s = 0; s < 5; ++s) {
             const u32 b = __ballot_sync(FULL, v && ((SZ[s * PW + (p >> 5)] >> (p & 31)) & 1u));
-            if (lane == 0) SZl[s * WMAX + c] = b;
+            if (lane == 0) SZl[s * WA + c] = b;
         }
     }
     __syncthreads();
-    u32* m = Msh + warp * WMAX;
+    u32* m = Msh + warp * WA;
     const int tA = lflag[A] >> 5;
     const int gw = blockIdx.x * nwarps + warp, stride = gridDim.x * nwarps;
     for (int i = gw; i < nB; i += stride) {
@@ -89,7 +90,7 @@ extern "C" __global__ void pairs(
                 m[c] = x;
                 nm += __popc(x);
                 nnd += __popc(x & NDl[c]);
-                for (int s = 0; s < 5; ++s) if (x & SZl[s * WMAX + c]) szm |= 1u << s;
+                for (int s = 0; s < 5; ++s) if (x & SZl[s * WA + c]) szm |= 1u << s;
                 if (x != 0u && c < firstc) firstc = c;
             }
             for (int o = 16; o; o >>= 1) {
@@ -99,7 +100,7 @@ extern "C" __global__ void pairs(
                 firstc = min(firstc, __shfl_xor_sync(FULL, firstc, o));
             }
             __syncwarp();
-            pk = (u32)nm | (nnd > 0 ? 0x80000000u : 0u);
+            pk = (u32)min(nm, NMCAP) | (nnd > 0 ? 0x80000000u : 0u);
             if (nm > 0 && nnd > 0 && nm != nA && nm != pB) {
                 const int p1 = modA[(firstc << 5) + (__ffs(m[firstc]) - 1)];
                 const int w0 = firstc;
@@ -179,14 +180,27 @@ class Engine:
                    (b['order'].astype(np.uint8) << 2) | (b['ltype'].astype(np.uint8) << 5))).items()}
         self.mod_ptr = b['mod_ptr']
         self.popLM = b['popLM']
-        self.R = cp.zeros(self.NL * WMAX, cp.uint32)
+        self.WAmax = (int(self.popLM.max()) + 31) // 32         # widest local space (law 0 holds in every probe)
+        self.R = cp.zeros(self.NL * self.WAmax, cp.uint32)
         self.cnt = cp.zeros(10 * self.NL, cp.uint32)
         self.first = cp.full(self.NL, np.uint64(0x7FFFFFFFFFFFFFFF), cp.uint64)
         self.last = cp.zeros(self.NL, cp.uint64)
         self.threads, self.blocks = threads, blocks
         self.nwarps = threads // 32
-        self.shm = 4 * (self.LW + 6 * WMAX + self.nwarps * WMAX)
+        self.shm_max = SHM_DEFAULT
+        if 4 * (self.LW + (6 + self.nwarps) * self.WAmax) > SHM_DEFAULT:        # opt in to more (99 KB on a 4090)
+            self.shm_max = int(cp.cuda.Device().attributes['MaxSharedMemoryPerBlockOptin'])
+            self.kp.max_dynamic_shared_size_bytes = self.shm_max
+        if self.shm_max // 4 - self.LW - 7 * self.WAmax < 0:
+            raise ValueError(f'local space of {self.WAmax} words does not fit in {self.shm_max} bytes of shared memory')
         self.null = cp.zeros(1, cp.int64)
+
+    def shape(self, nA):
+        """Warps per block and shared bytes for a row: as many warps as fit, at most threads // 32. Every warp does
+        whole pairs, so the outputs do not depend on the choice."""
+        WA = (nA + 31) // 32
+        nw = max(1, min(self.nwarps, (self.shm_max // 4 - self.LW - 6 * WA) // max(1, WA)))
+        return nw, 4 * (self.LW + (6 + nw) * WA)
 
     def run(self, A, nB, pbase, packed, hsh, aux, Blist=None, cnt=None, first=None, last=None, Eoff=None, Efill=None,
             Eout=None):
@@ -197,14 +211,15 @@ class Engine:
             return False
         self.kb(((self.NL + 255) // 256,), (256,), (g['PMw'], np.int32(self.LW), modA, np.int32(nA), self.R,
                                                     np.int32(self.NL)))
-        nblk = max(1, min(self.blocks, (nB + self.nwarps - 1) // self.nwarps))
+        nw, shm = self.shape(nA)
+        nblk = max(1, min(self.blocks, (nB + nw - 1) // nw))
         z = np.uint64(0)
-        self.kp((nblk,), (self.threads,),
+        self.kp((nblk,), (32 * nw,),
                 (np.int32(A), np.int32(nA), modA, self.R, g['I'], np.int32(self.LW), g['ND'], g['SZ'],
                  np.int32(self.PW), g['popLM'], g['s_ptr'], g['s_idx'], g['HL'], g['lflag'], g['ptab'],
                  Blist if Blist is not None else z, np.int32(nB), np.int64(pbase), packed, hsh, aux,
                  cnt if cnt is not None else self.cnt, first if first is not None else self.first,
                  last if last is not None else self.last, np.int32(self.NL),
                  Eoff if Eoff is not None else z, Efill if Efill is not None else z, Eout if Eout is not None else z),
-                shared_mem=self.shm)
+                shared_mem=shm)
         return True

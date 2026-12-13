@@ -243,19 +243,20 @@ def random_pairs(NL, n, seed):
 
 def main(argv):
     from ..paths import data
+    from .root import P
     cmd = argv[0]
-    b = load(data('pairs/bundle.npz'))
+    b = load(P('bundle.npz'))
     if cmd == 'implied':
         t0 = time.time()
         LW = b['PMw'].shape[1]
         I, has = implied_all(b['LMw'], b['s_ptr'], b['s_idx'], LW)
-        np.save(data('pairs/I.npy'), I)
-        np.save(data('pairs/has.npy'), has)
+        np.save(P('I.npy'), I)
+        np.save(P('has.npy'), has)
         import hashlib
         print(f'I: {time.time() - t0:.1f}s, laws with a probe model {int(has.sum())}, '
               f'sha256 {hashlib.sha256(I.tobytes()).hexdigest()}', flush=True)
         return
-    I = np.load(data('pairs/I.npy'))
+    I = np.load(P('I.npy'))
     R = Ref(b, I)
     if cmd == 'sample':
         n = int(argv[argv.index('--n') + 1]) if '--n' in argv else 200000
@@ -264,7 +265,7 @@ def main(argv):
         t0 = time.time()
         out = R.batch(A, B)
         dt = time.time() - t0
-        np.save(data(f'pairs/sample_{seed}_{n}.npy'), np.column_stack([A, B, out]))
+        np.save(P(f'sample_{seed}_{n}.npy'), np.column_stack([A, B, out]))
         cls = np.bincount(out[:, 2], minlength=4)
         s = out[:, 2] >= 2
         e = out[:, 2] == 3

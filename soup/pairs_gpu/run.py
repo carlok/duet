@@ -19,14 +19,15 @@ import cupy as cp
 import numpy as np
 
 from ..paths import data
+from .root import P
 from . import agg
 from .kernel import Engine
 from .ref import Ref, hl_table, load, random_pairs
 
 
 def setup():
-    b = load(data('pairs/bundle.npz'))
-    I = np.load(data('pairs/I.npy'))
+    b = load(P('bundle.npz'))
+    I = np.load(P('I.npy'))
     print('I sha256', hashlib.sha256(I.tobytes()).hexdigest(), flush=True)
     HL = hl_table(b['LMw'].shape[0])
     return b, I, HL, Engine(b, I, HL)
@@ -71,7 +72,7 @@ def list_pairs(eng, As, Bs, want_E=False):
 
 def ref_fields(rows, nE):
     """CPU records (ref.F fields) -> packed, hash, aux as the GPU writes them."""
-    pk = (rows[:, 0] | (nE << 14) | np.where(rows[:, 1] > 0, 1 << 31, 0)).astype(np.uint32)
+    pk = (np.minimum(rows[:, 0], 16383) | (nE << 14) | np.where(rows[:, 1] > 0, 1 << 31, 0)).astype(np.uint32)
     syn = nE > 0
     hs = np.where(syn, rows[:, 12], 0).astype(np.int64).view(np.uint64)
     ax = np.where(syn, rows[:, 7] | (rows[:, 8] << 17) | (rows[:, 10] << 34) | (rows[:, 9] << 51) |
@@ -92,7 +93,7 @@ def gates():
     ok = True
     # gate 1: duet's expected answers (verified-theory pairs and 10,000 random pairs)
     from .gates import compare
-    z = load(data('pairs/gates_expected.npz'))
+    z = load(P('gates_expected.npz'))
     t0 = time.time()
     pk, hs, ax, Es = list_pairs(eng, z['A'], z['B'], want_E=True)
     c, nm, nE = agg.cls_of(pk)
@@ -159,7 +160,7 @@ def bench(nrows, seed=4106):
            'pairs_timed': int(np.sum(npairs)), 'est_total_s': est, 'est_se_s': se, 'est_gpu_hours': est / 3600,
            'est_hi_gpu_hours': (est + 3 * se) / 3600}
     print(json.dumps(out), flush=True)
-    json.dump(out, open(data('pairs/bench.json'), 'w'), indent=1)
+    json.dump(out, open(P('bench.json'), 'w'), indent=1)
 
 
 def _agg_job(ag, t0, k, gsecs, *args):
@@ -169,13 +170,16 @@ def _agg_job(ag, t0, k, gsecs, *args):
     return d
 
 
-def sweep(outname, target):
+def sweep(outname, target, ntiles=None):
     b, I, HL, eng = setup()
     NL = eng.NL
     out = data(outname)
+    out.mkdir(parents=True, exist_ok=True)
     T, off = agg.tiles(NL, target)
+    T_all = len(T)
+    if ntiles: T = T[:ntiles]
     total = NL * (NL - 1) // 2
-    ag = agg.Aggregator(out, b['ltype'], NL)
+    ag = agg.Aggregator(out, b['ltype'], NL, NP=len(b['perm']))
     nmax = max((off[a1] if a1 < NL else total) - off[a0] for a0, a1 in T)
     pk, hs, ax = cp.zeros(nmax, cp.uint32), cp.zeros(nmax, cp.uint64), cp.zeros(nmax, cp.uint64)
     log = open(os.path.join(out, 'log.jsonl'), 'a')
@@ -205,7 +209,11 @@ def sweep(outname, target):
     np.save(os.path.join(out, 'first.npy'), first)
     np.save(os.path.join(out, 'last.npy'), cp.asnumpy(eng.last).astype(np.int64))
     man = ag.close({'backend': 'gpu', 'gpu': cp.cuda.runtime.getDeviceProperties(0)['name'].decode(),
-                    'tile_target': target, 'secs': round(time.time() - t0, 1), 'tiles_total': len(T)})
+                    'tile_target': target, 'secs': round(time.time() - t0, 1), 'tiles_total': T_all,
+                    'tiles_done': len(T)})
+    if len(T) < T_all:
+        print(json.dumps({'done': False, 'tiles_done': len(T), 'tiles': man['tiles']}), flush=True)
+        return man
     n_syn, n_dist = agg.distinct(out)
     print(json.dumps({'done': True, 'secs': man['secs'], 'n_syn': n_syn, 'n_distinct': n_dist,
                       'streams': man['streams']}), flush=True)
@@ -219,7 +227,17 @@ def main(argv):
         bench(int(argv[argv.index('--rows') + 1]) if '--rows' in argv else 400)
     if cmd == 'sweep':
         sweep(argv[argv.index('--out') + 1] if '--out' in argv else 'pairs/gpu',
-              int(float(argv[argv.index('--tile') + 1])) if '--tile' in argv else 100_000_000)
+              int(float(argv[argv.index('--tile') + 1])) if '--tile' in argv else 100_000_000,
+              int(argv[argv.index('--tiles') + 1]) if '--tiles' in argv else None)
+    if cmd == 'regress':
+        # the first N tiles on this root's bundle against a finished sweep's manifest: every stream hash per tile
+        ref = json.load(open(data(argv[argv.index('--manifest') + 1])))
+        n = int(argv[argv.index('--tiles') + 1]) if '--tiles' in argv else 3
+        man = sweep(argv[argv.index('--out') + 1] if '--out' in argv else 'pairs/regress', ref['tile_target'], n)
+        keys = ('a0', 'a1', 'n', 'nsyn', 'packed', 'syn_pidx', 'syn_hash', 'syn_aux')
+        bad = [k for k in range(n) if any(man['tiles'][k][x] != ref['tiles'][k][x] for x in keys)]
+        print(json.dumps({'regress': 'tiles', 'n': n, 'mismatched_tiles': bad}), flush=True)
+        sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__':

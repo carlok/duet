@@ -16,6 +16,7 @@ import sys
 import numpy as np
 
 from ..paths import data
+from .root import P
 from .check import unpair
 
 SMALL = ['hist.npz', 'lists.npz', 'distinct.npz', 'cnt.npy', 'first.npy', 'last.npy', 'manifest.json', 'log.jsonl',
@@ -55,7 +56,7 @@ def main(argv):
     src = data(argv[argv.index('--src') + 1] if '--src' in argv else 'pairs/gpu')
     out = data('pairs/release')
     out.mkdir(parents=True, exist_ok=True)
-    R = Ref(load(data('pairs/bundle.npz')), np.load(data('pairs/I.npy')))
+    R = Ref(load(P('bundle.npz')), np.load(P('I.npy')))
     L = np.load(src / 'lists.npz')
     parts = {}
     for name, key, val in (('reservoir', 'res_pidx', 'res_key'), ('top_E', 'top_E', 'top_E_n'),
