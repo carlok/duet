@@ -217,6 +217,7 @@ def sweep(outname, target, ntiles=None):
     n_syn, n_dist = agg.distinct(out)
     print(json.dumps({'done': True, 'secs': man['secs'], 'n_syn': n_syn, 'n_distinct': n_dist,
                       'streams': man['streams']}), flush=True)
+    return man
 
 
 def main(argv):
