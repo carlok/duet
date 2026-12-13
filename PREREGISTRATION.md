@@ -2,6 +2,110 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Pairs: an exhaustive census of level-0 synergy over every pair of laws (written 13 Dec 2026, 19:55 UTC, after the gates and the benchmark, before the sweep; post-close)
+
+The user asked for a GPU census of guessed synergy in every two-law theory, on a RunPod GPU with a $10 budget. It is a
+post-close addendum: the funnel, the families and the paper stay as they are.
+
+**What is counted.** For every pair A < B of the 71,369 laws (C(71,369, 2) = 2,546,731,396 pairs) over the 12,509 base
+probes: M(A,B), the probes satisfying both; I(A,B), the laws true on all of M; E(A,B) = I(A,B) minus (I(A) ∪ I(B)).
+This is duet's level 0 exactly, `Corpus(None).emergent([A, B])`. **A reading of the request:** it puts M on the
+non-degenerate probes only, and also asks to reproduce duet's level 0 exactly. duet's `implied` uses every probe, and a
+degenerate probe is a real countermodel. So I and E use every probe, and the non-degenerate mask (5,651 probes) decides
+the collapse classes. Checked first: P = 12,509, L = 71,369 (law 0 is x = x), 61,983 bridges, as stated.
+
+**Classes:**
+- 0: no probe model;
+- 1: only degenerate probe models (0 and 1 are collapses, counted, never called synergy, no E);
+- 2: E empty;
+- 3: guessed synergy (E non-empty).
+
+**Pair types:** the 10 unordered combinations of law types (no operation, only ·, only ∘, bridge).
+
+**Code** (`soup/pairs_gpu/`, at the commit of this entry):
+- `prep` writes the bundle (probes renumbered by how many laws they satisfy, fewest first).
+- `ref.pair_core` is the CPU reference: the candidates are the laws of the sparsest probe of M.
+- `kernel` is the GPU version: per law A, every law's models restricted to Mod(A), so M(A,B) is one short local bitset.
+- `agg` aggregates.
+- `run` is the GPU driver; `sweep_cpu` is the CPU replication.
+- `gates` builds duet's expected outputs.
+
+**Gates, all passed before this entry** (a mismatch stops the run):
+- **Gate 0 (Mac):** the CPU reference against duet's `Corpus` on 43,642 pairs. These are every pair inside the 12,081
+  verified theories of `work/*/results/` (33,642), plus 10,000 random pairs (seed 4102). Class, |M|, the non-degenerate
+  flag, |I|, the hash of I and E all agree: 0 mismatches.
+- **Gate 1 (pod):** the GPU on the same 43,642 pairs: 0 mismatches.
+- **Gate 2 (pod):** 10⁶ random pairs (seed 4104), GPU against CPU reference, every output field: 0 mismatches.
+- **Gate 3 (pod):** 40 whole rows (law 0 plus 39 random, seed 4105), the sweep's own code path: 0 mismatches.
+
+**Benchmark** (deviation from the request's recipe: the kernel works row by row, so rows are timed, not |M| buckets).
+400 random rows (seed 4106, 14.2M pairs) took a mean of 0.48 ms each, which projects 34 ± 3 s of GPU time for all
+71,369 rows (0.0095 GPU-hours; 0.012 at +3 SE). That is far under the 12-hour stop. Host-side aggregation will take
+most of the wall time.
+
+**Outputs:**
+- the per-pair packed (|M|, |E|, non-degenerate) for all pairs (10.2 GB, under the 20 GB cap);
+- per class-3 pair: its index, a 64-bit hash of I(A,B) (wrapping sum of splitmix64 of each law, seed 0x5EED0D0E00004101)
+  and the aux fields (|I|, bridges in E, order-4 laws in E, max order, a definitional law in I, sizes in M);
+- exact histograms by pair type and class;
+- per law: how many pairs have it in E (by pair type), and the first and last such pair;
+- top 1,000 by |E| and by the number of order-4 laws in E;
+- a bottom-10,000 reservoir on splitmix64(pair index ^ 0x5EED0D0E00004102), which is a uniform sample of the class-3
+  pairs;
+- distinct hashes;
+- a sha256 per stream and per tile.
+
+**Replication.** The Mac runs the same sweep on the CPU (`sweep_cpu`, about 3 h). Every stream's sha256, per tile and
+overall, must equal the GPU's, as must the per-law counts and the lists. A mismatch is a deviation, and the GPU numbers
+are not reported until it is explained. The pod's upload ran at 0.7 MB/s from the Mac, so the bulk streams come from
+the CPU run. The pod sends back the aggregates and the hashes.
+
+**Budget and stops.** GPU part $10. The pod is terminated as soon as its outputs are downloaded, and no network volume
+exists. If the sweep runs more than 2 h, stop and report.
+
+**Verification after the run** (CPU, Podman on the Mac, duet's pinned provers):
+- **Samples:** S1, the top 200 class-3 pairs by |E| (ties by pair index); S2, the first 500 of the reservoir.
+- **Laws:** per pair, up to 3 emergent laws drawn without replacement (`default_rng([4103, pair index])` on sorted E).
+- **Per law, in order, stopping at the first decisive outcome:**
+  1. E, 20 s: proved.
+  2. Mace4, 2–8 elements, 30 s: refuted.
+  3. Vampire's finite model builder, 30 s: refuted.
+  4. Otherwise open.
+
+  Every model is re-checked with `law_vector` (A and B hold, the law fails). It goes into a census store
+  (`work/pairs/corpus/`) and re-scores that pair's whole E (descriptive).
+- **Budget:** 4 jobs, 6 h. The (pair, law) items run in a seeded order (4107) that interleaves S1 and S2. Items not
+  reached are reported as unchecked.
+- **The false-synergy rate** is reported per sample as refuted / checked, with a Clopper–Pearson 95% interval, and as
+  refuted / decided. A pair is confirmed if at least one checked law is proved, and false if every checked law is
+  refuted.
+
+**Predictions:**
+- **P1.** The share of all pairs in class 3 is 5.60% ± 0.05%. Two 10⁶-pair samples were seen before this entry: the
+  pilot (seed 4101) gave 5.595%, gate 2 (seed 4104) 5.602%.
+- **P2.** Pairs of two bridges have a higher class-3 share than pairs of two one-operation laws, both over all pairs
+  and over pairs with a non-degenerate model. No breakdown by type was looked at before this entry.
+- **P3.** Most guessed synergy is false. At least 90% of the checked laws are refuted in S1, and at least 50% in S2.
+- **Exploratory, no prediction:**
+  - distinct guessed theories and their multiplicities;
+  - the rarest emergent laws;
+  - emergent laws by order and bridge status;
+  - the share of class-3 pairs that pass duet's surrogate gates (|M| ≥ 5, two sizes) and have no definitional law.
+
+**Caveats.**
+- Probes have 2–6 elements only, so I(A,B) overstates what a pair implies.
+- A class-3 pair is a candidate until a prover confirms it.
+- Nothing is called new without duet's equivalence and literature checks.
+- The 64-bit hash can collide: at 1.4 × 10⁸ hashes, about 5 × 10⁻⁴ expected collisions.
+
+**Pod history before this entry** (recorded here because it came before the run):
+- Two Community 4090 pods failed CUDA initialisation, the image's own torch included, on the same machine. Both were
+  terminated after about 7 and 1 minutes.
+- Community 4090 capacity was then gone in every listed data center. The run uses a **Secure Cloud** 4090 at $0.89/h
+  (pod `1f09p7z3zj8vr7`, driver 595.112.07).
+- **Image:** `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, Python 3.12.3, in a venv with numpy 2.5.3, numba 0.68.1,
+  cupy-cuda12x 14.2.0 [ctk] (cuda-toolkit 12.9.2, NVRTC 12.9.86). The full `pip freeze` goes into the release.
+
 ## Settling: is it a signature of the two survivors? (written 12 Dec 2026, 08:39 UTC, before the scan; post-close)
 
 The user asked for a deeper look at the two theories left at level 8, and whether they share a signature. Reading x∘y
