@@ -6,7 +6,7 @@
 #   r1ref/bundle.json and r1ref/I.sha256 (round 1's bundle hashes and the sha256 of its I.npy)
 # Every gate exits non-zero at its first mismatch, and set -e stops the script there.
 set -e
-export SOUP_DATA=/root/data NUMBA_CACHE_DIR=/root/data/.numba NUMBA_NUM_THREADS=$(nproc) PYTHONPATH=/root/app
+export SOUP_DATA=/root/data NUMBA_CACHE_DIR=/root/data/.numba NUMBA_NUM_THREADS=${NUMBA_NUM_THREADS:-16} PYTHONPATH=/root/app
 PY=/root/venv/bin/python
 D=/root/data/pairs
 step() { echo "== $* $(date -u +%FT%TZ)"; }
@@ -65,7 +65,7 @@ $PY -m soup.pairs_gpu.compare --a pairs/r2a/gpu --b pairs/r2b/gpu --out pairs/r2
 step "compress"
 for X in r2a r2b; do
   cd $D/$X/gpu
-  zstd -T0 -q -f -k packed.u32 syn_aux.u64 syn_hash.u64 syn_pidx.i64
+  zstd -T16 -q -f -k packed.u32 syn_aux.u64 syn_hash.u64 syn_pidx.i64
   sha256sum packed.u32 syn_aux.u64 syn_hash.u64 syn_pidx.i64 > SHA256SUMS.raw
   cp ../bench.json ../stores.json ../bundle.json . ; cp ../vs_*.json . 2>/dev/null || true
   sha256sum *.zst *.npz *.npy *.json *.jsonl > SHA256SUMS

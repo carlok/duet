@@ -80,6 +80,11 @@ def main(argv):
                 'ports': ['22/tcp'], 'env': {'PUBLIC_KEY': pub}}
         if '--dc' in argv:
             body['dataCenterIds'] = argv[argv.index('--dc') + 1].split(',')
+        if '--stop-hours' in argv:          # the API stops the pod at this time (a cost cap if the driver loses it)
+            import datetime
+            t = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
+                hours=float(argv[argv.index('--stop-hours') + 1]))
+            body['stopAt'] = t.strftime('%Y-%m-%dT%H:%M:%SZ')
         st, r = call('POST', '/pods', body)
         print(st, json.dumps(brief(r) if st < 300 else r, indent=1))
     elif cmd == 'get':
