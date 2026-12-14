@@ -7,7 +7,7 @@
                log.jsonl), the pod's versions.txt, pip_freeze.txt, gates.log, bench.json, sweep.log;
   SHA256SUMS   over the files here and the compressed streams in pairs/gpu/ (*.zst).
 
-  python3 -m soup.pairs_gpu.release [--src pairs/gpu]
+  python3 -m soup.pairs_gpu.release [--src pairs/gpu]     (round 2: PAIRS_ROOT=pairs/r2b ... --src pairs/r2b/gpu)
 """
 import hashlib
 import shutil
@@ -20,7 +20,8 @@ from .root import P
 from .check import unpair
 
 SMALL = ['hist.npz', 'lists.npz', 'distinct.npz', 'cnt.npy', 'first.npy', 'last.npy', 'manifest.json', 'log.jsonl',
-         'versions.txt', 'pip_freeze.txt', 'gates.log', 'bench.json', 'sweep.log', 'sweep_start.txt']
+         'versions.txt', 'pip_freeze.txt', 'gates.log', 'bench.json', 'sweep.log', 'sweep_start.txt',
+         'bundle.json', 'stores.json', 'SHA256SUMS.raw', 'vs_r1.json', 'vs_r2a.json']                # round 2
 
 
 def _bits(words, n):
@@ -54,7 +55,7 @@ def sets(R, pidx):
 def main(argv):
     from .ref import Ref, load
     src = data(argv[argv.index('--src') + 1] if '--src' in argv else 'pairs/gpu')
-    out = data('pairs/release')
+    out = P('release')                                   # pairs/release; round 2: PAIRS_ROOT=pairs/r2a, pairs/r2b
     out.mkdir(parents=True, exist_ok=True)
     R = Ref(load(P('bundle.npz')), np.load(P('I.npy')))
     L = np.load(src / 'lists.npz')
