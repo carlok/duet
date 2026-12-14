@@ -2,6 +2,90 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Pairs: a census of guessed synergy over every pair of laws (13–14 Dec 2026; post-close; preregistered)
+
+The user asked for an exhaustive GPU census of level-0 synergy in every two-law theory, on a RunPod GPU with a $10
+budget. Preregistration: "Pairs", commit 5278de9; deviation 28. Code: `soup/pairs_gpu/`. It is a post-close addendum.
+The funnel, the families and the paper are unchanged.
+
+**What was computed.** The census covers all C(71,369, 2) = 2,546,731,396 pairs {A, B} over duet's 12,509 base probes.
+- M(A,B) is the set of probes that satisfy both laws.
+- I(A,B) is the set of laws true on all of M.
+- E(A,B) is I(A,B) minus I(A) and I(B).
+
+This is duet's level 0 exactly, `Corpus(None).emergent([A, B])`. duet's searches had made about 200M cheap evaluations
+of theories they chose. This census evaluates every two-law theory once.
+
+**Validation.**
+- **Gates:** every gate found 0 mismatches.
+  - Gate 0 compared the CPU reference with duet's `Corpus` on 43,642 pairs.
+  - Gate 1 compared the GPU with duet on the same pairs.
+  - Gate 2 compared the GPU with the CPU reference on 10⁶ random pairs, field by field.
+  - Gate 3 ran 40 whole rows through the sweep's own code path.
+- **Replication:** the full sweep, rerun on the Mac's CPU (8 threads, 4.1 h; the GPU took 352 s), is identical. All
+  four stream hashes match, and so do the 26 GPU tiles re-hashed from the CPU's raw streams (104 of 104), the per-law
+  counts and every aggregate array (`notes/pairs_replication.py`, `.out`).
+
+**Classes** (`notes/pairs_summary.py`, `.out`):
+
+| Class | Pairs | Share |
+| --- | ---: | ---: |
+| 0: no probe model | 1,641,541,480 | 64.46% |
+| 1: degenerate models only (collapse) | 755,959,190 | 29.68% |
+| 2: E empty | 6,564,777 | 0.26% |
+| 3: guessed synergy (E non-empty) | 142,665,949 | 5.60% |
+
+- **P1 holds:** 5.60192%, against the predicted 5.60% ± 0.05%.
+- **P2 fails as written:** over all pairs, two bridges are in class 3 less often than two one-operation laws (5.29%
+  against 6.70%). Over pairs with a non-degenerate model it holds (96.4% against 82.0%).
+- **Shape of class 3:**
+  - |E| has median 203 and maximum 5,228, and |M| has median 67.
+  - In the reservoir, log |M| and log |E| correlate at −0.47.
+  - 30,538 of the 71,369 laws are emergent in some pair. The commonest are one-variable laws such as
+    ((x∘x)∘x)∘x = x∘x (47.6M pairs).
+  - The 142.7M pairs fall into 20,986,037 distinct I(A,B); the largest class has 1,377,765 pairs.
+  - The top 1,000 pairs by |E| all have |M| = 21 (4 models on 2 elements, 17 on 4).
+
+**The prover check** (`soup.pairs_gpu.check`, `notes/pairs_check_summary.json`). Up to 3 emergent laws were checked per
+pair, each with E (20 s), then Mace4 on 2–8 elements (30 s), then Vampire's finite model builder (30 s). All 2,086
+laws ran within the 6-hour budget, and every model passed `check_finite`.
+
+| Sample | Laws | Proved | Refuted | Open | Refuted / checked (95%) | Pairs confirmed | Pairs false |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| S1: top 200 by \|E\| | 600 | 0 | 564 | 36 | 94.0% (91.8–95.8%) | 0 | 171 |
+| S2: 500 from the reservoir | 1,486 | 255 | 1,113 | 118 | 74.9% (72.6–77.1%) | 125 | 327 |
+
+- **P3 holds:** at least 90% of S1's checked laws are refuted, and at least 50% of S2's.
+- A pair counts as confirmed if one checked law is proved, and as false if every checked law is refuted. S2 has 125
+  confirmed pairs (25%) and 327 false ones (65.4%, 95% 61.1–69.6%). For a random guessed-synergy pair, the laws of E are
+  mostly artifacts of the probe set, but a quarter of the pairs have at least one law that two laws imply and neither
+  implies alone.
+- **Where the refutations come from:**
+  - S2's refuting models are mostly on 3 elements (852 of 1,113). The base probes contain only a sample of the
+    3-element structures, and that gap does most of the damage.
+  - S1's are mostly on 4 elements (395 of 564). The top of the |E| list is an artifact of pairs with 21 probe models,
+    and none of their 600 checked laws is true.
+- **Rescore** (descriptive): the 1,083 distinct models remove 93% of S1's emergent laws and 53% of S2's. 41 of the 500
+  S2 pairs are left with E empty.
+
+**Cost:**
+- The sweep ran on a Secure Cloud RTX 4090 at $0.89/h. Two Community pods on one machine failed CUDA initialisation,
+  and then no Community 4090 was left.
+- Three pods and about 23 minutes of pod time cost about $0.27 in all. None of them is left, and no network volume was
+  created.
+
+**Caveats:**
+- The base probes have 2–6 elements only, so I(A,B) overstates what a pair implies, as the check shows.
+- A class-3 pair is a candidate until a prover confirms it.
+- "False" means the checked laws were refuted, not that E holds no true law.
+- Nothing here is called new without duet's equivalence and literature checks.
+
+**Data:**
+- `work/pairs/gpu/`: the four streams, zstd, 1.9 GB.
+- `work/pairs/release/`: the sets of the reservoir and the two top lists, the aggregates and SHA256SUMS. Not
+  published yet.
+- Round 2 (preregistered 1a3f3d1) reruns the census with the check's countermodels and with duet's union corpus.
+
 ## Settling: what the two survivors are (12 Dec 2026; post-close; G1 and G2 preregistered, the rest post hoc)
 
 The user asked for a deeper look at the two theories left at level 8, `1d0a5211` and `71fd2cc6`: do they share a
