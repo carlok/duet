@@ -2,6 +2,59 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Deep: the 152 open items of the census again, with long budgets (written 14 Dec 2026, 08:03 UTC; post-close)
+
+The user approved my recommendation ("run the 152 open items overnight") with "ok but caffeinate" and "one stage at a
+time with output saved progressively so we can close safely". The second prover check of Pairs round 2 left 152
+(pair, law) items open in 70 of its 500 random pairs (`notes/pairs_open_items.txt`). Each asks whether two laws A, B
+imply a law L that holds in every probe model of A and B and that a probe refutes for A alone and for B alone. E (20 s),
+Mace4 (2 to 8 elements, 30 s) and Vampire's finite model builder (30 s) settled none.
+
+**Seen before this entry:**
+- the 152 items and their round-2 records: E saturated without a certificate on 42; Mace4 searched completely only up
+  to size 3 on 23, 4 on 67, 5 on 37, 6 on 9, 7 on 6 and 8 on 10;
+- two smoke tests of `soup.pairs_gpu.deep` at 5% of the budgets on the first items in the run order (the first 6, then
+  the first 5 stage by stage, stopped in the middle and resumed). They saw outcomes for those items: in the first, 2
+  refuted by a certified convergent system, 1 by an affine model over GF(8) (check_finite passed, law vector agrees),
+  3 open; in the second, the same 2 refuted and 3 open, with 22 steps after the resume and no step lost or repeated.
+  The smoke data was deleted; the run starts from nothing.
+
+**Protocol** (`soup/pairs_gpu/deep.py` at the commit of this entry; its docstring is the specification):
+- **Stages**, run one at a time over every item still undecided; an item leaves at its first decision:
+  1. linear and affine models over finite rings (`soup.linear`, q ≤ 64, affine q ≤ 16), 60 s: refuted;
+  2. E 300 s: proved; if E saturates, `soup.confluence` 300 s, and a certified convergent system refutes (an
+     infinite model);
+  3. Twee 120 s: proved;
+  4. Vampire `--mode casc` 300 s: proved;
+  5. Vampire's finite model builder from size 2, 300 s: refuted;
+  6. Mace4 on 2 to 10 elements, 300 s: refuted.
+- Every finite model passes `check_finite` (law vector included) and is stored in `work/pairs/r2b/deep/corpus/`.
+  Linear models over rings of more than 13 elements are checked by `soup.linear` on their tables (exhaustively or by
+  sampling, recorded).
+- 4 jobs; within a stage, the seeded order 4111. One JSON line per (item, stage) in `work/pairs/r2b/deep/steps.jsonl`,
+  flushed when the step ends. A stop loses only the steps in flight, and the same command resumes.
+- **Budget:** no new step after 12 hours (43,200 s on the monotonic clock). The Mac runs `caffeinate` for as long as
+  the container runs. If the run is stopped or the Mac sleeps, it is resumed with the same command, and the restarts
+  are listed as deviations. Items not finished are reported as incomplete.
+
+**Predictions** (on the items that finish all their stages):
+- **D1:** at least half of the 152 are decided, proved or refuted.
+- **D2:** among the decided, refutations outnumber proofs.
+
+**Exploratory, no prediction:**
+- the stage that decides each item, and the model sizes;
+- the E proof lengths of the proved items, with the longest few written out;
+- the survivors: their pairs, and for each surviving pair, whether a law has the "one map undoes another" shape for
+  which the 6 Dec test applies (`notes/survivors_austin.py`: add the reverse as an axiom and run E). If E then proves
+  the goal, the goal holds in every finite model and no finite search can refute it.
+
+**Caveats:**
+- The budgets are longer, not unbounded. "Open" means open at these budgets.
+- The items come from one random sample of 500 pairs. A proof here is a proof of one implication between two specific
+  laws.
+- Nothing is called new or deep in itself. A long proof is reported as a long proof.
+- No language model takes part (rule 6).
+
 ## Pairs, round 2: the census again with more probes (written 13 Dec 2026, 20:54 UTC, while round 1's prover check and CPU replication ran; post-close)
 
 The user's "Yes, after the check" approved my question: should the next GPU round re-run the census with the new
