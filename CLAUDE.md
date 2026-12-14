@@ -610,7 +610,8 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     - Cost about $1.05 of GPU time over both rounds; no pod or volume left. The key is passed only by a read-only
       mount into a container, and sent only in the Bearer header (`soup.pairs_gpu.pod`). Never print or commit it.
     - Data: `work/pairs/{gpu,r2a/gpu,r2b/gpu}` (streams in zstd, aggregates), checks in `work/pairs/check` and
-      `work/pairs/r2b/check`. Raw CPU replication streams (27 GB) in `work/pairs/cpu`, `work/pairs/r2a/cpu`.
+      `work/pairs/r2b/check`. The CPU replications keep their manifests and aggregates in `work/pairs/cpu`,
+      `work/pairs/r2a/cpu`; their raw streams (27 GB, equal to the GPU's) were deleted on the user's word (14 Dec).
       Published as the GitHub release `pairs-2026-12-14` (20 assets, 7.9 GB; staged in `work/pairs/gh_release`, symlinks
       for the streams).
 
