@@ -137,3 +137,14 @@ def test_compare_transitions_small():
     both = (c1 == 3) & (c2 == 3)
     assert mv.sum() == both.sum()
     assert enter == np.flatnonzero((c1 != 3) & (c2 == 3))[:10].tolist()
+
+
+def test_clopper_pearson_log_space_matches_fn():
+    """check.clopper_pearson (log space) equals soup.fn.clopper_pearson where fn works, and runs at n = 2,000."""
+    from soup.fn import clopper_pearson as cp_fn
+    from soup.pairs_gpu.check import clopper_pearson as cp_log
+    for k, n in ((0, 10), (3, 10), (10, 10), (5, 65), (40, 200), (199, 200), (600, 700)):
+        a, b = cp_fn(k, n), cp_log(k, n)
+        assert abs(a[0] - b[0]) < 1e-9 and abs(a[1] - b[1]) < 1e-9, (k, n, a, b)
+    lo, hi = cp_log(1500, 2000)
+    assert 0.72 < lo < 0.75 < hi < 0.77

@@ -193,8 +193,30 @@ def run(jobs=4, wall=21600):
     print(json.dumps({'end': _utc(), 'ran': n, 'not_reached': left, 'elapsed': round(time.monotonic() - t0)}), flush=True)
 
 
+def clopper_pearson(k, n, alpha=0.05):
+    """soup.fn.clopper_pearson with the binomial terms in log space: the same bisection, but no float overflow for
+    n in the thousands (fn's comb(n, i) * p ** i overflows near n = 1,500)."""
+    from math import exp, lgamma, log
+    lc = [lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1) for i in range(n + 1)]
+
+    def cdf(p, j):
+        if p <= 0.0: return 1.0
+        if p >= 1.0: return 1.0 if j >= n else 0.0
+        lp, lq = log(p), log(1 - p)
+        return min(1.0, sum(exp(lc[i] + i * lp + (n - i) * lq) for i in range(j + 1)))
+
+    def root(f):
+        lo, hi = 0.0, 1.0
+        for _ in range(100):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if f(mid) < alpha / 2 else (lo, mid)
+        return (lo + hi) / 2
+    lower = 0.0 if k == 0 else root(lambda p: 1 - cdf(p, k - 1))
+    upper = 1.0 if k == n else root(lambda p: 1 - cdf(p, k) - (1 - alpha))
+    return lower, upper
+
+
 def _cp(k, n):
-    from ..fn import clopper_pearson
     return tuple(round(float(v), 4) for v in clopper_pearson(k, n))
 
 
