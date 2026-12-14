@@ -1,0 +1,10 @@
+overall streams equal: True {'packed.u32': 'efc50ad62969bbd5', 'syn_pidx.i64': '68786769b4e33ab4', 'syn_hash.u64': '2f60fa22ce7fc559', 'syn_aux.u64': 'bd1a3be9d42a3595'}
+GPU tiles 26 CPU tiles 51 CPU backend cpu 8 CPU secs 14710.3 GPU secs 351.9
+GPU tiles re-hashed from CPU streams: mismatches [] (of 104 )
+trailing bytes left: {'packed.u32': 0, 'syn_pidx.i64': 0, 'syn_hash.u64': 0, 'syn_aux.u64': 0}
+cnt.npy equal
+first.npy equal
+last.npy equal
+hist.npz arrays 6 differ: [] missing in cpu: []
+lists.npz arrays 6 differ: [] missing in cpu: []
+distinct.npz arrays 6 differ: [] missing in cpu: []
