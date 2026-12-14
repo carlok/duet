@@ -104,7 +104,12 @@ both rounds was about $1.05 of the $10. No pod or network volume is left.
 
 **Data:** `work/pairs/r2a/gpu/` (2.2 GB) and `work/pairs/r2b/gpu/` (3.1 GB): the four streams in zstd, the
 aggregates, the transition tables (`vs_r1.json`, `vs_r2a.json`) and SHA256SUMS. Pod logs are in `work/pairs/r2pod/`.
-Not published yet.
+- **GitHub release `pairs-2026-12-14`** (20 assets, 7.9 GB; built by `soup.pairs_gpu.release` per arm, then tar):
+  - the four streams of each arm (r1, r2a, r2b);
+  - each arm's tables, with the reservoir's and top lists' sets recomputed and checked;
+  - the two prover checks with their models;
+  - the probe files;
+  - a README and SHA256SUMS. GitHub's asset digests match SHA256SUMS (18 of 18).
 
 ## Pairs: a census of guessed synergy over every pair of laws (13–14 Dec 2026; post-close; preregistered)
 
@@ -186,8 +191,8 @@ laws ran within the 6-hour budget, and every model passed `check_finite`.
 
 **Data:**
 - `work/pairs/gpu/`: the four streams, zstd, 1.9 GB.
-- `work/pairs/release/`: the sets of the reservoir and the two top lists, the aggregates and SHA256SUMS. Not
-  published yet.
+- `work/pairs/release/`: the sets of the reservoir and the two top lists, the aggregates and SHA256SUMS.
+- Published with round 2 in the GitHub release `pairs-2026-12-14` (above).
 - Round 2 (preregistered 1a3f3d1; the section above) reran the census with the check's countermodels and with duet's
   union corpus.
 

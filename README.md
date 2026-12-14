@@ -132,6 +132,7 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   - The provers then refute far fewer guessed laws (47% in a random sample, p = 2.6 × 10⁻⁵³), and half of the sampled
     pairs have a proved emergent law. So **at least about 5% of all two-law theories have real synergy** (95%
     4.6–5.6%): a law that the two laws prove together and that a finite model refutes for each alone.
+  - Data: the GitHub release [`pairs-2026-12-14`](https://github.com/carlok/duet/releases/tag/pairs-2026-12-14) (7.9 GB).
 - **After the close: the Det scan (3 Dec; preregistered).** In named theories one operation often fixes the other
   (Det, below). One night run tested all 3,401 structured theories for it. Only 26 (0.8%) are determined, against
   6.7% of random theories.

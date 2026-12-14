@@ -611,6 +611,9 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       mount into a container, and sent only in the Bearer header (`soup.pairs_gpu.pod`). Never print or commit it.
     - Data: `work/pairs/{gpu,r2a/gpu,r2b/gpu}` (streams in zstd, aggregates), checks in `work/pairs/check` and
       `work/pairs/r2b/check`. Raw CPU replication streams (27 GB) in `work/pairs/cpu`, `work/pairs/r2a/cpu`.
+      Published as the GitHub release `pairs-2026-12-14` (20 assets, 7.9 GB; staged in `work/pairs/gh_release`, symlinks
+      for the streams).
+
     - **Pitfall: a Community pod may have no public IP.** It then has only the proxy SSH (no scp). Check `ssh.direct`
       in `pod wait` and delete at once; Secure pods had it both times. `pod create --stop-hours H` sets `stopAt`.
     - **Pitfall: `nproc` on a pod is the host's** (128); the cgroup allowed 13.6 CPUs (`/sys/fs/cgroup/cpu.max`).
