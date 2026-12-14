@@ -58,9 +58,9 @@ ks = ('a0', 'a1', 'n', 'nsyn', 'packed', 'syn_pidx', 'syn_hash', 'syn_aux'); bad
 print('r2b tile 0 (rows', g['a0'], '-', g['a1'], ') GPU vs CPU differing:', bad); raise SystemExit(1 if bad else 0)"
 
 step "transition tables"
-$PY -m soup.pairs_gpu.compare --a pairs/r1/gpu --b pairs/r2a/gpu --out pairs/r2a/vs_r1.json
-$PY -m soup.pairs_gpu.compare --a pairs/r1/gpu --b pairs/r2b/gpu --out pairs/r2b/vs_r1.json
-$PY -m soup.pairs_gpu.compare --a pairs/r2a/gpu --b pairs/r2b/gpu --out pairs/r2b/vs_r2a.json
+PAIRS_ROOT=pairs/r2b $PY -m soup.pairs_gpu.compare --a pairs/r1/gpu --b pairs/r2a/gpu --out pairs/r2a/vs_r1.json
+PAIRS_ROOT=pairs/r2b $PY -m soup.pairs_gpu.compare --a pairs/r1/gpu --b pairs/r2b/gpu --out pairs/r2b/vs_r1.json
+PAIRS_ROOT=pairs/r2b $PY -m soup.pairs_gpu.compare --a pairs/r2a/gpu --b pairs/r2b/gpu --out pairs/r2b/vs_r2a.json
 
 step "compress"
 for X in r2a r2b; do

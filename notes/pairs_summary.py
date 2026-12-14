@@ -1,7 +1,8 @@
 """Pairs (PREREGISTRATION.md "Pairs"): the census's numbers from the GPU aggregates in work/pairs/gpu/.
 Run: podman run --rm -i -v "$PWD/work:/data:ro" -e PYTHONPATH=/app soup:fn python3 - < notes/pairs_summary.py
-(output: notes/pairs_summary.out)."""
+(output: notes/pairs_summary.out; with -e PAIRS_OUT=pairs/r2a/gpu or r2b, notes/pairs_r2a_summary.out ...)."""
 import json
+import os
 
 import numpy as np
 
@@ -9,7 +10,7 @@ from soup.data import LAWS
 from soup.paths import data
 from soup.pairs_gpu.check import unpair
 
-D = data('pairs/gpu')
+D = data(os.environ.get('PAIRS_OUT', 'pairs/gpu'))      # round 2: pairs/r2a/gpu, pairs/r2b/gpu
 h = np.load(D / 'hist.npz')
 L = np.load(D / 'lists.npz')
 dz = np.load(D / 'distinct.npz')

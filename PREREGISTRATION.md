@@ -2439,3 +2439,19 @@ No random theory and no T4 theory had been profiled.
       the GPU's 26 tile boundaries: 104 of 104 equal (`notes/pairs_replication.py`).
     - **The interval.** `soup.fn.clopper_pearson` overflows near n = 1,500. `check.py` uses a log-space copy, equal to
       fn's where fn works (test).
+29. **Pairs round 2: the pod, the R2b gate-0 split, and two restarts of the last pod step (written 14 Dec 2026, 02:15
+    UTC, after the pod was deleted; the prover check and the R2a replication still running).**
+    - **The pod.** The catalogue listed Community 4090s with high availability. The first Community pod got no direct
+      SSH port (no public IP, proxy only, so no scp) and was deleted after about 11 minutes (billed 3.9 min, $0.02).
+      Three more Community creates were refused ("no instances available"). Round 2 ran on a Secure 4090 at $0.89/h,
+      as the entry allows, from 01:19 to 02:11 UTC (52 min, about $0.77 by the clock; the bill lags).
+    - **Threads.** `nproc` on the pod said 128, but its cgroup allows 13.6 CPUs (`cpu.max`). The pod script was set to
+      16 numba threads and 16 zstd threads before the upload (committed in 1df6884, a minute after the launch). The
+      outputs do not depend on the thread count (gate 3, the regression).
+    - **R2b's gate 0.** The entry says R2b runs gate 0 on the pod. duet's side (its `Corpus` over the union stores and
+      the frozen check models, 595 s) was computed on the Mac, which had the memory, and uploaded. The pod built its own
+      bundle and compared it against those answers.
+    - **The last step.** The transition-table step first failed because its data root was not set (`bundle.npz` not
+      found). It was fixed in `pod_r2.sh` and resumed from that step. My first resume script lacked the script's `step`
+      helper and failed too, and the pod sat idle for 13 minutes (about $0.19) before the second resume. No output of an
+      earlier step was rerun or changed.
