@@ -2,6 +2,110 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Pairs, round 2: the census again with more probes (14 Dec 2026; post-close; preregistered)
+
+The user approved a second GPU round with the check's countermodels added to the probes ("Yes, after the check").
+Preregistration: "Pairs, round 2", commit 1a3f3d1; deviation 29. Code: `soup/pairs_gpu/` at 1df6884, plus the data-root fix
+of the comparison step (6f2968c). Same pairs, classes and outputs as round 1 (below).
+
+**Arms:**
+
+| Arm | Probes | Extra structures | of them non-degenerate |
+| --- | ---: | ---: | ---: |
+| Round 1 | 12,509 | 0 | 0 |
+| R2a: + the round-1 check's countermodels | 13,592 | 1,083 | 938 |
+| R2b: + duet's union corpus, then R2a's | 76,511 | 64,002 | 63,477 |
+
+**Validation.** Every check found 0 mismatches.
+- **Regression:** on the pod, the new kernel ran round 1's bundle (rebuilt there from the first 12,509 probe rows).
+  All 26 tiles gave round 1's four stream hashes (179 s).
+- **Gates, in both arms:**
+  - Gate 0: CPU against duet's `Corpus` over the same stores (43,642 pairs).
+  - Gate 1: GPU against duet.
+  - Gate 2: GPU against the CPU reference on 10⁶ pairs.
+  - Gate 3: 40 whole rows.
+  - Gate 4: all 1,677 refuted (pair, law) items of round 1 have the law out of E.
+- **Replication:**
+  - R2a in full on the Mac's CPU (8 threads, 6,706 s; GPU 197 s): all four streams, the 26 tiles re-hashed (104 of 104)
+    and every aggregate equal (`notes/pairs_r2a_replication.out`).
+  - R2b: the first tile of 2 × 10⁷ pairs gave the same hashes on the pod's GPU and CPU.
+  - R2b's bundle, rebuilt on the Mac for the check, equals the pod's in every array, and I(A) has the same hash.
+- **Round 1's laws** (`notes/pairs_r2_stay.py`, `.out`):
+  - All 255 laws round 1 proved emergent are still in E in both arms, as they must be.
+  - The new probes refute 33 of round 1's 154 open laws (S1 22 of 36, S2 11 of 118).
+
+**Classes** (`notes/pairs_summary.py` with `PAIRS_OUT`, `notes/pairs_r2a_summary.out`, `notes/pairs_r2b_summary.out`):
+
+| Class | Round 1 | R2a | R2b |
+| --- | ---: | ---: | ---: |
+| 0: no probe model | 1,641,541,480 | 1,640,476,887 | 1,637,862,826 |
+| 1: degenerate models only | 755,959,190 | 715,886,175 | 630,916,053 |
+| 2: E empty | 6,564,777 | 7,741,213 | 20,769,466 |
+| 3: guessed synergy | 142,665,949 (5.602%) | 182,627,121 (7.171%) | 257,183,051 (10.099%) |
+| class 3 among pairs with a non-degenerate model | 95.6% | 95.9% | 92.5% |
+| distinct I(A,B) in class 3 | 20,986,037 | 30,282,024 | 73,702,008 |
+| median \|E\| / median \|M\| in class 3 | 203 / 67 | 211 / 63 | 155 / 296 |
+| laws emergent in some pair | 30,538 | 32,935 | 34,648 |
+
+- **Q1 fails:** the class-3 share rose at each step, 5.602% → 7.171% → 10.099%.
+- **Q2 fails:** R2b is 80% above round 1, not 10% below.
+- **Q3 holds:** among the 132,365,397 pairs in class 3 in both round 1 and R2b, |E| fell for 107,385,105 (81.1%) and rose
+  for 14,228,258 (10.7%).
+- **Why class 3 grew** (`notes/pairs_r2_compare.py`, `.out`; tables made on the pod by `soup.pairs_gpu.compare`):
+  - Of round 1's 142.7M class-3 pairs, only 10.3M (7.2%) left class 3 in R2b, all of them to class 2.
+  - 124.8M pairs entered, 120.4M of them from class 1: pairs whose round-1 models were all degenerate got their first
+    non-degenerate ones from duet's corpora.
+  - A pair with a few models shows many emergent laws. So more probes thin E where a pair already had models, and
+    create new candidates where it had none. Guessed synergy depends on the probe set; it does not settle at a fixed
+    share.
+
+**The second prover check** (R2b only; `soup.pairs_gpu.check` with `PAIRS_ROOT=pairs/r2b`; `notes/pairs_r2_check.py`,
+`.out`). The protocol was as in round 1, with 657 new models, all passing `check_finite`. It took 7,976 s for 2,047 laws,
+none left unreached.
+
+| Sample | Laws | Proved | Refuted | Open | Refuted / checked (95%) | Pairs confirmed | Pairs false |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| S1′: R2b's top 200 by \|E\| | 600 | 210 | 390 | 0 | 65.0% (61.0–68.8%) | 116 | 84 |
+| S2′: 500 from R2b's reservoir | 1,447 | 609 | 686 | 152 | 47.4% (44.8–50.0%) | 253 | 190 |
+
+- **Q4 holds:**
+  - S1′ against S1: 65.0% against 94.0% (Fisher two-sided p = 5.8 × 10⁻³⁸).
+  - S2′ against S2: 47.4% against 74.9% (p = 2.6 × 10⁻⁵³).
+  - Half of S2′'s pairs are confirmed (253 of 500, against 125).
+- **The top of the |E| list is mostly definitions:**
+  - 184 of S1′'s 200 pairs have one law that defines ∘ as a term in · (x·(x·y) = y∘x in 47, (x·y)·y = x∘y in 42), which
+    duet's search filters out.
+  - The other law is then a ·-law, and every consequence of it reappears written with ∘. 105 of S1′'s 116 confirmed
+    pairs are of this kind.
+  - The reservoir has 4 such pairs in 500.
+- **A lower bound on real synergy.**
+  - A confirmed pair has a law that A and B prove together, and a probe refutes it for A alone and for B alone.
+  - So the class-3 share times the reservoir's confirmed share bounds from below the share of all pairs with a proved
+    emergent law:
+    - round 1: 1.40% (95% 1.19–1.63%);
+    - **R2b: 5.11% (4.66–5.56%)**, about 130M of the 2.55 × 10⁹ pairs;
+    - **without definitional pairs: 5.07% (4.62–5.52%).**
+  - The interval covers only the sampling of the 500 pairs, and at most 3 laws were checked per pair.
+- **What the confirmed pairs look like:**
+  - 185 of the 253 confirmed S2′ pairs are two bridges, against 377 of all 500.
+  - 94 of the 609 proved laws have one variable, so the diagonal attractor of duet's search is not what dominates here.
+
+**Cost.** The Community pod got no direct SSH and was deleted (billed $0.02); no Community 4090 was then left. Round 2
+ran on a Secure 4090 at $0.89/h, from 01:19 to 02:11 UTC: 52 min, about $0.77 by the clock (the bill had not caught up
+at writing). The benchmark had projected 0.12 GPU-hours, with the sweeps taking 197 s and 281 s. GPU spending over
+both rounds was about $1.05 of the $10. No pod or network volume is left.
+
+**Caveats:**
+- duet's corpora are the search's own countermodels, so R2b's probes are not a uniform sample of anything.
+- The lower bound counts a pair only when one of its 3 checked laws was proved.
+- A proved emergent law can still be cheap: a law that makes an operation ignore an argument (duet's IGNORE set) is
+  not filtered here, and neither are definitions in longer terms.
+- Nothing here is called new.
+
+**Data:** `work/pairs/r2a/gpu/` (2.2 GB) and `work/pairs/r2b/gpu/` (3.1 GB): the four streams in zstd, the
+aggregates, the transition tables (`vs_r1.json`, `vs_r2a.json`) and SHA256SUMS. Pod logs are in `work/pairs/r2pod/`.
+Not published yet.
+
 ## Pairs: a census of guessed synergy over every pair of laws (13–14 Dec 2026; post-close; preregistered)
 
 The user asked for an exhaustive GPU census of level-0 synergy in every two-law theory, on a RunPod GPU with a $10
@@ -84,7 +188,8 @@ laws ran within the 6-hour budget, and every model passed `check_finite`.
 - `work/pairs/gpu/`: the four streams, zstd, 1.9 GB.
 - `work/pairs/release/`: the sets of the reservoir and the two top lists, the aggregates and SHA256SUMS. Not
   published yet.
-- Round 2 (preregistered 1a3f3d1) reruns the census with the check's countermodels and with duet's union corpus.
+- Round 2 (preregistered 1a3f3d1; the section above) reran the census with the check's countermodels and with duet's
+  union corpus.
 
 ## Settling: what the two survivors are (12 Dec 2026; post-close; G1 and G2 preregistered, the rest post hoc)
 

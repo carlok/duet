@@ -1,0 +1,46 @@
+Q4: refuted / checked laws, round 1 against R2b
+  S1: 564/600 = 94.0% -> S1': 390/600 = 65.0% (95% 61.0%-68.8%); Fisher two-sided p = 5.78e-38; holds: True
+      proved 0 -> 210, open 36 -> 0; pairs confirmed 0 -> 116, false 171 -> 84 of 200
+  S2: 1113/1486 = 74.9% -> S2': 686/1447 = 47.4% (95% 44.8%-50.0%); Fisher two-sided p = 2.57e-53; holds: True
+      proved 255 -> 609, open 118 -> 152; pairs confirmed 125 -> 253, false 327 -> 190 of 500
+
+A lower bound on pairs with a proved emergent law (a law that A and B prove, refuted by a probe for A alone and for B alone):
+  R1: class 3 5.602% x confirmed 125/500 = 1.40% of all pairs (95% 1.19%-1.63%), about 36M pairs
+  R2b: class 3 10.099% x confirmed 253/500 = 5.11% of all pairs (95% 4.66%-5.56%), about 130M pairs
+
+== R2b S1': 600 laws
+  proved: 210; variables {1: 9, 2: 50, 3: 93, 4: 47, 5: 10, 6: 1}; operations {'bridge': 194, '·': 14, '∘': 2}
+  refuted: 390; variables {1: 4, 2: 89, 3: 182, 4: 102, 5: 11, 6: 2}; operations {'bridge': 343, '·': 16, '∘': 31}
+  confirmed pairs by type: {('bridge', '∘'): 79, ('bridge', 'bridge'): 28, ('bridge', '·'): 9}  all pairs: {('bridge', '∘'): 104, ('bridge', 'bridge'): 81, ('bridge', '·'): 15}
+  distinct laws among the pairs: 133; commonest: [('x · (x · y) = y ∘ x', 47), ('(x · y) · y = x ∘ y', 42), ('x · y = (x ∘ y) ∘ x', 11)]
+  commonest proved laws: [('x · x = x ∘ ((x · x) ∘ x)', 2), ('x · (y · z) = x · (y ∘ w)', 2), ('(x · x) · x = y · (z · y)', 2), ('(x · y) · y = (x · x) ∘ x', 2)]
+  shortest confirmed pairs (A | B => L):
+    x · (x · y) = y ∘ x  |  x · (y · (x · z)) = y · y  =>  x · (y ∘ y) = (y ∘ y) ∘ x
+    x · (x · y) = y ∘ x  |  x · (y · (x · z)) = w · w  =>  (x · y) · (z ∘ z) = z ∘ z
+    x · (x · y) = y ∘ x  |  x · (y · (z · w)) = u · u  =>  (x · x) ∘ x = (y ∘ y) ∘ x
+    x · (x · y) = y ∘ x  |  x · (x · (y ∘ x)) = z · z  =>  (x · y) · (z ∘ z) = x ∘ x
+    x · (x · y) = y ∘ x  |  x · (x · (y ∘ z)) = z · z  =>  x · (x ∘ x) = (x ∘ y) ∘ z
+    x · (x · y) = y ∘ x  |  x · (y · (z ∘ x)) = y · y  =>  x · (y · y) = y · (x ∘ x)
+
+== R2b S2': 1447 laws
+  proved: 609; variables {1: 94, 2: 275, 3: 186, 4: 47, 5: 7}; operations {'bridge': 493, '·': 64, '∘': 52}
+  refuted: 686; variables {1: 228, 2: 313, 3: 120, 4: 24, 5: 1}; operations {'bridge': 513, '·': 79, '∘': 94}
+  open: 152; variables {1: 55, 2: 68, 3: 29}; operations {'bridge': 108, '∘': 22, '·': 22}
+  confirmed pairs by type: {('bridge', 'bridge'): 185, ('bridge', '∘'): 33, ('bridge', '·'): 33, ('·', '·'): 2}  all pairs: {('bridge', 'bridge'): 377, ('bridge', '∘'): 63, ('bridge', '·'): 53, ('·', '∘'): 5, ('·', '·'): 2}
+  distinct laws among the pairs: 984; commonest: [('x · (x · y) = x ∘ (z ∘ x)', 2), ('(x · y) · y = (z ∘ y) ∘ x', 2), ('x ∘ (x · ((y · x) · y)) = x', 2)]
+  commonest proved laws: [('x ∘ (x ∘ (x ∘ x)) = x ∘ x', 3), ('(x ∘ x) ∘ x = (y ∘ y) ∘ x', 3), ('(x ∘ x) ∘ (x ∘ x) = x ∘ x', 3), ('(x · x) ∘ y = (x · x) ∘ z', 3)]
+  shortest confirmed pairs (A | B => L):
+    x ∘ (x · y) = x  |  x · ((x · y) ∘ y) = y · x  =>  x ∘ ((y · (z · y)) · x) = x
+    x ∘ ((y ∘ z) · x) = x  |  (x · x) ∘ (x · y) = x  =>  x ∘ (x · ((y ∘ x) · z)) = x
+    ((x · y) · z) · z = z  |  ((x ∘ y) ∘ x) · z = z  =>  ((x ∘ y) ∘ (x · x)) · z = z
+    x · (y · z) = w · w  |  (x ∘ (y ∘ y)) · x = x · y  =>  (x · x) · y = z · (y · y)
+    x · (x ∘ y) = x ∘ x  |  x ∘ (y ∘ (y ∘ z)) = y ∘ y  =>  x · (x ∘ (y · y)) = z ∘ z
+    x · y = x ∘ (x ∘ y)  |  (x ∘ (y · y)) · y = y ∘ x  =>  (x · (x ∘ x)) · x = x ∘ x
+
+Definitional pairs (A or B is x∘y = a term in · alone, or the reverse; duet's search skips these):
+  R1 S1: definitional 0 of 200 pairs; confirmed 0, of them definitional 0, not definitional 0
+  R1 S2: definitional 6 of 500 pairs; confirmed 125, of them definitional 1, not definitional 124
+    lower bound without definitional pairs: 1.39% of all pairs (95% 1.18%-1.61%)
+  R2b S1: definitional 184 of 200 pairs; confirmed 116, of them definitional 105, not definitional 11
+  R2b S2: definitional 4 of 500 pairs; confirmed 253, of them definitional 2, not definitional 251
+    lower bound without definitional pairs: 5.07% of all pairs (95% 4.62%-5.52%)

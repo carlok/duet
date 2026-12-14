@@ -122,6 +122,16 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   none is claimed new. The last run was X12. What the
   runs show together is in [`docs/patterns.md`](docs/patterns.md), and what is left in
   [`docs/open-problems.md`](docs/open-problems.md).
+- **After the close: every pair of laws (13–14 Dec; preregistered; REPORT, "Pairs" and "Pairs, round 2").** A GPU
+  census computed duet's cheap synergy test for all 2.55 × 10⁹ two-law theories, twice. Every validation gate and both
+  CPU replications agreed exactly. It cost about $1 of GPU time.
+  - With duet's 12,509 base probes, 5.6% of pairs look synergetic. Provers refute most of the guessed laws: 94% at the
+    top of the list, 75% in a random sample.
+  - With 76,511 probes (duet's corpora added) the share rises to 10.1%. Pairs that had only degenerate models gain
+    real ones, so guessed synergy depends on the probe set and does not settle.
+  - The provers then refute far fewer guessed laws (47% in a random sample, p = 2.6 × 10⁻⁵³), and half of the sampled
+    pairs have a proved emergent law. So **at least about 5% of all two-law theories have real synergy** (95%
+    4.6–5.6%): a law that the two laws prove together and that a finite model refutes for each alone.
 - **After the close: the Det scan (3 Dec; preregistered).** In named theories one operation often fixes the other
   (Det, below). One night run tested all 3,401 structured theories for it. Only 26 (0.8%) are determined, against
   6.7% of random theories.

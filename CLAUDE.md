@@ -97,6 +97,7 @@ by the whole theory but by no single law of it.
 | `sc.py` | C4: the single-cell hypothesis SC, a syntactic classification of N1's or N2's candidates |
 | `clone.py`, `reach.py` | Reach (30 Nov): `clone.clo2` closes a finite algebra's binary term operations by depth (fast paths for groups and commutative rings; capped closures keep a transpose-closed prefix), with congruences, SI and the tier P/S/U (`clone.tier`: P when every invariant-preserving binary operation is a term). `reach.py`: 23 classes (R2's 12 + `ENTRIES2`), hand-built and Mace4 members, the frozen library (`reach library`, `reach hash`), numba pair search (`run --set controls\|n2\|null`, one child per theory), tier-2 proofs (`prove`) |
 | `cores.py` | Cores (30 Nov–1 Dec, preregistered): minimal proving subsets ("cores") of each (theory, emergent law) pair, the union-corpus filter then E (10 s, 500k clauses), cached by the canonical (S, L) under the 8 relabellings in `check/cores_cache.json`; `run --select structured\|others --out ...` (one child per batch of 150), `report` (C1–C3), `explained` |
+| `pairs_gpu/` | Pairs (13–14 Dec, preregistered): level 0 for every pair of laws on a GPU. `prep` (bundle: packed law × probe bits; `export --stores` on the Mac, `build [--src] [--base]` anywhere), `ref` (numba CPU reference, `implied` = I(A)), `kernel` (CuPy, per-row shared-memory stride, opt-in above 48 KB), `agg` (histograms, lists, reservoir, distinct hashes), `run` (`bench`, `sweep`, `regress`), `sweep_cpu`, `gates` (0–4), `check` (prover check: items, run, summary; `PAIRS_CHECK`, `PAIRS_STORE`), `compare` (transition tables), `release`, `pod` (RunPod REST: create with `--stop-hours`, wait, delete), `pod_r2.sh`; data root `PAIRS_ROOT` (`root.P`) |
 | `mark.py`, `sep.py`, `gap.py`, `det.py`, `scv.py`, `stats.py` | Phase 1 of the review of bd131ec (REPORT, post hoc): Mark (13 fixed commutator and Lie-ring models, vectorized `holds`, hits under the 8 relabellings); Sep (Mace4 2–6 then Vampire FMB on the unknown dedupe pairs); Gap (L2(T) from the 256 two-element pairs, gap against the union corpus, a greedy corpus-level cover; `prove` checks it on a sample, deviation 19); Det (Padoa: finite certificate n ≤ 3, then E and Vampire on the doubled theory, `doubled` writes the TPTP with h; since 3 Dec also `scan` over every structured theory, one per family first, JSON lines in `check/det_scan.jsonl`, budget on `time.monotonic()`, and `confirm` with `hidden`/`hidden_param` per determined theory); SCV (SC presentation among corpus-implied laws, greedy, then E both ways); `stats` Mann–Whitney and two-sided Fisher |
 | `novelty.py` | N1 (preregistered): gate (works, nothing identifies it, one per dedupe class) and order (off-diagonal law, no classical model, not related, sizes, axiom size, score); writes `notes/candidates_table.md` (known / not known) and, with `--readme`, the README's live block between `<!-- candidates:start -->` and `<!-- candidates:end -->`. Rerun after every run's checks |
 | `catalogue.py`, `rediscover.py` | R1: 13 known two-operation structures (10 of T3 + doppelsemigroups, weakly associative lattices, Δ-bijective pairs marked `post_hoc`); which of them each verified theory is a fragment, subvariety or equivalent of, under the 8 relabellings (model filter, then E). Post hoc only, never in the search (rule 6). `--summary [--candidates]` |
@@ -596,6 +597,28 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       small lemmas, each from the few axioms it needs.
     - **Pitfall: the Podman VM can restart under a run.** It did at 09:10 UTC, coming back with 24 GB instead of 16
       (not by us). A dropped connection is not a crash of the script: check `podman machine list` first.
+  - **13–14 Dec, post-close: Pairs, every pair of laws on a GPU** (the user's pasted census request, a RunPod key in
+    a file outside the repo, a $10 budget; "Yes, after the check" for round 2; REPORT "Pairs" and "Pairs, round 2";
+    deviations 28, 29). The project stays closed; funnel, families and paper unchanged.
+    - **Round 1** (12,509 base probes): 5.602% of the 2,546,731,396 pairs in class 3 (guessed synergy). The check
+      refuted 94.0% of S1's laws (top 200 by |E|) and 74.9% of S2's (500 from the reservoir). CPU replication identical.
+    - **Round 2:** R2a adds the check's 1,083 models (7.171%), R2b also duet's union corpus (76,511 probes, 10.099%).
+      Q1, Q2 fail (class 3 grows: pairs with only degenerate models gain real ones), Q3, Q4 hold. The second check
+      refuted 65.0% (S1′) and 47.4% (S2′); half the S2′ pairs are confirmed. Lower bound: **5.11% of all pairs have
+      a proved emergent law** (95% 4.66–5.56%; 5.07% without definitional pairs). The top of R2b's |E| list is
+      definitions (184 of 200).
+    - Cost about $1.05 of GPU time over both rounds; no pod or volume left. The key is passed only by a read-only
+      mount into a container, and sent only in the Bearer header (`soup.pairs_gpu.pod`). Never print or commit it.
+    - Data: `work/pairs/{gpu,r2a/gpu,r2b/gpu}` (streams in zstd, aggregates), checks in `work/pairs/check` and
+      `work/pairs/r2b/check`. Raw CPU replication streams (27 GB) in `work/pairs/cpu`, `work/pairs/r2a/cpu`.
+    - **Pitfall: a Community pod may have no public IP.** It then has only the proxy SSH (no scp). Check `ssh.direct`
+      in `pod wait` and delete at once; Secure pods had it both times. `pod create --stop-hours H` sets `stopAt`.
+    - **Pitfall: `nproc` on a pod is the host's** (128); the cgroup allowed 13.6 CPUs (`/sys/fs/cgroup/cpu.max`).
+      Set thread counts from the pod's vCPUs.
+    - **Pitfall: a resume script cut from the middle of a script** lost its helper functions, and the pod sat idle 13
+      minutes. Cut from the top through the helpers, and `sh -n` is not enough: it accepts unknown commands.
+    - **Pitfall: zsh does not split `$O`** into ssh options either. Put them inline in a shell function.
+    - RunPod's `GET /billing/pods` gives billed minutes and amounts per pod per day; it lags by an hour or more.
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

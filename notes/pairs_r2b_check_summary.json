@@ -1,0 +1,111 @@
+{
+ "items_planned": 2047,
+ "items_run": 2047,
+ "S1": {
+  "laws": {
+   "planned": 600,
+   "checked": 600,
+   "proved": 210,
+   "refuted": 390,
+   "open": 0,
+   "error": 0,
+   "refuted_over_checked": 0.65,
+   "ci_checked": [
+    0.6103,
+    0.6882
+   ],
+   "refuted_over_decided": 0.65,
+   "ci_decided": [
+    0.6103,
+    0.6882
+   ],
+   "saturated_open": 0,
+   "model_sizes": [
+    0,
+    0,
+    0,
+    230,
+    140,
+    15,
+    4,
+    1,
+    0
+   ],
+   "by": {
+    "mace4": 389,
+    "fmb": 1
+   }
+  },
+  "pairs": {
+   "planned": 200,
+   "fully_checked": 200,
+   "confirmed": 116,
+   "false": 84,
+   "false_ci": [
+    0.3507,
+    0.4917
+   ]
+  },
+  "rescore": {
+   "models": 657,
+   "median_nE_before": 8453.0,
+   "median_nE_after": 1589.5,
+   "pairs_E_emptied": 0,
+   "laws_removed_share": 0.6356
+  }
+ },
+ "S2": {
+  "laws": {
+   "planned": 1447,
+   "checked": 1447,
+   "proved": 609,
+   "refuted": 686,
+   "open": 152,
+   "error": 0,
+   "refuted_over_checked": 0.4741,
+   "ci_checked": [
+    0.4481,
+    0.5002
+   ],
+   "refuted_over_decided": 0.5297,
+   "ci_decided": [
+    0.5021,
+    0.5572
+   ],
+   "saturated_open": 42,
+   "model_sizes": [
+    0,
+    0,
+    0,
+    307,
+    257,
+    50,
+    42,
+    21,
+    5,
+    4
+   ],
+   "by": {
+    "mace4": 603,
+    "fmb": 83
+   }
+  },
+  "pairs": {
+   "planned": 500,
+   "fully_checked": 500,
+   "confirmed": 253,
+   "false": 190,
+   "false_ci": [
+    0.3373,
+    0.4242
+   ]
+  },
+  "rescore": {
+   "models": 657,
+   "median_nE_before": 118.5,
+   "median_nE_after": 53.5,
+   "pairs_E_emptied": 61,
+   "laws_removed_share": 0.2695
+  }
+ }
+}
