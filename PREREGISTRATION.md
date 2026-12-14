@@ -2425,3 +2425,17 @@ No random theory and no T4 theory had been profiled.
       the 8 h) and reached all 3,401 theories, but ended at 14:43 UTC, not about 13:00. The per-theory seconds are
       monotonic and do not count the pause. The start and end times in `check/det_scan.jsonl` are VM wall-clock
       times and jump at the two chrony steps.
+28. **Pairs: E's time limit, a shared Mac, and the tile granularity of the replication (written 14 Dec 2026, 01:05
+    UTC, after the check and the replication).**
+    - **E ran past 20 s.** E 3.2.5's `--cpu-limit=20` let runs go on: 1,391 of the 2,086 items took more than 20 s of
+      wall time, up to 52 s, and 559 ended at `prove_e`'s wall-clock cap of 50 s as unknown. No outcome depends on it:
+      all 255 proofs came in at most 20 s, and Mace4 and FMB ran after every unproved E run as planned.
+    - **The check shared the Mac.** For its first 3.5 hours it ran beside the CPU replication (8 threads) and another
+      project's container (11–18 GB). The items run in a seeded random order, so the two windows are comparable: 7.4%
+      open among the 1,391 items that started beside the replication, 7.3% among the 695 after it. The mean item time
+      was 36.3 s against 21.6 s.
+    - **The replication's tiles.** The entry asks for every stream's hash per tile. The CPU run used tiles of 5 × 10⁷
+      pairs and the GPU run tiles of 10⁸, so the per-tile hashes were compared by re-hashing the CPU's raw streams at
+      the GPU's 26 tile boundaries: 104 of 104 equal (`notes/pairs_replication.py`).
+    - **The interval.** `soup.fn.clopper_pearson` overflows near n = 1,500. `check.py` uses a log-space copy, equal to
+      fn's where fn works (test).
