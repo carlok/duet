@@ -1,0 +1,37 @@
+== S1: 600 laws checked
+  refuted: 564; variables in L {1: 16, 2: 263, 3: 285}; operations in L {'bridge': 431, '·': 69, '∘': 64}
+  open: 36; variables in L {1: 4, 2: 21, 3: 11}; operations in L {'∘': 6, 'bridge': 25, '·': 5}
+== S2: 1486 laws checked
+  proved: 255; variables in L {1: 53, 2: 131, 3: 67, 4: 3, 5: 1}; operations in L {'bridge': 193, '·': 36, '∘': 26}
+  refuted: 1113; variables in L {1: 203, 2: 562, 3: 305, 4: 43}; operations in L {'bridge': 804, '·': 145, '∘': 164}
+  open: 118; variables in L {1: 31, 2: 59, 3: 28}; operations in L {'bridge': 84, '∘': 18, '·': 16}
+
+proved: 255 (pair, law) items in 125 pairs, 239 distinct laws
+most often proved emergent laws:
+    5  (x ∘ x) ∘ ((x ∘ x) ∘ x) = x
+    2  x ∘ (y · (y · y)) = x ∘ y
+    2  (((x · x) ∘ y) ∘ y) · x = x
+    2  x · ((y ∘ y) · (y ∘ y)) = x
+    2  ((x ∘ y) ∘ z) · (z · y) = x
+    2  (x · ((x · x) · x)) · x = x
+    2  (x · x) ∘ (x · y) = z ∘ z
+    2  x · (x · x) = x · x
+    2  x ∘ (x ∘ (x ∘ x)) = x
+    2  x · (x ∘ x) = (x ∘ x) ∘ x
+    2  x ∘ (x ∘ x) = x
+    2  (x ∘ ((y · y) ∘ y)) ∘ x = x
+confirmed pairs by type of (A, B): {('bridge', 'bridge'): 91, ('bridge', '·'): 20, ('bridge', '∘'): 13, ('·', '·'): 1}
+all S2 pairs by type: {('bridge', 'bridge'): 358, ('bridge', '∘'): 70, ('bridge', '·'): 64, ('·', '∘'): 4, ('·', '·'): 2, ('∘', '∘'): 2}
+proved laws in one variable: 53 of 255
+
+ten confirmed pairs (A | B => L):
+  x ∘ ((y ∘ z) · x) = x  |  (x · x) ∘ (x · y) = x  =>  (x ∘ x) ∘ (x · (y ∘ z)) = x
+  x · x = x ∘ (y ∘ y)  |  x · y = x ∘ ((z · x) ∘ y)  =>  x · ((y · x) · x) = x · x
+  (x · y) ∘ y = z ∘ z  |  (x ∘ y) · (z ∘ z) = z · z  =>  (x · x) ∘ (x · y) = z ∘ z
+  x · (y · y) = y · x  |  x ∘ (x ∘ (y · (x ∘ x))) = x  =>  x ∘ (x ∘ ((x ∘ x) · y)) = x
+  x · (y · y) = x ∘ x  |  (x · (x · (y · x))) ∘ y = y  =>  (x · (x ∘ x)) ∘ x = x
+  (x ∘ y) ∘ y = x ∘ x  |  x ∘ (y ∘ (y · (x · y))) = y  =>  (x ∘ (y · z)) ∘ (y · z) = x
+  (x ∘ y) · (x ∘ x) = y  |  x · x = (x · x) ∘ (x · x)  =>  (x ∘ y) · x = y
+  x ∘ (x · (x ∘ x)) = x  |  (((x ∘ x) · y) ∘ z) ∘ z = y  =>  (x ∘ x) ∘ ((y ∘ y) · x) = x
+  (x · y) ∘ (y · y) = y  |  x · (x · ((x · x) ∘ y)) = x  =>  x · ((x · (x · x)) · x) = x
+  ((x ∘ y) ∘ x) · x = x  |  (x ∘ (y ∘ (y · y))) ∘ x = x  =>  (x · x) ∘ y = x ∘ (y · y)

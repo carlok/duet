@@ -1,0 +1,12 @@
+== r2a: (sample, round-1 outcome) -> still in E / out of E
+  S1 refuted  in E     0   out of E   564
+  S1 open     in E    25   out of E    11
+  S2 proved   in E   255   out of E     0
+  S2 refuted  in E     0   out of E  1113
+  S2 open     in E   116   out of E     2
+== r2b: (sample, round-1 outcome) -> still in E / out of E
+  S1 refuted  in E     0   out of E   564
+  S1 open     in E    14   out of E    22
+  S2 proved   in E   255   out of E     0
+  S2 refuted  in E     0   out of E  1113
+  S2 open     in E   107   out of E    11
