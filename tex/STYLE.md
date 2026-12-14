@@ -46,6 +46,15 @@ restudy paragraph have a clause each on the later look. Table 2 says "vector lat
 class is abelian lattice-ordered groups with halves, and every vector lattice is one. Room came from the sentence on
 Stein's law and the clause on the blind rule, both in `docs/candidates.md`.)
 
+(After Pairs, 14 Dec 2026: a subsection "Every pair of laws" (Section 4.7, seven lines), one abstract sentence, a
+clause in the last limitation and the census release in the status paragraph. Room came from: the related-work
+sentence on Janota, Rawson and Schulz (step 5 of the method cites them); the T5a sentence on convergent presentations
+(REPORT "T5a"); the prior arm's size sentence (REPORT "T4"); the Chao1 sentence and its STADS citation
+(`docs/families.md`); the stage-c tally in the status paragraph (`docs/patterns.md` section 7); the abstract's three
+example classes (Table 2 has them); a shorter account of the offline refutations; the clauses on `742cc445`'s
+associative ∘ and `71fd2cc6`'s topological reading (`docs/candidates.md`); and shorter bibliography entries (LNCS,
+short venue names, no publisher for proceedings, no ETP data URL). 27 cited entries; page 7 is full.)
+
 Reserve after the restructure: about a quarter of page 7 (roughly 12 lines). **Reserve on 29 Nov 2026: none.** The
 review of bd131ec added a Boolean column to Table 2, an N2 column to Table 1, the count formula for the first two
 theories and a paragraph on what the automatic marks are worth. To make room, these were shortened: Table 4's cells,

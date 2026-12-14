@@ -5,7 +5,8 @@
 What the project found at the end (1 Dec 2026), beyond single theories. Each pattern has its numbers in
 [`REPORT.md`](../REPORT.md), under the section named. Most describe the search's own sample, a small and biased corner
 of the space. Only the cores are theorems, and only Reach, Det and C3 of Cores are calibrated tests. No conjecture is
-stated here. One was added after the close (section 7).
+stated here. One was added after the close (section 7). Section 8, also after the close, covers every pair of laws
+rather than the search's sample.
 
 ## 1. Direction mattered more than volume
 
@@ -77,5 +78,20 @@ the pilot's A–D, S11, one statement about `1d0a5211`, and the missing half of 
 No proof search can prove such a claim and no finite search can refute it. Only a saturation or an infinite model
 settles it. The conjecture is that every claim the project refuted only by an infinite model is of this kind; S1
 and S9 are left to check (REPORT, "The four open theories").
+
+## 8. Across every pair of laws, synergy is common
+
+After the close (13–14 Dec 2026), a GPU ran duet's cheap test on all 2,546,731,396 theories of two laws of order at
+most 4, twice. Provers then checked a random sample of 500 pairs (REPORT, "Pairs" and "Pairs, round 2").
+- **At least 5.1% of all pairs have real synergy** (95% 4.7–5.6%, about 130M pairs): E proves a law from the two
+  laws together, and a finite model refutes it for each law alone. Leaving out pairs where one law defines ∘ as a term
+  in ·, which the search filters, gives 5.07%.
+- **The cheap test does not settle.** With the 12,509 base probes, 5.6% of pairs look synergetic; with the search's
+  corpora added (76,511 probes), 10.1%. Pairs whose probe models were all degenerate gain real ones and start to look
+  synergetic. The guesses do improve: the provers refute 47% of the sampled laws, against 75%.
+- **The top of the list is definitions.** Of the 200 pairs with the most guessed laws, 184 have one law that defines ∘
+  in terms of ·, so every consequence of the other law shows up twice. A random sample has 4 such pairs in 500.
+- The census says how common synergy is in the whole space, not where the interesting theories are, and no pair in it
+  is claimed new. 152 of the sampled items stayed open ([open problems](open-problems.md)).
 
 Next: [open problems](open-problems.md).

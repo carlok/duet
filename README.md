@@ -1,7 +1,9 @@
 # duet: can a machine find new ways for two operations to work together?
 
 > **Closed on 1 Dec 2026.** A research log, not a finished result, and no theory found is claimed to be new.
-> [`REPORT.md`](REPORT.md) gives every number with its caveats and the command behind it.
+> [`REPORT.md`](REPORT.md) gives every number with its caveats and the command behind it. After the close, a GPU
+> census of every pair of laws found that at least 5% of all two-law theories have synergy
+> ([below](#where-it-ended-1-dec-2026), [`docs/patterns.md`](docs/patterns.md) section 8).
 
 Many structures in algebra are two operations held together by a few laws. In a lattice, two absorption laws force
 `x · x = x`, though neither law does alone. That is *synergy*. duet runs an open-ended search over small theories in
@@ -131,8 +133,9 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     real ones, so guessed synergy depends on the probe set and does not settle.
   - The provers then refute far fewer guessed laws (47% in a random sample, p = 2.6 × 10⁻⁵³), and half of the sampled
     pairs have a proved emergent law. So **at least about 5% of all two-law theories have real synergy** (95%
-    4.6–5.6%): a law that the two laws prove together and that a finite model refutes for each alone.
+    4.7–5.6%): a law that the two laws prove together and that a finite model refutes for each alone.
   - Data: the GitHub release [`pairs-2026-12-14`](https://github.com/carlok/duet/releases/tag/pairs-2026-12-14) (7.9 GB).
+    The 152 sampled items no prover settled are in [open problems](docs/open-problems.md).
 - **After the close: the Det scan (3 Dec; preregistered).** In named theories one operation often fixes the other
   (Det, below). One night run tested all 3,401 structured theories for it. Only 26 (0.8%) are determined, against
   6.7% of random theories.

@@ -614,6 +614,10 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       `work/pairs/r2a/cpu`; their raw streams (27 GB, equal to the GPU's) were deleted on the user's word (14 Dec).
       Published as the GitHub release `pairs-2026-12-14` (20 assets, 7.9 GB; staged in `work/pairs/gh_release`, symlinks
       for the streams).
+    - **In the main documents** (14 Dec; the user: "those things in my opinion should be on main branch"): paper
+      Section 4.7 "Every pair of laws" and one abstract sentence (still 7 pages; `tex/STYLE.md` lists what made room),
+      `docs/patterns.md` section 8, the 152 open items in `docs/open-problems.md` (`notes/pairs_open_items.py`, `.txt`),
+      a line in the README banner.
 
     - **Pitfall: a Community pod may have no public IP.** It then has only the proxy SSH (no scp). Check `ssh.direct`
       in `pod wait` and delete at once; Secure pods had it both times. `pod create --stop-hours H` sets `stopAt`.

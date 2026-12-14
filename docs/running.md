@@ -26,5 +26,7 @@ After each run's checks, two commands refresh the live tables: `soup.novelty --r
   the ledger of everything that turned out to be known, and
   [`notes/candidates_table.md`](../notes/candidates_table.md).
 - **[`lean/`](../lean):** Lean 4 certificates and general proofs.
+- **[`soup/pairs_gpu/`](../soup/pairs_gpu):** the census of every pair of laws, run on a rented GPU; its data is the
+  release [`pairs-2026-12-14`](https://github.com/carlok/duet/releases/tag/pairs-2026-12-14).
 - **[`tex/`](../tex):** the draft paper. **[`intro/`](../intro):** the introduction.
 - **[`CLAUDE.md`](../CLAUDE.md):** the assistant's rules, code map and task list.

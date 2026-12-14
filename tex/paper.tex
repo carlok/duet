@@ -16,7 +16,7 @@
 \newenvironment{steps}{\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}}{\end{enumerate}}
 
 \title{Searching for synergy between two binary operations:\\
-an open-ended search over small equational theories\\[4pt]\large Draft, 30 November 2026}
+an open-ended search over small equational theories\\[4pt]\large Draft, 14 December 2026}
 \author{Carlo Perassi}
 \date{}
 
@@ -31,11 +31,12 @@ They are what remains of 202 million cheap evaluations after a sequence of stric
 theories) to study by hand. Every implication reported has a prover proof, and every non-implication a finite model,
 a checked convergent rewrite system or a model on $\mathbb{Z}$. The theories have 2 to 6 laws of order at most~4,
 proposed by a quality-diversity search scored on 12{,}509 finite structures. A preregistered blind restudy found ten
-of the twelve to hold in a named class under term definitions, among them Heyting algebras, ortholattices and
-$\mathbb{Z}/4\mathbb{Z}$, and a later look the other two; none is equivalent to a named variety. The
+of the twelve to hold in a named class under term definitions, and a later look the other two; none is equivalent
+to a named variety. The
 verified theories fall into 241 families, still
 rising; against a control arm, pressure toward rare families doubled
-the families found without lowering the scores. None of the twelve is claimed new.
+the families found without lowering the scores. None of the twelve is claimed new. An exhaustive screen of all
+$2.5\times10^{9}$ two-law theories, with provers on a random sample, shows that at least 5\% have synergy.
 \end{abstract}
 
 \section{Question}
@@ -64,8 +65,7 @@ shape, but it searches over sets of laws and scores synergy instead of looking f
 Equational Theories Project (ETP)~\cite{etp} settled all 22 million implications between the 4{,}694 one-operation
 laws of order at most~4; our enumeration reproduces that count, and we use its countermodel families. Le
 Floch~\cite{lefloch2026} settled the implications between conjunctions of 990 quasigroup laws, and catalogues of
-one-operation varieties are growing~\cite{lefloch2026sg,semibase2026}. Reading a saturated clause set as a checkable,
-possibly infinite model is due to Janota, Rawson and Schulz~\cite{janota2026}. Automated theory formation goes back to
+one-operation varieties are growing~\cite{lefloch2026sg,semibase2026}. Automated theory formation goes back to
 AM~\cite{lenat1976}; HR~\cite{colton1999} ran a loop like ours on finite algebras, and Charnley and
 Colton~\cite{charnley2008} ranked specialisations of one algebra by proof length. Wolfram treats each enumerated axiom
 system as a possible field of mathematics~\cite{wolfram2022}. The search is MAP-Elites~\cite{mapelites2015}. We found
@@ -163,12 +163,11 @@ elements (Wenlin Zhang and Haobo Ma (ChronoAI), by email; checked for $n\le6$). 
 share a core: every square is a right identity of $\op$, and $x\op(y\op z)=x\op(z\cop y)$. In \texttt{55cb2c91},
 $\cop$ acts as a partial swap $y\op x\mapsto x\op y$, forced where it is defined and free elsewhere.
 On the reals \texttt{1d0a5211} is the nearest-point projection onto $x+y\ge0$, with $x\op y=\max(x,-y)$ and
-$x\cop y=\max(y,(y-x)/2)$. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law that fails in the
-2-element lattice, and an associative $\cop$ forces $\op=\cop$. In the next two, which share a law, every square is a
-\emph{left} identity of $\op$, and $\cop$ is any commutative choice of values from sets that $\op$ determines; only the
-sets differ. \texttt{71fd2cc6} is a commutative $g$-dimonoid~\cite{movsisyan2014,zhuchok2015} with
-$x\cop(x\cop y)=x\cop y$; in a topological space it writes one region as a regular open and as a regular closed set. \texttt{97a7dfcf} is nilpotent. Web searches
-found no source for any of the twelve.
+$x\cop y=\max(y,(y-x)/2)$. \texttt{742cc445} pairs McKenzie's lattice law $x\op(y\cop(x\cop z))=x$ with a law
+that fails in the 2-element lattice. In the next two, which share a law, every square is a \emph{left} identity of
+$\op$, and $\cop$ is any commutative choice of values from sets that $\op$ determines; only the sets differ.
+\texttt{71fd2cc6} is a commutative $g$-dimonoid~\cite{movsisyan2014,zhuchok2015} with $x\cop(x\cop y)=x\cop y$.
+Web searches found no source for any of the twelve.
 
 A preregistered blind restudy then gave each theory, disguised, to a fresh session with the provers and the web for
 two hours. By its rule ten are identified (95\% interval 0.52--0.98): the laws hold in a named class under two term
@@ -184,16 +183,14 @@ elements. A preregistered comparison of 10 named theories of order at most~4 (la
 bisemilattices, dimonoids, absorption pairs, one-sided quasigroups and idempotent variants) with 120 random theories
 of the same sizes found a duality in 8 named theories and in no random one (one-sided Fisher $p=2.8\times10^{-11}$).
 On gain, difficulty and score every named theory lies at or below the random median: symmetry separates named from
-random theories, and synergy as scored does not. Of four features that algebraists use, only a convergent
-presentation also separates them (6 of 10 against 13 of 120, Holm-corrected $p=0.002$).
+random theories, and synergy as scored does not.
 
 \subsection{Claims that finite search cannot refute}
 Four early implications with goal $x\op x=x$ and no countermodel up to seven or eight elements fail in certified
 convergent systems of 3 to 5 rules: every countermodel is infinite. Of 32 emergent claims that later survived the
-verifier, a language model outside the pipeline proposed refutations, all checked by our code: finite models of 5, 7
-or 13 elements for 16, models on $\mathbb{Z}$ verified by Z3 for 9, an uncertified term model for 1. Our stage~c,
-once fixed, finds 10 of the 16 finite ones unaided, and Vampire's finite model builder found a 10-element model,
-beyond two hours of Mace4, that refutes five of the last six. One claim is open: whether
+verifier, a language model outside the pipeline proposed refutations of 26; our code checked 25: finite models of 5
+to 13 elements for 16 (10 of which our fixed stage~c finds unaided), models on $\mathbb{Z}$ for 9. A 10-element model
+from Vampire's finite model builder, beyond two hours of Mace4, refutes five of the last six. One claim is open: whether
 \[ x\op(y\cop(y\cop(x\cop y)))=x,\ \ x\cop(y\op(y\op(x\op y)))=x,\ \ (((x\cop y)\cop x)\cop x)\op y=y,\ \
 (((x\op y)\op x)\op x)\cop y=y \]
 imply $x\op x=x\cop x$. With the operations equal these are ETP Equations 437 and 3115; no model has $x\op x\ne x$ on
@@ -203,8 +200,7 @@ second each), so surviving a countermodel search to size~8 is no evidence of tru
 \subsection{Rediscovery and disguises}
 The first runs rediscovered two laws of McKenzie's lattice basis~\cite{mckenzie1970}. In the preregistered
 comparison T4, the duality prior raised the share of scored theories that are fragments of a named theory from 31 of
-393 to 330 of 998 (one-sided Fisher $p=2\times10^{-25}$), almost all lattice fragments. The prior arm's theories are
-more numerous and longer, but the difference holds at each number of laws. Against a catalogue of 13 known structures
+393 to 330 of 998 (one-sided Fisher $p=2\times10^{-25}$), almost all lattice fragments. Against a catalogue of 13 known structures
 fixed in advance, the search rediscovered 7, among them 12 different bases for lattices and three of Fried and
 Gr\"atzer's weakly associative lattices, which were not on our named list.
 
@@ -257,10 +253,18 @@ A preregistered post hoc statistic, F1, puts each verified theory in one family,
 disguise, known (a proved relation to a catalogue entry or the ledger), no proved synergy, diagonal,
 argument-ignoring, or \emph{structured}. A structured theory is labelled by which of eleven one-operation properties
 each operation has (commutative, associative, idempotent, constant squares, and so on), up to relabelling; E confirms
-96.6\% of the 18{,}823 property claims. New families keep appearing (Table~\ref{tab:runs}). Chao1 gives 305, but the
-search skips what it has seen, so this is a descriptive index, not an estimate~\cite{stads2018}. In 82\% of 5{,}306
+96.6\% of the 18{,}823 property claims. New families keep appearing (Table~\ref{tab:runs}). In 82\% of 5{,}306
 pairs of a structured theory and an emergent law, every minimal subset of the theory's laws proving the law (by E)
 contains a bridge. Later runs reach the same laws by new subsets (5\% reused; a preregistered 50\% coverage was 15.7\%).
+
+\subsection{Every pair of laws}\label{sec:pairs}
+After the close, a GPU computed the surrogate for all 2{,}546{,}731{,}396 theories of two laws, twice (preregistered;
+a full CPU replication agreed exactly). With the base structures,
+5.6\% of the pairs have guessed emergent laws, and provers refuted 75\% of the guessed laws in a random sample of 500
+pairs. Adding the search's 64{,}002 models raises the share to 10.1\%: pairs whose models were all degenerate gain real
+ones. The guesses improve (47\% refuted, Fisher $p=2.6\times10^{-53}$), and in 253 of a new sample of 500 pairs E
+proved a law that a model refutes for each law alone. So at least 5.1\% of all two-law theories (95\% 4.7--5.6\%) have
+synergy.
 
 \section{Limitations}
 \begin{itemize}
@@ -271,18 +275,18 @@ contains a bridge. Later runs reach the same laws by new subsets (5\% reused; a 
 \item ``Not named'' rests on checks against ten named theories, a catalogue of 15 structures and 12 classical
   structures under term interpretations, and on web searches, which missed the Yang--Baxter source on the first pass.
   Blind, the close look found 6 of 7 known theories.
-\item The explored share is small ($2.02\times10^{8}$ cheap evaluations against $1.8\times10^{26}$ law sets) and not
-  random: the search started in the most-studied part of two-operation algebra, so rediscovery there is expected, and
-  finding nothing new would not show that nothing new exists.
+\item The explored share is small ($2.02\times10^{8}$ cheap evaluations against $1.8\times10^{26}$ law sets; only
+  pairs are covered in full) and not random: the search started in the most-studied part of two-operation algebra, so
+  rediscovery there is expected, and finding nothing new would not show that nothing new exists.
 \end{itemize}
 
 \section*{Status, reproducibility, and how this work was made}
-The project closed on 1~December 2026. Stage~c, the long prover runs, was the weak stage: from T4 on it settled about
-14 of 216 claims. Every run uses
+The project closed on 1~December 2026. Every run uses
 a container with pinned versions (Z3 5.4.1, E 3.2.5, Vampire 5.1.0, Prover9/Mace4 LADR-2026-8A, Twee 2.7.1, built
 from source); code, preregistrations, run journals and every number with its command are at
 \url{https://github.com/carlok/duet}, and \texttt{intro/} introduces the subject from scratch. The result files and
-corpora are in its release \texttt{data-2026-11-29}, timestamped with OpenTimestamps. An AI coding assistant
+corpora are in its release \texttt{data-2026-11-29}, timestamped with OpenTimestamps, and the census of pairs in
+\texttt{pairs-2026-12-14}. An AI coding assistant
 (Claude Code, by Anthropic) designed, coded, ran and wrote most of the project, directed and reviewed by the author.
 Web-only agents did literature lookups; every key literature claim was checked by prover proofs, finite models or
 Lean.

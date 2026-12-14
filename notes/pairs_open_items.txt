@@ -1,0 +1,156 @@
+# 152 open items of the second prover check (duet Pairs round 2, sample S2 prime), 14 Dec 2026
+# each line: law A ; law B ; goal L. L holds in every probe structure that satisfies A and B, and a finite probe
+# refutes it for A alone and for B alone. Do A and B imply L? E 3.2.5 (20 s), Mace4 2-8 elements (30 s) and Vampire FMB (30 s)
+# settled none of them. Operations: x · y and x ∘ y. Pairs: 70.
+(x ∘ y) ∘ y = x ∘ x ; x ∘ (y ∘ (y · (x · y))) = y ; x · (x · x) = x
+x ∘ (y · (y · x)) = y ; ((x ∘ y) · z) · y = z ∘ x ; x · (x ∘ y) = z · (z ∘ y)
+x ∘ (y · (y · x)) = y ; ((x ∘ y) · z) · y = z ∘ x ; (x · x) · ((x · y) · y) = x
+x ∘ (y · (y · x)) = y ; ((x ∘ y) · z) · y = z ∘ x ; (x · (x ∘ y)) · (x ∘ y) = x
+(x ∘ y) · (y ∘ x) = x ; (((x ∘ x) · x) · y) · x = x ; (x · ((x ∘ y) · z)) ∘ x = x
+(x ∘ y) · (y ∘ x) = x ; (((x ∘ x) · x) · y) · x = x ; (((x ∘ y) · x) ∘ z) · x = x
+(x · (x ∘ x)) ∘ y = y ; (x ∘ x) · ((y ∘ z) ∘ x) = x ; x · (y ∘ (x · x)) = x · x
+((x ∘ x) · y) · y = x ; (x · (y ∘ y)) ∘ x = x ∘ y ; ((x · x) ∘ x) ∘ (x · x) = x
+((x ∘ x) · y) · y = x ; (x · (y ∘ y)) ∘ x = x ∘ y ; ((x ∘ (x ∘ x)) · y) · y = x
+x ∘ (y ∘ x) = y ∘ (z ∘ z) ; x ∘ ((y · x) · (y · y)) = y ; x ∘ ((y ∘ y) · (x ∘ x)) = x
+x · (y · x) = (x · x) ∘ y ; ((x · y) ∘ z) ∘ (z ∘ y) = y ; ((x ∘ y) ∘ x) ∘ (x ∘ x) = x
+(x ∘ y) · z = z · (x ∘ y) ; x · (x ∘ (x ∘ y)) = x ∘ y ; x ∘ ((x ∘ x) · x) = x ∘ x
+x · (x ∘ x) = (x · y) ∘ y ; x ∘ ((y · x) ∘ (z ∘ z)) = y ; (x · x) · y = (z · z) · y
+x · (x ∘ x) = (x · y) ∘ y ; x ∘ ((y · x) ∘ (z ∘ z)) = y ; x ∘ (y · (x ∘ (x ∘ x))) = y
+x · (x ∘ x) = (x · y) ∘ y ; x ∘ ((y · x) ∘ (z ∘ z)) = y ; x ∘ (y · ((x ∘ x) · x)) = y
+(x · y) ∘ x = x ∘ (x · y) ; x ∘ ((y · (z · x)) · z) = y ; (x · (x · x)) · x = x ∘ x
+(x · y) ∘ x = x ∘ (x · y) ; x ∘ ((y · (z · x)) · z) = y ; (x ∘ y) ∘ ((y ∘ x) ∘ y) = y
+(x · y) ∘ x = x ∘ (x · y) ; x ∘ ((y · (z · x)) · z) = y ; ((x · y) · y) · (z ∘ z) = x
+(x · y) ∘ z = z ∘ (y · x) ; (x · x) · ((y ∘ z) · z) = y ; x ∘ ((y ∘ (z ∘ y)) ∘ z) = x
+(x · y) ∘ z = z ∘ (y · x) ; (x · x) · ((y ∘ z) · z) = y ; ((x · x) ∘ y) ∘ (x ∘ y) = x
+(x · y) ∘ z = z ∘ (y · x) ; (x · x) · ((y ∘ z) · z) = y ; ((x ∘ (x ∘ y)) · y) ∘ z = z
+(x ∘ x) · y = z ∘ (z ∘ z) ; (x ∘ x) ∘ ((x · y) ∘ y) = y ; (x · x) ∘ x = (y ∘ y) ∘ x
+(x ∘ x) · y = z ∘ (z ∘ z) ; (x ∘ x) ∘ ((x · y) ∘ y) = y ; (x · x) ∘ (x ∘ x) = x ∘ x
+(x ∘ x) · y = z ∘ (z ∘ z) ; (x ∘ x) ∘ ((x · y) ∘ y) = y ; ((x ∘ x) · x) · x = y ∘ y
+(x · y) · z = (y · x) · z ; x · (x ∘ (y ∘ (y · z))) = z ; ((x ∘ y) ∘ y) · z = x · z
+(x · y) · z = (y · x) · z ; x · (x ∘ (y ∘ (y · z))) = z ; ((x ∘ y) ∘ y) ∘ y = x ∘ y
+(x · y) · z = (y · x) · z ; x · (x ∘ (y ∘ (y · z))) = z ; ((x ∘ y) ∘ y) ∘ z = x ∘ z
+(x · y) · y = (y ∘ x) ∘ x ; x ∘ (((y ∘ x) ∘ x) ∘ x) = y ; (x · y) ∘ y = y ∘ (x · y)
+x · (y ∘ (y · z)) = y · x ; (x ∘ (y ∘ y)) ∘ (z · y) = x ; (x ∘ (y · x)) ∘ (z · x) = x
+x · (y ∘ (y · z)) = y · x ; (x ∘ (y ∘ y)) ∘ (z · y) = x ; (x ∘ (y · y)) ∘ (z · x) = x
+x · (y ∘ (y · z)) = y · x ; (x ∘ (y ∘ y)) ∘ (z · y) = x ; (x ∘ (y · y)) ∘ (z · y) = x
+x · (y ∘ (z · y)) = x ∘ z ; ((x · x) · y) · x = x · y ; x ∘ (y ∘ y) = x ∘ (z ∘ z)
+x · (y ∘ (z · y)) = x ∘ z ; ((x · x) · y) · x = x · y ; x ∘ (x ∘ (y ∘ y)) = x ∘ x
+x · (x ∘ (x ∘ y)) = y · x ; (x ∘ y) ∘ ((x · y) · z) = z ; (x · x) · x = (x ∘ x) ∘ x
+x · (x ∘ (x ∘ y)) = y · x ; (x ∘ y) ∘ ((x · y) · z) = z ; (x ∘ (x ∘ x)) ∘ x = x ∘ x
+x · (x ∘ (x ∘ y)) = y · x ; (x ∘ y) ∘ ((x · y) · z) = z ; x ∘ ((x ∘ (x ∘ x)) ∘ x) = x
+x ∘ (y ∘ (y · z)) = x ∘ y ; (x · (y · (z ∘ z))) ∘ y = x ; x ∘ (x ∘ (y · z)) = x ∘ x
+x ∘ (y ∘ (y · z)) = x ∘ y ; (x · (y · (z ∘ z))) ∘ y = x ; ((x · x) ∘ x) ∘ y = x ∘ y
+x ∘ (y ∘ (y · z)) = x ∘ y ; (x · (y · (z ∘ z))) ∘ y = x ; (x ∘ y) · (y · (y · z)) = x
+x · ((y ∘ y) · x) = z ∘ z ; x · (x · (y ∘ (x · x))) = y ; (x · (x ∘ x)) ∘ x = x ∘ x
+x · ((y ∘ y) · x) = z ∘ z ; x · (x · (y ∘ (x · x))) = y ; x · ((y · (x ∘ x)) ∘ y) = x
+x · ((y ∘ y) · x) = z ∘ z ; x · (x · (y ∘ (x · x))) = y ; (x · (y ∘ y)) · (y ∘ y) = x
+x · ((y · z) ∘ x) = x · z ; (x ∘ (y ∘ z)) · (y · z) = z ; (x · x) ∘ ((x ∘ x) · x) = x
+x · ((y · z) ∘ x) = x · z ; (x ∘ (y ∘ z)) · (y · z) = z ; (x · y) ∘ ((x ∘ y) · x) = y
+x · ((x ∘ x) ∘ y) = y · y ; (x · ((x ∘ y) ∘ y)) ∘ y = x ; x ∘ (x · (x ∘ (x · y))) = y
+x · ((x ∘ x) ∘ y) = y · y ; (x · ((x ∘ y) ∘ y)) ∘ y = x ; (x · x) · (x ∘ (y · y)) = y
+x · ((x ∘ x) ∘ y) = y · y ; (x · ((x ∘ y) ∘ y)) ∘ y = x ; (x ∘ x) · ((x · x) ∘ x) = x
+x ∘ ((y · x) · y) = z ∘ z ; (x · (y ∘ (z · y))) ∘ x = z ; x · ((y · x) · x) = y · x
+x ∘ ((y · y) · x) = y ∘ y ; x · x = (x · y) ∘ (x · x) ; (x ∘ x) ∘ (x ∘ x) = x ∘ x
+x · y = y ∘ ((z ∘ x) · y) ; (x · y) · (x ∘ (y ∘ x)) = x ; ((x · x) · x) · x = x · x
+x ∘ ((y ∘ z) · y) = z ∘ x ; (x ∘ y) ∘ (x · (y ∘ x)) = x ; (x ∘ x) · ((x ∘ x) · y) = y
+x ∘ ((y ∘ z) · y) = z ∘ x ; (x ∘ y) ∘ (x · (y ∘ x)) = x ; ((x · y) ∘ y) ∘ (y · x) = y
+x · y = y ∘ ((x ∘ z) ∘ z) ; ((x · y) ∘ x) · (x · x) = y ; x · x = (y ∘ y) ∘ (x · x)
+(x ∘ x) · (y · x) = y ∘ x ; ((x ∘ x) ∘ (y · y)) ∘ x = y ; x · (x ∘ y) = y · (y ∘ x)
+(x ∘ x) · (y · x) = y ∘ x ; ((x ∘ x) ∘ (y · y)) ∘ x = y ; (x · y) · x = (x ∘ y) · y
+(x ∘ x) · (y · x) = y ∘ x ; ((x ∘ x) ∘ (y · y)) ∘ x = y ; x ∘ ((y · x) · x) = y ∘ x
+x · y = (y ∘ y) ∘ (y · x) ; (x · x) ∘ ((y ∘ x) ∘ x) = y ; (x · x) ∘ (x · x) = x ∘ x
+x · y = (y ∘ y) ∘ (x · y) ; (x · ((y · z) · x)) ∘ z = y ; x · (y ∘ y) = x ∘ (y · y)
+x · y = (y ∘ y) ∘ (x · y) ; (x · ((y · z) · x)) ∘ z = y ; (x · (y · x)) ∘ y = x ∘ x
+x · y = (y ∘ y) ∘ (x · y) ; (x · ((y · z) · x)) ∘ z = y ; (x · (y · x)) ∘ z = y ∘ z
+(x ∘ y) ∘ (x · x) = y ∘ y ; ((x ∘ y) ∘ z) · (y · y) = y ; (x ∘ x) · (y · y) = y
+(x ∘ y) ∘ (x · x) = y ∘ y ; ((x ∘ y) ∘ z) · (y · y) = y ; ((x ∘ x) ∘ y) · (z · z) = z
+(x ∘ (y · z)) · y = x · y ; (x ∘ (y · x)) ∘ y = z ∘ z ; x · (y ∘ y) = z · (y ∘ y)
+(x ∘ (y ∘ y)) · z = x · z ; (x ∘ y) · (z ∘ (y · x)) = z ; x ∘ ((y · y) · x) = x ∘ x
+(x ∘ (y · y)) ∘ x = y ∘ y ; ((x ∘ y) · (x · z)) ∘ y = z ; (x · (x · y)) · x = x · y
+(x ∘ (y · y)) ∘ x = y ∘ y ; ((x ∘ y) · (x · z)) ∘ y = z ; ((x ∘ x) · y) · (y · x) = x
+(x ∘ (y · y)) ∘ x = y ∘ y ; ((x ∘ y) · (x · z)) ∘ y = z ; ((x · y) ∘ (z · x)) · y = z
+((x · y) ∘ y) · z = z ∘ x ; (x ∘ (y ∘ (x · x))) · y = x ; (x · (y · (y ∘ z))) ∘ z = x
+((x · y) ∘ y) · z = z ∘ x ; (x ∘ (y ∘ (x · x))) · y = x ; (x · ((y · x) · y)) · y = y
+((x · y) ∘ y) · z = z ∘ x ; (x ∘ (y ∘ (x · x))) · y = x ; (((x · y) · x) ∘ y) ∘ z = z
+x · x = ((x ∘ y) ∘ y) ∘ x ; (x · (x ∘ y)) ∘ (x ∘ x) = y ; x ∘ (x · (x ∘ (x ∘ x))) = x
+x · x = ((x ∘ y) ∘ y) ∘ x ; (x · (x ∘ y)) ∘ (x ∘ x) = y ; (x ∘ ((x ∘ x) ∘ x)) · x = x
+x · (y · (x · (y ∘ x))) = x ; (x · (y ∘ z)) ∘ (z ∘ y) = x ; (x · (x ∘ x)) · x = x · x
+x · (y · (x · (y ∘ x))) = x ; (x · (y ∘ z)) ∘ (z ∘ y) = x ; (x · x) ∘ ((y ∘ x) · y) = x
+x · (y · (z · (z ∘ y))) = x ; (x ∘ ((y · x) ∘ x)) · x = y ; x · ((y ∘ y) · (y · y)) = x
+x · (y · (z · (z ∘ y))) = x ; (x ∘ ((y · x) ∘ x)) · x = y ; x · (((x ∘ x) · x) ∘ x) = x
+x · (y ∘ (x · (x · y))) = x ; (x ∘ x) ∘ (y · (y · x)) = y ; x · (x ∘ x) = x
+x · (y ∘ (x · (x · y))) = x ; (x ∘ x) ∘ (y · (y · x)) = y ; (x · x) · ((x ∘ x) ∘ x) = x
+x · (y ∘ (x · (x · y))) = x ; (x ∘ x) ∘ (y · (y · x)) = y ; ((x ∘ x) ∘ (x · x)) · x = x
+x ∘ (x · (y · (y ∘ x))) = x ; (x · y) ∘ (z · (y ∘ x)) = x ; x ∘ ((x ∘ x) ∘ x) = x
+x ∘ (x · (y · (y ∘ x))) = x ; (x · y) ∘ (z · (y ∘ x)) = x ; x ∘ ((y · (x · y)) ∘ x) = x
+x ∘ (x · (y · (y ∘ x))) = x ; (x · y) ∘ (z · (y ∘ x)) = x ; ((x ∘ (y · z)) ∘ z) · x = x
+x ∘ (y · (y · (y ∘ x))) = y ; x ∘ ((y ∘ z) ∘ (z ∘ y)) = x ; x · (x · (x · (x · x))) = x
+x ∘ (x · (x ∘ (y · x))) = y ; ((x · y) ∘ y) ∘ (z ∘ z) = x ; (x · y) ∘ x = (y · x) ∘ x
+x ∘ (x · (x ∘ (y · x))) = y ; ((x · y) ∘ y) ∘ (z ∘ z) = x ; (x ∘ y) ∘ (x ∘ y) = y ∘ y
+x ∘ (x · (x ∘ (y · x))) = y ; ((x · y) ∘ y) ∘ (z ∘ z) = x ; (x ∘ (x · (x ∘ x))) · y = y
+x ∘ (y · (z ∘ (y · x))) = z ; (x ∘ ((x · y) ∘ y)) · x = y ; x ∘ ((x ∘ y) ∘ x) = y ∘ x
+x ∘ (y · (x ∘ (y ∘ x))) = y ; (x · (x ∘ (y · y))) · y = y ; x · (x ∘ x) = x ∘ (x · x)
+x ∘ (y · (x ∘ (y ∘ x))) = y ; (x · (x ∘ (y · y))) · y = y ; x · ((x · (x · x)) · x) = x
+x ∘ (y · (x ∘ (y ∘ x))) = y ; (x · (x ∘ (y · y))) · y = y ; (x ∘ ((x ∘ x) · y)) · y = y
+x ∘ (x ∘ (x ∘ (x · y))) = y ; (x ∘ (y · y)) ∘ (x · y) = y ; x ∘ (x ∘ (x · (x · x))) = x
+x ∘ (x ∘ (x ∘ (x · y))) = y ; (x ∘ (y · y)) ∘ (x · y) = y ; x ∘ ((x ∘ (x ∘ x)) ∘ x) = x
+x · (x · ((y · y) · x)) = y ; (x · y) · ((y ∘ y) · x) = x ; x ∘ (y ∘ (y ∘ y)) = x ∘ y
+x · (x · ((y · y) · x)) = y ; (x · y) · ((y ∘ y) · x) = x ; x ∘ ((x · x) ∘ x) = x ∘ x
+x · (x · ((y · y) · x)) = y ; (x · y) · ((y ∘ y) · x) = x ; (x ∘ (y · x)) ∘ (x · y) = y
+x · (x · ((y · x) ∘ y)) = x ; (x ∘ ((y ∘ z) ∘ w)) · y = x ; ((x ∘ x) ∘ x) · x = x
+x · (x · ((y · x) ∘ y)) = x ; (x ∘ ((y ∘ z) ∘ w)) · y = x ; x ∘ ((x · y) · (z · x)) = x
+x · (x · ((y · x) ∘ y)) = x ; (x ∘ ((y ∘ z) ∘ w)) · y = x ; x · ((x · (y · x)) · y) = x
+x · (x · ((x ∘ y) ∘ x)) = y ; (x ∘ ((y ∘ y) ∘ x)) ∘ x = y ; x ∘ ((x ∘ x) · x) = x
+x · (x · ((x ∘ y) ∘ x)) = y ; (x ∘ ((y ∘ y) ∘ x)) ∘ x = y ; x · x = x ∘ ((x ∘ x) · x)
+x · (x · ((x ∘ y) ∘ x)) = y ; (x ∘ ((y ∘ y) ∘ x)) ∘ x = y ; ((x · x) · x) · y = x · y
+x ∘ (y · ((y ∘ x) · y)) = x ; (x · ((y · z) ∘ z)) ∘ y = x ; x ∘ ((x · x) ∘ x) = x
+x ∘ (y · ((y ∘ x) · y)) = x ; (x · ((y · z) ∘ z)) ∘ y = x ; (x ∘ x) · x = x · (x ∘ x)
+x ∘ (y · ((y ∘ x) · y)) = x ; (x · ((y · z) ∘ z)) ∘ y = x ; x ∘ (x ∘ ((x ∘ x) ∘ x)) = x
+x · ((x · y) · (x ∘ y)) = y ; (x · (y ∘ y)) ∘ (y · x) = x ; (x · (x · x)) · x = x · x
+x · ((x · y) · (x ∘ y)) = y ; (x · (y ∘ y)) ∘ (y · x) = x ; x ∘ ((x · x) ∘ (x · x)) = x
+x · ((x · y) · (x ∘ y)) = y ; (x · (y ∘ y)) ∘ (y · x) = x ; (x · x) ∘ ((x ∘ x) · x) = x
+x · ((y ∘ z) · (x ∘ z)) = z ; ((x ∘ (x · y)) ∘ z) · z = z ; x · (y · (y ∘ x)) = x · x
+x · ((y ∘ z) · (x ∘ z)) = z ; ((x ∘ (x · y)) ∘ z) · z = z ; (x · x) · (y · y) = x · y
+x ∘ ((x · y) ∘ (x · x)) = y ; (x · y) ∘ (y ∘ (y ∘ x)) = x ; x · ((x · x) ∘ x) = x
+x ∘ ((x · y) ∘ (x · x)) = y ; (x · y) ∘ (y ∘ (y ∘ x)) = x ; ((x ∘ x) ∘ x) · x = x ∘ x
+x ∘ ((x · y) ∘ (x · x)) = y ; (x · y) ∘ (y ∘ (y ∘ x)) = x ; (x ∘ ((x ∘ x) · x)) ∘ x = x
+x ∘ ((y ∘ x) ∘ (y · x)) = y ; (x ∘ x) ∘ ((x · x) · y) = y ; x · x = x ∘ (x ∘ (x · x))
+x ∘ ((y ∘ x) ∘ (y · x)) = y ; (x ∘ x) ∘ ((x · x) · y) = y ; (x · x) · (x · x) = x ∘ x
+x ∘ ((y ∘ x) ∘ (y · x)) = y ; (x ∘ x) ∘ ((x · x) · y) = y ; (x ∘ (x ∘ x)) ∘ (x ∘ x) = x
+x · ((y ∘ (z ∘ y)) · x) = y ; (((x ∘ x) ∘ y) ∘ x) · y = y ; x · (y · x) = y · (z · z)
+x · ((x · (y · x)) ∘ y) = x ; x · (((x ∘ y) · y) · x) = y ; x ∘ (x · (x · x)) = x ∘ x
+x ∘ ((x ∘ (y ∘ y)) · x) = y ; ((x ∘ (y ∘ x)) · x) · y = x ; x · x = ((x ∘ x) ∘ x) ∘ x
+x ∘ ((x ∘ (x ∘ y)) ∘ x) = y ; (x · (y · z)) · (z · y) = y ; (((x ∘ y) ∘ y) ∘ y) ∘ y = x
+x ∘ ((x ∘ (y ∘ y)) ∘ x) = y ; (x ∘ (y · y)) ∘ (x · y) = y ; (x ∘ (x · x)) · x = x ∘ x
+x ∘ ((x ∘ (y ∘ y)) ∘ x) = y ; (x ∘ (y · y)) ∘ (x · y) = y ; (((x · x) · x) ∘ x) · x = x
+x · (((x · x) · y) · y) = y ; ((x · (x ∘ y)) ∘ x) · y = x ; (x · ((x · x) · y)) · y = x
+x · (((x · x) · y) · y) = y ; ((x · (x ∘ y)) ∘ x) · y = x ; (x · ((x · y) · y)) · y = y
+x · (((x · x) · y) · y) = y ; ((x · (x ∘ y)) ∘ x) · y = x ; ((x · (x · y)) · x) · x = y
+x ∘ (((y · x) · z) · y) = z ; (x · y) ∘ (y ∘ (y ∘ y)) = x ; (x · (x ∘ x)) ∘ y = x ∘ y
+x ∘ (((y · x) · z) · y) = z ; (x · y) ∘ (y ∘ (y ∘ y)) = x ; x ∘ (x ∘ (y ∘ (y ∘ z))) = z
+x ∘ (((y · x) · z) · y) = z ; (x · y) ∘ (y ∘ (y ∘ y)) = x ; (x · ((x ∘ x) ∘ y)) · x = y
+x ∘ (((y ∘ y) ∘ x) · z) = z ; (x · ((y ∘ y) · y)) ∘ y = y ; (x ∘ y) · (z · z) = y · z
+x ∘ (((y ∘ y) ∘ x) · z) = z ; (x · ((y ∘ y) · y)) ∘ y = y ; (x ∘ y) ∘ (y ∘ y) = y ∘ y
+x ∘ (((y ∘ y) ∘ x) · z) = z ; (x · ((y ∘ y) · y)) ∘ y = y ; (x · x) ∘ ((y ∘ x) · y) = y
+(x ∘ x) ∘ (x ∘ (x · y)) = y ; (x · (x · y)) ∘ (z · y) = z ; (((x ∘ y) ∘ x) · x) · y = x
+(x ∘ x) ∘ (x ∘ (x · y)) = y ; (x · (x · y)) ∘ (z · y) = z ; (((x · x) · x) · y) ∘ y = x
+(x ∘ x) ∘ (x ∘ (x · y)) = y ; (x · (x · y)) ∘ (z · y) = z ; (((x · x) ∘ x) · x) ∘ x = x
+(x · x) · ((y · z) · y) = z ; (((x · y) ∘ y) · x) ∘ y = x ; x · ((y · y) ∘ x) = y · y
+(x · x) · ((y · z) · y) = z ; (((x · y) ∘ y) · x) ∘ y = x ; x · ((x · y) · (y · y)) = y
+(x · x) · ((y · z) · y) = z ; (((x · y) ∘ y) · x) ∘ y = x ; ((x · x) ∘ (x · x)) ∘ x = x
+(x · y) · ((x ∘ y) ∘ y) = y ; (x ∘ y) ∘ ((y ∘ y) ∘ x) = y ; (x · x) · ((x · x) · x) = x
+(x · y) · ((x ∘ y) ∘ y) = y ; (x ∘ y) ∘ ((y ∘ y) ∘ x) = y ; (((x · x) · x) · x) · x = x
+(x · y) ∘ ((y ∘ z) ∘ w) = x ; ((x · (y · y)) · x) ∘ y = x ; (x · y) ∘ (y · x) = x
+(x ∘ (y ∘ y)) ∘ (z · x) = z ; (x · ((y ∘ x) ∘ y)) ∘ z = z ; ((x ∘ y) ∘ z) · (x ∘ y) = z
+((x ∘ y) · x) · (x ∘ z) = z ; (x · (x · (x · x))) · x = x ; (x ∘ y) · (y ∘ z) = z ∘ z
+((x ∘ y) · x) · (x ∘ z) = z ; (x · (x · (x · x))) · x = x ; x ∘ (x · ((x · x) · x)) = x
+((x ∘ y) · x) · (x ∘ z) = z ; (x · (x · (x · x))) · x = x ; (x ∘ (x ∘ (y ∘ y))) ∘ y = y
+((x · x) · x) ∘ (x · y) = y ; ((x · y) · (y · z)) ∘ z = x ; x · x = x ∘ ((x · x) · x)
+((x · x) · x) ∘ (x · y) = y ; ((x · y) · (y · z)) ∘ z = x ; (x ∘ y) · (y · z) = x · z
+((x ∘ x) · y) ∘ (y ∘ x) = x ; (((x · y) · x) ∘ z) ∘ x = z ; (x · y) ∘ y = y ∘ (x · y)
+((x ∘ x) · y) ∘ (y ∘ x) = x ; (((x · y) · x) ∘ z) ∘ x = z ; x · (y · (y ∘ y)) = y ∘ y
+((x ∘ y) ∘ x) ∘ (x · x) = y ; ((x ∘ (x ∘ y)) ∘ z) · z = y ; x · ((x ∘ (y ∘ x)) ∘ y) = x
+((x ∘ y) ∘ x) ∘ (x · x) = y ; ((x ∘ (x ∘ y)) ∘ z) · z = y ; (x · (x · (x · y))) · x = y
+((x ∘ y) ∘ x) ∘ (x · x) = y ; ((x ∘ (x ∘ y)) ∘ z) · z = y ; (x · ((x · x) · y)) · y = x
+(x ∘ (x · (y ∘ y))) · x = x ; ((x ∘ (x ∘ y)) · y) ∘ y = x ; (x ∘ x) · (x ∘ x) = x ∘ x
+(x ∘ (x · (y ∘ y))) · x = x ; ((x ∘ (x ∘ y)) · y) ∘ y = x ; (x ∘ x) ∘ (x ∘ x) = x ∘ x

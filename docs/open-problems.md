@@ -99,4 +99,17 @@ expansion ([`candidates.md`](candidates.md)).
 ETP 55 ∧ 100 implies `x = x◇x`, though neither law does alone (E: 10 steps). The order-≤ 2 conjunction census on
 the Lean Zulip does not cover it. Is it recorded somewhere?
 
+## 152 open items from the census of pairs
+
+The second prover check of the census (REPORT, "Pairs, round 2") left 152 items open, in 70 of its 500 random pairs.
+Each item is two laws A, B and a goal L. L holds in every probe structure that satisfies A and B, and a finite probe
+refutes it for A alone and for B alone. Do A and B imply L? E (20 s), Mace4 on 2 to 8 elements (30 s) and Vampire's
+finite model builder (30 s) settled none of them. One of them:
+
+    (x ∘ y) ∘ y = x ∘ x ;  x ∘ (y ∘ (y · (x · y))) = y  ⟹?  x · (x · x) = x
+
+The full list is [`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt), made by
+[`notes/pairs_open_items.py`](../notes/pairs_open_items.py). The budgets were short, so most items should fall to
+longer runs; the ones that do not are the interesting ones.
+
 Next: [how this was made](how-made.md).
