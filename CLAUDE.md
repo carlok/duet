@@ -627,6 +627,16 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       minutes. Cut from the top through the helpers, and `sh -n` is not enough: it accepts unknown commands.
     - **Pitfall: zsh does not split `$O`** into ssh options either. Put them inline in a shell function.
     - RunPod's `GET /billing/pods` gives billed minutes and amounts per pod per day; it lags by an hour or more.
+  - **14–15 Dec, post-close: Deep, the 152 open items with long budgets** (the user: "ok but caffeinate", "one stage
+    at a time with output saved progressively"; preregistered 0b17a9a; REPORT "Deep"; `soup/pairs_gpu/deep.py`).
+    - 7.2 h, 4 jobs, no stop: 70 refuted (linear 42, certified E saturation 25, FMB 3), 5 proved (Twee 4, E 1), 77
+      open. D1 fails by one (75 < 76), D2 holds. Vampire casc and Mace4 to 10 added nothing.
+    - FIN test made mechanical (`notes/deep_fin.py`): for s = y with y once in s, D[y := C[h]] = h along y's path.
+      E proves 36 of the 77 from FIN (soundness 35/35 on the run's models). 8 of them (3 pairs) also have an
+      uncertified E saturation: probably true in every finite model, false in an infinite one.
+    - Run pattern that worked: stage by stage, one JSONL line per (item, stage), resume by skipping lines; a detached
+      `caffeinate -ims podman wait <container>` (nohup) keeps the Mac awake with no session attached.
+
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it
     at 2.65 h, applied by the supervisor): 737 verified, 511 scored, 0 fragments; param screen 2.2% (X6 24%); Q1, Q3,
     Q4 hold, Q2 fails (73.8% distinct); 12/20 disconnected, 19 varieties; de0c0cf3 at N1 rank 2, unstudied.

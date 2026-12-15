@@ -103,13 +103,19 @@ the Lean Zulip does not cover it. Is it recorded somewhere?
 
 The second prover check of the census (REPORT, "Pairs, round 2") left 152 items open, in 70 of its 500 random pairs.
 Each item is two laws A, B and a goal L. L holds in every probe structure that satisfies A and B, and a finite probe
-refutes it for A alone and for B alone. Do A and B imply L? E (20 s), Mace4 on 2 to 8 elements (30 s) and Vampire's
-finite model builder (30 s) settled none of them. One of them:
+refutes it for A alone and for B alone. Do A and B imply L? The list is
+[`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt), made by
+[`notes/pairs_open_items.py`](../notes/pairs_open_items.py).
 
-    (x ∘ y) ∘ y = x ∘ x ;  x ∘ (y ∘ (y · (x · y))) = y  ⟹?  x · (x · x) = x
+A longer run (REPORT, "Deep", 14–15 Dec) decided 75: 70 refuted (42 by linear models of 7–25 elements, 25 by infinite
+models, 3 by finite models from Vampire), 5 proved. Of the 77 left, 36 follow from the pair plus "finiteness" axioms
+(a one-to-one map of a finite set is onto), so no finite search can refute them. For 8 of those, in three pairs, E
+also says the goal does not follow from the pair alone (uncertified). If E is right, each holds in every finite model
+and fails in an infinite one. One of them:
 
-The full list is [`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt), made by
-[`notes/pairs_open_items.py`](../notes/pairs_open_items.py). The budgets were short, so most items should fall to
-longer runs; the ones that do not are the interesting ones.
+    x · (x ∘ x) = (x · y) ∘ y ;  x ∘ ((y · x) ∘ (z ∘ z)) = y  ⟹?  (x · x) · y = (z · z) · y
+
+Open questions: a certified infinite model for the 8, and a proof or a countermodel for the 41 items that nothing
+settled ([`notes/deep_fin.out`](../notes/deep_fin.out) lists all 77 with their status).
 
 Next: [how this was made](how-made.md).

@@ -2,6 +2,49 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Deep: the census's 152 open items with long budgets (14–15 Dec 2026; post-close; preregistered)
+
+The user approved the overnight run ("ok but caffeinate", "one stage at a time with output saved progressively").
+Preregistration: "Deep", commit 0b17a9a; code `soup/pairs_gpu/deep.py` at that commit. One container, 4 jobs, under
+`caffeinate`; 14 Dec 08:04–15:17 UTC, 26,007 s, all six stages finished, no stop, no error step, no deviation.
+
+    podman run -d --name soup-deep -v "$PWD/work:/data" -v "$PWD/soup:/app/soup:ro" -e PYTHONPATH=/app \
+      -e PAIRS_STORE=pairs/r2b/deep/corpus soup:fn python3 -m soup.pairs_gpu.deep run --jobs 4 --wall 43200 --out pairs/r2b/deep
+    ... python3 -m soup.pairs_gpu.deep summary --out pairs/r2b/deep      # copied to notes/deep_summary.json
+
+**Outcome** (first decision over the stages):
+
+| | items | stage |
+| --- | ---: | --- |
+| refuted | 70 | linear models 42 (7–25 elements), E saturation + certified convergent system 25 (infinite models), Vampire FMB 3 |
+| proved | 5 | Twee 4 (401–638 steps; 3 in one pair), E 1 (20 steps) |
+| open | 77 | in 36 of the 70 pairs |
+
+- **D1 fails by one item:** 75 of 152 decided (49.3%, 95% 41.2–57.6%); the prediction was at least 76.
+- **D2 holds:** 70 refutations against 5 proofs.
+- Vampire `casc` (300 s) and Mace4 on 2–10 elements (300 s) decided nothing that the earlier stages had left.
+  Every finite model of up to 13 elements passed `check_finite` with the law vector; larger linear models were checked
+  by `soup.linear` on their tables. 31 pairs ended with every item refuted, 3 with a proved item.
+- E saturated on 36 items; the convergence check certified 25. The other 11 are open with an uncertified saturation.
+
+**The FIN test on the 77** (exploratory, as preregistered; `notes/deep_fin.py`, `.out`). The 6 Dec test with its
+axioms made mechanically: for a law s = y with y once in s, and a subterm D on y's path (s = C[D[y]]), the map
+y ↦ D[y] is one-to-one, so on a finite set it is onto, and D[y := C[h]] = h holds in every finite model. E gets the
+pair plus these axioms (120 s together, then 60 s each alone).
+- Soundness: 35 (axiom, model) checks on the run's own finite models of the same laws, 0 failures.
+- 54 of the 77 have at least one such axiom. **E proves the goal from FIN in 36 of them** (13–52 steps), in 17 pairs.
+  No finite search can refute these 36: each is either a theorem not yet proved, or true in every finite model and
+  false in some infinite one.
+- **8 of the 36 (3 pairs: 407886234, 461635251, 471060994) also have an E saturation without FIN**, which says the
+  goal is not a theorem. If those saturations are right, the 8 hold in every finite model and fail in an infinite
+  one: new instances of the 6 Dec conjecture's kind ("The four open theories"). The saturations are not certified
+  (the convergence check failed at 300 s), so this is probable, not proved.
+- 41 items stay open with no FIN proof (18 with an axiom, 23 without).
+
+Caveats: the budgets are longer, not unbounded. The FIN axioms are only the one-law, one-path kind; the C-type
+argument of 6 Dec (a pair map) is not generated. A FIN proof does not say which of the two cases holds. The 152 come
+from one random sample of 500 pairs.
+
 ## Pairs, round 2: the census again with more probes (14 Dec 2026; post-close; preregistered)
 
 The user approved a second GPU round with the check's countermodels added to the probes ("Yes, after the check").

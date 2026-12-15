@@ -1,0 +1,84 @@
+soundness: 35 (FIN axiom, finite model) checks, 0 failures, on 36 models
+open items: 77 in 36 pairs
+outcomes: {'no FIN axiom': 23, 'proved': 36, 'open': 18}
+items with at least one FIN axiom: 54
+pairs: 17 of 36 have an item proved with FIN
+
+id | FIN axioms | outcome | E steps | A ; B ; L
+1264625324:14821 | 1 | proved (all FIN) | 13 | (x ∘ (y ∘ y)) · z = x · z ; (x ∘ y) · (z ∘ (y · x)) = z ; x ∘ ((y · y) · x) = x ∘ x
+1334705765:19417 | 2 | proved (all FIN) | 35 | (x ∘ (y · y)) ∘ x = y ∘ y ; ((x ∘ y) · (x · z)) ∘ y = z ; (x · (x · y)) · x = x · y
+1334705765:52312 | 2 | proved (all FIN) | 45 | (x ∘ (y · y)) ∘ x = y ∘ y ; ((x ∘ y) · (x · z)) ∘ y = z ; ((x ∘ x) · y) · (y · x) = x
+1334705765:62569 | 2 | proved (all FIN) | 44 | (x ∘ (y · y)) ∘ x = y ∘ y ; ((x ∘ y) · (x · z)) ∘ y = z ; ((x · y) ∘ (z · x)) · y = z
+1498463331:28130 | 2 | proved (all FIN) | 16 | x · x = ((x ∘ y) ∘ y) ∘ x ; (x · (x ∘ y)) ∘ (x ∘ x) = y ; x ∘ (x · (x ∘ (x ∘ x))) = x
+1498463331:59798 | 2 | proved (all FIN) | 23 | x · x = ((x ∘ y) ∘ y) ∘ x ; (x · (x ∘ y)) ∘ (x ∘ x) = y ; (x ∘ ((x ∘ x) ∘ x)) · x = x
+1673162706:2817 | 1 | proved (all FIN) | 16 | x · (x · ((y · x) ∘ y)) = x ; (x ∘ ((y ∘ z) ∘ w)) · y = x ; ((x ∘ x) ∘ x) · x = x
+1673162706:34052 | 1 | proved (all FIN) | 21 | x · (x · ((y · x) ∘ y)) = x ; (x ∘ ((y ∘ z) ∘ w)) · y = x ; x ∘ ((x · y) · (z · x)) = x
+1673162706:35659 | 1 | proved (all FIN) | 17 | x · (x · ((y · x) ∘ y)) = x ; (x ∘ ((y ∘ z) ∘ w)) · y = x ; x · ((x · (y · x)) · y) = x
+1681129511:22655 | 3 | proved (all FIN) | 20 | x · (x · ((x ∘ y) ∘ x)) = y ; (x ∘ ((y ∘ y) ∘ x)) ∘ x = y ; ((x · x) · x) · y = x · y
+2092254308:17131 | 1 | proved (all FIN) | 23 | x ∘ (((y ∘ y) ∘ x) · z) = z ; (x · ((y ∘ y) · y)) ∘ y = y ; (x ∘ y) · (z · z) = y · z
+2092254308:19301 | 1 | proved (all FIN) | 22 | x ∘ (((y ∘ y) ∘ x) · z) = z ; (x · ((y ∘ y) · y)) ∘ y = y ; (x ∘ y) ∘ (y ∘ y) = y ∘ y
+2092254308:47231 | 1 | proved (all FIN) | 25 | x ∘ (((y ∘ y) ∘ x) · z) = z ; (x · ((y ∘ y) · y)) ∘ y = y ; (x · x) ∘ ((y ∘ x) · y) = y
+2267573610:2062 | 1 | proved (all FIN) | 21 | (x · y) ∘ ((y ∘ z) ∘ w) = x ; ((x · (y · y)) · x) ∘ y = x ; (x · y) ∘ (y · x) = x
+2351066836:53434 | 1 | proved (all FIN) | 20 | (x ∘ (y ∘ y)) ∘ (z · x) = z ; (x · ((y ∘ x) ∘ y)) ∘ z = z ; ((x ∘ y) ∘ z) · (x ∘ y) = z
+2398320052:10369 | 1 | proved (all FIN) | 39 | ((x ∘ x) · y) ∘ (y ∘ x) = x ; (((x · y) · x) ∘ z) ∘ x = z ; x · (y · (y ∘ y)) = y ∘ y
+2398320052:6835 | 1 | proved (all FIN) | 40 | ((x ∘ x) · y) ∘ (y ∘ x) = x ; (((x · y) · x) ∘ z) ∘ x = z ; (x · y) ∘ y = y ∘ (x · y)
+2409087429:58385 | 5 | proved (all FIN) | 22 | ((x ∘ y) ∘ x) ∘ (x · x) = y ; ((x ∘ (x ∘ y)) ∘ z) · z = y ; (x · ((x · x) · y)) · y = x
+407886234:28183 | 2 | proved (all FIN) | 24 | x · (x ∘ x) = (x · y) ∘ y ; x ∘ ((y · x) ∘ (z ∘ z)) = y ; x ∘ (y · (x ∘ (x ∘ x))) = y
+407886234:31025 | 2 | proved (all FIN) | 23 | x · (x ∘ x) = (x · y) ∘ y ; x ∘ ((y · x) ∘ (z ∘ z)) = y ; x ∘ (y · ((x ∘ x) · x)) = y
+407886234:8030 | 2 | proved (all FIN) | 18 | x · (x ∘ x) = (x · y) ∘ y ; x ∘ ((y · x) ∘ (z ∘ z)) = y ; (x · x) · y = (z · z) · y
+461635251:19604 | 2 | proved (all FIN) | 33 | (x · y) ∘ x = x ∘ (x · y) ; x ∘ ((y · (z · x)) · z) = y ; (x · (x · x)) · x = x ∘ x
+461635251:48523 | 2 | proved (all FIN) | 52 | (x · y) ∘ x = x ∘ (x · y) ; x ∘ ((y · (z · x)) · z) = y ; (x ∘ y) ∘ ((y ∘ x) ∘ y) = y
+471060994:38837 | 2 | proved (all FIN) | 28 | (x · y) ∘ z = z ∘ (y · x) ; (x · x) · ((y ∘ z) · z) = y ; x ∘ ((y ∘ (z ∘ y)) ∘ z) = x
+471060994:54538 | 2 | proved (all FIN) | 26 | (x · y) ∘ z = z ∘ (y · x) ; (x · x) · ((y ∘ z) · z) = y ; ((x · x) ∘ y) ∘ (x ∘ y) = x
+471060994:67139 | 2 | proved (all FIN) | 24 | (x · y) ∘ z = z ∘ (y · x) ; (x · x) · ((y ∘ z) · z) = y ; ((x ∘ (x ∘ y)) · y) ∘ z = z
+699273110:51141 | 1 | proved (all FIN) | 23 | x · (y ∘ (y · z)) = y · x ; (x ∘ (y ∘ y)) ∘ (z · y) = x ; (x ∘ (y · x)) ∘ (z · x) = x
+699273110:51178 | 1 | proved (all FIN) | 23 | x · (y ∘ (y · z)) = y · x ; (x ∘ (y ∘ y)) ∘ (z · y) = x ; (x ∘ (y · y)) ∘ (z · x) = x
+699273110:51182 | 1 | proved (all FIN) | 23 | x · (y ∘ (y · z)) = y · x ; (x ∘ (y ∘ y)) ∘ (z · y) = x ; (x ∘ (y · y)) ∘ (z · y) = x
+717520548:22446 | 1 | proved (all FIN) | 32 | x · (x ∘ (x ∘ y)) = y · x ; (x ∘ y) ∘ ((x · y) · z) = z ; (x ∘ (x ∘ x)) ∘ x = x ∘ x
+717520548:38686 | 1 | proved (all FIN) | 34 | x · (x ∘ (x ∘ y)) = y · x ; (x ∘ y) ∘ ((x · y) · z) = z ; x ∘ ((x ∘ (x ∘ x)) ∘ x) = x
+717520548:8509 | 1 | proved (all FIN) | 32 | x · (x ∘ (x ∘ y)) = y · x ; (x ∘ y) ∘ ((x · y) · z) = z ; (x · x) · x = (x ∘ x) ∘ x
+878779700:21634 | 2 | proved (all FIN) | 10 | x · ((y ∘ y) · x) = z ∘ z ; x · (x · (y ∘ (x · x))) = y ; (x · (x ∘ x)) ∘ x = x ∘ x
+878779700:36711 | 2 | proved (all FIN) | 12 | x · ((y ∘ y) · x) = z ∘ z ; x · (x · (y ∘ (x · x))) = y ; x · ((y · (x ∘ x)) ∘ y) = x
+878779700:49344 | 2 | proved (all FIN) | 10 | x · ((y ∘ y) · x) = z ∘ z ; x · (x · (y ∘ (x · x))) = y ; (x · (y ∘ y)) · (y ∘ y) = x
+946889436:12960 | 3 | proved (all FIN) | 20 | x ∘ ((y · x) · y) = z ∘ z ; (x · (y ∘ (z · y))) ∘ x = z ; x · ((y · x) · x) = y · x
+1167564334:1942 | 0 | no FIN axiom |  | (x ∘ y) ∘ (x · x) = y ∘ y ; ((x ∘ y) ∘ z) · (y · y) = y ; (x ∘ x) · (y · y) = y
+1167564334:53144 | 0 | no FIN axiom |  | (x ∘ y) ∘ (x · x) = y ∘ y ; ((x ∘ y) ∘ z) · (y · y) = y ; ((x ∘ x) ∘ y) · (z · z) = z
+1524942442:19807 | 1 | open |  | x · (y · (x · (y ∘ x))) = x ; (x · (y ∘ z)) ∘ (z ∘ y) = x ; (x · (x ∘ x)) · x = x · x
+1529556819:32901 | 3 | open |  | x · (y · (z · (z ∘ y))) = x ; (x ∘ ((y · x) ∘ x)) · x = y ; x · ((y ∘ y) · (y · y)) = x
+1529556819:39904 | 3 | open |  | x · (y · (z · (z ∘ y))) = x ; (x ∘ ((y · x) ∘ x)) · x = y ; x · (((x ∘ x) · x) ∘ x) = x
+1595417363:1777 | 0 | no FIN axiom |  | x ∘ (x · (y · (y ∘ x))) = x ; (x · y) ∘ (z · (y ∘ x)) = x ; x ∘ ((x ∘ x) ∘ x) = x
+1595417363:38139 | 0 | no FIN axiom |  | x ∘ (x · (y · (y ∘ x))) = x ; (x · y) ∘ (z · (y ∘ x)) = x ; x ∘ ((y · (x · y)) ∘ x) = x
+1595417363:66251 | 0 | no FIN axiom |  | x ∘ (x · (y · (y ∘ x))) = x ; (x · y) ∘ (z · (y ∘ x)) = x ; ((x ∘ (y · z)) ∘ z) · x = x
+1598677433:25897 | 0 | no FIN axiom |  | x ∘ (y · (y · (y ∘ x))) = y ; x ∘ ((y ∘ z) ∘ (z ∘ y)) = x ; x · (x · (x · (x · x))) = x
+1734534542:1725 | 1 | open |  | x ∘ (y · ((y ∘ x) · y)) = x ; (x · ((y · z) ∘ z)) ∘ y = x ; x ∘ ((x · x) ∘ x) = x
+1734534542:32190 | 1 | open |  | x ∘ (y · ((y ∘ x) · y)) = x ; (x · ((y · z) ∘ z)) ∘ y = x ; x ∘ (x ∘ ((x ∘ x) ∘ x)) = x
+1734534542:5758 | 1 | open |  | x ∘ (y · ((y ∘ x) · y)) = x ; (x · ((y · z) ∘ z)) ∘ y = x ; (x ∘ x) · x = x · (x ∘ x)
+1879757993:61016 | 2 | open |  | x ∘ ((x · y) ∘ (x · x)) = y ; (x · y) ∘ (y ∘ (y ∘ x)) = x ; (x ∘ ((x ∘ x) · x)) ∘ x = x
+190510770:54317 | 0 | no FIN axiom |  | ((x ∘ x) · y) · y = x ; (x · (y ∘ y)) ∘ x = x ∘ y ; ((x · x) ∘ x) ∘ (x · x) = x
+190510770:65490 | 0 | no FIN axiom |  | ((x ∘ x) · y) · y = x ; (x · (y ∘ y)) ∘ x = x ∘ y ; ((x ∘ (x ∘ x)) · y) · y = x
+2210249559:13810 | 2 | open |  | (x · x) · ((y · z) · y) = z ; (((x · y) ∘ y) · x) ∘ y = x ; x · ((y · y) ∘ x) = y · y
+2210249559:32422 | 2 | open |  | (x · x) · ((y · z) · y) = z ; (((x · y) ∘ y) · x) ∘ y = x ; x · ((x · y) · (y · y)) = y
+2210249559:64061 | 2 | open |  | (x · x) · ((y · z) · y) = z ; (((x · y) ∘ y) · x) ∘ y = x ; ((x · x) ∘ (x · x)) ∘ x = x
+2409087429:37080 | 5 | open |  | ((x ∘ y) ∘ x) ∘ (x · x) = y ; ((x ∘ (x ∘ y)) ∘ z) · z = y ; x · ((x ∘ (y ∘ x)) ∘ y) = x
+2409087429:55135 | 5 | open |  | ((x ∘ y) ∘ x) ∘ (x · x) = y ; ((x ∘ (x ∘ y)) ∘ z) · z = y ; (x · (x · (x · y))) · x = y
+2431229960:17574 | 0 | no FIN axiom |  | (x ∘ (x · (y ∘ y))) · x = x ; ((x ∘ (x ∘ y)) · y) ∘ y = x ; (x ∘ x) · (x ∘ x) = x ∘ x
+2431229960:19198 | 0 | no FIN axiom |  | (x ∘ (x · (y ∘ y))) · x = x ; ((x ∘ (x ∘ y)) · y) ∘ y = x ; (x ∘ x) ∘ (x ∘ x) = x ∘ x
+357778017:54978 | 0 | no FIN axiom |  | x · (y · x) = (x · x) ∘ y ; ((x · y) ∘ z) ∘ (z ∘ y) = y ; ((x ∘ y) ∘ x) ∘ (x ∘ x) = x
+404263500:15138 | 0 | no FIN axiom |  | (x ∘ y) · z = z · (x ∘ y) ; x · (x ∘ (x ∘ y)) = x ∘ y ; x ∘ ((x ∘ x) · x) = x ∘ x
+500275963:18386 | 0 | no FIN axiom |  | (x ∘ x) · y = z ∘ (z ∘ z) ; (x ∘ x) ∘ ((x · y) ∘ y) = y ; (x · x) ∘ (x ∘ x) = x ∘ x
+500275963:23261 | 0 | no FIN axiom |  | (x ∘ x) · y = z ∘ (z ∘ z) ; (x ∘ x) ∘ ((x · y) ∘ y) = y ; ((x ∘ x) · x) · x = y ∘ y
+500275963:9350 | 0 | no FIN axiom |  | (x ∘ x) · y = z ∘ (z ∘ z) ; (x ∘ x) ∘ ((x · y) ∘ y) = y ; (x · x) ∘ x = (y ∘ y) ∘ x
+544349772:23978 | 3 | open |  | (x · y) · z = (y · x) · z ; x · (x ∘ (y ∘ (y · z))) = z ; ((x ∘ y) ∘ y) · z = x · z
+544349772:25794 | 3 | open |  | (x · y) · z = (y · x) · z ; x · (x ∘ (y ∘ (y · z))) = z ; ((x ∘ y) ∘ y) ∘ y = x ∘ y
+544349772:25805 | 3 | open |  | (x · y) · z = (y · x) · z ; x · (x ∘ (y ∘ (y · z))) = z ; ((x ∘ y) ∘ y) ∘ z = x ∘ z
+713501167:12727 | 0 | no FIN axiom |  | x · (y ∘ (z · y)) = x ∘ z ; ((x · x) · y) · x = x · y ; x ∘ (x ∘ (y ∘ y)) = x ∘ x
+713501167:4704 | 0 | no FIN axiom |  | x · (y ∘ (z · y)) = x ∘ z ; ((x · x) · y) · x = x · y ; x ∘ (y ∘ y) = x ∘ (z ∘ z)
+808487906:12331 | 1 | open |  | x ∘ (y ∘ (y · z)) = x ∘ y ; (x · (y · (z ∘ z))) ∘ y = x ; x ∘ (x ∘ (y · z)) = x ∘ x
+808487906:25294 | 1 | open |  | x ∘ (y ∘ (y · z)) = x ∘ y ; (x · (y · (z ∘ z))) ∘ y = x ; ((x · x) ∘ x) ∘ y = x ∘ y
+808487906:43054 | 1 | open |  | x ∘ (y ∘ (y · z)) = x ∘ y ; (x · (y · (z ∘ z))) ∘ y = x ; (x ∘ y) · (y · (y · z)) = x
+892291028:47212 | 0 | no FIN axiom |  | x · ((y · z) ∘ x) = x · z ; (x ∘ (y ∘ z)) · (y · z) = z ; (x · x) ∘ ((x ∘ x) · x) = x
+892291028:47275 | 0 | no FIN axiom |  | x · ((y · z) ∘ x) = x · z ; (x ∘ (y ∘ z)) · (y · z) = z ; (x · y) ∘ ((x ∘ y) · x) = y
+908769435:27930 | 0 | no FIN axiom |  | x · ((x ∘ x) ∘ y) = y · y ; (x · ((x ∘ y) ∘ y)) ∘ y = x ; x ∘ (x · (x ∘ (x · y))) = y
+908769435:42552 | 0 | no FIN axiom |  | x · ((x ∘ x) ∘ y) = y · y ; (x · ((x ∘ y) ∘ y)) ∘ y = x ; (x · x) · (x ∘ (y · y)) = y
+908769435:46603 | 0 | no FIN axiom |  | x · ((x ∘ x) ∘ y) = y · y ; (x · ((x ∘ y) ∘ y)) ∘ y = x ; (x ∘ x) · ((x · x) ∘ x) = x
+961942284:22649 | 0 | no FIN axiom |  | x · y = y ∘ ((z ∘ x) · y) ; (x · y) · (x ∘ (y ∘ x)) = x ; ((x · x) · x) · x = x · x
