@@ -26,7 +26,10 @@ x◇y = y\\x; E13102 is x = y◇((z◇(x◇(x◇z)))◇y), read with x◇y = x\\
 * `B6`: a left alternative loop with the loop law satisfies E13102 with x◇y = x\\y.
 
 So on a finite set, E13102 models and left alternative E20911 loops are the same thing, and a proof that E20911 has no finite
-model with two elements would also prove it for E13102 (singlelektron, sair-0034-countermodel, 2026). -/
+model with two elements would also prove it for E13102 (singlelektron, sair-0034-countermodel, 2026).
+
+* `C_*`: loop classes in which the loop law leaves one element only, in every model (flexible, commutative, Bol, C-loops,
+  conjugacy closed, ...; `C_Lk`: every left translation has order dividing k). -/
 
 namespace Duet.Loop20911
 
@@ -52,12 +55,26 @@ for n, (a, g) in G.items():
     if key == 'B1':
         items += b2 + b3
 
-out = [HEAD]
+# C: the loop classes that notes/open24_facts.out shows E and Vampire both collapsing to one element
+B = NS['QUASI'] + NS['LAW'] + NS['LEFT']
+proved = {line[:48].strip() for line in open('/n/open24_facts.out') if line.count(': Theorem') == 2}
+for name, f in NS['IDS'].items():
+    if name in proved:
+        items.append(('C_' + name.replace(' ', '_').replace('-', '_').replace('*', ''), B + f'fof(x,axiom,![X,Y,Z]: {f}).\n',
+                      '![X]: X=e'))
+for k in range(1, 14):
+    if f'L^{k} = 1' in proved:
+        items.append((f'C_L{k}', B + f'fof(x,axiom,![X,Y]: {NS["power"](k)}).\n', '![X]: X=e'))
+
+out, missing = [HEAD], []
 for key, a, g in items:
     p = a + f'fof(g,conjecture,{g}).\n'
     open('/tmp/p.p', 'w').write(p)
     tw = subprocess.run(['timeout', '120', 'twee', '/tmp/p.p'], capture_output=True, text=True).stdout
     if 'RESULT: Unsatisfiable' not in tw and 'SZS status Unsatisfiable' not in tw and 'Proof:' not in tw:
+        if key.startswith('C_'):
+            missing.append(key)
+            continue
         raise SystemExit(f'Twee found no proof for {key}')
     out.append(theorem(p, tw, key) + '\n')
     if key == 'B3_eq':
@@ -67,5 +84,7 @@ for key, a, g in items:
   have k := B3_eq q1 q2 e13102
   rw [← k X Z, h, k Y Z]
 ''')
+if missing:
+    out.append(f'/-! Twee found no proof within 120 s for: {", ".join(missing)} (E and Vampire did). -/\n')
 out.append('end Duet.Loop20911')
 print('\n'.join(out))

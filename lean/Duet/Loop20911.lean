@@ -15,7 +15,10 @@ x◇y = y\x; E13102 is x = y◇((z◇(x◇(x◇z)))◇y), read with x◇y = x\y.
 * `B6`: a left alternative loop with the loop law satisfies E13102 with x◇y = x\y.
 
 So on a finite set, E13102 models and left alternative E20911 loops are the same thing, and a proof that E20911 has no finite
-model with two elements would also prove it for E13102 (singlelektron, sair-0034-countermodel, 2026). -/
+model with two elements would also prove it for E13102 (singlelektron, sair-0034-countermodel, 2026).
+
+* `C_*`: loop classes in which the loop law leaves one element only, in every model (flexible, commutative, Bol, C-loops,
+  conjugacy closed, ...; `C_Lk`: every left translation has order dividing k). -/
 
 namespace Duet.Loop20911
 
@@ -309,5 +312,693 @@ theorem B7 (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) 
     _ = l (l y (m y e)) (l (l z (l x (l x z))) (l y y)) := congrArg (fun (w : α) => l w (l (l z (l x (l x z))) (l y y))) (q2 _ _ : l y (m y e) = e).symm
     _ = l (l y y) (l (l z (l x (l x z))) (l y y)) := congrArg (fun (w : α) => l (l y w) (l (l z (l x (l x z))) (l y y))) (re _ : m y e = y)
     _ = x := (e13102 _ _ _ : l (l y y) (l (l z (l x (l x z))) (l y y)) = x)
+
+theorem C_flexible (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m (m X Y) X = m X (m Y X)) :
+    ∀ X : α, X = e := by
+  intro x
+  have L10 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = m x (m x (m (j (t x)) (t x))) := (law _ _ : m x (m x (m (j (t x)) (t x))) = j (t x)).symm
+    _ = m x (m x (m (m (r (j (t x)) (t (t x))) (t (t x))) (t x))) := congrArg (fun (w : α) => m x (m x (m w (t x)))) (q3 _ _ : m (r (j (t x)) (t (t x))) (t (t x)) = j (t x)).symm
+    _ = m x (m x (m (m (m (t x) (m (t x) (j (t x)))) (t (t x))) (t x))) := congrArg (fun (w : α) => m x (m x (m (m w (t (t x))) (t x)))) (L10 _ _ : m (t x) (m (t x) (j (t x))) = r (j (t x)) (t (t x))).symm
+    _ = m x (m x (m (m (m (t x) (m (t (j (t x))) (j (t x)))) (t (t x))) (t x))) := congrArg (fun (w : α) => m x (m x (m (m (m (t x) (m w (j (t x)))) (t (t x))) (t x)))) (j2 _ : t (j (t x)) = t x).symm
+    _ = m x (m x (m (m (m (t x) e) (t (t x))) (t x))) := congrArg (fun (w : α) => m x (m x (m (m (m (t x) w) (t (t x))) (t x)))) (t1 _ : m (t (j (t x))) (j (t x)) = e)
+    _ = m x (m x (m (m (t x) (t (t x))) (t x))) := congrArg (fun (w : α) => m x (m x (m (m w (t (t x))) (t x)))) (re _ : m (t x) e = t x)
+    _ = m x (m x (m (t x) (m (t (t x)) (t x)))) := congrArg (fun (w : α) => m x (m x w)) (h_x _ _ : m (m (t x) (t (t x))) (t x) = m (t x) (m (t (t x)) (t x)))
+    _ = m x (m x (m (t x) e)) := congrArg (fun (w : α) => m x (m x (m (t x) w))) (t1 _ : m (t (t x)) (t x) = e)
+    _ = m x (m x (t x)) := congrArg (fun (w : α) => m x (m x w)) (re _ : m (t x) e = t x)
+    _ = r (t x) (t x) := (L10 _ _ : m x (m x (t x)) = r (t x) (t x))
+    _ = r (m e (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (le _ : m e (t x) = t x).symm
+    _ = e := (q4 _ _ : r (m e (t x)) (t x) = e)
+
+theorem C_commutative (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X Y = m Y X) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = m x e := (re _ : m x e = x).symm
+    _ = m x (m (t x) x) := congrArg (fun (w : α) => m x w) (t1 _ : m (t x) x = e).symm
+    _ = m x (m x (t x)) := congrArg (fun (w : α) => m x w) (h_x _ _ : m (t x) x = m x (t x))
+    _ = m x (m x (m e (t x))) := congrArg (fun (w : α) => m x (m x w)) (le _ : m e (t x) = t x).symm
+    _ = e := (law _ _ : m x (m x (m e (t x))) = e)
+
+theorem C_J_reverses_products (_q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, j (m X Y) = m (j Y) (j X)) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = l x (m x x) := (q2 _ _ : l x (m x x) = x).symm
+    _ = l x (m x (m x e)) := congrArg (fun (w : α) => l x (m x w)) (re _ : m x e = x).symm
+    _ = l x (m x (m x (m (t (t x)) (t x)))) := congrArg (fun (w : α) => l x (m x (m x w))) (t1 _ : m (t (t x)) (t x) = e).symm
+    _ = l x (t (t x)) := congrArg (fun (w : α) => l x w) (law _ _ : m x (m x (m (t (t x)) (t x))) = t (t x))
+    _ = l x (r (m (t (t x)) (t x)) (t x)) := congrArg (fun (w : α) => l x w) (q4 _ _ : r (m (t (t x)) (t x)) (t x) = t (t x)).symm
+    _ = l x (r e (t x)) := congrArg (fun (w : α) => l x (r w (t x))) (t1 _ : m (t (t x)) (t x) = e)
+    _ = l x (r (j (t e)) (t x)) := congrArg (fun (w : α) => l x (r w (t x))) (j1 _ : j (t e) = e).symm
+    _ = l x (r (j (m (t e) e)) (t x)) := congrArg (fun (w : α) => l x (r (j w) (t x))) (re _ : m (t e) e = t e).symm
+    _ = l x (r (j e) (t x)) := congrArg (fun (w : α) => l x (r (j w) (t x))) (t1 _ : m (t e) e = e)
+    _ = l x (r (j (m (t (t x)) (t x))) (t x)) := congrArg (fun (w : α) => l x (r (j w) (t x))) (t1 _ : m (t (t x)) (t x) = e).symm
+    _ = l x (r (m (j (t x)) (j (t (t x)))) (t x)) := congrArg (fun (w : α) => l x (r w (t x))) (h_x _ _ : j (m (t (t x)) (t x)) = m (j (t x)) (j (t (t x))))
+    _ = l x (r (m (j (t x)) (t x)) (t x)) := congrArg (fun (w : α) => l x (r (m (j (t x)) w) (t x))) (j1 _ : j (t (t x)) = t x)
+    _ = l x (j (t x)) := congrArg (fun (w : α) => l x w) (q4 _ _ : r (m (j (t x)) (t x)) (t x) = j (t x))
+    _ = l x x := congrArg (fun (w : α) => l x w) (j1 _ : j (t x) = x)
+    _ = l x (m x e) := congrArg (fun (w : α) => l x w) (re _ : m x e = x).symm
+    _ = e := (q2 _ _ : l x (m x e) = e)
+
+theorem C_left_inverse_property (_q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m (t X) (m X Y) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = l x (m x x) := (q2 _ _ : l x (m x x) = x).symm
+    _ = l x (m x (m x e)) := congrArg (fun (w : α) => l x (m x w)) (re _ : m x e = x).symm
+    _ = l x (m x (m x (m (t (t x)) (t x)))) := congrArg (fun (w : α) => l x (m x (m x w))) (t1 _ : m (t (t x)) (t x) = e).symm
+    _ = l x (t (t x)) := congrArg (fun (w : α) => l x w) (law _ _ : m x (m x (m (t (t x)) (t x))) = t (t x))
+    _ = l x (m (t (t x)) e) := congrArg (fun (w : α) => l x w) (re _ : m (t (t x)) e = t (t x)).symm
+    _ = l x (m (t (t x)) (m (t x) x)) := congrArg (fun (w : α) => l x (m (t (t x)) w)) (t1 _ : m (t x) x = e).symm
+    _ = l x x := congrArg (fun (w : α) => l x w) (h_x _ _ : m (t (t x)) (m (t x) x) = x)
+    _ = l x (m x e) := congrArg (fun (w : α) => l x w) (re _ : m x e = x).symm
+    _ = e := (q2 _ _ : l x (m x e) = e)
+
+theorem C_right_inverse_property (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m (m Y X) (j X) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = m (m x x) (j x) := (h_x _ _ : m (m x x) (j x) = x).symm
+    _ = m (m x (m x e)) (j x) := congrArg (fun (w : α) => m (m x w) (j x)) (re _ : m x e = x).symm
+    _ = m (m x (m x (m (t (t x)) (t x)))) (j x) := congrArg (fun (w : α) => m (m x (m x w)) (j x)) (t1 _ : m (t (t x)) (t x) = e).symm
+    _ = m (t (t x)) (j x) := congrArg (fun (w : α) => m w (j x)) (law _ _ : m x (m x (m (t (t x)) (t x))) = t (t x))
+    _ = m (t (t x)) (m e (j x)) := congrArg (fun (w : α) => m (t (t x)) w) (le _ : m e (j x) = j x).symm
+    _ = m (t (t x)) (m (m (t x) x) (j x)) := congrArg (fun (w : α) => m (t (t x)) (m w (j x))) (t1 _ : m (t x) x = e).symm
+    _ = m (t (t x)) (t x) := congrArg (fun (w : α) => m (t (t x)) w) (h_x _ _ : m (m (t x) x) (j x) = t x)
+    _ = e := (t1 _ : m (t (t x)) (t x) = e)
+
+theorem C_left_Bol (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m X (m Y (m X Z)) = m (m X (m Y X)) Z) :
+    ∀ X : α, X = e := by
+  intro x
+  have L12 : ∀ X : α, l X X = e := by
+    intro X
+    calc l X X
+      _ = l X (m X e) := congrArg (fun (w : α) => l X w) (re _ : m X e = X).symm
+      _ = e := (q2 _ _ : l X (m X e) = e)
+  have L13 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  have L14 : ∀ X Y : α, m (t X) Y = r Y X := by
+    intro X Y
+    calc m (t X) Y
+      _ = m (t (t (j X))) Y := congrArg (fun (w : α) => m (t w) Y) (j2 _ : t (j X) = X).symm
+      _ = m (m (j X) (m (j X) (m (t (t (j X))) (t (j X))))) Y := congrArg (fun (w : α) => m w Y) (law _ _ : m (j X) (m (j X) (m (t (t (j X))) (t (j X)))) = t (t (j X))).symm
+      _ = m (m (j X) (m (j X) e)) Y := congrArg (fun (w : α) => m (m (j X) (m (j X) w)) Y) (t1 _ : m (t (t (j X))) (t (j X)) = e)
+      _ = m (m (j X) (j X)) Y := congrArg (fun (w : α) => m (m (j X) w) Y) (re _ : m (j X) e = j X)
+      _ = m (m (j X) (m e (j X))) Y := congrArg (fun (w : α) => m (m (j X) w) Y) (le _ : m e (j X) = j X).symm
+      _ = m (j X) (m e (m (j X) Y)) := (h_x _ _ _ : m (j X) (m e (m (j X) Y)) = m (m (j X) (m e (j X))) Y).symm
+      _ = m (j X) (m (j X) Y) := congrArg (fun (w : α) => m (j X) w) (le _ : m e (m (j X) Y) = m (j X) Y)
+      _ = r Y (t (j X)) := (L13 _ _ : m (j X) (m (j X) Y) = r Y (t (j X)))
+      _ = r Y X := congrArg (fun (w : α) => r Y w) (j2 _ : t (j X) = X)
+  have L15 : ∀ X Y : α, r (r X Y) X = t Y := by
+    intro X Y
+    calc r (r X Y) X
+      _ = r (m (t Y) X) X := congrArg (fun (w : α) => r w X) (L14 _ _ : m (t Y) X = r X Y).symm
+      _ = t Y := (q4 _ _ : r (m (t Y) X) X = t Y)
+  have L16 : ∀ X Y : α, m X Y = l (t Y) X := by
+    intro X Y
+    calc m X Y
+      _ = l (r X (m X Y)) (m (r X (m X Y)) (m X Y)) := (q2 _ _ : l (r X (m X Y)) (m (r X (m X Y)) (m X Y)) = m X Y).symm
+      _ = l (r X (m X Y)) X := congrArg (fun (w : α) => l (r X (m X Y)) w) (q3 _ _ : m (r X (m X Y)) (m X Y) = X)
+      _ = l (r (r (m X Y) Y) (m X Y)) X := congrArg (fun (w : α) => l (r w (m X Y)) X) (q4 _ _ : r (m X Y) Y = X).symm
+      _ = l (t Y) X := congrArg (fun (w : α) => l w X) (L15 _ _ : r (r (m X Y) Y) (m X Y) = t Y)
+  have L17 : ∀ X Y : α, r X Y = l (t X) (t Y) := by
+    intro X Y
+    calc r X Y
+      _ = l (t X) (m (t X) (r X Y)) := (q2 _ _ : l (t X) (m (t X) (r X Y)) = r X Y).symm
+      _ = l (t X) (r (r X Y) X) := congrArg (fun (w : α) => l (t X) w) (L14 _ _ : m (t X) (r X Y) = r (r X Y) X)
+      _ = l (t X) (t Y) := congrArg (fun (w : α) => l (t X) w) (L15 _ _ : r (r X Y) X = t Y)
+  have L18 : ∀ X Y : α, t (l X Y) = r X Y := by
+    intro X Y
+    calc t (l X Y)
+      _ = r (r Y (l X Y)) Y := (L15 _ _ : r (r Y (l X Y)) Y = t (l X Y)).symm
+      _ = r (r (m X (l X Y)) (l X Y)) Y := congrArg (fun (w : α) => r (r w (l X Y)) Y) (q1 _ _ : m X (l X Y) = Y).symm
+      _ = r X Y := congrArg (fun (w : α) => r w Y) (q4 _ _ : r (m X (l X Y)) (l X Y) = X)
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = l (t x) (m (t x) (j (t x))) := (q2 _ _ : l (t x) (m (t x) (j (t x))) = j (t x)).symm
+    _ = l (t x) (m (t (j (t x))) (j (t x))) := congrArg (fun (w : α) => l (t x) (m w (j (t x)))) (j2 _ : t (j (t x)) = t x).symm
+    _ = l (t x) e := congrArg (fun (w : α) => l (t x) w) (t1 _ : m (t (j (t x))) (j (t x)) = e)
+    _ = l (t x) (r (m e (t (t x))) (t (t x))) := congrArg (fun (w : α) => l (t x) w) (q4 _ _ : r (m e (t (t x))) (t (t x)) = e).symm
+    _ = l (t x) (r (t (t x)) (t (t x))) := congrArg (fun (w : α) => l (t x) (r w (t (t x)))) (le _ : m e (t (t x)) = t (t x))
+    _ = l (t x) (m (t x) (m (t x) (t (t x)))) := congrArg (fun (w : α) => l (t x) w) (L13 _ _ : m (t x) (m (t x) (t (t x))) = r (t (t x)) (t (t x))).symm
+    _ = m (t x) (t (t x)) := (q2 _ _ : l (t x) (m (t x) (m (t x) (t (t x)))) = m (t x) (t (t x)))
+    _ = l (t (t (t x))) (t x) := (L16 _ _ : m (t x) (t (t x)) = l (t (t (t x))) (t x))
+    _ = l (l e (m e (t (t (t x))))) (t x) := congrArg (fun (w : α) => l w (t x)) (q2 _ _ : l e (m e (t (t (t x)))) = t (t (t x))).symm
+    _ = l (l e (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l e w) (t x)) (le _ : m e (t (t (t x))) = t (t (t x)))
+    _ = l (l (l (t (t (t x))) (t (t (t x)))) (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l w (t (t (t x)))) (t x)) (L12 _ : l (t (t (t x))) (t (t (t x))) = e).symm
+    _ = l (l (r (t (t x)) (t (t x))) (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l w (t (t (t x)))) (t x)) (L17 _ _ : r (t (t x)) (t (t x)) = l (t (t (t x))) (t (t (t x)))).symm
+    _ = l (l (t (l (t (t x)) (t (t x)))) (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l w (t (t (t x)))) (t x)) (L18 _ _ : t (l (t (t x)) (t (t x))) = r (t (t x)) (t (t x))).symm
+    _ = l (l (t (r (t x) (t x))) (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l (t w) (t (t (t x)))) (t x)) (L17 _ _ : r (t x) (t x) = l (t (t x)) (t (t x))).symm
+    _ = l (l (t (t (l (t x) (t x)))) (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l (t w) (t (t (t x)))) (t x)) (L18 _ _ : t (l (t x) (t x)) = r (t x) (t x)).symm
+    _ = l (l (t (t (m (t x) x))) (t (t (t x)))) (t x) := congrArg (fun (w : α) => l (l (t (t w)) (t (t (t x)))) (t x)) (L16 _ _ : m (t x) x = l (t x) (t x)).symm
+    _ = l (r (t (m (t x) x)) (t (t x))) (t x) := congrArg (fun (w : α) => l w (t x)) (L17 _ _ : r (t (m (t x) x)) (t (t x)) = l (t (t (m (t x) x))) (t (t (t x)))).symm
+    _ = l (t (l (t (m (t x) x)) (t (t x)))) (t x) := congrArg (fun (w : α) => l w (t x)) (L18 _ _ : t (l (t (m (t x) x)) (t (t x))) = r (t (m (t x) x)) (t (t x))).symm
+    _ = l (t (r (m (t x) x) (t x))) (t x) := congrArg (fun (w : α) => l (t w) (t x)) (L17 _ _ : r (m (t x) x) (t x) = l (t (m (t x) x)) (t (t x))).symm
+    _ = l (t (m (t (t x)) (m (t x) x))) (t x) := congrArg (fun (w : α) => l (t w) (t x)) (L14 _ _ : m (t (t x)) (m (t x) x) = r (m (t x) x) (t x)).symm
+    _ = m (t x) (m (t (t x)) (m (t x) x)) := (L16 _ _ : m (t x) (m (t (t x)) (m (t x) x)) = l (t (m (t (t x)) (m (t x) x))) (t x)).symm
+    _ = m (m (t x) (m (t (t x)) (t x))) x := (h_x _ _ _ : m (t x) (m (t (t x)) (m (t x) x)) = m (m (t x) (m (t (t x)) (t x))) x)
+    _ = m (m (t x) e) x := congrArg (fun (w : α) => m (m (t x) w) x) (t1 _ : m (t (t x)) (t x) = e)
+    _ = l (t x) (m (t x) e) := (L16 _ _ : m (m (t x) e) x = l (t x) (m (t x) e))
+    _ = l (t x) (t x) := congrArg (fun (w : α) => l (t x) w) (re _ : m (t x) e = t x)
+    _ = e := (L12 _ : l (t x) (t x) = e)
+
+theorem C_right_Bol (_q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m (m (m Z Y) X) Y = m Z (m (m Y X) Y)) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = m (r (j (t x)) (t (t x))) (t (t x)) := (q3 _ _ : m (r (j (t x)) (t (t x))) (t (t x)) = j (t x)).symm
+    _ = m (m (t x) (m (t x) (m (r (j (t x)) (t (t x))) (t (t x))))) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (law _ _ : m (t x) (m (t x) (m (r (j (t x)) (t (t x))) (t (t x)))) = r (j (t x)) (t (t x))).symm
+    _ = m (m (t x) (m (t x) (j (t x)))) (t (t x)) := congrArg (fun (w : α) => m (m (t x) (m (t x) w)) (t (t x))) (q3 _ _ : m (r (j (t x)) (t (t x))) (t (t x)) = j (t x))
+    _ = m (m (t x) (m (t (j (t x))) (j (t x)))) (t (t x)) := congrArg (fun (w : α) => m (m (t x) (m w (j (t x)))) (t (t x))) (j2 _ : t (j (t x)) = t x).symm
+    _ = m (m (t x) e) (t (t x)) := congrArg (fun (w : α) => m (m (t x) w) (t (t x))) (t1 _ : m (t (j (t x))) (j (t x)) = e)
+    _ = m (t x) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (re _ : m (t x) e = t x)
+    _ = m (m e (t x)) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (le _ : m e (t x) = t x).symm
+    _ = m (m (m (t (t (t x))) (t (t x))) (t x)) (t (t x)) := congrArg (fun (w : α) => m (m w (t x)) (t (t x))) (t1 _ : m (t (t (t x))) (t (t x)) = e).symm
+    _ = m (t (t (t x))) (m (m (t (t x)) (t x)) (t (t x))) := (h_x _ _ _ : m (m (m (t (t (t x))) (t (t x))) (t x)) (t (t x)) = m (t (t (t x))) (m (m (t (t x)) (t x)) (t (t x))))
+    _ = m (t (t (t x))) (m (m (r (m (t (t x)) (t x)) (t (t x))) (t (t x))) (t (t x))) := congrArg (fun (w : α) => m (t (t (t x))) (m w (t (t x)))) (q3 _ _ : m (r (m (t (t x)) (t x)) (t (t x))) (t (t x)) = m (t (t x)) (t x)).symm
+    _ = m (t (t (t x))) (m (m (m (r (m (t (t x)) (t x)) (t (t x))) (t (t x))) e) (t (t x))) := congrArg (fun (w : α) => m (t (t (t x))) (m w (t (t x)))) (re _ : m (m (r (m (t (t x)) (t x)) (t (t x))) (t (t x))) e = m (r (m (t (t x)) (t x)) (t (t x))) (t (t x))).symm
+    _ = m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m (m (t (t x)) e) (t (t x)))) := congrArg (fun (w : α) => m (t (t (t x))) w) (h_x _ _ _ : m (m (m (r (m (t (t x)) (t x)) (t (t x))) (t (t x))) e) (t (t x)) = m (r (m (t (t x)) (t x)) (t (t x))) (m (m (t (t x)) e) (t (t x))))
+    _ = m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m (t (t x)) (t (t x)))) := congrArg (fun (w : α) => m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m w (t (t x))))) (re _ : m (t (t x)) e = t (t x))
+    _ = m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m (t (t x)) (m (t (t x)) e))) := congrArg (fun (w : α) => m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m (t (t x)) w))) (re _ : m (t (t x)) e = t (t x)).symm
+    _ = m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m (t (t x)) (m (t (t x)) (m (t (t (t (t x)))) (t (t (t x))))))) := congrArg (fun (w : α) => m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (m (t (t x)) (m (t (t x)) w)))) (t1 _ : m (t (t (t (t x)))) (t (t (t x))) = e).symm
+    _ = m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (t (t (t (t x))))) := congrArg (fun (w : α) => m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) w)) (law _ _ : m (t (t x)) (m (t (t x)) (m (t (t (t (t x)))) (t (t (t x))))) = t (t (t (t x))))
+    _ = l (t (t (t x))) (m (t (t (t x))) (m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (t (t (t (t x))))))) := (q2 _ _ : l (t (t (t x))) (m (t (t (t x))) (m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (t (t (t (t x))))))) = m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (t (t (t (t x)))))).symm
+    _ = l (t (t (t x))) (r (m (t (t x)) (t x)) (t (t x))) := congrArg (fun (w : α) => l (t (t (t x))) w) (law _ _ : m (t (t (t x))) (m (t (t (t x))) (m (r (m (t (t x)) (t x)) (t (t x))) (t (t (t (t x)))))) = r (m (t (t x)) (t x)) (t (t x)))
+    _ = l (t (t (t x))) (r e (t (t x))) := congrArg (fun (w : α) => l (t (t (t x))) (r w (t (t x)))) (t1 _ : m (t (t x)) (t x) = e)
+    _ = l (t (t (t x))) (r (m (t (t (t x))) (t (t x))) (t (t x))) := congrArg (fun (w : α) => l (t (t (t x))) (r w (t (t x)))) (t1 _ : m (t (t (t x))) (t (t x)) = e).symm
+    _ = l (t (t (t x))) (t (t (t x))) := congrArg (fun (w : α) => l (t (t (t x))) w) (q4 _ _ : r (m (t (t (t x))) (t (t x))) (t (t x)) = t (t (t x)))
+    _ = l (t (t (t x))) (m (t (t (t x))) e) := congrArg (fun (w : α) => l (t (t (t x))) w) (re _ : m (t (t (t x))) e = t (t (t x))).symm
+    _ = e := (q2 _ _ : l (t (t (t x))) (m (t (t (t x))) e) = e)
+
+theorem C_C_loop (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m X (m Y (m Y Z)) = m (m (m X Y) Y) Z) :
+    ∀ X : α, X = e := by
+  intro x
+  have L11 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  have L12 : ∀ X Y : α, m (t X) Y = r Y X := by
+    intro X Y
+    calc m (t X) Y
+      _ = m (t (t (j X))) Y := congrArg (fun (w : α) => m (t w) Y) (j2 _ : t (j X) = X).symm
+      _ = m (m (j X) (m (j X) (m (t (t (j X))) (t (j X))))) Y := congrArg (fun (w : α) => m w Y) (law _ _ : m (j X) (m (j X) (m (t (t (j X))) (t (j X)))) = t (t (j X))).symm
+      _ = m (m (j X) (m (j X) e)) Y := congrArg (fun (w : α) => m (m (j X) (m (j X) w)) Y) (t1 _ : m (t (t (j X))) (t (j X)) = e)
+      _ = m (m (j X) (j X)) Y := congrArg (fun (w : α) => m (m (j X) w) Y) (re _ : m (j X) e = j X)
+      _ = m (m (m e (j X)) (j X)) Y := congrArg (fun (w : α) => m (m w (j X)) Y) (le _ : m e (j X) = j X).symm
+      _ = m e (m (j X) (m (j X) Y)) := (h_x _ _ _ : m e (m (j X) (m (j X) Y)) = m (m (m e (j X)) (j X)) Y).symm
+      _ = m (j X) (m (j X) Y) := (le _ : m e (m (j X) (m (j X) Y)) = m (j X) (m (j X) Y))
+      _ = r Y (t (j X)) := (L11 _ _ : m (j X) (m (j X) Y) = r Y (t (j X)))
+      _ = r Y X := congrArg (fun (w : α) => r Y w) (j2 _ : t (j X) = X)
+  have L13 : ∀ X Y : α, r (r X Y) X = t Y := by
+    intro X Y
+    calc r (r X Y) X
+      _ = r (m (t Y) X) X := congrArg (fun (w : α) => r w X) (L12 _ _ : m (t Y) X = r X Y).symm
+      _ = t Y := (q4 _ _ : r (m (t Y) X) X = t Y)
+  have L14 : ∀ X Y : α, m X Y = l (t Y) X := by
+    intro X Y
+    calc m X Y
+      _ = l (r X (m X Y)) (m (r X (m X Y)) (m X Y)) := (q2 _ _ : l (r X (m X Y)) (m (r X (m X Y)) (m X Y)) = m X Y).symm
+      _ = l (r X (m X Y)) X := congrArg (fun (w : α) => l (r X (m X Y)) w) (q3 _ _ : m (r X (m X Y)) (m X Y) = X)
+      _ = l (r (r (m X Y) Y) (m X Y)) X := congrArg (fun (w : α) => l (r w (m X Y)) X) (q4 _ _ : r (m X Y) Y = X).symm
+      _ = l (t Y) X := congrArg (fun (w : α) => l w X) (L13 _ _ : r (r (m X Y) Y) (m X Y) = t Y)
+  have L15 : ∀ X : α, r X X = e := by
+    intro X
+    calc r X X
+      _ = r (m e X) X := congrArg (fun (w : α) => r w X) (le _ : m e X = X).symm
+      _ = e := (q4 _ _ : r (m e X) X = e)
+  have L16 : ∀ X Y : α, r X Y = l (t X) (t Y) := by
+    intro X Y
+    calc r X Y
+      _ = l (t X) (m (t X) (r X Y)) := (q2 _ _ : l (t X) (m (t X) (r X Y)) = r X Y).symm
+      _ = l (t X) (r (r X Y) X) := congrArg (fun (w : α) => l (t X) w) (L12 _ _ : m (t X) (r X Y) = r (r X Y) X)
+      _ = l (t X) (t Y) := congrArg (fun (w : α) => l (t X) w) (L13 _ _ : r (r X Y) X = t Y)
+  have L17 : ∀ X : α, m X (j X) = e := by
+    intro X
+    calc m X (j X)
+      _ = m (t (j X)) (j X) := congrArg (fun (w : α) => m w (j X)) (j2 _ : t (j X) = X).symm
+      _ = e := (t1 _ : m (t (j X)) (j X) = e)
+  calc x
+    _ = m x e := (re _ : m x e = x).symm
+    _ = m x (m x (j x)) := congrArg (fun (w : α) => m x w) (L17 _ : m x (j x) = e).symm
+    _ = r (j x) (t x) := (L11 _ _ : m x (m x (j x)) = r (j x) (t x))
+    _ = r (l x (m x (j x))) (t x) := congrArg (fun (w : α) => r w (t x)) (q2 _ _ : l x (m x (j x)) = j x).symm
+    _ = r (l x e) (t x) := congrArg (fun (w : α) => r (l x w) (t x)) (L17 _ : m x (j x) = e)
+    _ = r (l x (r (t x) (t x))) (t x) := congrArg (fun (w : α) => r (l x w) (t x)) (L15 _ : r (t x) (t x) = e).symm
+    _ = r (l x (m x (m x (t x)))) (t x) := congrArg (fun (w : α) => r (l x w) (t x)) (L11 _ _ : m x (m x (t x)) = r (t x) (t x)).symm
+    _ = r (m x (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (q2 _ _ : l x (m x (m x (t x))) = m x (t x))
+    _ = r (l (t (t x)) x) (t x) := congrArg (fun (w : α) => r w (t x)) (L14 _ _ : m x (t x) = l (t (t x)) x)
+    _ = r (l (t (t x)) (m e x)) (t x) := congrArg (fun (w : α) => r (l (t (t x)) w) (t x)) (le _ : m e x = x).symm
+    _ = r (m (m e x) (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (L14 _ _ : m (m e x) (t x) = l (t (t x)) (m e x)).symm
+    _ = r (m (m (m (t x) x) x) (t x)) (t x) := congrArg (fun (w : α) => r (m (m w x) (t x)) (t x)) (t1 _ : m (t x) x = e).symm
+    _ = r (m (t x) (m x (m x (t x)))) (t x) := congrArg (fun (w : α) => r w (t x)) (h_x _ _ _ : m (t x) (m x (m x (t x))) = m (m (m (t x) x) x) (t x)).symm
+    _ = r (r (m x (m x (t x))) x) (t x) := congrArg (fun (w : α) => r w (t x)) (L12 _ _ : m (t x) (m x (m x (t x))) = r (m x (m x (t x))) x)
+    _ = r (l (t (m x (m x (t x)))) (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (L16 _ _ : r (m x (m x (t x))) x = l (t (m x (m x (t x)))) (t x))
+    _ = r (l (t (r (t x) (t x))) (t x)) (t x) := congrArg (fun (w : α) => r (l (t w) (t x)) (t x)) (L11 _ _ : m x (m x (t x)) = r (t x) (t x))
+    _ = r (l (t (l (t (t x)) (t (t x)))) (t x)) (t x) := congrArg (fun (w : α) => r (l (t w) (t x)) (t x)) (L16 _ _ : r (t x) (t x) = l (t (t x)) (t (t x)))
+    _ = r (l (r (r (t (t x)) (l (t (t x)) (t (t x)))) (t (t x))) (t x)) (t x) := congrArg (fun (w : α) => r (l w (t x)) (t x)) (L13 _ _ : r (r (t (t x)) (l (t (t x)) (t (t x)))) (t (t x)) = t (l (t (t x)) (t (t x)))).symm
+    _ = r (l (r (r (m (t (t x)) (l (t (t x)) (t (t x)))) (l (t (t x)) (t (t x)))) (t (t x))) (t x)) (t x) := congrArg (fun (w : α) => r (l (r (r w (l (t (t x)) (t (t x)))) (t (t x))) (t x)) (t x)) (q1 _ _ : m (t (t x)) (l (t (t x)) (t (t x))) = t (t x)).symm
+    _ = r (l (r (t (t x)) (t (t x))) (t x)) (t x) := congrArg (fun (w : α) => r (l (r w (t (t x))) (t x)) (t x)) (q4 _ _ : r (m (t (t x)) (l (t (t x)) (t (t x)))) (l (t (t x)) (t (t x))) = t (t x))
+    _ = r (l (l (t (t (t x))) (t (t (t x)))) (t x)) (t x) := congrArg (fun (w : α) => r (l w (t x)) (t x)) (L16 _ _ : r (t (t x)) (t (t x)) = l (t (t (t x))) (t (t (t x))))
+    _ = r (l (l (t (t (t x))) (m (t (t (t x))) e)) (t x)) (t x) := congrArg (fun (w : α) => r (l (l (t (t (t x))) w) (t x)) (t x)) (re _ : m (t (t (t x))) e = t (t (t x))).symm
+    _ = r (l e (t x)) (t x) := congrArg (fun (w : α) => r (l w (t x)) (t x)) (q2 _ _ : l (t (t (t x))) (m (t (t (t x))) e) = e)
+    _ = r (l e (m e (t x))) (t x) := congrArg (fun (w : α) => r (l e w) (t x)) (le _ : m e (t x) = t x).symm
+    _ = r (t x) (t x) := congrArg (fun (w : α) => r w (t x)) (q2 _ _ : l e (m e (t x)) = t x)
+    _ = e := (L15 _ : r (t x) (t x) = e)
+
+theorem C_left_conjugacy_closed (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m X (m Y Z) = m (r (m X Y) X) (m X Z)) :
+    ∀ X : α, X = e := by
+  intro x
+  have L9 : ∀ X : α, m X (t X) = j X := by
+    intro X
+    calc m X (t X)
+      _ = m (m X e) (t X) := congrArg (fun (w : α) => m w (t X)) (re _ : m X e = X).symm
+      _ = m (m X (m (t (j X)) (j X))) (t X) := congrArg (fun (w : α) => m (m X w) (t X)) (t1 _ : m (t (j X)) (j X) = e).symm
+      _ = m (m X (m X (j X))) (t X) := congrArg (fun (w : α) => m (m X (m w (j X))) (t X)) (j2 _ : t (j X) = X)
+      _ = m (m X (m X (m (r (j X) (t X)) (t X)))) (t X) := congrArg (fun (w : α) => m (m X (m X w)) (t X)) (q3 _ _ : m (r (j X) (t X)) (t X) = j X).symm
+      _ = m (r (j X) (t X)) (t X) := congrArg (fun (w : α) => m w (t X)) (law _ _ : m X (m X (m (r (j X) (t X)) (t X))) = r (j X) (t X))
+      _ = j X := (q3 _ _ : m (r (j X) (t X)) (t X) = j X)
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = m (t x) (t (t x)) := (L9 _ : m (t x) (t (t x)) = j (t x)).symm
+    _ = m (t x) (r (m (t (t x)) (t x)) (t x)) := congrArg (fun (w : α) => m (t x) w) (q4 _ _ : r (m (t (t x)) (t x)) (t x) = t (t x)).symm
+    _ = m (t x) (r e (t x)) := congrArg (fun (w : α) => m (t x) (r w (t x))) (t1 _ : m (t (t x)) (t x) = e)
+    _ = m (t x) (r (m (t x) x) (t x)) := congrArg (fun (w : α) => m (t x) (r w (t x))) (t1 _ : m (t x) x = e).symm
+    _ = m (t x) (m (r (m (t x) x) (t x)) e) := congrArg (fun (w : α) => m (t x) w) (re _ : m (r (m (t x) x) (t x)) e = r (m (t x) x) (t x)).symm
+    _ = m (t x) (m (r (m (t x) x) (t x)) (m (t x) x)) := congrArg (fun (w : α) => m (t x) (m (r (m (t x) x) (t x)) w)) (t1 _ : m (t x) x = e).symm
+    _ = m (t x) (m (t x) (m x x)) := congrArg (fun (w : α) => m (t x) w) (h_x _ _ _ : m (t x) (m x x) = m (r (m (t x) x) (t x)) (m (t x) x)).symm
+    _ = m (t x) (m (t x) (m x (m x e))) := congrArg (fun (w : α) => m (t x) (m (t x) (m x w))) (re _ : m x e = x).symm
+    _ = m (t x) (m (t x) (m x (m x (m (t (t x)) (t x))))) := congrArg (fun (w : α) => m (t x) (m (t x) (m x (m x w)))) (t1 _ : m (t (t x)) (t x) = e).symm
+    _ = m (t x) (m (t x) (t (t x))) := congrArg (fun (w : α) => m (t x) (m (t x) w)) (law _ _ : m x (m x (m (t (t x)) (t x))) = t (t x))
+    _ = m (t x) (j (t x)) := congrArg (fun (w : α) => m (t x) w) (L9 _ : m (t x) (t (t x)) = j (t x))
+    _ = m (t x) x := congrArg (fun (w : α) => m (t x) w) (j1 _ : j (t x) = x)
+    _ = e := (t1 _ : m (t x) x = e)
+
+theorem C_right_conjugacy_closed (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m (m Z Y) X = m (m Z X) (l X (m Y X))) :
+    ∀ X : α, X = e := by
+  intro x
+  have L11 : ∀ X : α, m X X = t (t X) := by
+    intro X
+    calc m X X
+      _ = m X (m X e) := congrArg (fun (w : α) => m X w) (re _ : m X e = X).symm
+      _ = m X (m X (m (t (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (t1 _ : m (t (t X)) (t X) = e).symm
+      _ = t (t X) := (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X))
+  have L12 : ∀ X : α, m X (j X) = e := by
+    intro X
+    calc m X (j X)
+      _ = m (t (j X)) (j X) := congrArg (fun (w : α) => m w (j X)) (j2 _ : t (j X) = X).symm
+      _ = e := (t1 _ : m (t (j X)) (j X) = e)
+  have L13 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  have L14 : ∀ X : α, r (j X) (t X) = X := by
+    intro X
+    calc r (j X) (t X)
+      _ = m X (m X (j X)) := (L13 _ _ : m X (m X (j X)) = r (j X) (t X)).symm
+      _ = m X e := congrArg (fun (w : α) => m X w) (L12 _ : m X (j X) = e)
+      _ = X := (re _ : m X e = X)
+  calc x
+    _ = r (j x) (t x) := (L14 _ : r (j x) (t x) = x).symm
+    _ = r (m (r (j x) (t x)) (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (q3 _ _ : m (r (j x) (t x)) (t x) = j x).symm
+    _ = r (m x (t x)) (t x) := congrArg (fun (w : α) => r (m w (t x)) (t x)) (L14 _ : r (j x) (t x) = x)
+    _ = r (m x (m x (l x (t x)))) (t x) := congrArg (fun (w : α) => r (m x w) (t x)) (q1 _ _ : m x (l x (t x)) = t x).symm
+    _ = r (r (l x (t x)) (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (L13 _ _ : m x (m x (l x (t x))) = r (l x (t x)) (t x))
+    _ = r (r (l x (l (r (j x) (t x)) (m (r (j x) (t x)) (t x)))) (t x)) (t x) := congrArg (fun (w : α) => r (r (l x w) (t x)) (t x)) (q2 _ _ : l (r (j x) (t x)) (m (r (j x) (t x)) (t x)) = t x).symm
+    _ = r (r (l x (l (r (j x) (t x)) (j x))) (t x)) (t x) := congrArg (fun (w : α) => r (r (l x (l (r (j x) (t x)) w)) (t x)) (t x)) (q3 _ _ : m (r (j x) (t x)) (t x) = j x)
+    _ = r (r (l x (l x (j x))) (t x)) (t x) := congrArg (fun (w : α) => r (r (l x (l w (j x))) (t x)) (t x)) (L14 _ : r (j x) (t x) = x)
+    _ = r (r (l x (l x (m x (m x (m (j x) (t x)))))) (t x)) (t x) := congrArg (fun (w : α) => r (r (l x (l x w)) (t x)) (t x)) (law _ _ : m x (m x (m (j x) (t x))) = j x).symm
+    _ = r (r (l x (m x (m (j x) (t x)))) (t x)) (t x) := congrArg (fun (w : α) => r (r (l x w) (t x)) (t x)) (q2 _ _ : l x (m x (m x (m (j x) (t x)))) = m x (m (j x) (t x)))
+    _ = r (r (m (j x) (t x)) (t x)) (t x) := congrArg (fun (w : α) => r (r w (t x)) (t x)) (q2 _ _ : l x (m x (m (j x) (t x))) = m (j x) (t x))
+    _ = r (r (m (j x) (t (t (j x)))) (t x)) (t x) := congrArg (fun (w : α) => r (r (m (j x) (t w)) (t x)) (t x)) (j2 _ : t (j x) = x).symm
+    _ = r (r (m (j x) (m (j x) (j x))) (t x)) (t x) := congrArg (fun (w : α) => r (r (m (j x) w) (t x)) (t x)) (L11 _ : m (j x) (j x) = t (t (j x))).symm
+    _ = r (r (r (j x) (t (j x))) (t x)) (t x) := congrArg (fun (w : α) => r (r w (t x)) (t x)) (L13 _ _ : m (j x) (m (j x) (j x)) = r (j x) (t (j x)))
+    _ = r (r (r (j x) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r (j x) w) (t x)) (t x)) (j2 _ : t (j x) = x)
+    _ = r (r (r (l x (m x (j x))) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r w x) (t x)) (t x)) (q2 _ _ : l x (m x (j x)) = j x).symm
+    _ = r (r (r (l x e) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r (l x w) x) (t x)) (t x)) (L12 _ : m x (j x) = e)
+    _ = r (r (r (l x (m (t x) x)) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r (l x w) x) (t x)) (t x)) (t1 _ : m (t x) x = e).symm
+    _ = r (r (r (m e (l x (m (t x) x))) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r w x) (t x)) (t x)) (le _ : m e (l x (m (t x) x)) = l x (m (t x) x)).symm
+    _ = r (r (r (m (m (t x) x) (l x (m (t x) x))) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r (m w (l x (m (t x) x))) x) (t x)) (t x)) (t1 _ : m (t x) x = e).symm
+    _ = r (r (r (m (m (t x) (t x)) x) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r w x) (t x)) (t x)) (h_x _ _ _ : m (m (t x) (t x)) x = m (m (t x) x) (l x (m (t x) x))).symm
+    _ = r (r (r (m (t (t (t x))) x) x) (t x)) (t x) := congrArg (fun (w : α) => r (r (r (m w x) x) (t x)) (t x)) (L11 _ : m (t x) (t x) = t (t (t x)))
+    _ = r (r (t (t (t x))) (t x)) (t x) := congrArg (fun (w : α) => r (r w (t x)) (t x)) (q4 _ _ : r (m (t (t (t x))) x) x = t (t (t x)))
+    _ = r (r (m (t x) (t x)) (t x)) (t x) := congrArg (fun (w : α) => r (r w (t x)) (t x)) (L11 _ : m (t x) (t x) = t (t (t x))).symm
+    _ = r (t x) (t x) := congrArg (fun (w : α) => r w (t x)) (q4 _ _ : r (m (t x) (t x)) (t x) = t x)
+    _ = r (m e (t x)) (t x) := congrArg (fun (w : α) => r w (t x)) (le _ : m e (t x) = t x).symm
+    _ = e := (q4 _ _ : r (m e (t x)) (t x) = e)
+
+theorem C_squares_in_the_left_nucleus (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m (m (m X X) Y) Z = m (m X X) (m Y Z)) :
+    ∀ X : α, X = e := by
+  intro x
+  have L9 : ∀ X : α, m X X = t (t X) := by
+    intro X
+    calc m X X
+      _ = m X (m X e) := congrArg (fun (w : α) => m X w) (re _ : m X e = X).symm
+      _ = m X (m X (m (t (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (t1 _ : m (t (t X)) (t X) = e).symm
+      _ = t (t X) := (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X))
+  have L10 : ∀ X : α, m X (j X) = e := by
+    intro X
+    calc m X (j X)
+      _ = m (t (j X)) (j X) := congrArg (fun (w : α) => m w (j X)) (j2 _ : t (j X) = X).symm
+      _ = e := (t1 _ : m (t (j X)) (j X) = e)
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = m (r (j (t x)) (t (t x))) (t (t x)) := (q3 _ _ : m (r (j (t x)) (t (t x))) (t (t x)) = j (t x)).symm
+    _ = m (m (t x) (m (t x) (m (r (j (t x)) (t (t x))) (t (t x))))) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (law _ _ : m (t x) (m (t x) (m (r (j (t x)) (t (t x))) (t (t x)))) = r (j (t x)) (t (t x))).symm
+    _ = m (m (t x) (m (t x) (j (t x)))) (t (t x)) := congrArg (fun (w : α) => m (m (t x) (m (t x) w)) (t (t x))) (q3 _ _ : m (r (j (t x)) (t (t x))) (t (t x)) = j (t x))
+    _ = m (m (t x) e) (t (t x)) := congrArg (fun (w : α) => m (m (t x) w) (t (t x))) (L10 _ : m (t x) (j (t x)) = e)
+    _ = m (t x) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (re _ : m (t x) e = t x)
+    _ = m (t x) (m (t (t x)) e) := congrArg (fun (w : α) => m (t x) w) (re _ : m (t (t x)) e = t (t x)).symm
+    _ = m (t x) (m (t (t x)) (m (t x) x)) := congrArg (fun (w : α) => m (t x) (m (t (t x)) w)) (t1 _ : m (t x) x = e).symm
+    _ = m (t x) (m (t (t x)) (m (j (t (t x))) x)) := congrArg (fun (w : α) => m (t x) (m (t (t x)) (m w x))) (j1 _ : j (t (t x)) = t x).symm
+    _ = m (t x) (m (m x x) (m (j (t (t x))) x)) := congrArg (fun (w : α) => m (t x) (m w (m (j (t (t x))) x))) (L9 _ : m x x = t (t x)).symm
+    _ = m (t x) (m (m x x) (m (j (m x x)) x)) := congrArg (fun (w : α) => m (t x) (m (m x x) (m (j w) x))) (L9 _ : m x x = t (t x)).symm
+    _ = m (t x) (m (m (m x x) (j (m x x))) x) := congrArg (fun (w : α) => m (t x) w) (h_x _ _ _ : m (m (m x x) (j (m x x))) x = m (m x x) (m (j (m x x)) x)).symm
+    _ = m (t x) (m e x) := congrArg (fun (w : α) => m (t x) (m w x)) (L10 _ : m (m x x) (j (m x x)) = e)
+    _ = m (t x) x := congrArg (fun (w : α) => m (t x) w) (le _ : m e x = x)
+    _ = e := (t1 _ : m (t x) x = e)
+
+theorem C_squares_in_the_right_nucleus (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y Z : α, m (m Y Z) (m X X) = m Y (m Z (m X X))) :
+    ∀ X : α, X = e := by
+  intro x
+  have L9 : ∀ X : α, m X X = t (t X) := by
+    intro X
+    calc m X X
+      _ = m X (m X e) := congrArg (fun (w : α) => m X w) (re _ : m X e = X).symm
+      _ = m X (m X (m (t (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (t1 _ : m (t (t X)) (t X) = e).symm
+      _ = t (t X) := (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X))
+  have L10 : ∀ X : α, t X = e := by
+    intro X
+    calc t X
+      _ = j (t (t X)) := (j1 _ : j (t (t X)) = t X).symm
+      _ = m (r (j (t (t X))) (t (t (t X)))) (t (t (t X))) := (q3 _ _ : m (r (j (t (t X))) (t (t (t X)))) (t (t (t X))) = j (t (t X))).symm
+      _ = m (m (t (t X)) (m (t (t X)) (m (r (j (t (t X))) (t (t (t X)))) (t (t (t X)))))) (t (t (t X))) := congrArg (fun (w : α) => m w (t (t (t X)))) (law _ _ : m (t (t X)) (m (t (t X)) (m (r (j (t (t X))) (t (t (t X)))) (t (t (t X))))) = r (j (t (t X))) (t (t (t X)))).symm
+      _ = m (m (t (t X)) (m (t (t X)) (j (t (t X))))) (t (t (t X))) := congrArg (fun (w : α) => m (m (t (t X)) (m (t (t X)) w)) (t (t (t X)))) (q3 _ _ : m (r (j (t (t X))) (t (t (t X)))) (t (t (t X))) = j (t (t X)))
+      _ = m (m (t (t X)) (m (t (j (t (t X)))) (j (t (t X))))) (t (t (t X))) := congrArg (fun (w : α) => m (m (t (t X)) (m w (j (t (t X))))) (t (t (t X)))) (j2 _ : t (j (t (t X))) = t (t X)).symm
+      _ = m (m (t (t X)) e) (t (t (t X))) := congrArg (fun (w : α) => m (m (t (t X)) w) (t (t (t X)))) (t1 _ : m (t (j (t (t X)))) (j (t (t X))) = e)
+      _ = m (t (t X)) (t (t (t X))) := congrArg (fun (w : α) => m w (t (t (t X)))) (re _ : m (t (t X)) e = t (t X))
+      _ = m (m X X) (t (t (t X))) := congrArg (fun (w : α) => m w (t (t (t X)))) (L9 _ : m X X = t (t X)).symm
+      _ = m (m e (m X X)) (t (t (t X))) := congrArg (fun (w : α) => m w (t (t (t X)))) (le _ : m e (m X X) = m X X).symm
+      _ = m (m (m (t (t (t (t X)))) (t (t (t X)))) (m X X)) (t (t (t X))) := congrArg (fun (w : α) => m (m w (m X X)) (t (t (t X)))) (t1 _ : m (t (t (t (t X)))) (t (t (t X))) = e).symm
+      _ = m (m (t (t (t (t X)))) (m (t (t (t X))) (m X X))) (t (t (t X))) := congrArg (fun (w : α) => m w (t (t (t X)))) (h_x _ _ _ : m (m (t (t (t (t X)))) (t (t (t X)))) (m X X) = m (t (t (t (t X)))) (m (t (t (t X))) (m X X)))
+      _ = m (m (t (t (t (t X)))) (m (t (t (t X))) (t (t X)))) (t (t (t X))) := congrArg (fun (w : α) => m (m (t (t (t (t X)))) (m (t (t (t X))) w)) (t (t (t X)))) (L9 _ : m X X = t (t X))
+      _ = m (m (t (t (t (t X)))) e) (t (t (t X))) := congrArg (fun (w : α) => m (m (t (t (t (t X)))) w) (t (t (t X)))) (t1 _ : m (t (t (t X))) (t (t X)) = e)
+      _ = m (t (t (t (t X)))) (t (t (t X))) := congrArg (fun (w : α) => m w (t (t (t X)))) (re _ : m (t (t (t (t X)))) e = t (t (t (t X))))
+      _ = e := (t1 _ : m (t (t (t (t X)))) (t (t (t X))) = e)
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = j e := congrArg (fun (w : α) => j w) (L10 _ : t x = e)
+    _ = j (t e) := congrArg (fun (w : α) => j w) (L10 _ : t e = e).symm
+    _ = e := (j1 _ : j (t e) = e)
+
+theorem C_two_sided_inverses (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (_t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X : α, m X (t X) = e) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = m x e := (re _ : m x e = x).symm
+    _ = m x (m x (t x)) := congrArg (fun (w : α) => m x w) (h_x _ : m x (t x) = e).symm
+    _ = m x (m x (m e (t x))) := congrArg (fun (w : α) => m x (m x w)) (le _ : m e (t x) = t x).symm
+    _ = e := (law _ _ : m x (m x (m e (t x))) = e)
+
+theorem C_every_square_is_e (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (_t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X : α, m X X = e) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = t (j x) := (j2 _ : t (j x) = x).symm
+    _ = m (j x) (m (j x) (m (t (j x)) (t (j x)))) := (law _ _ : m (j x) (m (j x) (m (t (j x)) (t (j x)))) = t (j x)).symm
+    _ = m (j x) (m (j x) e) := congrArg (fun (w : α) => m (j x) (m (j x) w)) (h_x _ : m (t (j x)) (t (j x)) = e)
+    _ = m (j x) (j x) := congrArg (fun (w : α) => m (j x) w) (re _ : m (j x) e = j x)
+    _ = e := (h_x _ : m (j x) (j x) = e)
+
+theorem C_L1 (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (_t1 : ∀ X : α, m (t X) X = e) (_law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X Y = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = m x e := (re _ : m x e = x).symm
+    _ = e := (h_x _ _ : m x e = e)
+
+theorem C_L2 (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X Y) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  calc x
+    _ = m (t x) (m (t x) x) := (h_x _ _ : m (t x) (m (t x) x) = x).symm
+    _ = m (t x) e := congrArg (fun (w : α) => m (t x) w) (t1 _ : m (t x) x = e)
+    _ = t x := (re _ : m (t x) e = t x)
+    _ = m e (t x) := (le _ : m e (t x) = t x).symm
+    _ = m x (m x (m e (t x))) := (h_x _ _ : m x (m x (m e (t x))) = m e (t x)).symm
+    _ = e := (law _ _ : m x (m x (m e (t x))) = e)
+
+theorem C_L3 (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X (m X Y)) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  have L5 : ∀ X : α, m X X = e := by
+    intro X
+    calc m X X
+      _ = m (m X (m X (m X (t X)))) X := congrArg (fun (w : α) => m w X) (law _ _ : m X (m X (m X (t X))) = X).symm
+      _ = m (t X) X := congrArg (fun (w : α) => m w X) (h_x _ _ : m X (m X (m X (t X))) = t X)
+      _ = e := (t1 _ : m (t X) X = e)
+  calc x
+    _ = m x (m x (m x x)) := (h_x _ _ : m x (m x (m x x)) = x).symm
+    _ = m x (m x e) := congrArg (fun (w : α) => m x (m x w)) (L5 _ : m x x = e)
+    _ = m x x := congrArg (fun (w : α) => m x w) (re _ : m x e = x)
+    _ = e := (L5 _ : m x x = e)
+
+theorem C_L4 (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X (m X (m X Y))) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  have L6 : ∀ X : α, t X = X := by
+    intro X
+    calc t X
+      _ = j (t (t X)) := (j1 _ : j (t (t X)) = t X).symm
+      _ = j (m X (m X (m (t (t X)) (t X)))) := congrArg (fun (w : α) => j w) (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X)).symm
+      _ = j (m X (m X e)) := congrArg (fun (w : α) => j (m X (m X w))) (t1 _ : m (t (t X)) (t X) = e)
+      _ = j (m X X) := congrArg (fun (w : α) => j (m X w)) (re _ : m X e = X)
+      _ = j (m X (m X (m X (m X (t X))))) := congrArg (fun (w : α) => j (m X w)) (law _ _ : m X (m X (m X (t X))) = X).symm
+      _ = j (t X) := congrArg (fun (w : α) => j w) (h_x _ _ : m X (m X (m X (m X (t X)))) = t X)
+      _ = X := (j1 _ : j (t X) = X)
+  have L7 : ∀ X : α, m X X = e := by
+    intro X
+    calc m X X
+      _ = m (t X) X := congrArg (fun (w : α) => m w X) (L6 _ : t X = X).symm
+      _ = e := (t1 _ : m (t X) X = e)
+  calc x
+    _ = t x := (L6 _ : t x = x).symm
+    _ = m x (m x (m (t x) (t x))) := (law _ _ : m x (m x (m (t x) (t x))) = t x).symm
+    _ = m x (m x e) := congrArg (fun (w : α) => m x (m x w)) (L7 _ : m (t x) (t x) = e)
+    _ = m x x := congrArg (fun (w : α) => m x w) (re _ : m x e = x)
+    _ = e := (L7 _ : m x x = e)
+
+theorem C_L5 (_q1 : ∀ X Y : α, m X (l X Y) = Y) (_q2 : ∀ X Y : α, l X (m X Y) = Y) (_q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (_j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X (m X (m X (m X Y)))) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  have L5 : ∀ X : α, m X X = t (t X) := by
+    intro X
+    calc m X X
+      _ = m X (m X e) := congrArg (fun (w : α) => m X w) (re _ : m X e = X).symm
+      _ = m X (m X (m (t (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (t1 _ : m (t (t X)) (t X) = e).symm
+      _ = t (t X) := (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X))
+  have L6 : ∀ X : α, m X (t (t X)) = t X := by
+    intro X
+    calc m X (t (t X))
+      _ = m X (m X X) := congrArg (fun (w : α) => m X w) (L5 _ : m X X = t (t X)).symm
+      _ = m X (m X (m X (m X (m X (t X))))) := congrArg (fun (w : α) => m X (m X w)) (law _ _ : m X (m X (m X (t X))) = X).symm
+      _ = t X := (h_x _ _ : m X (m X (m X (m X (m X (t X))))) = t X)
+  have L7 : ∀ X : α, m X X = t X := by
+    intro X
+    calc m X X
+      _ = m X (m (t X) (m (t X) (m X (t (t X))))) := congrArg (fun (w : α) => m X w) (law _ _ : m (t X) (m (t X) (m X (t (t X)))) = X).symm
+      _ = m X (m (t X) (m (t X) (t X))) := congrArg (fun (w : α) => m X (m (t X) (m (t X) w))) (L6 _ : m X (t (t X)) = t X)
+      _ = m X (m (t X) (t (t (t X)))) := congrArg (fun (w : α) => m X (m (t X) w)) (L5 _ : m (t X) (t X) = t (t (t X)))
+      _ = m X (t (t X)) := congrArg (fun (w : α) => m X w) (L6 _ : m (t X) (t (t (t X))) = t (t X))
+      _ = t X := (L6 _ : m X (t (t X)) = t X)
+  have L8 : ∀ X : α, t X = X := by
+    intro X
+    calc t X
+      _ = m X X := (L7 _ : m X X = t X).symm
+      _ = m X (m X (m X (m X (t X)))) := congrArg (fun (w : α) => m X w) (law _ _ : m X (m X (m X (t X))) = X).symm
+      _ = m X (m X (m X (m X (m X X)))) := congrArg (fun (w : α) => m X (m X (m X (m X w)))) (L7 _ : m X X = t X).symm
+      _ = X := (h_x _ _ : m X (m X (m X (m X (m X X)))) = X)
+  have L9 : ∀ X : α, m X X = e := by
+    intro X
+    calc m X X
+      _ = m (t X) X := congrArg (fun (w : α) => m w X) (L8 _ : t X = X).symm
+      _ = e := (t1 _ : m (t X) X = e)
+  calc x
+    _ = t x := (L8 _ : t x = x).symm
+    _ = m x (m x (m (t x) (t x))) := (law _ _ : m x (m x (m (t x) (t x))) = t x).symm
+    _ = m x (m x e) := congrArg (fun (w : α) => m x (m x w)) (L9 _ : m (t x) (t x) = e)
+    _ = m x x := congrArg (fun (w : α) => m x w) (re _ : m x e = x)
+    _ = e := (L9 _ : m x x = e)
+
+theorem C_L6 (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X (m X (m X (m X (m X Y))))) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  have L10 : ∀ X : α, l X (t (t X)) = X := by
+    intro X
+    calc l X (t (t X))
+      _ = l X (m X (m X (m (t (t X)) (t X)))) := congrArg (fun (w : α) => l X w) (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X)).symm
+      _ = l X (m X (m X e)) := congrArg (fun (w : α) => l X (m X (m X w))) (t1 _ : m (t (t X)) (t X) = e)
+      _ = l X (m X X) := congrArg (fun (w : α) => l X (m X w)) (re _ : m X e = X)
+      _ = X := (q2 _ _ : l X (m X X) = X)
+  have L11 : ∀ X : α, m X (j X) = e := by
+    intro X
+    calc m X (j X)
+      _ = m (t (j X)) (j X) := congrArg (fun (w : α) => m w (j X)) (j2 _ : t (j X) = X).symm
+      _ = e := (t1 _ : m (t (j X)) (j X) = e)
+  have L12 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  have L13 : ∀ X : α, t X = X := by
+    intro X
+    calc t X
+      _ = m (j X) (l (j X) (t X)) := (q1 _ _ : m (j X) (l (j X) (t X)) = t X).symm
+      _ = m (j X) (l (j X) (t (t (j X)))) := congrArg (fun (w : α) => m (j X) (l (j X) (t w))) (j2 _ : t (j X) = X).symm
+      _ = m (j X) (j X) := congrArg (fun (w : α) => m (j X) w) (L10 _ : l (j X) (t (t (j X))) = j X)
+      _ = m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (j X))))))) (j X) := congrArg (fun (w : α) => m w (j X)) (h_x _ _ : m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (j X)))))) = j X).symm
+      _ = m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (t (j (j X))))))))) (j X) := congrArg (fun (w : α) => m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) w)))))) (j X)) (j2 _ : t (j (j X)) = j X).symm
+      _ = m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (m (j (j X)) e) (t (j (j X))))))))) (j X) := congrArg (fun (w : α) => m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m w (t (j (j X))))))))) (j X)) (re _ : m (j (j X)) e = j (j X)).symm
+      _ = m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (m (j (j X)) (m (j (j X)) (j (j (j X))))) (t (j (j X))))))))) (j X) := congrArg (fun (w : α) => m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (m (j (j X)) w) (t (j (j X))))))))) (j X)) (L11 _ : m (j (j X)) (j (j (j X))) = e).symm
+      _ = m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (r (j (j (j X))) (t (j (j X)))) (t (j (j X))))))))) (j X) := congrArg (fun (w : α) => m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m w (t (j (j X))))))))) (j X)) (L12 _ _ : m (j (j X)) (m (j (j X)) (j (j (j X)))) = r (j (j (j X))) (t (j (j X))))
+      _ = m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (j (j (j X)))))))) (j X) := congrArg (fun (w : α) => m (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) w))))) (j X)) (q3 _ _ : m (r (j (j (j X))) (t (j (j X)))) (t (j (j X))) = j (j (j X)))
+      _ = m (r (m (j (j X)) (m (j (j X)) (m (j (j X)) (j (j (j X)))))) (t (j (j X)))) (j X) := congrArg (fun (w : α) => m w (j X)) (L12 _ _ : m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (m (j (j X)) (j (j (j X))))))) = r (m (j (j X)) (m (j (j X)) (m (j (j X)) (j (j (j X)))))) (t (j (j X))))
+      _ = m (r (r (m (j (j X)) (j (j (j X)))) (t (j (j X)))) (t (j (j X)))) (j X) := congrArg (fun (w : α) => m (r w (t (j (j X)))) (j X)) (L12 _ _ : m (j (j X)) (m (j (j X)) (m (j (j X)) (j (j (j X))))) = r (m (j (j X)) (j (j (j X)))) (t (j (j X))))
+      _ = m (r (r e (t (j (j X)))) (t (j (j X)))) (j X) := congrArg (fun (w : α) => m (r (r w (t (j (j X)))) (t (j (j X)))) (j X)) (L11 _ : m (j (j X)) (j (j (j X))) = e)
+      _ = m (r (r (m (t (t (j (j X)))) (t (j (j X)))) (t (j (j X)))) (t (j (j X)))) (j X) := congrArg (fun (w : α) => m (r (r w (t (j (j X)))) (t (j (j X)))) (j X)) (t1 _ : m (t (t (j (j X)))) (t (j (j X))) = e).symm
+      _ = m (r (t (t (j (j X)))) (t (j (j X)))) (j X) := congrArg (fun (w : α) => m (r w (t (j (j X)))) (j X)) (q4 _ _ : r (m (t (t (j (j X)))) (t (j (j X)))) (t (j (j X))) = t (t (j (j X))))
+      _ = m (r (t (t (j (j X)))) (j X)) (j X) := congrArg (fun (w : α) => m (r (t (t (j (j X)))) w) (j X)) (j2 _ : t (j (j X)) = j X)
+      _ = m (r (t (j X)) (j X)) (j X) := congrArg (fun (w : α) => m (r (t w) (j X)) (j X)) (j2 _ : t (j (j X)) = j X)
+      _ = t (j X) := (q3 _ _ : m (r (t (j X)) (j X)) (j X) = t (j X))
+      _ = X := (j2 _ : t (j X) = X)
+  calc x
+    _ = l x (t (t x)) := (L10 _ : l x (t (t x)) = x).symm
+    _ = l x (t x) := congrArg (fun (w : α) => l x w) (L13 _ : t (t x) = t x)
+    _ = l x x := congrArg (fun (w : α) => l x w) (L13 _ : t x = x)
+    _ = l x (m x e) := congrArg (fun (w : α) => l x w) (re _ : m x e = x).symm
+    _ = e := (q2 _ _ : l x (m x e) = e)
+
+theorem C_L7 (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (_q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X (m X (m X (m X (m X (m X Y)))))) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  have L10 : ∀ X : α, m X X = t (t X) := by
+    intro X
+    calc m X X
+      _ = m X (m X e) := congrArg (fun (w : α) => m X w) (re _ : m X e = X).symm
+      _ = m X (m X (m (t (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (t1 _ : m (t (t X)) (t X) = e).symm
+      _ = t (t X) := (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X))
+  have L11 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  have L12 : ∀ X Y : α, m X (m Y (t X)) = l X Y := by
+    intro X Y
+    calc m X (m Y (t X))
+      _ = l X (m X (m X (m Y (t X)))) := (q2 _ _ : l X (m X (m X (m Y (t X)))) = m X (m Y (t X))).symm
+      _ = l X Y := congrArg (fun (w : α) => l X w) (law _ _ : m X (m X (m Y (t X))) = Y)
+  have L13 : ∀ X : α, r X (t X) = t (t (t X)) := by
+    intro X
+    calc r X (t X)
+      _ = m (r (r X (t X)) (t X)) (t X) := (q3 _ _ : m (r (r X (t X)) (t X)) (t X) = r X (t X)).symm
+      _ = m (r (r (m X (l X X)) (t X)) (t X)) (t X) := congrArg (fun (w : α) => m (r (r w (t X)) (t X)) (t X)) (q1 _ _ : m X (l X X) = X).symm
+      _ = m (r (m X (m X (m X (l X X)))) (t X)) (t X) := congrArg (fun (w : α) => m (r w (t X)) (t X)) (L11 _ _ : m X (m X (m X (l X X))) = r (m X (l X X)) (t X)).symm
+      _ = m (m X (m X (m X (m X (m X (l X X)))))) (t X) := congrArg (fun (w : α) => m w (t X)) (L11 _ _ : m X (m X (m X (m X (m X (l X X))))) = r (m X (m X (m X (l X X)))) (t X)).symm
+      _ = m (m X (m X (m X (m X (m X (m X (m X (t X)))))))) (t X) := congrArg (fun (w : α) => m (m X (m X (m X (m X (m X w))))) (t X)) (L12 _ _ : m X (m X (t X)) = l X X).symm
+      _ = m (t X) (t X) := congrArg (fun (w : α) => m w (t X)) (h_x _ _ : m X (m X (m X (m X (m X (m X (m X (t X))))))) = t X)
+      _ = t (t (t X)) := (L10 _ : m (t X) (t X) = t (t (t X)))
+  have L14 : ∀ X : α, m X (t (t X)) = r X (t X) := by
+    intro X
+    calc m X (t (t X))
+      _ = m X (m X X) := congrArg (fun (w : α) => m X w) (L10 _ : m X X = t (t X)).symm
+      _ = r X (t X) := (L11 _ _ : m X (m X X) = r X (t X))
+  have L15 : ∀ X : α, r (j X) (t X) = X := by
+    intro X
+    calc r (j X) (t X)
+      _ = m X (m X (j X)) := (L11 _ _ : m X (m X (j X)) = r (j X) (t X)).symm
+      _ = m X (m (t (j X)) (j X)) := congrArg (fun (w : α) => m X (m w (j X))) (j2 _ : t (j X) = X).symm
+      _ = m X e := congrArg (fun (w : α) => m X w) (t1 _ : m (t (j X)) (j X) = e)
+      _ = X := (re _ : m X e = X)
+  calc x
+    _ = j (t x) := (j1 _ : j (t x) = x).symm
+    _ = m (r (j (t x)) (t (t x))) (t (t x)) := (q3 _ _ : m (r (j (t x)) (t (t x))) (t (t x)) = j (t x)).symm
+    _ = m (t x) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (L15 _ : r (j (t x)) (t (t x)) = t x)
+    _ = m (l (r (j x) (t x)) (m (r (j x) (t x)) (t x))) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (q2 _ _ : l (r (j x) (t x)) (m (r (j x) (t x)) (t x)) = t x).symm
+    _ = m (l (r (j x) (t x)) (j x)) (t (t x)) := congrArg (fun (w : α) => m (l (r (j x) (t x)) w) (t (t x))) (q3 _ _ : m (r (j x) (t x)) (t x) = j x)
+    _ = m (l x (j x)) (t (t x)) := congrArg (fun (w : α) => m (l w (j x)) (t (t x))) (L15 _ : r (j x) (t x) = x)
+    _ = m (l (j (t x)) (j x)) (t (t x)) := congrArg (fun (w : α) => m (l w (j x)) (t (t x))) (j1 _ : j (t x) = x).symm
+    _ = m (m (j (t x)) (m (j x) (t (j (t x))))) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (L12 _ _ : m (j (t x)) (m (j x) (t (j (t x)))) = l (j (t x)) (j x)).symm
+    _ = m (m (j (t x)) (m (j x) (t x))) (t (t x)) := congrArg (fun (w : α) => m (m (j (t x)) (m (j x) w)) (t (t x))) (j2 _ : t (j (t x)) = t x)
+    _ = m (m (j (t x)) (m (j x) (t (t (j x))))) (t (t x)) := congrArg (fun (w : α) => m (m (j (t x)) (m (j x) (t w))) (t (t x))) (j2 _ : t (j x) = x).symm
+    _ = m (m (j (t x)) (r (j x) (t (j x)))) (t (t x)) := congrArg (fun (w : α) => m (m (j (t x)) w) (t (t x))) (L14 _ : m (j x) (t (t (j x))) = r (j x) (t (j x)))
+    _ = m (m (j (t x)) (r (j x) x)) (t (t x)) := congrArg (fun (w : α) => m (m (j (t x)) (r (j x) w)) (t (t x))) (j2 _ : t (j x) = x)
+    _ = m (m x (r (j x) x)) (t (t x)) := congrArg (fun (w : α) => m (m w (r (j x) x)) (t (t x))) (j1 _ : j (t x) = x)
+    _ = m (m x (r (j x) (t (j x)))) (t (t x)) := congrArg (fun (w : α) => m (m x (r (j x) w)) (t (t x))) (j2 _ : t (j x) = x).symm
+    _ = m (m x (t (t (t (j x))))) (t (t x)) := congrArg (fun (w : α) => m (m x w) (t (t x))) (L13 _ : r (j x) (t (j x)) = t (t (t (j x))))
+    _ = m (m x (t (t x))) (t (t x)) := congrArg (fun (w : α) => m (m x (t (t w))) (t (t x))) (j2 _ : t (j x) = x)
+    _ = m (r x (t x)) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (L14 _ : m x (t (t x)) = r x (t x))
+    _ = m (t (t (t x))) (t (t x)) := congrArg (fun (w : α) => m w (t (t x))) (L13 _ : r x (t x) = t (t (t x)))
+    _ = e := (t1 _ : m (t (t (t x))) (t (t x)) = e)
+
+theorem C_L8 (q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) (q3 : ∀ X Y : α, m (r X Y) Y = X) (q4 : ∀ X Y : α, r (m X Y) Y = X) (re : ∀ X : α, m X e = X) (t1 : ∀ X : α, m (t X) X = e) (law : ∀ X Z : α, m X (m X (m Z (t X))) = Z) (_j1 : ∀ X : α, j (t X) = X) (j2 : ∀ X : α, t (j X) = X) (_le : ∀ X : α, m e X = X) (h_x : ∀ X Y : α, m X (m X (m X (m X (m X (m X (m X (m X Y))))))) = Y) :
+    ∀ X : α, X = e := by
+  intro x
+  have L10 : ∀ X : α, m X X = t (t X) := by
+    intro X
+    calc m X X
+      _ = m X (m X e) := congrArg (fun (w : α) => m X w) (re _ : m X e = X).symm
+      _ = m X (m X (m (t (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (t1 _ : m (t (t X)) (t X) = e).symm
+      _ = t (t X) := (law _ _ : m X (m X (m (t (t X)) (t X))) = t (t X))
+  have L11 : ∀ X Y : α, l (r X Y) X = Y := by
+    intro X Y
+    calc l (r X Y) X
+      _ = l (r X Y) (m (r X Y) Y) := congrArg (fun (w : α) => l (r X Y) w) (q3 _ _ : m (r X Y) Y = X).symm
+      _ = Y := (q2 _ _ : l (r X Y) (m (r X Y) Y) = Y)
+  have L12 : ∀ X Y : α, m X (m X Y) = r Y (t X) := by
+    intro X Y
+    calc m X (m X Y)
+      _ = m X (m X (m (r Y (t X)) (t X))) := congrArg (fun (w : α) => m X (m X w)) (q3 _ _ : m (r Y (t X)) (t X) = Y).symm
+      _ = r Y (t X) := (law _ _ : m X (m X (m (r Y (t X)) (t X))) = r Y (t X))
+  have L13 : ∀ X : α, t (t (t X)) = X := by
+    intro X
+    calc t (t (t X))
+      _ = l (r (t X) (t (t (t X)))) (t X) := (L11 _ _ : l (r (t X) (t (t (t X)))) (t X) = t (t (t X))).symm
+      _ = l (m (t (t X)) (m (t (t X)) (t X))) (t X) := congrArg (fun (w : α) => l w (t X)) (L12 _ _ : m (t (t X)) (m (t (t X)) (t X)) = r (t X) (t (t (t X)))).symm
+      _ = l (m (t (t X)) e) (t X) := congrArg (fun (w : α) => l (m (t (t X)) w) (t X)) (t1 _ : m (t (t X)) (t X) = e)
+      _ = l (t (t X)) (t X) := congrArg (fun (w : α) => l w (t X)) (re _ : m (t (t X)) e = t (t X))
+      _ = l (m X X) (t X) := congrArg (fun (w : α) => l w (t X)) (L10 _ : m X X = t (t X)).symm
+      _ = l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) X)))))))) X) (t X) := congrArg (fun (w : α) => l (m w X) (t X)) (h_x _ _ : m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) X))))))) = X).symm
+      _ = l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (t (j X)))))))))) X) (t X) := congrArg (fun (w : α) => l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) w)))))))) X) (t X)) (j2 _ : t (j X) = X).symm
+      _ = l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (l (j X) (m (j X) (m (j X) (m (j X) (t (j X)))))))))))) X) (t X) := congrArg (fun (w : α) => l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) w)))))) X) (t X)) (q2 _ _ : l (j X) (m (j X) (m (j X) (m (j X) (t (j X))))) = m (j X) (m (j X) (t (j X)))).symm
+      _ = l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (l (j X) (j X)))))))) X) (t X) := congrArg (fun (w : α) => l (m (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (l (j X) w))))))) X) (t X)) (law _ _ : m (j X) (m (j X) (m (j X) (t (j X)))) = j X)
+      _ = l (m (r (m (j X) (m (j X) (m (j X) (m (j X) (l (j X) (j X)))))) (t (j X))) X) (t X) := congrArg (fun (w : α) => l (m w X) (t X)) (L12 _ _ : m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (m (j X) (l (j X) (j X))))))) = r (m (j X) (m (j X) (m (j X) (m (j X) (l (j X) (j X)))))) (t (j X)))
+      _ = l (m (r (r (m (j X) (m (j X) (l (j X) (j X)))) (t (j X))) (t (j X))) X) (t X) := congrArg (fun (w : α) => l (m (r w (t (j X))) X) (t X)) (L12 _ _ : m (j X) (m (j X) (m (j X) (m (j X) (l (j X) (j X))))) = r (m (j X) (m (j X) (l (j X) (j X)))) (t (j X)))
+      _ = l (m (r (r (m (j X) (j X)) (t (j X))) (t (j X))) X) (t X) := congrArg (fun (w : α) => l (m (r (r (m (j X) w) (t (j X))) (t (j X))) X) (t X)) (q1 _ _ : m (j X) (l (j X) (j X)) = j X)
+      _ = l (m (r (r (t (t (j X))) (t (j X))) (t (j X))) X) (t X) := congrArg (fun (w : α) => l (m (r (r w (t (j X))) (t (j X))) X) (t X)) (L10 _ : m (j X) (j X) = t (t (j X)))
+      _ = l (m (r (r (t (t (j X))) (t (j X))) X) X) (t X) := congrArg (fun (w : α) => l (m (r (r (t (t (j X))) (t (j X))) w) X) (t X)) (j2 _ : t (j X) = X)
+      _ = l (m (r (r (t (t (j X))) X) X) X) (t X) := congrArg (fun (w : α) => l (m (r (r (t (t (j X))) w) X) X) (t X)) (j2 _ : t (j X) = X)
+      _ = l (m (r (r (t X) X) X) X) (t X) := congrArg (fun (w : α) => l (m (r (r (t w) X) X) X) (t X)) (j2 _ : t (j X) = X)
+      _ = l (r (t X) X) (t X) := congrArg (fun (w : α) => l w (t X)) (q3 _ _ : m (r (r (t X) X) X) X = r (t X) X)
+      _ = X := (L11 _ _ : l (r (t X) X) (t X) = X)
+  calc x
+    _ = r (m x x) x := (q4 _ _ : r (m x x) x = x).symm
+    _ = r (t (t x)) x := congrArg (fun (w : α) => r w x) (L10 _ : m x x = t (t x))
+    _ = r (t (t x)) (t (t (t x))) := congrArg (fun (w : α) => r (t (t x)) w) (L13 _ : t (t (t x)) = x).symm
+    _ = m (t (t x)) (m (t (t x)) (t (t x))) := (L12 _ _ : m (t (t x)) (m (t (t x)) (t (t x))) = r (t (t x)) (t (t (t x)))).symm
+    _ = m (t (t x)) (t (t (t (t x)))) := congrArg (fun (w : α) => m (t (t x)) w) (L10 _ : m (t (t x)) (t (t x)) = t (t (t (t x))))
+    _ = m (t (t x)) (t x) := congrArg (fun (w : α) => m (t (t x)) w) (L13 _ : t (t (t (t x))) = t x)
+    _ = e := (t1 _ : m (t (t x)) (t x) = e)
 
 end Duet.Loop20911

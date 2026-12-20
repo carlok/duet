@@ -45,3 +45,8 @@ def test_theorem():
     s = T.theorem(PROBLEM, OUT, 'demo')
     assert s.startswith('theorem demo (_q1 : ∀ X Y : α, m X (l X Y) = Y) (q2 : ∀ X Y : α, l X (m X Y) = Y) :')
     assert '  intro x y\n  calc m x (l x (m x y))\n    _ = m x y := congrArg' in s
+
+
+def test_hypothesis_named_like_a_goal_variable():
+    s = T.theorem(PROBLEM.replace('fof(q2,', 'fof(x,'), OUT.replace('(q2)', '(x)'), 'demo')
+    assert '(h_x : ∀ X Y : α, l X (m X Y) = Y)' in s and '(h_x _ _ : l x (m x y) = y)' in s

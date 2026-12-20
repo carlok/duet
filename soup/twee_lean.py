@@ -116,6 +116,8 @@ def tptp(text):
         m = re.match(r'!\[([A-Z, ]+)\]:\s*(.*)$', body)
         vs, eq = ([v.strip() for v in m.group(1).split(',')], m.group(2)) if m else ([], body)
         l, r = equation(eq)
+        used = variables(l) + variables(r)
+        vs = [v for v in vs if v in used]   # Lean cannot infer an argument that occurs nowhere
         for t in (l, r):
             for p in positions(t):
                 u = at(t, p)
@@ -177,13 +179,16 @@ def step_proof(a, b, eq, nargs, hname, rev, ctx_var='w'):
 def theorem(problem, out, name):
     axioms, (gvars, gl, gr), arity = tptp(problem)
     blocks = twee(out)
+    low = {v.lower() for v in gvars}   # the goal's variables are introduced under these names
+    ren = {nm: 'h_' + nm if nm in low else nm for nm, *_ in axioms}
     hyps = {}   # Twee's axiom number -> (Lean name, number of binders, equation as Twee prints it)
     for kind, k, nm, eq, _ in blocks:
         if kind == 'axiom':
             ax = next((a for a in axioms if a[0] == nm), None)
             if ax is None:
                 raise ValueError(f'axiom {nm} is not in the problem')
-            hyps[('axiom', k)] = (nm, len(ax[1]), eq)
+            hyps[('axiom', k)] = (ren[nm], len(ax[1]), eq)
+    axioms = [(ren[nm], *rest) for nm, *rest in axioms]
     consts = {v.lower(): v for v in gvars}
     lines = []
     sig = ' '.join(f'({nm} : ∀ {" ".join(vs)} : α, {lean(l)} = {lean(r)})' if vs else f'({nm} : {lean(l)} = {lean(r)})'

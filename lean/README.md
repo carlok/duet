@@ -14,7 +14,7 @@ reused from an existing Lake project, Lake is never run, and nothing is fetched 
 | `Duet/Rotation.lean` | When some law s = y with a given path from the root to y can imply a law with another path (`path_decides`); a decidable test for "no rotation follows" (`criterion`, `simple_iff`); rotations hold in every finite model (`rotation_fin`); six laws with one-element finite models only, where rotations do not explain it (`finite_trivial`, `zop_rotation`) | general proofs, found offline with an LLM (REPORT, "Rotations and Settle") |
 | `Duet/RotationSets.lean` | The same for a set of laws: `paths_decide`, `criterion`; and `simple_with_others`: one algebra that satisfies A, satisfies any law B passing a simple test, and refutes every proper rotation of A | general proofs, found offline with an LLM |
 | `Duet/Austin.lean` | Five laws of order 3 with two operations whose finite models have one element (`finite_k`) and which have an infinite model (`infinite_k`); the exact finite test for path laws (`path_finite_iff`) and why one operation is not enough (`one_operation`); `hard_infinite` | general proofs, no `decide` on tables |
-| `Duet/Loop20911.lean` | E20911 and E13102 as loops: a quasigroup with E20911 is a loop with x·(x·(z·(e/x))) = z, and back (`A1`–`A5`); a left quasigroup with E13102 is a loop with that law that is left alternative, and back (`B1`–`B7`). Generated from Twee's proofs by `soup.twee_lean` (`notes/open24_lean.py`) | general proofs, one `calc` step per rewrite |
+| `Duet/Loop20911.lean` | E20911 and E13102 as loops: a quasigroup with E20911 is a loop with x·(x·(z·(e/x))) = z, and back (`A1`–`A5`); a left quasigroup with E13102 is a loop with that law that is left alternative, and back (`B1`–`B7`); 22 loop classes in which the law leaves one element (`C_*`). Generated from Twee's proofs by `soup.twee_lean` (`notes/open24_lean.py`) | general proofs, one `calc` step per rewrite |
 
 `Duet.lean` imports all 32 modules.
 
@@ -23,7 +23,7 @@ Check (Lean 4.35.0 in the `soup-lean` image; Mathlib v4.35.0 from a compiled Lak
     podman build -t soup-lean lean/
     podman run --rm -v "$PWD/lean:/src" -v "<Lake project with compiled Mathlib v4.35.0>:/reuse:ro" soup-lean sh /src/check.sh
 
-`FiniteOnly`, `Rotation`, `RotationSets`, `Austin` and `Loop20911` import no Mathlib. They can be checked alone, with the same audit (20 Dec 2026: passed, 755 declarations):
+`FiniteOnly`, `Rotation`, `RotationSets`, `Austin` and `Loop20911` import no Mathlib. They can be checked alone, with the same audit (21 Dec 2026: passed, 777 declarations):
 
     podman run --rm -v "$PWD/lean:/src:ro" soup-lean sh /src/check_core.sh
 

@@ -1,0 +1,15 @@
+{"law": 20911, "group": "s4", "k": 1, "n": 25, "seed": 0, "solver": "cadical", "secs": 0.7, "clauses": 45548, "status": "none"}
+{"law": 20911, "group": "f5.4", "k": 1, "n": 21, "seed": 0, "solver": "cadical", "secs": 0.8, "clauses": 26076, "status": "none"}
+{"law": 20911, "group": "d13", "k": 1, "n": 27, "seed": 0, "solver": "cadical", "secs": 0.4, "clauses": 58158, "status": "none"}
+{"law": 20911, "group": "d12", "k": 1, "n": 25, "seed": 0, "solver": "cadical", "secs": 0.1, "clauses": 45548, "status": "none"}
+{"law": 20911, "group": "d6", "k": 2, "n": 25, "seed": 0, "solver": "cadical", "secs": 2.6, "clauses": 91096, "status": "none"}
+{"law": 20911, "group": "d11", "k": 1, "n": 23, "seed": 0, "solver": "cadical", "secs": 0.1, "clauses": 34910, "status": "none"}
+{"law": 20911, "group": "a4xc2", "k": 1, "n": 25, "seed": 0, "solver": "cadical", "secs": 0.1, "clauses": 45548, "status": "none"}
+{"law": 20911, "group": "q8xc4", "k": 1, "n": 33, "seed": 0, "solver": "cadical", "secs": 0.1, "clauses": 109500, "status": "none"}
+{"law": 20911, "group": "q8xc3", "k": 1, "n": 25, "seed": 0, "solver": "cadical", "secs": 0.3, "clauses": 45548, "status": "none"}
+{"law": 20911, "group": "d14", "k": 1, "n": 29, "seed": 0, "solver": "cadical", "secs": 0.5, "clauses": 72908, "status": "none"}
+{"law": 20911, "group": "d16", "k": 1, "n": 33, "seed": 0, "solver": "cadical", "secs": 10.0, "clauses": 109500, "status": "none"}
+{"law": 20911, "group": "d5xc3", "k": 1, "n": 31, "seed": 0, "solver": "cadical", "secs": 15.5, "clauses": 89966, "status": "none"}
+{"law": 20911, "group": "d15", "k": 1, "n": 31, "seed": 0, "solver": "cadical", "secs": 5.0, "clauses": 89966, "status": "none"}
+{"law": 20911, "group": "d3xc5", "k": 1, "n": 31, "seed": 0, "solver": "cadical", "secs": 29.1, "clauses": 89966, "status": "none"}
+
