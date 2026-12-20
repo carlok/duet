@@ -61,7 +61,8 @@ linear model with cocycles, where SAT had found nothing. New:
 - **3d.** `soup.cocycle`: for a small base model of A and B (affine over GF(q), q ≤ 13, then Mace4's models on 2–6 elements)
   and a linear fiber over GF(q), q ≤ 13, the laws are linear equations in the correction terms, so elimination decides whether
   some extension refutes the goal. All 77 items, 600 s each, 4 jobs. Exploratory. Control: it must refute none of the goals
-  proved for every finite model; one such hit stops the step. Tried before this was written: the agent's own item, refuted.
+  proved for every finite model; one such hit stops the step. Tried before this was written: the agent's own item, refuted. The first start
+  crashed on a bug (a wrong call to the Mace4 helper) and recorded nothing; restarted after a test covered it, undecided goals first.
 
 ## Deep: the 152 open items of the census again, with long budgets (written 14 Dec 2026, 08:03 UTC; post-close)
 

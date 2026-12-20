@@ -164,7 +164,7 @@ def small_models(laws, sizes=range(2, 7), per=40, secs=20):
     from .provers import ladr_input
     src = ladr_input(laws, None)
     ax = src.split('formulas(assumptions).')[1].split('end_of_list.')[0].split('.')
-    for n, F, G in models({'ax': [a.strip() for a in ax if a.strip()]}, sizes, per, secs): yield np.array(F), np.array(G)
+    for _, M in models({'sig': ('f', 'g'), 'ax': [a.strip() for a in ax if a.strip()]}, sizes, per, secs): yield M['f'], M['g']
 
 
 FIELDS = [(2, 1), (3, 1), (2, 2), (5, 1), (7, 1), (2, 3), (3, 2), (11, 1), (13, 1)]
