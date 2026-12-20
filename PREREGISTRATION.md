@@ -2,6 +2,47 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Open24: the last open laws of the order-five chapter (written 20 Dec 2026, 18:45 UTC; post-close)
+
+The user: "Try the 24 laws". These are the one-operation laws of order 5 whose Austin status the Equational Theories Project's
+[chapter on order 5](https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html) listed as open.
+
+**Where they stand today.** Most of the 24 have been settled by others. The chapter's table lists 4 pairs of dual laws with
+unknown finite models. Finite models of two of them (E17260 on 583 elements, E23337 on 63,480,000) were
+[posted on 19 Dec](https://github.com/teorth/equational_theories/issues/1556); nobody had reviewed them when we read the page, and
+we have not checked them. An infinite model of the fourth law (E23357) was
+[posted on 10 Dec](https://github.com/teorth/equational_theories/issues/1546). So two questions are left, up to duality: does a
+finite model with more than one element exist for
+
+- **E23357** x = ((y·x)·y)·(x·(y·z)): others report none up to 10 elements, and none with many kinds of symmetry;
+- **E20911** x = (y·y)·(((z·x)·x)·z): others report none [up to 20 elements](https://github.com/teorth/equational_theories/issues/1549).
+
+**Seen before this entry** (pilots, `work/orbits/pilot*.jsonl`, 72 instances of 90 to 100 s; prover tests of the loop facts):
+- small instances with symmetry are empty for all of E17260, E23337, E23357 and E20911, and Kissat stops deciding near 20 to 40
+  elements;
+- E and Vampire prove that the loops of E20911 have a two-sided identity, that the loops of finite E13102 models are among them,
+  and that 7 extra loop identities and the exponents 3 to 8 of the left translations leave one element only.
+
+**Run.** `soup.orbits`: the operation commutes with a finite group G acting freely on k copies of itself (for E20911, with one more
+point that is fixed, the loop's identity). One SAT instance per (law, G, k), Kissat 4.0.2, 600 s each, 3 at a time (other
+projects' containers hold about 7 cores), 90 instances in a shuffled order (seed 3301, `notes/open24.py plan`), at most 5.5 h in all.
+E23357 has 37 instances on 15 to 60 elements, E20911 has 53 on 21 to 61. Groups already excluded by others are left out where
+we know of them (abelian groups with k = 1; for E23357 all groups of order up to 29 with k = 1, and cyclic groups of order up to 8
+with k = 2).
+
+**Checks.** A model counts after the law is evaluated on every triple of its table by two programs, and then goes to Lean. "None"
+is the solver's word: CaDiCaL repeats every instance that Kissat called empty in under 300 s (1,800 s each). Then the prover facts
+run again with 240 s each (`notes/open24.py facts`), E and Vampire, with the left translations' exponents from 1 to 13.
+
+**Predictions.**
+- **O1:** no model of E23357. In this law every product has to carry information about both factors, because every element lies in
+  some row y·M; in the two laws with posted finite models it does not.
+- **O2:** no model of E20911. A count of random loops with the symmetry gives about e^(−kn) expected models.
+- **O3:** Kissat decides at least half of the E20911 instances with k = 1, and less than half of the E23357 instances.
+
+**If nothing is found** the result is the list of excluded symmetries, and the two laws stay open. No extension of the run
+without a new entry.
+
 ## Rotations and Settle: what finite models cannot see (written 20 Dec 2026, 11:32 UTC; post-close)
 
 Wenlin Zhang sent three infinite countermodels that settle the 8 "probably finite-only" items of Deep. The user: "we

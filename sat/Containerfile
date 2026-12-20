@@ -1,0 +1,3 @@
+# SAT solvers for soup.orbits, on top of the project image. Build: podman build -t soup-sat sat
+FROM localhost/soup:fn
+RUN apt-get update && apt-get install -y --no-install-recommends kissat=4.0.2-1 cadical=1.7.4-1+b1 && rm -rf /var/lib/apt/lists/*
