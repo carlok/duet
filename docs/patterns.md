@@ -94,4 +94,18 @@ most 4, twice. Provers then checked a random sample of 500 pairs (REPORT, "Pairs
 - The census says how common synergy is in the whole space, not where the interesting theories are, and no pair in it
   is claimed new. 152 of the sampled items stayed open ([open problems](open-problems.md)).
 
+## 9. Finite models miss laws in a regular way
+
+After the close (20 Dec 2026), from an idea in Wenlin Zhang's infinite models (REPORT, "Rotations and Settle").
+- **Rotations.** Take a law s = y with y once in s, and read it as a product of translations equal to the identity. On a
+  finite set a one-sided inverse is two-sided, so every rotation of the product is the identity too. The Equational Theories
+  Project knew the single step for one operation.
+- **The census.** Of the 4,146 pairs (law, rotation) of order at most 4, 2,350 hold in every model. 1,407 hold in
+  every finite model and fail in a certified infinite one. For 1,104 of these the law has a finite model with 2 or more elements.
+- **Only the path counts.** Whether a rotation follows depends on the path from the root to y, not on the other subterms, and a
+  short test on the path decides when none follows ([Lean](../lean/Duet/Rotation.lean)).
+- **It is common enough to count.** At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have a consequence that is
+  true in every finite model and false in an infinite one ([Lean](../lean/Duet/RotationSets.lean), and a program for the count).
+- **Rotations are not the whole story.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no rotation shows it.
+
 Next: [open problems](open-problems.md).
