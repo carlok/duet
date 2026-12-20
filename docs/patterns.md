@@ -100,8 +100,8 @@ After the close (20 Dec 2026), from an idea in Wenlin Zhang's infinite models (R
 - **Rotations.** Take a law s = y with y once in s, and read it as a product of translations equal to the identity. On a
   finite set a one-sided inverse is two-sided, so every rotation of the product is the identity too. The Equational Theories
   Project knew the single step for one operation.
-- **The census.** Of the 4,146 pairs (law, rotation) of order at most 4, 2,350 hold in every model. At least 1,585 (38%) hold in
-  every finite model and fail in an infinite one; 211 are open. For at least 1,104 of the 1,585 the law has a finite model with 2 or more elements.
+- **The census.** Of the 4,146 pairs (law, rotation) of order at most 4, 2,350 hold in every model. At least 1,597 (39%) hold in
+  every finite model and fail in an infinite one; 199 are open. For at least 1,104 of the 1,597 the law has a finite model with 2 or more elements.
 - **The path can forbid it.** A short test on the path from the root to y says when no law with that path, whatever its other
   subterms, implies any of its rotations ([Lean](../lean/Duet/Rotation.lean)). When the test fails, it depends on the law.
 - **It is common enough to count.** At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have a consequence that is

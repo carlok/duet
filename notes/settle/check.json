@@ -1,0 +1,1333 @@
+[
+ {
+  "solver": "s1",
+  "id": "1334705765:52312",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1334705765_52312_finite.p: ! [X,Y,Z] : (f(g(X,Y),f(X,g(Z,Y))) = Z)",
+     "1334705765_52312_finite.p: ! [X,Y,Z] : (f(X,g(f(g(X,Y),Z),Y)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1334705765_52312_finite.p",
+      "E",
+      45
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "1334705765:62569",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1334705765_62569_finite.p: ! [X,Y,Z] : (f(g(X,Y),f(X,g(Z,Y))) = Z)",
+     "1334705765_62569_finite.p: ! [X,Y,Z] : (f(X,g(f(g(X,Y),Z),Y)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1334705765_62569_finite.p",
+      "E",
+      44
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "1334705765:19417",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1334705765_19417_finite.p: ! [X,Y,Z] : (f(g(X,Y),f(X,g(Z,Y))) = Z)",
+     "1334705765_19417_finite.p: ! [X,Y,Z] : (f(X,g(f(g(X,Y),Z),Y)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1334705765_19417_finite.p",
+      "E",
+      35
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "1167564334:53144",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "1167564334_53144_finite.p: ! [Y] : (f(t(Y),t(Y)) = Y)"
+    ],
+    "by": [
+     [
+      "1167564334_lemma1.p",
+      "E",
+      7
+     ],
+     [
+      "1167564334_lemma2.p",
+      "E",
+      11
+     ],
+     [
+      "1167564334_53144_finite.p",
+      "E",
+      12
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "1167564334:1942",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "1167564334_1942_finite.p: ! [Y] : (f(t(Y),t(Y)) = Y)"
+    ],
+    "by": [
+     [
+      "1167564334_lemma1.p",
+      "E",
+      7
+     ],
+     [
+      "1167564334_lemma2.p",
+      "E",
+      11
+     ],
+     [
+      "1167564334_1942_finite.p",
+      "E",
+      13
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "2409087429:58385",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "2409087429_finite_lemma1.p: ! [X,Y] : (g(g(X,g(Y,f(X,X))),X) = Y)",
+     "2409087429_finite_lemma1.p: ! [X,Y] : (g(X,g(g(Y,X),f(X,X))) = Y)",
+     "2409087429_finite_lemma1.p: ! [X,Y,Z] : (g(g(X,g(X,f(Y,Z))),Z) = Y)",
+     "2409087429_finite_lemma1.p: ! [X,Y,Z] : (g(X,f(g(g(X,Y),Z),Z)) = Y)",
+     "2409087429_finite_lemma1.p: ! [X,Y,Z] : (g(X,g(X,f(g(Y,Z),Z))) = Y)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "2409087429_finite_lemma1.p",
+      "E",
+      16
+     ],
+     [
+      "2409087429_58385_finite.p",
+      "E",
+      22
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "2409087429:55135",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {}
+ },
+ {
+  "solver": "s1",
+  "id": "2409087429:37080",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {}
+ },
+ {
+  "solver": "s1",
+  "id": "892291028:47212",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "892291028_47212_finite.p: ! [X,Y,Z,T] : (g(X,g(Y,f(g(X,T),f(Y,Z)))) = g(X,T))",
+     "892291028_47212_finite.p: ! [X,Y,Z,U] : (g(X,g(Y,f(f(U,X),f(Y,Z)))) = f(U,X))"
+    ],
+    "by": [
+     [
+      "892291028_lemma1.p",
+      "E",
+      10
+     ],
+     [
+      "892291028_lemma2.p",
+      "E",
+      11
+     ],
+     [
+      "892291028_47212_finite.p",
+      "E",
+      20
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s1",
+  "id": "892291028:47275",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "892291028_47275_finite.p: ! [X,Y,Z,T] : (g(X,g(Y,f(g(X,T),f(Y,Z)))) = g(X,T))",
+     "892291028_47275_finite.p: ! [X,Y,Z,U] : (g(X,g(Y,f(f(U,X),f(Y,Z)))) = f(U,X))"
+    ],
+    "by": [
+     [
+      "892291028_lemma1.p",
+      "E",
+      10
+     ],
+     [
+      "892291028_lemma2.p",
+      "E",
+      11
+     ],
+     [
+      "892291028_47275_finite.p",
+      "E",
+      20
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "1498463331:28130",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1498463331_28130_finite.p: ! [X,Y] : (g(X,g(f(X,Y),g(X,X))) = Y)",
+     "1498463331_28130_finite.p: ! [X,Y] : (f(X,g(X,g(Y,g(X,X)))) = Y)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1498463331_28130_finite.p",
+      "E",
+      16
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "1498463331:59798",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1498463331_59798_finite.p: ! [X,Y] : (g(X,g(f(X,Y),g(X,X))) = Y)",
+     "1498463331_59798_finite.p: ! [X,Y] : (f(X,g(X,g(Y,g(X,X)))) = Y)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1498463331_59798_finite.p",
+      "E",
+      23
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "1595417363:66251",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "1595417363_66251_finite.p: ! [X,Y,S] : (f(g(f(Y,X),S),X) = f(Y,X))",
+     "1595417363_66251_finite.p: ! [X,Y,S] : (g(f(X,Y),S) = X => ? [K] : S = f(K,g(Y,X)))"
+    ],
+    "by": [
+     [
+      "1595417363_66251_finite.p",
+      "E",
+      46
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "1595417363:1777",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "1595417363_1777_finite.p: ! [X,Y,S] : (f(g(f(Y,X),S),X) = f(Y,X))",
+     "1595417363_1777_finite.p: ! [X,Y,S] : (g(f(X,Y),S) = X => ? [K] : S = f(K,g(Y,X)))"
+    ],
+    "by": [
+     [
+      "1595417363_1777_finite.p",
+      "E",
+      34
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "1595417363:38139",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "1595417363_38139_finite.p: ! [X,Y,S] : (f(g(f(Y,X),S),X) = f(Y,X))",
+     "1595417363_38139_finite.p: ! [X,Y,S] : (g(f(X,Y),S) = X => ? [K] : S = f(K,g(Y,X)))"
+    ],
+    "by": [
+     [
+      "1595417363_38139_finite.p",
+      "E",
+      46
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "2210249559:13810",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "2210249559_13810_finite.p: ! [X,U,V] : (f(f(X,X),U) = f(f(X,X),V) => U = V)",
+     "2210249559_13810_finite.p: ! [X,U,V] : (f(U,X) = f(V,X) => U = V)",
+     "2210249559_13810_finite.p: ! [X,U,V] : (g(U,X) = g(V,X) => U = V)"
+    ],
+    "by": [
+     [
+      "2210249559_13810_finite.p",
+      "E",
+      18
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s2",
+  "id": "2210249559:32422",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {}
+ },
+ {
+  "solver": "s2",
+  "id": "2210249559:64061",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "2210249559_64061_finite.p: ! [X,U,V] : (f(f(X,X),U) = f(f(X,X),V) => U = V)",
+     "2210249559_64061_finite.p: ! [X,U,V] : (f(U,X) = f(V,X) => U = V)",
+     "2210249559_64061_finite.p: ! [X,U,V] : (g(U,X) = g(V,X) => U = V)"
+    ],
+    "by": [
+     [
+      "2210249559_64061_finite.p",
+      "E",
+      21
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s3",
+  "id": "1673162706:2817",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1673162706_2817_finite.p: ! [X,Y,Z,W] : (g(f(X,Y),g(g(Y,Z),W)) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1673162706_2817_finite.p",
+      "E",
+      16
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s3",
+  "id": "1673162706:34052",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1673162706_34052_finite.p: ! [X,Y,Z,W] : (g(f(X,Y),g(g(Y,Z),W)) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1673162706_34052_finite.p",
+      "E",
+      21
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s3",
+  "id": "1673162706:35659",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1673162706_35659_finite.p: ! [X,Y,Z,W] : (g(f(X,Y),g(g(Y,Z),W)) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1673162706_35659_finite.p",
+      "E",
+      17
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s3",
+  "id": "1529556819:39904",
+  "claimed": "open",
+  "finite_only": true,
+  "checks": {}
+ },
+ {
+  "solver": "s3",
+  "id": "1529556819:32901",
+  "claimed": "open",
+  "finite_only": null,
+  "checks": {}
+ },
+ {
+  "solver": "s3",
+  "id": "404263500:15138",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "404263500_15138_finite.p: ! [X,Y] : (g(X,f(X,g(X,Y))) = g(X,Y))"
+    ],
+    "by": [
+     [
+      "404263500_15138_finite.p",
+      "E",
+      8
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s3",
+  "id": "961942284:22649",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [],
+    "conditional": true,
+    "extra": [
+     "961942284_22649_finite.p: ! [X,Y,Z,W] : (f(g(Z,X),Y) = f(g(W,X),Y))",
+     "961942284_22649_finite.p: ! [X,Y,Z] : ((g(Y,f(X,Y)) = g(Y,f(Z,Y))) => (f(X,Y) = f(Z,Y)))",
+     "961942284_22649_finite.p: ! [X,Y,V,T] : ((! [S] : (f(V,S) = f(g(X,g(X,X)),S))) => (f(f(f(X,Y),V),T) = f(X,T)))"
+    ],
+    "by": [
+     [
+      "961942284_22649_finite.p",
+      "E",
+      38
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s4",
+  "id": "1681129511:22655",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1681129511_22655_finite.p: ! [X,Y] : (f(X,g(g(X,f(X,Y)),X)) = Y)",
+     "1681129511_22655_finite.p: ! [X,Y] : (g(g(X,f(X,f(X,Y))),X) = Y)",
+     "1681129511_22655_finite.p: ! [X,Y] : (g(X,f(X,f(X,g(Y,X)))) = Y)",
+     "1681129511_22655_finite.p: ! [X,Y] : (g(X,g(g(g(Y,X),g(Y,X)),X)) = Y)",
+     "1681129511_22655_finite.p: ! [X,Y] : (g(g(g(g(X,Y),X),g(g(X,Y),X)),X) = Y)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1681129511_22655_finite.p",
+      "E",
+      20
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s4",
+  "id": "2398320052:10369",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "2398320052_10369_finite.p: ! [X,Y,Z] : (g(f(f(X,Y),X),g(Z,X)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "2398320052_10369_finite.p",
+      "E",
+      39
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s4",
+  "id": "2398320052:6835",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "2398320052_6835_finite.p: ! [X,Y,Z] : (g(f(f(X,Y),X),g(Z,X)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "2398320052_6835_finite.p",
+      "E",
+      40
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s4",
+  "id": "544349772:23978",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [
+     "544349772_23978_finite.p: ! [X,Y,Z] : (g(X,g(Y,f(Y,f(X,Z)))) = Z)",
+     "544349772_23978_finite.p: ! [X,Y,Z] : (g(Y,f(Y,f(X,g(X,Z)))) = Z)",
+     "544349772_23978_finite.p: ! [X,Y,Z] : (f(Y,f(X,g(X,g(Y,Z)))) = Z)"
+    ],
+    "conditional": true,
+    "extra": [
+     "544349772_23978_finite.p: ! [U,W,X] : ((! [Z] : f(f(U,W),Z) = f(f(U,X),Z)) => (! [Z] : f(W,Z) = f(X,Z)))"
+    ],
+    "by": [
+     [
+      "544349772_23978_finite.p",
+      "E",
+      16
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s4",
+  "id": "544349772:25805",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [
+     "544349772_25805_finite.p: ! [X,Y,Z] : (g(X,g(Y,f(Y,f(X,Z)))) = Z)",
+     "544349772_25805_finite.p: ! [X,Y,Z] : (g(Y,f(Y,f(X,g(X,Z)))) = Z)",
+     "544349772_25805_finite.p: ! [X,Y,Z] : (f(Y,f(X,g(X,g(Y,Z)))) = Z)"
+    ],
+    "conditional": true,
+    "extra": [
+     "544349772_25805_finite.p: ! [U,W,X] : ((! [Z] : f(f(U,W),Z) = f(f(U,X),Z)) => (! [Z] : f(W,Z) = f(X,Z)))"
+    ],
+    "by": [
+     [
+      "544349772_25805_finite.p",
+      "E",
+      20
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s4",
+  "id": "544349772:25794",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "uses_finiteness": [
+     "544349772_25794_finite.p: ! [X,Y,Z] : (g(X,g(Y,f(Y,f(X,Z)))) = Z)",
+     "544349772_25794_finite.p: ! [X,Y,Z] : (g(Y,f(Y,f(X,g(X,Z)))) = Z)",
+     "544349772_25794_finite.p: ! [X,Y,Z] : (f(Y,f(X,g(X,g(Y,Z)))) = Z)"
+    ],
+    "conditional": true,
+    "extra": [
+     "544349772_25794_finite.p: ! [U,W,X] : ((! [Z] : f(f(U,W),Z) = f(f(U,X),Z)) => (! [Z] : f(W,Z) = f(X,Z)))"
+    ],
+    "by": [
+     [
+      "544349772_25794_finite.p",
+      "E",
+      20
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s5",
+  "id": "2267573610:2062",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "2267573610_2062_fin.p: ! [X,Y,Z,W] : (f(g(X,g(g(Y,Z),W)),Y) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "2267573610_2062_fin.p",
+      "E",
+      21
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s5",
+  "id": "2351066836:53434",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "2351066836_53434_fin.p: ! [X,Y,Z] : (f(g(g(X,g(Y,Y)),Z),X) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "2351066836_53434_fin.p",
+      "E",
+      20
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s5",
+  "id": "908769435:42552",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {
+   "strengthen": {
+    "ok": true,
+    "why": null,
+    "rules": 13,
+    "S": [
+     "fof(s0,axiom,! [X,Y] : (g(g(g(X,Y),Y),Y) = X)).",
+     "fof(s1,axiom,! [X,Y] : (f(X,g(g(X,X),Y)) = s(Y))).",
+     "fof(s2,axiom,! [X,Y] : (h(X,Y,Y) = X))."
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s5",
+  "id": "908769435:27930",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {
+   "strengthen": {
+    "ok": true,
+    "why": null,
+    "rules": 7,
+    "S": [
+     "fof(s0,axiom,! [X] : (f(X,X) = X)).",
+     "fof(s1,axiom,! [X] : (g(X,X) = X)).",
+     "fof(s2,axiom,! [X,Y] : (g(g(g(X,Y),Y),Y) = X))."
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s5",
+  "id": "908769435:46603",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {
+   "strengthen": {
+    "ok": true,
+    "why": null,
+    "rules": 25,
+    "S": [
+     "fof(s0,axiom,! [X] : (q(s(X),X) = g(X,X))).",
+     "fof(s1,axiom,! [X,Y] : (g(p(X,Y),Y) = X)).",
+     "fof(s2,axiom,! [X,Y] : (p(g(X,Y),Y) = X)).",
+     "fof(s3,axiom,! [X,Y] : (q(p(p(X,Y),Y),Y) = X)).",
+     "fof(s4,axiom,! [X,Y] : (p(g(s(X),s(Y)),s(Y)) = s(X))).",
+     "fof(s5,axiom,! [X,Y] : (f(X,g(g(X,X),Y)) = s(Y))).",
+     "fof(s6,axiom,! [X] : (h(c,X,c) = X)).",
+     "fof(s7,axiom,! [X,Y] : (q(q(X,Y),Y) = X))."
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s5",
+  "id": "1524942442:19807",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {}
+ },
+ {
+  "solver": "s6",
+  "id": "717520548:22446",
+  "claimed": "open",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "717520548_22446_finite.p: ! [X,Y,Z] : (f(f(X,Y),g(g(X,Y),Z)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "717520548_22446_finite.p",
+      "E",
+      32
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s6",
+  "id": "717520548:38686",
+  "claimed": "open",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "717520548_38686_finite.p: ! [X,Y,Z] : (f(f(X,Y),g(g(X,Y),Z)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "717520548_38686_finite.p",
+      "E",
+      34
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s6",
+  "id": "717520548:8509",
+  "claimed": "open",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "717520548_8509_finite.p: ! [X,Y,Z] : (f(f(X,Y),g(g(X,Y),Z)) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "717520548_8509_finite.p",
+      "E",
+      32
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s6",
+  "id": "190510770:65490",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {}
+ },
+ {
+  "solver": "s6",
+  "id": "190510770:54317",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {}
+ },
+ {
+  "solver": "s6",
+  "id": "1598677433:25897",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "1598677433_25897_finite_lemma1.p: ! [X,Z] : (f(g(X,Z),f(g(X,Z),g(g(X,Z),X))) = Z)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "1598677433_25897_finite_lemma1.p",
+      "E",
+      10
+     ],
+     [
+      "1598677433_25897_finite_lemma2.p",
+      "E",
+      7
+     ],
+     [
+      "1598677433_25897_finite_lemma3.p",
+      "E",
+      11
+     ],
+     [
+      "1598677433_25897_finite_lemma4.p",
+      "E",
+      15
+     ],
+     [
+      "1598677433_25897_finite_lemma5.p",
+      "E",
+      14
+     ],
+     [
+      "1598677433_25897_finite_lemma6.p",
+      "E",
+      12
+     ],
+     [
+      "1598677433_25897_finite_lemma7.p",
+      "E",
+      32
+     ],
+     [
+      "1598677433_25897_finite_lemma8.p",
+      "E",
+      32
+     ],
+     [
+      "1598677433_25897_finite.p",
+      "E",
+      9
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s6",
+  "id": "1734534542:1725",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {}
+ },
+ {
+  "solver": "s7",
+  "id": "699273110:51182",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "699273110_51182_finite.p: ! [X,Y,Z] : (g(g(X,f(Z,Y)),g(Y,Y)) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "699273110_51182_finite.p",
+      "E",
+      23
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s7",
+  "id": "699273110:51178",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "699273110_51178_finite.p: ! [X,Y,Z] : (g(g(X,f(Z,Y)),g(Y,Y)) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "699273110_51178_finite.p",
+      "E",
+      23
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s7",
+  "id": "699273110:51141",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "699273110_51141_finite.p: ! [X,Y,Z] : (g(g(X,f(Z,Y)),g(Y,Y)) = X)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "699273110_51141_finite.p",
+      "E",
+      23
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s7",
+  "id": "2431229960:19198",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {
+   "strengthen": {
+    "ok": true,
+    "why": null,
+    "rules": 27,
+    "S": [
+     "fof(s0,axiom,! [X,Y] : (f(g(X,g(X,Y)),Y) = d(e,X,Y))).",
+     "fof(s1,axiom,! [X,Y] : (g(X,f(X,g(Y,Y))) = u(e,X)))."
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s7",
+  "id": "2431229960:17574",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {
+   "strengthen": {
+    "ok": true,
+    "why": null,
+    "rules": 27,
+    "S": [
+     "fof(s0,axiom,! [X,Y] : (f(g(X,g(X,Y)),Y) = d(e,X,Y))).",
+     "fof(s1,axiom,! [X,Y] : (g(X,f(X,g(Y,Y))) = u(e,X)))."
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s7",
+  "id": "1879757993:61016",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {}
+ },
+ {
+  "solver": "s8",
+  "id": "713501167:4704",
+  "claimed": "open",
+  "finite_only": null,
+  "checks": {}
+ },
+ {
+  "solver": "s8",
+  "id": "713501167:12727",
+  "claimed": "open",
+  "finite_only": null,
+  "checks": {}
+ },
+ {
+  "solver": "s8",
+  "id": "357778017:54978",
+  "claimed": "open",
+  "finite_only": null,
+  "checks": {}
+ },
+ {
+  "solver": "s8",
+  "id": "500275963:18386",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "500275963_18386_fin.p: ! [X,H] : (g(f(X,g(g(X,X),H)),g(g(X,X),H)) = H)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "500275963_18386_fin.p",
+      "E",
+      17
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "500275963:23261",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "500275963_23261_fin.p: ! [X,H] : (g(f(X,g(g(X,X),H)),g(g(X,X),H)) = H)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "500275963_23261_fin.p",
+      "E",
+      18
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "500275963:9350",
+  "claimed": "infinite_model",
+  "finite_only": true,
+  "checks": {
+   "true_in_finite": {
+    "ok": true,
+    "uses_finiteness": [
+     "500275963_9350_fin.p: ! [X,H] : (g(f(X,g(g(X,X),H)),g(g(X,X),H)) = H)"
+    ],
+    "conditional": false,
+    "extra": [],
+    "by": [
+     [
+      "500275963_9350_fin.p",
+      "E",
+      16
+     ]
+    ],
+    "why": null
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "808487906:12331",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "why": "808487906_12331_fin.p: not proved at 300 s",
+    "by": [
+     [
+      "808487906_12331_fin.p",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "808487906:25294",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "why": "808487906_25294_fin.p: not proved at 300 s",
+    "by": [
+     [
+      "808487906_25294_fin.p",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "808487906:43054",
+  "claimed": "finite_model",
+  "finite_only": false,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "why": "808487906_43054_fin.p: not proved at 300 s",
+    "by": [
+     [
+      "808487906_43054_fin.p",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "1734534542:1725",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "why": "1734534542_1725_fin.p: not proved at 300 s",
+    "by": [
+     [
+      "1734534542_1725_fin.p",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "1734534542:32190",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "why": "1734534542_32190_fin.p: not proved at 300 s",
+    "by": [
+     [
+      "1734534542_32190_fin.p",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "solver": "s8",
+  "id": "1734534542:5758",
+  "claimed": "infinite_model",
+  "finite_only": null,
+  "checks": {
+   "true_in_finite": {
+    "ok": false,
+    "why": "1734534542_5758_fin.p: not proved at 300 s",
+    "by": [
+     [
+      "1734534542_5758_fin.p",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ }
+]

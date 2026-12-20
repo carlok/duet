@@ -3,7 +3,7 @@
     podman run --rm -i -e PYTHONPATH=/app -v "$PWD/work:/data:ro" -v "$PWD/soup:/app/soup:ro" -v "$PWD/notes:/notes:ro" \
         -v "$PWD/lean:/lean:ro" soup:fn python3 -I - < notes/settle_summary.py
 Sources: notes/deep_fin.out (E from the mechanical finiteness facts), notes/strengthen.jsonl (certified convergent systems),
-notes/settle/check.json (notes/settle_check.py), lean/Settled (lean/check_settled.sh must pass), lean/Duet/FiniteOnly.lean.
+notes/settle/check.json (notes/settle_check.py), notes/settle/models_check.json (notes/settle_models.py), lean/Settled (lean/check_settled.sh must pass), lean/Duet/FiniteOnly.lean.
 """
 import json
 import re
@@ -26,10 +26,11 @@ for r in json.load(open(N / 'settle/check.json')):
     it, c = items.get(r['id']), r['checks']
     if it is None: continue
     ok = lambda k: c.get(k, {}).get('ok')
-    if ok('finite'): it['finmodel'] = c['finite']['n']
     if ok('strengthen'): it['inf'].add('strengthening, solver')
     if ok('true_in_finite'): it['infin'].add('E, checked facts')
     if ok('proof'): it['proof'] = True
+for r in json.load(open(N / 'settle/models_check.json')):
+    if r['refutes'] and r['id'] in items: items[r['id']]['finmodel'] = r['n']
 for f in Path('/lean/Settled').glob('*.lean'):
     pair, text = re.sub(r'\D', '', f.stem), f.read_text()
     for n in re.findall(r'^theorem settled_(\d+)', text, re.M): items[f'{pair}:{n}']['inf'].add('Lean')

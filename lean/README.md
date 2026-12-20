@@ -25,6 +25,13 @@ Check (Lean 4.35.0 in the `soup-lean` image; Mathlib v4.35.0 from a compiled Lak
 
     podman run --rm -v "$PWD/lean:/src:ro" soup-lean sh /src/check_core.sh
 
+`Settled/` holds 58 theorems on open items of the census (REPORT, "Rotations and Settle"): `Infinite<pair>.lean` has an infinite model
+of the two laws where the goal fails, `Finite<pair>.lean` a proof that the goal holds in every finite model. LLM agents wrote the proofs; the
+`CensusCheck` statements at the end of each file are generated from the census's law trees by `notes/settle_lean.py`. No Mathlib.
+They are not imported by `Duet.lean`. To recompile all and check their axioms (about 25 s):
+
+    podman run --rm --network none -v "$PWD/lean:/src:ro" soup-lean sh /src/check_settled.sh
+
 `check.sh` compiles every module with `-DwarningAsError=true`, then `verification/Audit.lean` checks that every
 declaration in the namespace `Duet` uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. That
 excludes `sorry` and `native_decide`. This is a local audit, not a Palomar dry run.

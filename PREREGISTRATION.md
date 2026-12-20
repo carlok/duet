@@ -2570,3 +2570,21 @@ No random theory and no T4 theory had been profiled.
       found). It was fixed in `pod_r2.sh` and resumed from that step. My first resume script lacked the script's `step`
       helper and failed too, and the pod sat idle for 13 minutes (about $0.19) before the second resume. No output of an
       earlier step was rerun or changed.
+30. **Rotations and Settle: run conditions, two stopped checks, and the scope of 3d (written 20 Dec 2026, 15:12 UTC, with 3d
+    still running).**
+    - **3d runs on 152 items, not 77.** The amendment says "all 77 items"; `soup.pairs_gpu.deep.items()` returns all 152 of Deep. The
+      extra 75 are ones Deep had settled, so they compare the method with Deep. The five goals undecided in finite models ran first,
+      in a separate call (`check/cocycle_first5.jsonl`), and again in the full run.
+    - **3c was paused and resumed.** It overlapped 3b and overloaded the Mac (load 12 to 15 on 11 cores). It was stopped after 21 items,
+      and restarted after 3b; it reads its own log, so no item ran twice. Time limits under that load are weaker evidence.
+    - **Container limits.** The solvers' brief said one container with 1 CPU each. s3, s5 and s8 report more at times (up to 5 CPUs, or two
+      containers). Their "nothing found" results are not used as evidence; only models and proofs count.
+    - **Network outage** between 12:49 UTC (the agents' last files) and 13:40 UTC (the notice). It ended five agents; four were
+      resumed on their own files, the fifth had delivered.
+    - **Law vector.** The plan asks for check_finite with the law vector. On the 60-element model the evaluation of all 71,369 laws
+      was stopped after 6 minutes, and it was not run on the 25-element one. `notes/settle_models.py` evaluates A, B and the goals on every assignment instead. The 60-element
+      model belongs to items step 3 had refuted, and 1879757993 also has its infinite model in Lean, so S1 does not depend on it.
+    - **Finite halves.** The plan has no rule for a proof in finite models that uses hand-made facts. Those were not counted until two
+      further agents had proved them in Lean (21 theorems).
+    - **The full Lean audit did not run:** the compiled Mathlib v4.35.0 is no longer on the host. The modules of this entry need no
+      Mathlib and pass `lean/check_core.sh` and `lean/check_settled.sh`.

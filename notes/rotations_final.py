@@ -1,4 +1,4 @@
-"""The rotation census after the path criterion and step 3b (PREREGISTRATION "Rotations and Settle", amendment).
+"""The rotation census after the path criterion and steps 3b and 3c (PREREGISTRATION "Rotations and Settle", amendment).
 
     podman run --rm -i -e PYTHONPATH=/app -v "$PWD/work:/data:ro" -v "$PWD/soup:/app/soup:ro" -v "$PWD/notes:/notes:ro" \
         soup:fn python3 - < notes/rotations_final.py
@@ -14,12 +14,14 @@ st = {}
 for l in open('/notes/strengthen_rotations.jsonl'):
     r = json.loads(l); st[r['id']] = r['outcome']
 assert 'stopped' not in st.values(), 'step 3b did not finish'
+names = {r['id'] for r in map(json.loads, open('/notes/strengthen_names.jsonl')) if r['outcome'] == 'refuted'}
 out, how, missing = Counter(), Counter(), 0
 for r in rows:
     k, o = f"{r['i']}>{r['j']}", r['outcome']
     if o in ('open', 'saturated'):
         if simple(path(r['i'])) and path(r['i']) != path(r['j']): o, w = 'finite_only', 'path criterion'
         elif st.get(k) == 'refuted': o, w = 'finite_only', 'strengthening (3b)'
+        elif k in names: o, w = 'finite_only', 'named terms (3c)'
         else:
             missing += k not in st; o, w = 'open', '-'
     else: w = 'census'

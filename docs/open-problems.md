@@ -76,8 +76,9 @@ are all infinite. They are candidates for the TPTP library's non-theorem problem
   k, and on a finite set some p^m is the identity.
 - **S1 and S9:** only piecewise-linear countermodels on ℤ are known, and Mace4 is complete to 9 and to 7–8
   elements. Does each hold in every finite model? S7's countermodel rests on a sampled hand proof.
-- **Conjecture:** every claim the project refuted only by an infinite model holds in every finite model (seven of
-  seven checked).
+- **A conjecture that fell.** On 6 Dec we guessed that every claim refuted only by an infinite model holds in every finite model
+  (seven of seven checked). On 20 Dec, eight goals with a checked infinite model and no finite one after Mace4 and Vampire turned
+  out to fail on 10, 12, 25 and 60 elements. The proofs for A–D and S11 stand. S1, S7 and S9 are undecided in finite models.
 
 ## Three pairs of candidates: one variety or two?
 
@@ -99,23 +100,31 @@ expansion ([`candidates.md`](candidates.md)).
 ETP 55 ∧ 100 implies `x = x◇x`, though neither law does alone (E: 10 steps). The order-≤ 2 conjunction census on
 the Lean Zulip does not cover it. Is it recorded somewhere?
 
-## 152 open items from the census of pairs
+## Eight open items from the census of pairs
 
-The second prover check of the census (REPORT, "Pairs, round 2") left 152 items open, in 70 of its 500 random pairs.
-Each item is two laws A, B and a goal L. L holds in every probe structure that satisfies A and B, and a finite probe
-refutes it for A alone and for B alone. Do A and B imply L? The list is
-[`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt), made by
-[`notes/pairs_open_items.py`](../notes/pairs_open_items.py).
+The second prover check of the census (REPORT, "Pairs, round 2") left 152 items open, in 70 of its 500 random pairs. Each item is two
+laws A, B and a goal L. L holds in every probe structure that satisfies A and B, and a finite probe refutes it for A alone and for
+B alone. Do A and B imply L? (List: [`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt).) A longer run decided 75 (REPORT,
+"Deep"). On 20 Dec 2026, 69 of the 77 left were refuted (REPORT, "Rotations and Settle"; status of each in
+[`notes/settle_summary.out`](../notes/settle_summary.out)), 8 of them by three models from Wenlin Zhang, by email. Eight are open:
 
-A longer run (REPORT, "Deep", 14–15 Dec) decided 75: 70 refuted (42 by linear models of 7–25 elements, 25 by infinite
-models, 3 by finite models from Vampire), 5 proved. Of the 77 left, 36 follow from the pair plus "finiteness" axioms
-(a one-to-one map of a finite set is onto), so no finite search can refute them. For 8 of those, in three pairs, E
-also says the goal does not follow from the pair alone (uncertified). If E is right, each holds in every finite model
-and fails in an infinite one. One of them:
+| pair | laws A ; B | goals |
+| --- | --- | --- |
+| 717520548 | x·(x∘(x∘y)) = y·x ; (x∘y)∘((x·y)·z) = z | (x∘(x∘x))∘x = x∘x ; x∘((x∘(x∘x))∘x) = x ; (x·x)·x = (x∘x)∘x |
+| 713501167 | x·(y∘(z·y)) = x∘z ; ((x·x)·y)·x = x·y | x∘(x∘(y∘y)) = x∘x ; x∘(y∘y) = x∘(z∘z) |
+| 1529556819 | x·(y·(z·(z∘y))) = x ; (x∘((y·x)∘x))·x = y | x·(((x∘x)·x)∘x) = x ; x·((y∘y)·(y·y)) = x |
+| 357778017 | x·(y·x) = (x·x)∘y ; ((x·y)∘z)∘(z∘y) = y | ((x∘y)∘x)∘(x∘x) = x |
 
-    x · (x ∘ x) = (x · y) ∘ y ;  x ∘ ((y · x) ∘ (z ∘ z)) = y  ⟹?  (x · x) · y = (z · z) · y
+- All goals of the first two pairs, and the first goal of the third, hold in every finite model. Only an infinite model can refute them.
+- For the other two, nothing is known in either direction.
+- **Finite or not?** Three goals of one more pair fail in an infinite model and are undecided in finite ones: A is
+  x∘(y·((y∘x)·y)) = x, B is (x·((y·z)∘z))∘y = x, and the goals are x∘((x·x)∘x) = x, x∘(x∘((x∘x)∘x)) = x and (x∘x)·x = x·(x∘x).
 
-Open questions: a certified infinite model for the 8, and a proof or a countermodel for the 41 items that nothing
-settled ([`notes/deep_fin.out`](../notes/deep_fin.out) lists all 77 with their status).
+## When is a law true in every finite model only?
+
+A law s = y, with y once in s, implies in every finite model each rotation of its path (REPORT, "Rotations and Settle").
+- **Open pairs.** For 199 of the 4,146 pairs (law, rotation) of order at most 4 we do not know whether the rotation is a theorem.
+- **One law.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no chain of rotations proves x = y from them
+  ([Lean](../lean/Duet/Rotation.lean)). Can a single law do that?
 
 Next: [how this was made](how-made.md).

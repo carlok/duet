@@ -6,7 +6,7 @@ Newest first. Every number has the command that produced it. Times in the journa
 
 Wenlin Zhang answered the Deep mail with three infinite countermodels, one for each pair whose goals E proves with a
 finiteness axiom while saturating without it. The user asked for a check and for something larger built on the idea.
-Preregistration: "Rotations and Settle", commit c8ebde3, amended in 37d422a before the last two steps.
+Preregistration: "Rotations and Settle", commit c8ebde3, with three dated amendments and deviation 30.
 
 **The three models are correct.** They settle all 8 goals: each holds in every finite model of its pair and fails in an
 infinite one. `lean/Duet/FiniteOnly.lean` proves it for the trees and, for two of the pairs, for models on ℕ
@@ -57,9 +57,9 @@ side y lies. That word of letters W decides whether any law with this path can i
 
 **What was left of the census** (`notes/rotations_final.py`). Step 3b added one or two simplifying laws at a time (220 choices)
 to the 276 rotation pairs that neither E nor the path test had decided. A certified convergent system then refutes the
-rotation, and 65 fell this way. With the 113 from the path test, 1,585 of the 4,146 pairs are finite-only (38.2%), 2,350 are
-theorems and 211 stay open. R1 and R2 are judged on step 1 alone, as written. R2's majority is now ruled out: it would fail
-even if all 211 open pairs were finite-only (43.3%).
+rotation, and 65 fell this way; step 3c (naming inner terms, below) refuted 12 more. With the 113 from the path test, 1,597 of the
+4,146 pairs are finite-only (38.5%), 2,350 are theorems and 199 stay open. R1 and R2 are judged on step 1 alone, as written. R2's majority is now ruled out: it would fail
+even if all 199 open pairs were finite-only (43.3%).
 
 **Pairs of laws: a proved lower bound** (`lean/Duet/RotationSets.lean`; `notes/rotations_pairs.py`, written separately from the
 agent's count, same numbers). Let A have a simple path word that uses each operation from one side only, and let B pass a
@@ -71,6 +71,48 @@ still not a theorem.
 - It is a lower bound: the other pairs are undecided here. Lean proves the criterion; Python evaluates it on the 71,369 laws.
 - The consequence already follows in finite models from A alone. What the count adds is that B does not make it a theorem.
 - The agent's wider count, resting on hand proofs and a program, is 17,681,040 pairs (0.694%). We did not recheck it.
+
+**Settle: the 77 items Deep left open** (`notes/settle_summary.py`, `.out`; it reads machine checks only). Wenlin Zhang's three
+models settle 8. Step 3 (`soup.strengthen`: 220 choices of one or two simplifying laws, E saturates, `soup.confluence` certifies)
+refutes 16 of the other 69 in minutes. Eight LLM agents, working outside the repository, then settled **45 of the 53 left**: 37 by an
+infinite model proved in Lean, 8 by a finite model.
+
+| the 77 items now | items |
+| --- | ---: |
+| **finite-only**: false in an infinite model, true in every finite one | **52** |
+| false in a finite model (10, 11, 12, 25, 36 or 60 elements) | 14 |
+| false in an infinite model, finite models undecided (pair 1734534542) | 3 |
+| open, but true in every finite model (pairs 713501167, 717520548; 1529556819:39904) | 6 |
+| open (1529556819:32901, 357778017:54978) | 2 |
+
+- **What counts as settled.** `lean/Settled/` has 58 theorems in core Lean: 37 infinite models and 21 proofs for every finite model.
+  Their statements are generated from the census's law trees (`notes/settle_lean.py`), so a solver cannot settle a misread law;
+  `lean/check_settled.sh` recompiles them and rejects any axiom beyond the usual three. The other finite halves are E proofs from
+  finiteness facts that `notes/settle_check.py` generates itself. `notes/settle_models.py` evaluates the finite models.
+- **S1 holds:** 45 of 53 (the prediction was at least half).
+- **S2 is not refuted and not established:** 52 of the 55 items refuted only by infinite models are proved true in every finite model;
+  three are undecided.
+- **The 6 Dec conjecture, read as "what we refuted only by an infinite model holds in every finite one", was wrong.** Seven goals had
+  a certified infinite model and no finite one after Mace4 and Vampire's model builder. They fail on 12 (908769435, three goals), 25
+  (1879757993:61016) and 60 elements (808487906, three goals). "No finite model found" is weak evidence.
+- **R3 holds:** E proves 15 of Deep's 25 certified infinite refutations from the pair plus its rotations, so they are finite-only.
+- One model, on ℤ with φ the golden ratio: x·y = x − y and x∘y = x + y + b(x), with b(x) = −⌊φx⌋, or −⌊φx⌋ − 1 when y = 0. It
+  refutes 2210249559:13810 and 64061 (`notes/golden_model.py`, exact arithmetic, and Lean).
+
+**Finite models by linear algebra** (`soup.cocycle`, step 3d, exploratory; the idea is a solver agent's, the code is separate). Take
+a small model M of the two laws and put on M × GF(q) the operations (x·y, au + bv + P[x,y]) and (x∘y, cu + dv + Q[x,y]). Each law
+becomes linear equations in the unknown tables P and Q, so elimination decides whether some extension of this kind breaks the goal.
+Nothing is searched. It finds the 25-element model in 2 s, where SAT had found nothing.
+On all 152 items of Deep (`notes/cocycle_summary.py`; 4 jobs, up to 600 s each, 3.4 h of CPU):
+- It refutes 46, with a median of 0.3 s each: 40 of the 42 that Deep's linear stage had, and 4 of the 14 finite refutations that Deep's
+  7 hours had missed (25, 36 and 45 elements). For the other 10 of the 14 it found nothing, and it decided none of the 5 goals whose
+  finite case is open. So it adds to SAT and Mace4 and does not replace them.
+- **An eighth goal like the seven above:** 1603436769:9282, which Deep had refuted by a certified infinite system, fails on 10 elements. The
+  two other goals of its pair, proved finite-only under R3, hold in that same model.
+- **Control:** no hit among the 5 goals Deep proved, the 58 of the 77 that hold in every finite model, or R3's 15.
+
+**Naming inner terms** (step 3c): adding t = d(e, variables of t) for an inner term t, with a dummy constant e so that E does not unfold
+it, settles the pair it was invented for (2 items) and none of the other 51. On the 211 rotation pairs left by 3b it refutes 12.
 
 **Audit.** A second agent tried to break the theorem. Its own code agrees with the criterion on all 340 words of up to 4 letters,
 and E agrees on 1,240 pairs of words (412 predicted implications all proved, 828 predicted refutations none proved). It found no

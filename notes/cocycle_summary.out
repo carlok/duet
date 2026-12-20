@@ -1,0 +1,24 @@
+items 152 of 152 {'none': 96, 'refuted': 46, 'stopped': 10} | seconds 12176
+how {'extension': 20, 'linear': 26} | median seconds of a refutation 0.3
+   44  Deep open -> finite-only                                               none
+    8  Deep open -> finite-only                                               stopped
+    3  Deep open -> infinite model, finite models undecided                   none
+    2  Deep open -> open                                                      none
+    6  Deep open -> open, true in every finite model                          none
+    9  Deep open -> refuted by a finite model                                 none
+    4  Deep open -> refuted by a finite model                                 refuted
+    1  Deep open -> refuted by a finite model                                 stopped
+    1  Deep proved (e)                                                        stopped
+    4  Deep proved (twee)                                                     none
+   24  Deep refuted (e)                                                       none
+    1  Deep refuted (e)                                                       refuted
+    2  Deep refuted (fmb)                                                     none
+    1  Deep refuted (fmb)                                                     refuted
+    2  Deep refuted (linear)                                                  none
+   40  Deep refuted (linear)                                                  refuted
+CONTROL: hits on goals proved, or true in every finite model: 0 []
+  finite model for 1879757993:61016 Deep open -> refuted by a finite model extension 25
+  finite model for 2409087429:55135 Deep open -> refuted by a finite model extension 45
+  finite model for 1603436769:9282 Deep refuted (e) extension 10
+  finite model for 2409087429:37080 Deep open -> refuted by a finite model extension 45
+  finite model for 2210249559:32422 Deep open -> refuted by a finite model extension 36

@@ -135,7 +135,12 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     pairs have a proved emergent law. So **at least about 5% of all two-law theories have real synergy** (95%
     4.7–5.6%): a law that the two laws prove together and that a finite model refutes for each alone.
   - Data: the GitHub release [`pairs-2026-12-14`](https://github.com/carlok/duet/releases/tag/pairs-2026-12-14) (7.9 GB).
-    Of the 152 sampled items no short prover run settled, a longer run decided 75, and 36 more cannot be refuted by any finite model; the rest are in [open problems](docs/open-problems.md).
+    Of the 152 sampled items no short prover run settled, 8 are still [open](docs/open-problems.md).
+- **After the close: what finite models cannot see (20 Dec; preregistered).** Wenlin Zhang sent, by email, three infinite models that
+  settle 8 of those items. Built on that idea (REPORT, "Rotations and Settle"):
+  - 52 of the items are true in every finite model and false in an infinite one ([Lean](lean/Settled), mostly).
+  - At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have such a consequence. The criterion is proved in
+    [Lean](lean/Duet/RotationSets.lean); a program counts.
 - **After the close: the Det scan (3 Dec; preregistered).** In named theories one operation often fixes the other
   (Det, below). One night run tested all 3,401 structured theories for it. Only 26 (0.8%) are determined, against
   6.7% of random theories.

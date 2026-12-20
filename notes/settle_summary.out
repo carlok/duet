@@ -1,0 +1,85 @@
+items: 77
+   52  finite-only
+   14  refuted by a finite model
+    6  open, true in every finite model
+    3  infinite model, finite models undecided
+    2  open
+S1: settled by the agents 45 of 53 items that step 3 left
+S2: refuted by an infinite model and by no finite one: 55 ; proved true in every finite model: 52 ; undecided: 3
+1167564334:1942 | finite-only | Lean | Lean | -
+1167564334:53144 | finite-only | Lean | Lean | -
+1264625324:14821 | finite-only | strengthening | E, mechanical facts | -
+1334705765:19417 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1334705765:52312 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1334705765:62569 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1498463331:28130 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1498463331:59798 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1524942442:19807 | finite-only | Lean | Lean | -
+1595417363:1777 | finite-only | Lean | Lean | -
+1595417363:38139 | finite-only | Lean | Lean | -
+1595417363:66251 | finite-only | Lean | Lean | -
+1598677433:25897 | finite-only | Lean | E, checked facts | -
+1673162706:2817 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1673162706:34052 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1673162706:35659 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+1681129511:22655 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+2092254308:17131 | finite-only | strengthening | E, mechanical facts | -
+2092254308:19301 | finite-only | strengthening | E, mechanical facts | -
+2092254308:47231 | finite-only | strengthening | E, mechanical facts | -
+2210249559:13810 | finite-only | Lean | Lean | -
+2210249559:64061 | finite-only | Lean | Lean | -
+2267573610:2062 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+2351066836:53434 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+2398320052:10369 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+2398320052:6835 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+2409087429:58385 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+404263500:15138 | finite-only | Lean | Lean | -
+407886234:28183 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+407886234:31025 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+407886234:8030 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+461635251:19604 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+461635251:48523 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+471060994:38837 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+471060994:54538 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+471060994:67139 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+500275963:18386 | finite-only | strengthening | E, checked facts, Lean | -
+500275963:23261 | finite-only | strengthening | E, checked facts, Lean | -
+500275963:9350 | finite-only | strengthening | E, checked facts, Lean | -
+544349772:23978 | finite-only | Lean | Lean | -
+544349772:25794 | finite-only | Lean | Lean | -
+544349772:25805 | finite-only | Lean | Lean | -
+699273110:51141 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+699273110:51178 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+699273110:51182 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+878779700:21634 | finite-only | strengthening | E, mechanical facts | -
+878779700:36711 | finite-only | strengthening | E, mechanical facts | -
+878779700:49344 | finite-only | strengthening | E, mechanical facts | -
+892291028:47212 | finite-only | Lean | Lean | -
+892291028:47275 | finite-only | Lean | Lean | -
+946889436:12960 | finite-only | strengthening | E, mechanical facts | -
+961942284:22649 | finite-only | Lean | Lean | -
+1734534542:1725 | infinite model, finite models undecided | Lean | - | -
+1734534542:32190 | infinite model, finite models undecided | strengthening | - | -
+1734534542:5758 | infinite model, finite models undecided | strengthening | - | -
+1529556819:32901 | open | - | - | -
+357778017:54978 | open | - | - | -
+1529556819:39904 | open, true in every finite model | - | Lean | -
+713501167:12727 | open, true in every finite model | - | Lean | -
+713501167:4704 | open, true in every finite model | - | Lean | -
+717520548:22446 | open, true in every finite model | - | E, checked facts, E, mechanical facts | -
+717520548:38686 | open, true in every finite model | - | E, checked facts, E, mechanical facts | -
+717520548:8509 | open, true in every finite model | - | E, checked facts, E, mechanical facts | -
+1879757993:61016 | refuted by a finite model | Lean | - | 25
+190510770:54317 | refuted by a finite model | - | - | 10
+190510770:65490 | refuted by a finite model | - | - | 10
+2210249559:32422 | refuted by a finite model | - | - | 36
+2409087429:37080 | refuted by a finite model | Lean | - | 10
+2409087429:55135 | refuted by a finite model | Lean | - | 10
+2431229960:17574 | refuted by a finite model | strengthening, solver | - | 11
+2431229960:19198 | refuted by a finite model | strengthening, solver | - | 11
+808487906:12331 | refuted by a finite model | strengthening | - | 60
+808487906:25294 | refuted by a finite model | strengthening | - | 60
+808487906:43054 | refuted by a finite model | strengthening | - | 60
+908769435:27930 | refuted by a finite model | strengthening, solver | - | 12
+908769435:42552 | refuted by a finite model | strengthening, solver | - | 12
+908769435:46603 | refuted by a finite model | strengthening, solver | - | 12

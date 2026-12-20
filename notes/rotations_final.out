@@ -1,6 +1,7 @@
-pairs 4146 {'proved': 2350, 'finite_only': 1585, 'open': 211} | not tried by 3b: 0
+pairs 4146 {'proved': 2350, 'finite_only': 1597, 'open': 199} | not tried by 3b: 0
    1407  finite_only  census
+     12  finite_only  named terms (3c)
     113  finite_only  path criterion
      65  finite_only  strengthening (3b)
-    211  open         -
+    199  open         -
    2350  proved       census
