@@ -50,6 +50,12 @@ accepted by Lean (a "simple" path word rules out every rotation) that refutes 1,
   refuted by the criterion. 3 jobs, 2 h wall. Exploratory.
 - **Settle** starts with the 53 items left, 8 solver agents. S1 and S2 refer to these 53.
 
+**Amendment (20 Dec, 12:30 UTC), during 3b and Settle.** A solver agent found that naming an inner term, t = d(e, variables of t)
+with a dummy constant e, makes E's saturation finish where the 220 strengthenings failed. New:
+- **3c.** `soup.strengthen names`: one or two named inner terms of the laws, or one with a constant law, on the 53 census items
+  and on the rotation pairs 3b leaves open. 2 s each, 3 jobs. Exploratory; tried on two items (pair 2431229960) before this
+  was written, both refuted. Items it refutes that an agent has also settled count for the agent in S1.
+
 ## Deep: the 152 open items of the census again, with long budgets (written 14 Dec 2026, 08:03 UTC; post-close)
 
 The user approved my recommendation ("run the 152 open items overnight") with "ok but caffeinate" and "one stage at a

@@ -8,6 +8,10 @@ constant e.
 
   python3 -m soup.strengthen run [--jobs 6] [--secs 2] [--wall S]      # one line per item: check/strengthen.jsonl
   python3 -m soup.strengthen rotations [same options]                  # check/strengthen_rotations.jsonl
+  python3 -m soup.strengthen names [same options]                      # check/strengthen_names.jsonl
+
+names (amendment 3c, a tip from a solver agent): S gives a name to one or two inner terms t of A and B, t = d(e, variables of t).
+The dummy constant e keeps E from unfolding the definition again. Items: the census items and the rotation pairs that the first family left open (run it again as `rotations` goes on).
 """
 import itertools
 import json
@@ -35,12 +39,27 @@ def strengthenings():
         if order(L) + order(R) <= 2: yield [fof(i, 's0', 'axiom')]
 
 
-def item(it, secs, stop):
+def names(it):
+    """One or two named inner terms of A and B, or one of them with one constant law."""
+    from .data import tptp
+    def inner(t): return [] if t[0] == 'v' else [t] + inner(t[1]) + inner(t[2])
+    def vs(t): return [t[1]] if t[0] == 'v' else vs(t[1]) + vs(t[2])
+    T = list(dict.fromkeys(t for k in ('A', 'B') if k in it for s in TREES[it[k]] for t in inner(s)[1:] if order(t) > 1
+                           or len(set(vs(t))) < 2)) + [('f', ('v', 0), ('v', 1)), ('g', ('v', 0), ('v', 1))]
+    def law(t, n):
+        V = ','.join(dict.fromkeys(tptp(('v', v)) for v in vs(t)))
+        return f'fof(s{n},axiom,! [{V}] : ({tptp(t)} = d{n}(e,{V}))).'
+    yield from ([law(t, 0)] for t in T)
+    yield from ([law(t, 0), law(u, 1)] for t, u in itertools.combinations(T, 2))
+    yield from ([law(t, 0), f'fof(s1,axiom,! [X] : ({a})).'] for t in T for a in CONST)
+
+
+def item(it, secs, stop, family=None):
     from .confluence import check
     base = [fof(it[k], f"a{n}", "axiom") for n, k in enumerate(("A", "B")) if k in it]
     goal = fof(it['L'], 'goal', 'conjecture')
     t0, tried = time.monotonic(), 0
-    for S in strengthenings():
+    for S in family(it) if family else strengthenings():
         if time.monotonic() > stop: return {'id': it['id'], 'outcome': 'stopped', 'tried': tried}
         tried += 1
         src = '\n'.join(base + S + [goal]) + '\n'
@@ -59,9 +78,14 @@ def rotation_items():
             if r["outcome"] in ("open", "saturated") and not (simple(path(r["i"])) and path(r["i"]) != path(r["j"]))]
 
 
-def run(jobs=6, secs=2, wall=7200.0, rotations=False):
-    log = data("check/strengthen_rotations.jsonl" if rotations else LOG)
+def run(jobs=6, secs=2, wall=7200.0, rotations=False, named=False):
+    log = data("check/strengthen_names.jsonl" if named else "check/strengthen_rotations.jsonl" if rotations else LOG)
     if rotations: its = rotation_items()
+    elif named:
+        left = {r["id"] for r in map(json.loads, open(data("check/strengthen_rotations.jsonl"))) if r["outcome"] == "open"}
+        from .pairs_gpu import deep
+        census = {r["id"] for r in map(json.loads, open(data(LOG))) if r["outcome"] == "open"}
+        its = [it for it in deep.items() if it["id"] in census] + [it for it in rotation_items() if it["id"] in left]
     else:
         from .pairs_gpu import deep
         its = {it["id"]: it for it in deep.items()}
@@ -70,14 +94,14 @@ def run(jobs=6, secs=2, wall=7200.0, rotations=False):
     try: done = {json.loads(l)["id"] for l in open(log) if '"stopped"' not in l}
     except FileNotFoundError: done = set()
     todo = [it for it in its if it["id"] not in done]
-    print(f'{len(todo)} items, {sum(1 for _ in strengthenings())} strengthenings', flush=True)
+    print(f'{len(todo)} items, {sum(1 for _ in strengthenings())} strengthenings' if not named else f'{len(todo)} items', flush=True)
     stop = time.monotonic() + wall
     with open(log, "a") as fh, ThreadPoolExecutor(jobs) as ex:
-        for f in as_completed([ex.submit(item, it, secs, stop) for it in todo]):
+        for f in as_completed([ex.submit(item, it, secs, stop, names if named else None) for it in todo]):
             r = f.result(); fh.write(json.dumps(r) + '\n'); fh.flush(); print(json.dumps(r)[:300], flush=True)
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     opt = lambda n, t, d: t(a[a.index(n) + 1]) if n in a else d
-    run(opt('--jobs', int, 6), opt('--secs', int, 2), opt("--wall", float, 7200.0), "rotations" in a)
+    run(opt('--jobs', int, 6), opt('--secs', int, 2), opt("--wall", float, 7200.0), "rotations" in a, "names" in a)
