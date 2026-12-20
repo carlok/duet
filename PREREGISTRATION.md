@@ -2,6 +2,27 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Open24, second block: the six smallest undecided instances for an hour each (written 20 Dec 2026, 23:00 UTC; post-close)
+
+**Seen before this entry:** the first block of Open24 (90 instances, 600 s each, ended 22:53 UTC): no model; E20911 16 empty
+and 47 undecided; E23357 37 undecided. CaDiCaL repeated 14 of the 16 empty results and agreed. A pilot of E23357 with no
+symmetry at all (the trivial group, 10 and 11 elements, 300 s) stayed undecided, although others have searched 10 elements
+exhaustively.
+
+**Run.** The same program and encoding, Kissat 4.0.2 with seed 0 as before, 3,600 s per instance, 3 at a time, on the six
+smallest undecided instances (`work/orbits/plan2.jsonl`, SHA-256 prefix 86b65f1abba6b833):
+- E23357: c5 with k = 3 (15 elements), c6 and d3 with k = 3 and c3×c3 with k = 2 (18 each);
+- E20911: c5 with k = 4 (21), c7 with k = 3 (22).
+
+It starts when the first block's prover facts have finished, and stops when the six are done (at most about 2 h 5 min).
+
+**Predictions.**
+- **P1:** no model.
+- **P2:** at most two of the six are decided.
+
+**Caveat.** The Mac's load average was about 29 during the first block, mostly from other projects' containers. Kissat's time
+limit is wall time, so the effective budget is smaller than 3,600 s, and an undecided instance says little.
+
 ## Open24: the last open laws of the order-five chapter (written 20 Dec 2026, 18:38 UTC; post-close)
 
 The user: "Try the 24 laws". These are the one-operation laws of order 5 whose Austin status the Equational Theories Project's
