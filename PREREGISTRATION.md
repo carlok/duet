@@ -2,6 +2,47 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
+## Rotations and Settle: what finite models cannot see (written 20 Dec 2026, 11:32 UTC; post-close)
+
+Wenlin Zhang sent three infinite countermodels that settle the 8 "probably finite-only" items of Deep. The user: "we
+have to check and reply, providing something built on it, much deeper, much larger", with 8 to 16 subagents allowed.
+
+**Seen before this entry:** the three models are checked (`lean/Duet/FiniteOnly.lean`, `notes/wenlin_trees.out`); a scan
+of 164,025 pairs of piecewise-linear operations on the rationals (`notes/number_models.out`) refutes 4 of the 77 open
+items, all 4 among the 8. The rotation classes were counted (`soup.rotations classes`): 17,652 laws have the shape,
+14,988 are in 5,550 classes of 2 to 4 laws, 28,516 ordered pairs, 4,146 up to the 8 relabellings; 0 classes have
+different rows on the 12,512 columns of the probe matrix. No pair has been given to a prover. `soup.strengthen` has not run.
+
+**Theorem (hand proof, in `soup/rotations.py`):** let a law be w1...wk(y) = y, with y once on the left and the wi the
+translations on its path. In every finite model it implies each rotation w(j+1)...wk w1...wj(y) = y.
+
+**1. Rotations, the census over all laws** (`soup/rotations.py`, no LLM). For each of the 4,146 ordered pairs (law, a
+law of its class), in seeded order 2012: E 10 s or 10^6 clauses; if E saturates, `soup.confluence` (30 s). Outcomes: proved
+(holds in general); finite_only (certified convergent system refutes it: true in every finite model, false in an infinite
+one); saturated (no certificate); open. 6 jobs, 2 h wall, resumable. Counts are given up to relabelling and weighted.
+- **R1:** at least 90% of the pairs are decided (proved or finite_only).
+- **R2:** more than half of the pairs are finite_only.
+
+**2. The finiteness test on Deep's 25 certified infinite refutations** (`notes/deep_fin.py`'s axioms, same budgets).
+- **R3:** E proves at least half of the 25 from the pair plus the rotations, so they are certified finite-only.
+
+**3. Strengthen** (`soup/strengthen.py`, no LLM) on the 69 items left (77 - 8): add one or two simplifying laws, saturate (2 s),
+certify. 6 jobs, 2 h wall. No prediction.
+
+**4. Settle, offline, with an LLM** (rule 6: outside the repository and outside `work/`, never fed back to the search).
+Up to 16 subagents: solvers for the items step 3 leaves, split by pair; one on theory, one on literature, one or more to
+check. One prover process per agent. An item counts as settled only by one of:
+- a finite model that passes `check_finite` with the law vector;
+- a proof by E, Vampire or Twee from A and B alone, or a chain of lemmas with every step proved so (rerun here);
+- an infinite model proved in Lean (no `sorry`, axioms audited, statements compared with the census's law trees by a
+  program), or a convergent system accepted by `soup.confluence`, or piecewise-linear operations decided by z3.
+- **S1:** at least half of the items step 3 leaves are settled.
+- **S2 (the 6 Dec conjecture, as a test):** every item settled by an infinite model and not by a finite one is true in every
+  finite model. An item with an infinite countermodel, no finite one found and no finite proof is reported as undecided.
+
+**Caveats:** the 152 items are one random sample; the agents see all earlier results; Settle is not a blind study; the
+idea that one-to-one maps of finite sets are onto is old, and the literature agent checks who has used it for laws.
+
 ## Deep: the 152 open items of the census again, with long budgets (written 14 Dec 2026, 08:03 UTC; post-close)
 
 The user approved my recommendation ("run the 152 open items overnight") with "ok but caffeinate" and "one stage at a

@@ -1,0 +1,6 @@
+77 open items in 36 pairs; 164025 pairs of operations
+407886234:8030 refuted on ℚ≥0: · = 1x + 1y + 0|x−y|, ∘ = 0x + 0y + 1|x−y|; goal at (0, 0, 1): 0 ≠ 2
+471060994:38837 refuted on ℚ≥0: · = 0x + 0y + 1|x−y|, ∘ = 1x + 1y + 0|x−y|; goal at (0, 0, 1): 2 ≠ 0
+471060994:54538 refuted on ℚ≥0: · = 0x + 0y + 1|x−y|, ∘ = 1x + 1y + 0|x−y|; goal at (0, 1): 2 ≠ 0
+471060994:67139 refuted on ℚ≥0: · = 0x + 0y + 1|x−y|, ∘ = 1x + 1y + 0|x−y|; goal at (1, 0, 0): 2 ≠ 0
+4 of the open items refuted, in 2 pairs

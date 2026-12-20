@@ -1,0 +1,70 @@
+"""Strengthen: infinite countermodels by completing a stronger theory (PREREGISTRATION.md "Rotations and Settle").
+
+Wenlin Zhang's tree models make the open pairs collapse on purpose: x∘x = 0, everything unmatched = 0. The mechanical
+version: add one or two simplifying laws S to {A, B}, let E saturate, and let soup.confluence certify the result as a
+convergent rewrite system in which the two sides of the goal have different normal forms. Its normal forms are a model
+of A, B and S in which L fails, whatever E did. S is either a law of order <= 2 from the list, or one or two laws with a
+constant e.
+
+  python3 -m soup.strengthen run [--jobs 6] [--secs 2] [--wall S]      # one line per item: check/strengthen.jsonl
+"""
+import itertools
+import json
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from .data import fof, meta
+from .paths import data
+
+TREES = meta['law_trees']
+LOG = 'check/strengthen.jsonl'
+CONST = [f'{o}({a}) = {b}' for o in 'fg' for a, b in (('X,X', 'e'), ('X,e', 'X'), ('e,X', 'X'), ('X,e', 'e'), ('e,X', 'e'))]
+SETTLED = ('407886234:', '471060994:', '461635251:')             # Wenlin Zhang's models
+
+
+def order(t): return 0 if t[0] == 'v' else 1 + order(t[1]) + order(t[2])
+
+
+def strengthenings():
+    c = [f'fof(s0,axiom,! [X] : ({a})).' for a in CONST]
+    yield from ([l] for l in c)
+    yield from ([a, b.replace('s0', 's1')] for a, b in itertools.combinations(c, 2))
+    for i, (L, R) in enumerate(TREES):
+        if order(L) + order(R) <= 2: yield [fof(i, 's0', 'axiom')]
+
+
+def item(it, secs, stop):
+    from .confluence import check
+    base = [fof(it['A'], 'a0', 'axiom'), fof(it['B'], 'a1', 'axiom')]
+    goal = fof(it['L'], 'goal', 'conjecture')
+    t0, tried = time.monotonic(), 0
+    for S in strengthenings():
+        if time.monotonic() > stop: return {'id': it['id'], 'outcome': 'stopped', 'tried': tried}
+        tried += 1
+        src = '\n'.join(base + S + [goal]) + '\n'
+        c = check(None, None, cpu=secs, src=src)
+        if c.get('ok'):
+            return {'id': it['id'], 'outcome': 'refuted', 'S': S, 'rules': c['rules'], 'normal_forms':
+                    c['goal_normal_forms'], 'tried': tried, 'secs': round(time.monotonic() - t0, 1)}
+    return {'id': it['id'], 'outcome': 'open', 'tried': tried, 'secs': round(time.monotonic() - t0, 1)}
+
+
+def run(jobs=6, secs=2, wall=7200.0):
+    from .pairs_gpu import deep
+    its = {it['id']: it for it in deep.items()}
+    res = deep.outcomes('pairs/r2b/deep', list(its.values()))
+    try: done = {json.loads(l)['id'] for l in open(data(LOG)) if '"stopped"' not in l}
+    except FileNotFoundError: done = set()
+    todo = [its[k] for k, v in res.items() if v['outcome'] == 'open' and not k.startswith(SETTLED) and k not in done]
+    print(f'{len(todo)} items, {sum(1 for _ in strengthenings())} strengthenings', flush=True)
+    stop = time.monotonic() + wall
+    with open(data(LOG), 'a') as fh, ThreadPoolExecutor(jobs) as ex:
+        for f in as_completed([ex.submit(item, it, secs, stop) for it in todo]):
+            r = f.result(); fh.write(json.dumps(r) + '\n'); fh.flush(); print(json.dumps(r)[:300], flush=True)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    opt = lambda n, t, d: t(a[a.index(n) + 1]) if n in a else d
+    run(opt('--jobs', int, 6), opt('--secs', int, 2), opt('--wall', float, 7200.0))

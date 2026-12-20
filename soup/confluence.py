@@ -115,8 +115,9 @@ def critical_pairs(R):
             yield subst(r1, s), subst(replace(l1, p, r2), s)
 
 
-def check(T, goal, cpu=60):
-    src = problem(T, goal)
+def check(T, goal, cpu=60, src=None):
+    """src: the problem as fof lines in the format of provers.problem (constants allowed), instead of law indices."""
+    src = src or problem(T, goal)
     try:
         out = subprocess.run([E_BIN, '--auto', '-s', '--print-saturated', f'--cpu-limit={cpu}',
                               f'--memory-limit={PROVER_MB}'], input=src, capture_output=True, text=True,

@@ -1,0 +1,30 @@
+407886234  ordered trees, email; laws on all tuples from 102 elements
+  law A: holds on 10404 tuples
+  law B: holds on 1061208 tuples
+  goal 28183: fails at (1, 1): 0 ≠ 1
+  goal 31025: fails at (0, 1): 0 ≠ 1
+  goal 8030: fails at (0, 0, 1): ((0, 0), 0) ≠ ((1, 1), 0)
+461635251  ordered trees, email; laws on all tuples from 102 elements
+  law A: holds on 10404 tuples
+  law B: holds on 1061208 tuples
+  goal 19604: fails at (0,): ((0, (0, 0)), 0) ≠ 0
+  goal 48523: fails at (0, 1): 0 ≠ 1
+  goal 52201: fails at (0, 0, 0): (((0, 0), 0), 0) ≠ 0
+471060994  unordered trees with 0, email; laws on all tuples from 15 elements
+  law A: holds on 3375 tuples
+  law B: holds on 3375 tuples
+  goal 38837: fails at (0, 0, 1): (1, 1) ≠ 0
+  goal 54538: fails at (0, 1): (1, 1) ≠ 0
+  goal 67139: fails at (1, 0, 0): (1, 1) ≠ 0
+471060994  ℕ: · = |x−y|, ∘ = +; laws on all tuples from 25 elements
+  law A: holds on 15625 tuples
+  law B: holds on 15625 tuples
+  goal 38837: fails at (0, 0, 1): 2 ≠ 0
+  goal 54538: fails at (0, 1): 2 ≠ 0
+  goal 67139: fails at (1, 0, 0): 2 ≠ 0
+407886234  ℕ: · = +, ∘ = |x−y|; laws on all tuples from 25 elements
+  law A: holds on 625 tuples
+  law B: holds on 15625 tuples
+  goal 28183: not refuted on [0, 1, 2]
+  goal 31025: not refuted on [0, 1, 2]
+  goal 8030: fails at (0, 0, 1): 0 ≠ 2
