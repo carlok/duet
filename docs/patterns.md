@@ -102,8 +102,8 @@ After the close (20 Dec 2026), from an idea in Wenlin Zhang's infinite models (R
   Project knew the single step for one operation.
 - **The census.** Of the 4,146 pairs (law, rotation) of order at most 4, 2,350 hold in every model. At least 1,585 (38%) hold in
   every finite model and fail in an infinite one; 211 are open. For at least 1,104 of the 1,585 the law has a finite model with 2 or more elements.
-- **Only the path counts.** Whether a rotation follows depends on the path from the root to y, not on the other subterms, and a
-  short test on the path decides when none follows ([Lean](../lean/Duet/Rotation.lean)).
+- **The path can forbid it.** A short test on the path from the root to y says when no law with that path, whatever its other
+  subterms, implies any of its rotations ([Lean](../lean/Duet/Rotation.lean)). When the test fails, it depends on the law.
 - **It is common enough to count.** At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have a consequence that is
   true in every finite model and false in an infinite one ([Lean](../lean/Duet/RotationSets.lean), and a program for the count).
 - **Rotations are not the whole story.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no rotation shows it.

@@ -1,0 +1,12 @@
+path pairs 155 with both proved and finite-only: 49
+Counter({(False, 'proved'): 1933, (True, 'finite_only'): 1094, (False, 'finite_only'): 307, (False, 'open'): 234, (True, 'open'): 113, (False, 'saturated'): 42})
+same path Counter({'proved': 417, 'finite_only': 6})
+("(('f', 2), ('g', 2), ('f', 2))", "(('f', 2), ('f', 2), ('g', 2))")
+  proved fof(a,axiom,! [X,Y,Z] : (f(f(X,Y),g(X,f(Y,Z))) = Z)). fof(b,axiom,! [X,Y,Z] : (f(X,f(f(Y,X),g(Y,Z))) = Z)).
+  finite_only fof(a,axiom,! [X,Y] : (f(g(X,X),g(X,f(X,Y))) = Y)). fof(b,axiom,! [X,Y] : (f(X,f(g(X,X),g(X,Y))) = Y)).
+("(('f', 2), ('g', 2), ('f', 1))", "(('f', 1), ('f', 2), ('g', 2))")
+  proved fof(a,axiom,! [X,Y,Z] : (f(X,g(Y,f(Z,X))) = Z)). fof(b,axiom,! [X,Y,Z] : (f(f(X,g(Y,Z)),X) = Z)).
+  finite_only fof(a,axiom,! [X,Y,Z] : (f(X,g(Y,f(Z,g(Y,Y)))) = Z)). fof(b,axiom,! [X,Y,Z] : (f(f(X,g(Y,Z)),g(Y,Y)) = Z)).
+("(('f', 2), ('f', 2))", "(('f', 2), ('f', 2))")
+  proved fof(a,axiom,! [W,X,Y,Z] : (f(X,f(f(Y,f(Z,Y)),W)) = W)). fof(b,axiom,! [W,X,Y,Z] : (f(f(X,f(Y,X)),f(Z,W)) = W)).
+  finite_only fof(a,axiom,! [X,Y,Z] : (f(f(X,X),f(g(X,Y),Z)) = Z)). fof(b,axiom,! [X,Y,Z] : (f(g(X,Y),f(f(X,X),Z)) = Z)).

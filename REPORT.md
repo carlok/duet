@@ -38,9 +38,10 @@ example. We found no count of rotation classes, and no study of finite-only impl
 - Check against the ETP: our one-operation slice has the same 361 classes and 960 laws as a count on their data, 1,712
   ordered pairs proved and 68 not, and their list has exactly 68 finite-only pairs there (`notes/rotations_etp.py`).
 
-**When does a rotation follow? Only the path decides** (`lean/Duet/Rotation.lean`, core Lean, no `sorry`; found offline
+**When can a rotation follow? The path decides** (`lean/Duet/Rotation.lean`, core Lean, no `sorry`; found offline
 by an LLM agent, statements read and rechecked here). Read the law from the root to y: which operation, and on which
-side y lies. That word of letters W is all that matters; the other subterms never do.
+side y lies. That word of letters W decides whether any law with this path can imply the rotation. It does not settle each single law:
+49 of the census's 155 pairs of paths contain both a theorem and a finite-only rotation (`notes/rotations_path.py`).
 - `path_decides`: a law with path W can imply one with path V exactly when V = 1 in the monoid ⟨letters | W = 1⟩, or
   when that monoid forces a collapse. Otherwise one algebra satisfies every law with path W and refutes every V.
 - `criterion`: if W is *simple*, no law with path W implies any of its proper rotations. Simple means: no proper prefix of W is
