@@ -56,6 +56,13 @@ with a dummy constant e, makes E's saturation finish where the 220 strengthening
   and on the rotation pairs 3b leaves open. 2 s each, 3 jobs. Exploratory; tried on two items (pair 2431229960) before this
   was written, both refuted. Items it refutes that an agent has also settled count for the agent in S1.
 
+**Amendment (20 Dec, 14:22 UTC), after Settle's agents finished.** An agent refuted 1879757993:61016 on 25 elements by extending a
+linear model with cocycles, where SAT had found nothing. New:
+- **3d.** `soup.cocycle`: for a small base model of A and B (affine over GF(q), q ≤ 13, then Mace4's models on 2–6 elements)
+  and a linear fiber over GF(q), q ≤ 13, the laws are linear equations in the correction terms, so elimination decides whether
+  some extension refutes the goal. All 77 items, 600 s each, 4 jobs. Exploratory. Control: it must refute none of the goals
+  proved for every finite model; one such hit stops the step. Tried before this was written: the agent's own item, refuted.
+
 ## Deep: the 152 open items of the census again, with long budgets (written 14 Dec 2026, 08:03 UTC; post-close)
 
 The user approved my recommendation ("run the 152 open items overnight") with "ok but caffeinate" and "one stage at a
