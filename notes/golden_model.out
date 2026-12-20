@@ -1,0 +1,5 @@
+A 45426 (tuples, failures, first): (1771561, 0, None)
+B 70243 (tuples, failures, first): (14641, 0, None)
+goal 13810 (625, 25, (0, -12))
+goal 32422 (625, 0, None)
+goal 64061 (25, 24, (-12,))

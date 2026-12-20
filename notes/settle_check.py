@@ -174,7 +174,8 @@ def one(job):
     if stem + '.p' in fs:
         c = rec['checks']['proof'] = check_proof(it, fs, stem)
         if c['ok'] and c['uses_finiteness']: rec['checks']['true_in_finite'] = rec['checks'].pop('proof')
-    if stem + '_finite.p' in fs: rec['checks']['true_in_finite'] = check_proof(it, fs, stem, stem + '_finite.p')
+    for end in ('_finite.p', '_fin.p'):
+        if stem + end in fs: rec['checks']['true_in_finite'] = check_proof(it, fs, stem, stem + end)
     if stem + '_strengthen.p' in fs: rec['checks']['strengthen'] = check_strengthen(it, fs[stem + '_strengthen.p'])
     print(who, r['id'], r['verdict'], {k: (v.get('ok'), v.get('n') or v.get('rules') or v.get('why') or v.get('by'))
                                        for k, v in rec['checks'].items()}, flush=True)
