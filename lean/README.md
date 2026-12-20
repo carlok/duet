@@ -10,13 +10,19 @@ reused from an existing Lake project, Lake is never run, and nothing is fetched 
 | `Duet/A9295908.lean` | Candidate `a9295908`: T is equivalent to its form C (`T_iff_C`); with · = ∧ and x∘y = (y→x)→y every generalized Heyting algebra is a model (`heyting_model`); a 3-element model where · is not associative (`not_assoc`) | general proofs; `decide` only for the 3-element model |
 | `Duet/T55cb2c91.lean` | Candidate `55cb2c91`: its form C implies T (`C_implies_T`), and the ·-reducts of C are exactly the operations of `Reduct` (`reduct_iff`) | general proofs, for every type, written by hand |
 | `Duet/Delta.lean` | The core of `10c98c4b`: Δ-bijective pairs (prior art: Rump; Bonatto, Kinyon, Stanovský, Vojtěchovský; Dehornoy), the absorption laws under it, squares injective, commutativity only on the diagonal | general proofs, no `decide` |
+| `Duet/FiniteOnly.lean` | Three pairs of laws from the census whose goals hold in every finite model and fail in an infinite one: the tree models of Wenlin Zhang (by email, Dec 2026), and two models on ℕ with x + y and \|x − y\| | general proofs, no `decide` on tables |
+| `Duet/Rotation.lean` | When a law s = y, with y once in s, implies its rotations: only the path from the root to y matters (`path_decides`); a decidable test for "no rotation follows" (`criterion`, `simple_iff`); rotations hold in every finite model (`rotation_fin`); six laws with one-element finite models only, where rotations do not explain it (`finite_trivial`, `zop_rotation`) | general proofs, found offline with an LLM (REPORT, "Rotations and Settle") |
 
-`Duet.lean` imports all 27 modules.
+`Duet.lean` imports all 29 modules.
 
 Check (Lean 4.35.0 in the `soup-lean` image; Mathlib v4.35.0 from a compiled Lake project, mounted read-only):
 
     podman build -t soup-lean lean/
     podman run --rm -v "$PWD/lean:/src" -v "<Lake project with compiled Mathlib v4.35.0>:/reuse:ro" soup-lean sh /src/check.sh
+
+`FiniteOnly` and `Rotation` import no Mathlib. They can be checked alone, with the same audit (20 Dec 2026: passed, 408 declarations):
+
+    podman run --rm -v "$PWD/lean:/src:ro" soup-lean sh /src/check_core.sh
 
 `check.sh` compiles every module with `-DwarningAsError=true`, then `verification/Audit.lean` checks that every
 declaration in the namespace `Duet` uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. That

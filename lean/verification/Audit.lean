@@ -1,4 +1,5 @@
 import Duet
+import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
 /-! Dependency audit, as in curve-symmetry-lean: every declaration in the namespace `Duet` may use only the
