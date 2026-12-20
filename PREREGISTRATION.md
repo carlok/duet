@@ -2,7 +2,7 @@
 
 Each section is committed before its run starts. Changes after the start are listed under "Deviations".
 
-## Open24: the last open laws of the order-five chapter (written 20 Dec 2026, 18:45 UTC; post-close)
+## Open24: the last open laws of the order-five chapter (written 20 Dec 2026, 18:38 UTC; post-close)
 
 The user: "Try the 24 laws". These are the one-operation laws of order 5 whose Austin status the Equational Theories Project's
 [chapter on order 5](https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html) listed as open.
