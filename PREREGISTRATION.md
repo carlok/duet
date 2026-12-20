@@ -43,6 +43,13 @@ check. One prover process per agent. An item counts as settled only by one of:
 **Caveats:** the 152 items are one random sample; the agents see all earlier results; Settle is not a blind study; the
 idea that one-to-one maps of finite sets are onto is old, and the literature agent checks who has used it for laws.
 
+**Amendment (20 Dec, 11:52 UTC), after steps 1 to 3 and before Settle.** Seen: R1 holds (3,757 of 4,146, 90.6%), R2 fails (1,407
+finite_only, 33.9%), R3 holds (15 of 25); strengthening refuted 16 of the 69 items. The theory agent returned a criterion
+accepted by Lean (a "simple" path word rules out every rotation) that refutes 1,207 of the 4,146 pairs, 113 of them open. New:
+- **3b.** `soup.strengthen rotations`: the same 220 strengthenings on the 276 rotation pairs that are open or saturated and not
+  refuted by the criterion. 3 jobs, 2 h wall. Exploratory.
+- **Settle** starts with the 53 items left, 8 solver agents. S1 and S2 refer to these 53.
+
 ## Deep: the 152 open items of the census again, with long budgets (written 14 Dec 2026, 08:03 UTC; post-close)
 
 The user approved my recommendation ("run the 152 open items overnight") with "ok but caffeinate" and "one stage at a

@@ -62,6 +62,21 @@ def rotations(i):
     return res
 
 
+def path(i):
+    """The path word of law i: (operation, side) per step from the root to its lone variable; None if it has none."""
+    for s, y in (TREES[i], TREES[i][::-1]):
+        if y[0] == 'v' and s[0] != 'v' and occ(s, y[1]) == 1: return tuple((op, k) for op, k, _ in word(s, y[1]))
+
+
+def simple(W):
+    """The criterion of lean/Duet/Rotation.lean: then no law with path word W implies any of its proper rotations."""
+    n = len(W)
+    if any(W[:k] == W[n - k:] for k in range(1, n)): return False
+    suf = lambda a, b: len(a) <= len(b) and b[len(b) - len(a):] == a
+    return not any(W[i][0] == W[j][0] and W[i][1] != W[j][1] and (suf(W[:i], W[:j]) or suf(W[:j], W[:i]))
+                   for i in range(n) for j in range(n))
+
+
 def relabel(t, swap, tf, tg):
     """One of the 8 relabellings: exchange the operations, transpose each."""
     if t[0] == 'v': return t

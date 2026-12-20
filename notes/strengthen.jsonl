@@ -1,0 +1,69 @@
+{"id": "699273110:51182", "outcome": "open", "tried": 220, "secs": 32.1}
+{"id": "190510770:65490", "outcome": "open", "tried": 220, "secs": 3.2}
+{"id": "1264625324:14821", "outcome": "refuted", "S": ["fof(s0,axiom,! [X,Y,Z] : (f(X,g(Y,Z)) = Y))."], "rules": 2, "normal_forms": ["('g', (('sk_x', ()), ('f', (('f', (('sk_y', ()), ('sk_y', ()))), ('sk_x', ())))))", "('g', (('sk_x', ()), ('sk_x', ())))"], "tried": 128, "secs": 38.2}
+{"id": "908769435:42552", "outcome": "open", "tried": 220, "secs": 40.5}
+{"id": "500275963:18386", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = e))."], "rules": 11, "normal_forms": ["('g', (('e', ()), ('g', (('sk_x', ()), ('sk_x', ())))))", "('g', (('sk_x', ()), ('sk_x', ())))"], "tried": 1, "secs": 0.0}
+{"id": "961942284:22649", "outcome": "open", "tried": 220, "secs": 54.3}
+{"id": "357778017:54978", "outcome": "open", "tried": 220, "secs": 55.3}
+{"id": "2398320052:10369", "outcome": "open", "tried": 220, "secs": 56.2}
+{"id": "892291028:47212", "outcome": "open", "tried": 220, "secs": 3.0}
+{"id": "717520548:22446", "outcome": "open", "tried": 220, "secs": 10.2}
+{"id": "2210249559:13810", "outcome": "open", "tried": 220, "secs": 74.3}
+{"id": "808487906:43054", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = X))."], "rules": 8, "normal_forms": ["('f', (('g', (('sk_x', ()), ('sk_y', ()))), ('sk_y', ())))", "('sk_x', ())"], "tried": 58, "secs": 37.9}
+{"id": "2092254308:17131", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (g(X,X) = e))."], "rules": 5, "normal_forms": ["('f', (('g', (('sk_x', ()), ('sk_y', ()))), ('f', (('sk_z', ()), ('sk_z', ())))))", "('f', (('sk_y', ()), ('sk_z', ())))"], "tried": 6, "secs": 6.7}
+{"id": "808487906:25294", "outcome": "refuted", "S": ["fof(s0,axiom,! [X,Y] : (g(X,f(X,Y)) = X))."], "rules": 2, "normal_forms": ["('g', (('g', (('f', (('sk_x', ()), ('sk_x', ()))), ('sk_x', ()))), ('sk_y', ())))", "('g', (('sk_x', ()), ('sk_y', ())))"], "tried": 133, "secs": 42.9}
+{"id": "1529556819:39904", "outcome": "open", "tried": 220, "secs": 47.9}
+{"id": "2409087429:58385", "outcome": "open", "tried": 220, "secs": 36.7}
+{"id": "1334705765:52312", "outcome": "open", "tried": 220, "secs": 24.0}
+{"id": "1334705765:62569", "outcome": "open", "tried": 220, "secs": 23.9}
+{"id": "1673162706:2817", "outcome": "open", "tried": 220, "secs": 62.9}
+{"id": "1734534542:5758", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = X))."], "rules": 13, "normal_forms": ["('f', (('g', (('sk_x', ()), ('sk_x', ()))), ('sk_x', ())))", "('f', (('sk_x', ()), ('g', (('sk_x', ()), ('sk_x', ())))))"], "tried": 58, "secs": 42.3}
+{"id": "544349772:23978", "outcome": "open", "tried": 220, "secs": 47.3}
+{"id": "878779700:36711", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (g(X,X) = e))."], "rules": 7, "normal_forms": ["('f', (('sk_x', ()), ('g', (('f', (('sk_y', ()), ('e', ()))), ('sk_y', ())))))", "('sk_x', ())"], "tried": 6, "secs": 0.0}
+{"id": "404263500:15138", "outcome": "open", "tried": 220, "secs": 0.9}
+{"id": "1681129511:22655", "outcome": "open", "tried": 220, "secs": 16.9}
+{"id": "2092254308:19301", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (g(X,X) = e))."], "rules": 5, "normal_forms": ["('g', (('g', (('sk_x', ()), ('sk_y', ()))), ('e', ())))", "('e', ())"], "tried": 6, "secs": 6.6}
+{"id": "1529556819:32901", "outcome": "open", "tried": 220, "secs": 36.6}
+{"id": "500275963:9350", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = e))."], "rules": 11, "normal_forms": ["('g', (('e', ()), ('sk_x', ())))", "('g', (('g', (('sk_y', ()), ('sk_y', ()))), ('sk_x', ())))"], "tried": 1, "secs": 0.0}
+{"id": "1673162706:34052", "outcome": "open", "tried": 220, "secs": 78.1}
+{"id": "2092254308:47231", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (g(X,X) = e))."], "rules": 5, "normal_forms": ["('g', (('f', (('sk_x', ()), ('sk_x', ()))), ('f', (('g', (('sk_y', ()), ('sk_x', ()))), ('sk_y', ())))))", "('sk_y', ())"], "tried": 6, "secs": 6.5}
+{"id": "878779700:21634", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (g(X,X) = e))."], "rules": 7, "normal_forms": ["('g', (('f', (('sk_x', ()), ('e', ()))), ('sk_x', ())))", "('e', ())"], "tried": 6, "secs": 0.0}
+{"id": "1734534542:1725", "outcome": "open", "tried": 220, "secs": 98.6}
+{"id": "908769435:27930", "outcome": "open", "tried": 220, "secs": 49.3}
+{"id": "2267573610:2062", "outcome": "open", "tried": 220, "secs": 62.6}
+{"id": "699273110:51178", "outcome": "open", "tried": 220, "secs": 31.9}
+{"id": "1879757993:61016", "outcome": "open", "tried": 220, "secs": 84.9}
+{"id": "1595417363:66251", "outcome": "open", "tried": 220, "secs": 44.8}
+{"id": "699273110:51141", "outcome": "open", "tried": 220, "secs": 32.0}
+{"id": "2351066836:53434", "outcome": "open", "tried": 220, "secs": 40.9}
+{"id": "713501167:4704", "outcome": "open", "tried": 220, "secs": 20.1}
+{"id": "2409087429:55135", "outcome": "open", "tried": 220, "secs": 65.5}
+{"id": "1595417363:1777", "outcome": "open", "tried": 220, "secs": 35.6}
+{"id": "544349772:25805", "outcome": "open", "tried": 220, "secs": 48.6}
+{"id": "2409087429:37080", "outcome": "open", "tried": 220, "secs": 66.3}
+{"id": "544349772:25794", "outcome": "open", "tried": 220, "secs": 48.9}
+{"id": "1334705765:19417", "outcome": "open", "tried": 220, "secs": 23.9}
+{"id": "1595417363:38139", "outcome": "open", "tried": 220, "secs": 36.7}
+{"id": "2398320052:6835", "outcome": "open", "tried": 220, "secs": 54.2}
+{"id": "1524942442:19807", "outcome": "open", "tried": 220, "secs": 73.8}
+{"id": "2431229960:19198", "outcome": "open", "tried": 220, "secs": 88.6}
+{"id": "878779700:49344", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (g(X,X) = e))."], "rules": 7, "normal_forms": ["('f', (('f', (('sk_x', ()), ('e', ()))), ('e', ())))", "('sk_x', ())"], "tried": 6, "secs": 0.0}
+{"id": "1734534542:32190", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = X))."], "rules": 13, "normal_forms": ["('g', (('sk_x', ()), ('sk_x', ())))", "('sk_x', ())"], "tried": 58, "secs": 49.2}
+{"id": "717520548:38686", "outcome": "open", "tried": 220, "secs": 10.4}
+{"id": "946889436:12960", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = e)).", "fof(s1,axiom,! [X] : (g(X,e) = X))."], "rules": 9, "normal_forms": ["('f', (('sk_x', ()), ('f', (('f', (('sk_y', ()), ('sk_x', ()))), ('sk_x', ())))))", "('f', (('sk_y', ()), ('sk_x', ())))"], "tried": 16, "secs": 2.2}
+{"id": "2210249559:32422", "outcome": "open", "tried": 220, "secs": 90.4}
+{"id": "717520548:8509", "outcome": "open", "tried": 220, "secs": 16.6}
+{"id": "808487906:12331", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = X))."], "rules": 8, "normal_forms": ["('g', (('sk_x', ()), ('g', (('sk_x', ()), ('f', (('sk_y', ()), ('sk_z', ())))))))", "('sk_x', ())"], "tried": 58, "secs": 38.3}
+{"id": "713501167:12727", "outcome": "open", "tried": 220, "secs": 20.7}
+{"id": "190510770:54317", "outcome": "open", "tried": 220, "secs": 3.1}
+{"id": "1498463331:28130", "outcome": "open", "tried": 220, "secs": 65.9}
+{"id": "908769435:46603", "outcome": "open", "tried": 220, "secs": 34.2}
+{"id": "2210249559:64061", "outcome": "open", "tried": 220, "secs": 74.8}
+{"id": "892291028:47275", "outcome": "open", "tried": 220, "secs": 3.4}
+{"id": "500275963:23261", "outcome": "refuted", "S": ["fof(s0,axiom,! [X] : (f(X,X) = e))."], "rules": 11, "normal_forms": ["('e', ())", "('g', (('sk_y', ()), ('sk_y', ())))"], "tried": 1, "secs": 0.0}
+{"id": "1167564334:53144", "outcome": "open", "tried": 220, "secs": 34.5}
+{"id": "1167564334:1942", "outcome": "open", "tried": 220, "secs": 29.7}
+{"id": "1598677433:25897", "outcome": "open", "tried": 220, "secs": 84.3}
+{"id": "1673162706:35659", "outcome": "open", "tried": 220, "secs": 76.5}
+{"id": "1498463331:59798", "outcome": "open", "tried": 220, "secs": 66.4}
+{"id": "2431229960:17574", "outcome": "open", "tried": 220, "secs": 83.6}

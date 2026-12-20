@@ -1,0 +1,28 @@
+{
+ "pairs_done": 4146,
+ "of": 4146,
+ "outcomes": {
+  "proved": 2350,
+  "finite_only": 1407,
+  "saturated": 42,
+  "open": 347
+ },
+ "weighted_outcomes": {
+  "proved": 14540,
+  "finite_only": 11048,
+  "saturated": 336,
+  "open": 2592
+ },
+ "weighted_total": 28516,
+ "classes": 5550,
+ "classes_with_a_certified_finite_only_pair": 4028,
+ "classes_proved_equivalent_in_general": 1354,
+ "laws_with_a_certified_finite_only_rotation": 6376,
+ "longest_proofs": [
+  42,
+  36,
+  30,
+  30,
+  30
+ ]
+}

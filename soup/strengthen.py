@@ -7,6 +7,7 @@ of A, B and S in which L fails, whatever E did. S is either a law of order <= 2 
 constant e.
 
   python3 -m soup.strengthen run [--jobs 6] [--secs 2] [--wall S]      # one line per item: check/strengthen.jsonl
+  python3 -m soup.strengthen rotations [same options]                  # check/strengthen_rotations.jsonl
 """
 import itertools
 import json
@@ -36,7 +37,7 @@ def strengthenings():
 
 def item(it, secs, stop):
     from .confluence import check
-    base = [fof(it['A'], 'a0', 'axiom'), fof(it['B'], 'a1', 'axiom')]
+    base = [fof(it[k], f"a{n}", "axiom") for n, k in enumerate(("A", "B")) if k in it]
     goal = fof(it['L'], 'goal', 'conjecture')
     t0, tried = time.monotonic(), 0
     for S in strengthenings():
@@ -50,16 +51,28 @@ def item(it, secs, stop):
     return {'id': it['id'], 'outcome': 'open', 'tried': tried, 'secs': round(time.monotonic() - t0, 1)}
 
 
-def run(jobs=6, secs=2, wall=7200.0):
-    from .pairs_gpu import deep
-    its = {it['id']: it for it in deep.items()}
-    res = deep.outcomes('pairs/r2b/deep', list(its.values()))
-    try: done = {json.loads(l)['id'] for l in open(data(LOG)) if '"stopped"' not in l}
+def rotation_items():
+    """The rotation pairs left open or uncertified and not refuted by the path criterion (notes/rotations_criterion.py)."""
+    rows = [json.loads(l) for l in open(data("check/rotations.jsonl"))]
+    from .rotations import path, simple
+    return [{"id": f"{r['i']}>{r['j']}", "A": r["i"], "L": r["j"]} for r in rows
+            if r["outcome"] in ("open", "saturated") and not (simple(path(r["i"])) and path(r["i"]) != path(r["j"]))]
+
+
+def run(jobs=6, secs=2, wall=7200.0, rotations=False):
+    log = data("check/strengthen_rotations.jsonl" if rotations else LOG)
+    if rotations: its = rotation_items()
+    else:
+        from .pairs_gpu import deep
+        its = {it["id"]: it for it in deep.items()}
+        res = deep.outcomes("pairs/r2b/deep", list(its.values()))
+        its = [its[k] for k, v in res.items() if v["outcome"] == "open" and not k.startswith(SETTLED)]
+    try: done = {json.loads(l)["id"] for l in open(log) if '"stopped"' not in l}
     except FileNotFoundError: done = set()
-    todo = [its[k] for k, v in res.items() if v['outcome'] == 'open' and not k.startswith(SETTLED) and k not in done]
+    todo = [it for it in its if it["id"] not in done]
     print(f'{len(todo)} items, {sum(1 for _ in strengthenings())} strengthenings', flush=True)
     stop = time.monotonic() + wall
-    with open(data(LOG), 'a') as fh, ThreadPoolExecutor(jobs) as ex:
+    with open(log, "a") as fh, ThreadPoolExecutor(jobs) as ex:
         for f in as_completed([ex.submit(item, it, secs, stop) for it in todo]):
             r = f.result(); fh.write(json.dumps(r) + '\n'); fh.flush(); print(json.dumps(r)[:300], flush=True)
 
@@ -67,4 +80,4 @@ def run(jobs=6, secs=2, wall=7200.0):
 if __name__ == '__main__':
     a = sys.argv[1:]
     opt = lambda n, t, d: t(a[a.index(n) + 1]) if n in a else d
-    run(opt('--jobs', int, 6), opt('--secs', int, 2), opt('--wall', float, 7200.0))
+    run(opt('--jobs', int, 6), opt('--secs', int, 2), opt("--wall", float, 7200.0), "rotations" in a)

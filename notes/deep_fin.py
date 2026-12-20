@@ -15,6 +15,7 @@ E: all FIN axioms of the pair together, 120 s; if not proved, each alone, 60 s. 
 negation is not run: FIN cannot refute anything.
 """
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -99,7 +100,10 @@ def holds(lhs, rhs, F, G):
 
 its = {it['id']: it for it in deep.items()}
 res = deep.outcomes(OUT, list(its.values()))
-open_ids = [k for k, v in res.items() if v['outcome'] == 'open']
+# DEEP_SET=certified: the items Deep refuted by a certified convergent system (PREREGISTRATION "Rotations", R3)
+WANT = os.environ.get('DEEP_SET', 'open')
+open_ids = [k for k, v in res.items() if (v['outcome'] == 'open' if WANT == 'open' else
+                                         v['outcome'] == 'refuted' and v['stage'] == 'e')]
 steps = [json.loads(l) for l in open(f'/data/{OUT}/steps.jsonl') if l.strip()]
 
 # soundness: FIN axioms on the finite models found by Deep (tables kept for n <= 13)
@@ -146,7 +150,7 @@ def conj(i):
     return f(i, 'goal', 'conjecture')
 
 
-print(f'open items: {len(open_ids)} in {len({its[i]["pidx"] for i in open_ids})} pairs')
+print(f'{WANT} items: {len(open_ids)} in {len({its[i]["pidx"] for i in open_ids})} pairs')
 rows = []
 with ThreadPoolExecutor(4) as ex:
     for iid, nax, st, steps_ in ex.map(job, sorted(open_ids)):

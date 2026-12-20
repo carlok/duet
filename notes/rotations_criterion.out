@@ -1,0 +1,7 @@
+pairs up to relabelling: 4146
+proved       refuted by the criterion     0   not  2350   (weighted 0, 14540)
+finite_only  refuted by the criterion  1094   not   313   (weighted 8752, 2296)
+saturated    refuted by the criterion     0   not    42   (weighted 0, 336)
+open         refuted by the criterion   113   not   234   (weighted 904, 1688)
+simple words of length 2, 3, 4: [8, 24, 56] of 16, 64, 256
+laws with a lone variable: 17652 ; path of length >= 2 and simple: 5696 ; path of length >= 2: 15072
