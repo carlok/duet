@@ -1,0 +1,65 @@
+"""Settle: for every <pair>.lean from the offline solvers, a Lean file that restates the result from the census's law trees.
+
+    COPYFILE_DISABLE=1 tar -C "$OFFLINE/settle" -cf - s1 s2 ... | podman run --rm -i -e PYTHONPATH=/app \
+        -v "$PWD/work:/data" -v "$PWD/soup:/app/soup:ro" -v "$PWD/notes/settle_lean.py:/c.py:ro" -v "$OUT:/out" soup:fn python3 -I /c.py
+    podman run --rm --network none -v "$OUT:/w" -w /w soup-lean sh /w/run.sh
+
+The file is the solver's text followed by, per item, `Refutes A B L`: some type has two operations satisfying A and B and not
+L. A, B and L are printed here from the law trees, and Lean finds the type and the operations in the solver's theorems by
+unification, so a solver's misread law cannot pass. Files with sorry, axiom, native_decide, unsafe, macro, elab or
+run_cmd are refused. run.sh compiles everything and prints the axioms of each generated theorem.
+"""
+import io
+import re
+import sys
+import tarfile
+
+sys.path.insert(0, '/app')
+from soup.data import meta                                                                    # noqa: E402
+from soup.pairs_gpu import deep                                                               # noqa: E402
+
+TREES = meta['law_trees']
+SIG = '{M : Type} (f g : M → M → M)'
+BAN = re.compile(r'\b(sorry|admit|axiom|native_decide|unsafe|macro|elab|run_cmd|run_tac|initialize|implemented_by|extern|csimp|skipKernelTC)\b')
+
+
+def vs(t): return [t[1]] if t[0] == 'v' else vs(t[1]) + vs(t[2])
+
+
+def law(i):
+    L, R = TREES[i]
+    def t(u): return 'xyzwuv'[u[1]] if u[0] == 'v' else f'({u[0]} {t(u[1])} {t(u[2])})'
+    names = ' '.join('xyzwuv'[v] for v in dict.fromkeys(vs(L) + vs(R)))
+    return f'∀ {names} : M, {t(L)} = {t(R)}'
+
+
+def main():
+    pairs, ok = {}, []
+    for it in deep.items(): pairs.setdefault(it['id'].split(':')[0], []).append(it)
+    with tarfile.open(fileobj=io.BytesIO(sys.stdin.buffer.read())) as tf:
+        for m in tf:
+            p = m.name.lstrip('./').split('/')
+            if not (m.isfile() and len(p) == 2 and re.fullmatch(r'\d+\.lean', p[1])) or p[1][:-5] not in pairs: continue
+            text, pair = tf.extractfile(m).read().decode('utf8'), p[1][:-5]
+            code = re.sub(r'/-.*?-/|--[^\n]*', '', text, flags=re.S)
+            bad = BAN.findall(re.sub(r'#print axioms', '', code))
+            if bad: print(p, 'REFUSED', set(bad)); continue
+            ns = re.search(r'^namespace (\S+)', code, re.M); ns = ns[1] + '.' if ns else ''
+            names = set(re.findall(r'^(?:theorem|lemma) (\S+)', code, re.M))
+            its = pairs[pair]
+            out = [text, '', 'namespace CensusCheck',
+                   f"def A {SIG} : Prop := {law(its[0]['A'])}", f"def B {SIG} : Prop := {law(its[0]['B'])}"]
+            for it in its:
+                n = it['L']
+                if not {'A_holds', 'B_holds', f'not_L{n}'} <= names: continue
+                out += [f'def L{n} {SIG} : Prop := {law(n)}',
+                        f'theorem settled_{n} : ∃ (M : Type) (f g : M → M → M), A f g ∧ B f g ∧ ¬ L{n} f g :=',
+                        f'  ⟨_, _, _, @{ns}A_holds, @{ns}B_holds, @{ns}not_L{n}⟩', f'#print axioms settled_{n}']
+                ok.append((p[0], it['id']))
+            open(f'/out/Check{pair}.lean', 'w').write('\n'.join(out + ['end CensusCheck', '']))
+    open('/out/run.sh', 'w').write('for f in Check*.lean; do timeout 600 lean -DmaxHeartbeats=1000000 $f > $f.out 2>&1; '
+                                   'echo "$f rc $?"; grep -A1 "CensusCheck.settled" $f.out; done\n')
+    print(len(ok), 'items with a Lean file:', ' '.join(i for _, i in ok))
+
+
+main()

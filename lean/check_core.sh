@@ -1,5 +1,5 @@
 #!/bin/sh
-# Check the modules that import no Mathlib (FiniteOnly, Rotation), with the same axiom audit as check.sh. Needs only Lean 4.35.0:
+# Check the modules that import no Mathlib (FiniteOnly, Rotation, RotationSets), with the same axiom audit as check.sh. Needs only Lean 4.35.0:
 #   podman run --rm -v "$PWD/lean:/src:ro" soup-lean sh /src/check_core.sh
 set -eu
 src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

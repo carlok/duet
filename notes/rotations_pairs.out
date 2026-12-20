@@ -1,0 +1,7 @@
+simple path words of length >= 2: 88 ; one-sided among them: 48 ; laws without a path word: 53717
+same path: 526,488 ; unary: 8,532,352 ; together 9,058,840 of 2,546,731,396 pairs = 0.356%
+finite_only  1407 rotation pairs, 1104 whose law has a finite model with 2+ elements among the probes (all ordered pairs: 8696 of 11048)
+proved       2350 rotation pairs, 1056 whose law has a finite model with 2+ elements among the probes (all ordered pairs: 6560 of 14540)
+open         347 rotation pairs, 326 whose law has a finite model with 2+ elements among the probes (all ordered pairs: 2424 of 2592)
+saturated    42 rotation pairs, 42 whose law has a finite model with 2+ elements among the probes (all ordered pairs: 336 of 336)
+pairs with a common finite model of 2+ elements among the probes: same path 492,180 of 526,488 ; unary 8,532,352 of 8,532,352 ; together 9,024,532 = 0.354% of all pairs
