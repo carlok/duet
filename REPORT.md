@@ -2,6 +2,73 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Rotations and Settle: what finite models cannot see (20 Dec 2026; post-close; preregistered)
+
+Wenlin Zhang answered the Deep mail with three infinite countermodels, one for each pair whose goals E proves with a
+finiteness axiom while saturating without it. The user asked for a check and for something larger built on the idea.
+Preregistration: "Rotations and Settle", commit c8ebde3, amended in 37d422a before the last two steps.
+
+**The three models are correct.** They settle all 8 goals: each holds in every finite model of its pair and fails in an
+infinite one. `lean/Duet/FiniteOnly.lean` proves it for the trees and, for two of the pairs, for models on ℕ
+(x∘y = x + y with x·y = |x − y|, and the two operations exchanged). `notes/wenlin_trees.py` evaluates the rules from
+the text of the mail, separately from Lean: no two rules disagree, and all 8 goals fail at a small point.
+
+**The idea made general.** Write a law s = y, with y once in s, as a word of translations: w1 w2 … wk(y) = y. On a
+finite set a one-sided inverse is two-sided, so every rotation w(j+1) … wk w1 … wj(y) = y holds in the same finite
+models. The single step is known: the Equational Theories Project uses it for one operation (paper, arXiv 2512.07087,
+Section 7.3.8; Zulip, "Austin pairs", Oct–Nov 2024), and Janota, Rawson and Schulz (arXiv 2602.16324) have a worked
+example. We found no count of rotation classes, and no study of finite-only implications for two operations.
+
+| step 1, all rotations of order ≤ 4 (`soup.rotations`, 547 s, 7 jobs) | pairs up to relabelling | all ordered pairs |
+| --- | ---: | ---: |
+| proved by E: the rotation follows in every model | 2,350 | 14,540 |
+| **finite-only**: follows in finite models, refuted by a certified infinite one | **1,407** | **11,048** |
+| E saturates, not certified | 42 | 336 |
+| open | 347 | 2,592 |
+| total | 4,146 | 28,516 |
+
+- 17,652 of the 71,369 laws have the shape, and 14,988 of them lie in 5,550 classes of 2 to 4 laws. No class is split
+  by any of the 12,512 finite probes, as the theorem says it must be.
+- **R1 holds, narrowly:** 3,757 of 4,146 decided (90.6%; the prediction was at least 90%).
+- **R2 fails:** 33.9% are finite-only, against a predicted majority. Most rotations follow in general.
+- 4,028 of the 5,550 classes contain a certified finite-only pair.
+- **A thin part.** If a law has only one-element finite models, "its rotation holds in every finite model" says little. For 1,104 of
+  the 1,407 pairs (8,696 of 11,048) the law has a finite model with 2 or more elements among our probes; for the other 303 we
+  have none.
+- Check against the ETP: our one-operation slice has the same 361 classes and 960 laws as a count on their data, 1,712
+  ordered pairs proved and 68 not, and their list has exactly 68 finite-only pairs there (`notes/rotations_etp.py`).
+
+**When does a rotation follow? Only the path decides** (`lean/Duet/Rotation.lean`, core Lean, no `sorry`; found offline
+by an LLM agent, statements read and rechecked here). Read the law from the root to y: which operation, and on which
+side y lies. That word of letters W is all that matters; the other subterms never do.
+- `path_decides`: a law with path W can imply one with path V exactly when V = 1 in the monoid ⟨letters | W = 1⟩, or
+  when that monoid forces a collapse. Otherwise one algebra satisfies every law with path W and refutes every V.
+- `criterion`: if W is *simple*, no law with path W implies any of its proper rotations. Simple means: no proper prefix of W is
+  also a suffix, and, where the same operation is met from opposite sides, neither of the two prefixes before it is a suffix of
+  the other. If W is not simple, some law with path W does imply a rotation (`simple_iff`).
+- Example: p∘(y·q) = y never gives (p∘y)·q = y, whatever p and q are. On ℕ: x·y = x + 1, x∘y = max(y − 1, 0).
+- Against the census (`notes/rotations_criterion.py`, written separately from the agent's code): the test refutes 1,207 of
+  the 4,146 pairs, 1,094 of them already finite-only and 113 that were open. It contradicts none of E's 2,350 proofs.
+- It is not the whole story. Six laws of (ℤ; x − y, max) have only one-element finite models, yet ℤ satisfies every
+  rotation of every law it satisfies (`finite_trivial`, `zop_rotation`). So rotations do not give everything that holds in all
+  finite models. The audit has a one-law example, by hand and by program but not in Lean: a law whose path word gives the
+  Baumslag–Solitar group BS(2,−3).
+
+**Pairs of laws: a proved lower bound** (`lean/Duet/RotationSets.lean`; `notes/rotations_pairs.py`, written separately from the
+agent's count, same numbers). Let A have a simple path word that uses each operation from one side only, and let B pass a
+simple test on its two spines. Then one infinite algebra satisfies A and B and refutes every proper rotation of A
+(`simple_with_others`), although the rotations hold in every finite model. With the pairs whose two laws have the same simple
+path word, this covers **9,058,840 of the 2,546,731,396 pairs (0.356%)**. 9,024,532 of them (0.354%) have a common finite model
+with 2 or more elements. So at least one two-law theory in 283 has a consequence that no finite model can refute and that is
+still not a theorem.
+- It is a lower bound: the other pairs are undecided here. Lean proves the criterion; Python evaluates it on the 71,369 laws.
+- The consequence already follows in finite models from A alone. What the count adds is that B does not make it a theorem.
+- The agent's wider count, resting on hand proofs and a program, is 17,681,040 pairs (0.694%). We did not recheck it.
+
+**Audit.** A second agent tried to break the theorem. Its own code agrees with the criterion on all 340 words of up to 4 letters,
+and E agrees on 1,240 pairs of words (412 predicted implications all proved, 828 predicted refutations none proved). It found no
+error in the Lean statements and several overstatements in the agent's prose, corrected above.
+
 ## Deep: the census's 152 open items with long budgets (14–15 Dec 2026; post-close; preregistered)
 
 The user approved the overnight run ("ok but caffeinate", "one stage at a time with output saved progressively").

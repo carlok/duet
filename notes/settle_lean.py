@@ -6,7 +6,8 @@
 
 The file is the solver's text followed by, per item, `Refutes A B L`: some type has two operations satisfying A and B and not
 L. A, B and L are printed here from the law trees, and Lean finds the type and the operations in the solver's theorems by
-unification, so a solver's misread law cannot pass. Files with sorry, axiom, native_decide, unsafe, macro, elab or
+unification, so a solver's misread law cannot pass. A theorem fin_L<n> is compared in
+the same way with "A and B imply L for all operations on Fin n, for every n" (the folders fin1, fin2). Files with sorry, axiom, native_decide, unsafe, macro, elab or
 run_cmd are refused. run.sh compiles everything and prints the axioms of each generated theorem.
 """
 import io
@@ -50,13 +51,15 @@ def main():
             out = [text, '', 'namespace CensusCheck',
                    f"def A {SIG} : Prop := {law(its[0]['A'])}", f"def B {SIG} : Prop := {law(its[0]['B'])}"]
             for it in its:
-                n = it['L']
-                if not {'A_holds', 'B_holds', f'not_L{n}'} <= names: continue
-                out += [f'def L{n} {SIG} : Prop := {law(n)}',
-                        f'theorem settled_{n} : ∃ (M : Type) (f g : M → M → M), A f g ∧ B f g ∧ ¬ L{n} f g :=',
-                        f'  ⟨_, _, _, @{ns}A_holds, @{ns}B_holds, @{ns}not_L{n}⟩', f'#print axioms settled_{n}']
-                ok.append((p[0], it['id']))
-            open(f'/out/Check{pair}.lean', 'w').write('\n'.join(out + ['end CensusCheck', '']))
+                n, have = it['L'], []
+                if {'A_holds', 'B_holds', f'not_L{n}'} <= names:
+                    have += [f'theorem settled_{n} : ∃ (M : Type) (f g : M → M → M), A f g ∧ B f g ∧ ¬ L{n} f g :=',
+                             f'  ⟨_, _, _, @{ns}A_holds, @{ns}B_holds, @{ns}not_L{n}⟩', f'#print axioms settled_{n}']
+                if f'fin_L{n}' in names:
+                    have += [f'theorem settled_finite_{n} : ∀ (n : Nat) (f g : Fin n → Fin n → Fin n), A f g → B f g → L{n} f g :=',
+                             f'  fun n f g hA hB => {ns}fin_L{n} n f g hA hB', f'#print axioms settled_finite_{n}']
+                if have: out += [f'def L{n} {SIG} : Prop := {law(n)}'] + have; ok.append((p[0], it['id']))
+            open(f"/out/Check{'Fin' if p[0].startswith('fin') else ''}{pair}.lean", 'w').write('\n'.join(out + ['end CensusCheck', '']))
     open('/out/run.sh', 'w').write('for f in Check*.lean; do timeout 600 lean -DmaxHeartbeats=1000000 $f > $f.out 2>&1; '
                                    'echo "$f rc $?"; grep -A1 "CensusCheck.settled" $f.out; done\n')
     print(len(ok), 'items with a Lean file:', ' '.join(i for _, i in ok))

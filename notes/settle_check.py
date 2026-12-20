@@ -13,15 +13,16 @@ always come from the census's own law trees, never from the solvers' files. Per 
                           if s = C[D[y]] = y and C does not contain y, then D[y := C[h]] = h holds in every finite model.
                           The facts are generated here and compared; such a proof shows "true in every finite model"
   <id>_strengthen.p       a0, a1, goal are replaced by the census's A, B, L; the s* axioms kept; soup.confluence decides
-  <pair>.lean             copied to /out/lean with a generated file that states A, B and not L from the census's trees
-                          over the solver's model and proves them from the solver's theorems; lean is run separately
+  <pair>.lean             left to notes/settle_lean.py
 Writes /out/check.json and prints a table.
 """
 import io
 import json
+import os
 import re
 import sys
 import tarfile
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, '/app')
 from soup.check_offline import check_finite                                                    # noqa: E402
@@ -114,8 +115,8 @@ def check_proof(it, files, stem, last=None):
     known = {key(it['A']): 'A', key(it['B']): 'B'}
     facts = finite_facts(*TREES[it['A']]) | finite_facts(*TREES[it['B']])
     extra, by, fin = [], [], []
-    lem = sorted((f for f in files if re.fullmatch(re.escape(stem) + r'_lemma\d+\.p', f)),
-                 key=lambda f: int(re.search(r'(\d+)\.p$', f)[1]))
+    pat = rf'(?:{re.escape(stem)}|{stem.split("_")[0]})(?:_finite)?_lemma\d+\.p'
+    lem = sorted((f for f in files if re.fullmatch(pat, f)), key=lambda f: int(re.findall(r'\d+', f)[-1]))
     for f in lem + [last or stem + '.p']:
         fs = formulas(files[f])
         goals = [b for _, role, b in fs if role == 'conjecture']
@@ -144,13 +145,6 @@ def check_strengthen(it, text):
     return {'ok': bool(c.get('ok')), 'why': c.get('why'), 'rules': c.get('rules'), 'S': S}
 
 
-def lean_law(i, f, g, M):
-    def t(u): return 'xyzwuv'[u[1]] if u[0] == 'v' else f'({f if u[0] == "f" else g} {t(u[1])} {t(u[2])})'
-    L, R = TREES[i]
-    vs = ' '.join(sorted({c for c in re.findall(r"\('v', (\d)\)", repr(TREES[i]))}, key=int))
-    return f"∀ {' '.join('xyzwuv'[int(v)] for v in vs.split())} : {M}, {t(L)} = {t(R)}"
-
-
 def main():
     files = {}
     with tarfile.open(fileobj=io.BytesIO(sys.stdin.buffer.read())) as tf:
@@ -158,32 +152,33 @@ def main():
             p = m.name.lstrip('./').split('/')
             if m.isfile() and len(p) == 2 and not p[1].startswith('._') and m.size < 5_000_000:
                 files.setdefault(p[0], {})[p[1]] = tf.extractfile(m).read().decode('utf8', 'replace')
-    out = []
+    jobs = []
     for who in sorted(files):
         fs = files[who]
         if 'result.json' not in fs: print(who, 'no result.json'); continue
-        for r in json.loads(fs['result.json']):
-            it = ITS.get(r['id'])
-            rec = {'solver': who, 'id': r['id'], 'claimed': r['verdict'], 'finite_only': r.get('finite_only'), 'checks': {}}
-            if it is None: rec['checks']['id'] = {'ok': False, 'why': 'unknown item'}; out.append(rec); continue
-            stem = r['id'].replace(':', '_'); pair = r['id'].split(':')[0]
-            if stem + '_model.json' in fs:
-                m = json.loads(fs[stem + '_model.json'])
-                c = check_finite([it['A'], it['B']], [it['L']], m['F'], m['G'])
-                rec['checks']['finite'] = {'ok': bool(c['ok'] and c.get('law_vector_agrees')), 'n': m['n']}
-            if stem + '.p' in fs:
-                c = rec['checks']['proof'] = check_proof(it, fs, stem)
-                if c['ok'] and c['uses_finiteness']: rec['checks']['true_in_finite'] = rec['checks'].pop('proof')
-            if stem + '_finite.p' in fs: rec['checks']['true_in_finite'] = check_proof(it, fs, stem, stem + '_finite.p')
-            if stem + '_strengthen.p' in fs: rec['checks']['strengthen'] = check_strengthen(it, fs[stem + '_strengthen.p'])
-            leans = [f for f in fs if f.endswith('.lean') and pair in f]
-            if leans:
-                rec['checks']['lean'] = {'ok': None, 'files': leans,
-                                         'statements': {k: lean_law(it[k], 'F', 'G', 'M') for k in 'ABL'}}
-            out.append(rec)
-            print(who, r['id'], r['verdict'], {k: (v.get('ok'), v.get('n') or v.get('rules') or v.get('why') or v.get('by'))
-                                               for k, v in rec['checks'].items()}, flush=True)
-    json.dump(out, open('/out/check.json', 'w'), indent=1, ensure_ascii=False)
+        jobs += [(who, fs, r) for r in json.loads(fs["result.json"])]
+    with ThreadPoolExecutor(int(os.environ.get("JOBS", 4))) as ex: out = list(ex.map(one, jobs))
+    json.dump(out, open("/out/check.json", "w"), indent=1, ensure_ascii=False)
+
+
+def one(job):
+    who, fs, r = job
+    it = ITS.get(r['id'])
+    rec = {'solver': who, 'id': r['id'], 'claimed': r['verdict'], 'finite_only': r.get('finite_only'), 'checks': {}}
+    if it is None: rec['checks']['id'] = {'ok': False, 'why': 'unknown item'}; return rec
+    stem = r['id'].replace(':', '_'); pair = r['id'].split(':')[0]
+    if stem + '_model.json' in fs:
+        m = json.loads(fs[stem + '_model.json'])
+        c = check_finite([it['A'], it['B']], [it['L']], m['F'], m['G'])
+        rec['checks']['finite'] = {'ok': bool(c['ok'] and c.get('law_vector_agrees')), 'n': m['n']}
+    if stem + '.p' in fs:
+        c = rec['checks']['proof'] = check_proof(it, fs, stem)
+        if c['ok'] and c['uses_finiteness']: rec['checks']['true_in_finite'] = rec['checks'].pop('proof')
+    if stem + '_finite.p' in fs: rec['checks']['true_in_finite'] = check_proof(it, fs, stem, stem + '_finite.p')
+    if stem + '_strengthen.p' in fs: rec['checks']['strengthen'] = check_strengthen(it, fs[stem + '_strengthen.p'])
+    print(who, r['id'], r['verdict'], {k: (v.get('ok'), v.get('n') or v.get('rules') or v.get('why') or v.get('by'))
+                                       for k, v in rec['checks'].items()}, flush=True)
+    return rec
 
 
 if __name__ == '__main__': main()
