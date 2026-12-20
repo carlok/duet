@@ -54,6 +54,12 @@ side y lies. That word of letters W is all that matters; the other subterms neve
   finite models. The audit has a one-law example, by hand and by program but not in Lean: a law whose path word gives the
   Baumslag–Solitar group BS(2,−3).
 
+**What was left of the census** (`notes/rotations_final.py`). Step 3b added one or two simplifying laws at a time (220 choices)
+to the 276 rotation pairs that neither E nor the path test had decided. A certified convergent system then refutes the
+rotation, and 65 fell this way. With the 113 from the path test, 1,585 of the 4,146 pairs are finite-only (38.2%), 2,350 are
+theorems and 211 stay open. R1 and R2 are judged on step 1 alone, as written. R2's majority is now ruled out: it would fail
+even if all 211 open pairs were finite-only (43.3%).
+
 **Pairs of laws: a proved lower bound** (`lean/Duet/RotationSets.lean`; `notes/rotations_pairs.py`, written separately from the
 agent's count, same numbers). Let A have a simple path word that uses each operation from one side only, and let B pass a
 simple test on its two spines. Then one infinite algebra satisfies A and B and refutes every proper rotation of A
