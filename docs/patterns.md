@@ -107,5 +107,7 @@ After the close (20 Dec 2026), from an idea in Wenlin Zhang's infinite models (R
 - **It is common enough to count.** At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have a consequence that is
   true in every finite model and false in an infinite one ([Lean](../lean/Duet/RotationSets.lean), and a program for the count).
 - **Rotations are not the whole story.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no rotation shows it.
+- **One law can already do it.** With two operations, x·(y∘(z∘w)) = z has infinite models but only one-element finite ones. Order 3 is the
+  minimum, against order 5 for one operation, and there are 1,296 such laws up to order 4 ([Lean](../lean/Duet/Austin.lean) for the shortest).
 
 Next: [open problems](open-problems.md).

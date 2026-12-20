@@ -124,7 +124,9 @@ B alone. Do A and B imply L? (List: [`notes/pairs_open_items.txt`](../notes/pair
 
 A law s = y, with y once in s, implies in every finite model each rotation of its path (REPORT, "Rotations and Settle").
 - **Open pairs.** For 199 of the 4,146 pairs (law, rotation) of order at most 4 we do not know whether the rotation is a theorem.
-- **One law.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no chain of rotations proves x = y from them
-  ([Lean](../lean/Duet/Rotation.lean)). Can a single law do that?
+- **One law.** Some single law has only one-element finite models although no chain of rotations proves x = y from it: McKenzie's
+  1975 undecidability theorem forces one to exist, already with one operation. Nobody has shown us an explicit one. It has order 5 or more:
+  for all 1,296 laws of order at most 4 with only one-element finite models and an infinite one, inverting translations proves it
+  (REPORT, "Austin laws with two operations"). What is the smallest?
 
 Next: [how this was made](how-made.md).

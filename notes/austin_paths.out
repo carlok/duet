@@ -1,0 +1,14 @@
+compound arguments | both sides | Austin | 88
+compound arguments | both sides | finite model | 4
+compound arguments | both sides | x = y | 220
+compound arguments | one side | finite model | 656
+path arguments are variables | both sides | Austin | 40
+path arguments are variables | both sides | x = y | 196
+path arguments are variables | one side | finite model | 104
+laws where the theorem and the census disagree: 0 []
+Austin laws with variable arguments, by class:
+  x · (y ∘ (z ∘ w)) = z 8
+  x · (y · (z ∘ (w ∘ u))) = w 8
+  x · (y ∘ ((z ∘ w) ∘ u)) = w 8
+  x · (y ∘ ((z ∘ w) ∘ u)) = z 8
+  x · (y ∘ (z ∘ (w ∘ u))) = w 8

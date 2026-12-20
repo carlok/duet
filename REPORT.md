@@ -2,6 +2,47 @@
 
 Newest first. Every number has the command that produced it. Times in the journal are UTC.
 
+## Austin laws with two operations (20 Dec 2026, evening; post-close; exploratory, not preregistered)
+
+An *Austin law* is one identity that has an infinite model, while its finite models all have one element (Austin 1965). With one
+operation the shortest have order 5: one is due to Kisielewicz (1997), and the Equational Theories Project's search found none of
+order 4 or less. The question here: what happens with two operations? All 71,369 laws of order at most 4 are decided.
+
+| laws of order ≤ 4 | laws | classes (8 relabellings) |
+| --- | ---: | ---: |
+| with a non-trivial model among the 12,509 probes | 53,373 | |
+| E proves x = y from the law alone | 16,617 | |
+| left: a finite model with 4 or 7 elements | 83 | 15 |
+| left: **Austin laws**, all with two operations | **1,296** | **172** |
+
+- **Order 3 is enough.** Five classes: x·(y·(z∘z)) = y, x·(y·(z∘w)) = y, x·(x∘(y∘z)) = y, x·(y∘(z∘x)) = z and x·(y∘(z∘w)) = z.
+  Both halves of all five are in `lean/Duet/Austin.lean` (core Lean, no `sorry`). None has order 2 or less.
+- **How the finite side is shown.** If s = y and h is a subterm of s on the way to y, reached through arguments without y, then
+  C(h(y)) = y. On a finite set h is then a bijection with inverse C: h(C(y)) = y. E proves x = y from the law and these axioms for all 172 classes
+  (8–16 steps), and Vampire confirms the 172 (`notes/austin_second.out`). The 15 finite models are evaluated on their tables there. Control: 3,295 such axioms evaluated on finite models of
+  other laws, 0 failures.
+- **How the infinite side is shown.** For 162 classes E saturates and `soup.confluence` certifies it. A second route uses no prover:
+  `soup.trees` labels inner terms, completes the rules under a path order and certifies the result. It gives a tree model for 171
+  of the 172. The last, x·((x∘y)·(z·x)) = y, is done by hand in Lean (`hard_infinite`).
+- **Check against the Equational Theories Project:** all one-operation laws left over have a finite model, as their result requires.
+
+**Why two operations do it sooner** (Lean, same file). Take the laws whose arguments beside the path to y are independent variables.
+- `path_finite_iff`: all finite models have at most one element exactly when some operation is met from both sides along the path.
+  Reason: in a finite model no translation on the path can depend on its parameter, so that operation is constant and injective.
+- `first_letter`, `one_operation`: if that operation is the first one met, *all* models are trivial. With one operation this is
+  always so: such a law is never an Austin law. A second operation, met first and from one side only, leaves room.
+- The census agrees on all 340 laws of this kind (`notes/austin_paths.py`): 104 have a finite model, 236 do not, 40 of these are Austin laws.
+
+**A question answered by the literature.** We had asked whether a single law can have only one-element finite models while no chain
+of rotations proves it. It can. McKenzie (J. Symbolic Logic 40, 1975, 186–196) shows that no algorithm decides whether an identity in one
+operation has a finite non-trivial model. Chains of rotations can be listed by a program, and so can finite models. If the chains always
+sufficed, the two lists together would decide it. This gives no example. By the census, an example has order 5 or more.
+
+- **Caveats.** The search for prior work was short: the project's blueprint and Zulip, Veroff's examples, arXiv 2609.05690. None mentions two
+  operations. Kisielewicz's paper was not accessible, and McKenzie's was read only in its abstract. The proofs are easy, so the minimum may be known.
+- Commands: in the heads of `notes/austin.py`, `notes/austin_second.py` and `notes/austin_paths.py` (outputs `.out`, `austin.jsonl`);
+  `lean/check_core.sh` (740 declarations pass the audit); `tests/test_trees.py`.
+
 ## Rotations and Settle: what finite models cannot see (20 Dec 2026; post-close; preregistered)
 
 Wenlin Zhang answered the Deep mail with three infinite countermodels, one for each pair whose goals E proves with a
