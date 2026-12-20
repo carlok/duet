@@ -1,7 +1,7 @@
 """The open laws among the 24 of the ETP's order-five chapter: plan, loop facts, second checks and summary.
 
   python3 - plan                  the preregistered grid, as JSON lines
-  python3 - facts                 the loop form of E20911, its link to E13102, and the loop identities that collapse it
+  python3 - facts                 the loop form of E20911, its link to E13102 (both ways), and loop identities that collapse it
   python3 - again FILE            CaDiCaL on the instances Kissat called empty in under 300 s
   python3 - summary               counts for REPORT
 """
@@ -47,19 +47,32 @@ fof(j1,axiom,![X]: j(t(X))=X).
 fof(j2,axiom,![X]: t(j(X))=X).
 '''
 LEFT = 'fof(le,axiom,![X]: m(e,X)=X).\n'
-# the loop of a finite E13102 model (singlelektron, PROOF.md): (x*y)*B(x) = y, B an automorphism, x*x = B^-2(x),
-# (x*x)*y = x*(x*y)
-E13102 = LEFT + '''fof(b1,axiom,![X,Y]: m(m(X,Y),b(X))=Y).
-fof(b2,axiom,![X,Y]: b(m(X,Y))=m(b(X),b(Y))).
-fof(b3,axiom,![X]: b(b(m(X,X)))=X).
-fof(b4,axiom,![X,Y]: m(m(X,X),Y)=m(X,m(X,Y))).
-'''
+# Q0: a quasigroup with divisions; LQ0: a left quasigroup only. In both, l(a,b) = a\b.
+Q0 = QUASI.replace('fof(re,axiom,![X]: m(X,e)=X).\n', '')
+LQ0 = 'fof(q1,axiom,![X,Y]: m(X,l(X,Y))=Y).\nfof(q2,axiom,![X,Y]: l(X,m(X,Y))=Y).\n'
+EE = 'fof(ee,axiom,![X]: l(X,X)=e).\n'
+ALT = 'fof(a,axiom,![X,Y]: m(m(X,X),Y)=m(X,m(X,Y))).\n'
+# E20911, x = (y<>y)<>(((z<>x)<>x)<>z), read with x<>y = y\x
+E20911 = 'fof(e20911,axiom,![X,Y,Z]: l(l(Z,l(X,l(X,Z))),l(Y,Y))=X).\n'
+G20911 = '![X,Y,Z]: l(l(Z,l(X,l(X,Z))),l(Y,Y))=X'
+# E13102, x = y<>((z<>(x<>(x<>z)))<>y) (singlelektron's statement), read with x<>y = x\y
+E13102 = 'fof(e13102,axiom,![X,Y,Z]: l(Y,l(l(Z,l(X,l(X,Z))),Y))=X).\n'
+G13102 = '![X,Y,Z]: l(Y,l(l(Z,l(X,l(X,Z))),Y))=X'
+# A finite E20911 magma is a quasigroup (Ivers, issue 1549, in Lean). A finite E13102 magma is a left quasigroup: each
+# left translation is onto by the law itself. So the chains below start from those.
 GOALS = {
-    'two-sided identity': (QUASI + LAW, '![X]: m(e,X)=X'),
-    'E13102 loops satisfy the E20911 law': (QUASI + E13102, '![Z,U]: (m(U,b(U))=e & m(b(U),m(b(U),m(Z,U)))=Z)'),
-    'left alternative E20911 loops satisfy E13102': (
-        QUASI + LAW + LEFT + 'fof(a,axiom,![X,Y]: m(m(X,X),Y)=m(X,m(X,Y))).\n',
-        '![X,Y,Z]: l(Y,l(l(Z,l(X,l(X,Z))),Y))=X'),
+    'A1 E20911 quasigroup: x<>x is one element e': (Q0 + E20911, '![X,Y]: l(X,X)=l(Y,Y)'),
+    'A2 E20911 quasigroup: e is an identity': (Q0 + E20911 + EE, '![X]: (m(e,X)=X & m(X,e)=X)'),
+    'A3 E20911 quasigroup: the loop law, t(x) = e/x': (Q0 + E20911 + EE, '![X,Z]: m(X,m(X,m(Z,r(e,X))))=Z'),
+    'A4 a loop with the loop law: E20911 back': (QUASI + LAW + LEFT, G20911),
+    'A5 the loop law and a right identity: two-sided': (QUASI + LAW, '![X]: m(e,X)=X'),
+    'B1 E13102 left quasigroup: x\\x is one element e': (LQ0 + E13102, '![X,Y]: l(X,X)=l(Y,Y)'),
+    'B2 E13102 left quasigroup: e is an identity': (LQ0 + E13102 + EE, '![X]: (m(e,X)=X & m(X,e)=X)'),
+    'B3 E13102 left quasigroup: right cancellation': (LQ0 + E13102 + EE, '![X,Y,Z]: (m(X,Z)=m(Y,Z) => X=Y)'),
+    'B4 E13102 loop: the loop law, t(x) = e/x': (QUASI + LEFT + E13102, '![X,Z]: m(X,m(X,m(Z,r(e,X))))=Z'),
+    'B5 E13102 loop: left alternative': (QUASI + LEFT + E13102, '![X,Y]: m(m(X,X),Y)=m(X,m(X,Y))'),
+    'B6 left alternative loop with the loop law: E13102': (QUASI + LAW + LEFT + ALT, G13102),
+    'B7 E13102 loop: E20911 on the same set, x<>y = y\\x': (QUASI + LEFT + E13102, G20911),
 }
 IDS = {
     'left alternative': 'm(m(X,X),Y)=m(X,m(X,Y))', 'right alternative': 'm(m(Y,X),X)=m(Y,m(X,X))',
@@ -68,6 +81,13 @@ IDS = {
     'left inverse property': 'm(t(X),m(X,Y))=Y', 'right inverse property': 'm(m(Y,X),j(X))=Y',
     'weak inverse property': 'm(Y,j(m(X,Y)))=j(X)', 'x*x commutes with x': 'm(m(X,X),X)=m(X,m(X,X))',
     'squares multiply': 'm(m(X,X),m(Y,Y))=m(m(X,Y),m(X,Y))', 'left Bol': 'm(X,m(Y,m(X,Z)))=m(m(X,m(Y,X)),Z)',
+    # added after the entry (exploratory): more classical loop classes
+    'right Bol': 'm(m(m(Z,Y),X),Y)=m(Z,m(m(Y,X),Y))', 'C-loop': 'm(X,m(Y,m(Y,Z)))=m(m(m(X,Y),Y),Z)',
+    'left conjugacy closed': 'm(X,m(Y,Z))=m(r(m(X,Y),X),m(X,Z))',
+    'right conjugacy closed': 'm(m(Z,Y),X)=m(m(Z,X),l(X,m(Y,X)))',
+    'squares in the left nucleus': 'm(m(m(X,X),Y),Z)=m(m(X,X),m(Y,Z))',
+    'squares in the right nucleus': 'm(m(Y,Z),m(X,X))=m(Y,m(Z,m(X,X)))',
+    'two-sided inverses': 'm(X,t(X))=e', 'every square is e': 'm(X,X)=e',
 }
 
 
@@ -93,6 +113,7 @@ def facts(secs=240, jobs=3):
     todo = [(n, a, g) for n, (a, g) in GOALS.items()]
     todo += [(n, B + f'fof(x,axiom,![X,Y,Z]: {f}).\n', '![X]: X=e') for n, f in IDS.items()]
     todo += [(f'L^{n} = 1', B + f'fof(x,axiom,![X,Y]: {power(n)}).\n', '![X]: X=e') for n in range(1, 14)]
+    todo += [(f'J^{n} = 1', B + f'fof(x,axiom,![X]: {"j(" * n}X{")" * n}=X).\n', '![X]: X=e') for n in range(5, 13)]
     res = {}
     with ThreadPoolExecutor(jobs) as ex:
         for fu in as_completed([ex.submit(prove, *t, p, secs) for t in todo for p in 'EV']):

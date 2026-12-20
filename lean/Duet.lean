@@ -27,5 +27,6 @@ import Duet.FiniteOnly
 import Duet.Rotation
 import Duet.RotationSets
 import Duet.Austin
+import Duet.Loop20911
 import Duet.S10
 import Duet.T55cb2c91
