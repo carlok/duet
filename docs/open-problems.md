@@ -135,7 +135,8 @@ The Equational Theories Project's chapter on order 5 still asks whether E20911, 
 x = ((y·x)·y)·(x·(y·z)), have a finite model with more than one element (REPORT, "Open24").
 - **E20911.** Its finite models are the loops with x·(x·(z·(e/x))) = z, and the left alternative ones are exactly the finite models of
   E13102, which have one element (singlelektron, 2026). So a proof for E20911 would contain that theorem. 22 classical loop classes
-  are excluded ([Lean](../lean/Duet/Loop20911.lean)). Is there a finite model, and if not, does the E13102 argument extend?
+  are excluded ([Lean](../lean/Duet/Loop20911.lean)). Is there a finite model, and if not, does the E13102 argument extend? That
+  argument needs the right inverse J(x) = x\e to be an automorphism with (x·y)·J(x) = y. Does a finite E20911 loop have either?
 - **E23357.** No model with a large free symmetry was found on 15 to 60 elements, and the search decided no instance there. Which
   structure must the rows of a finite model have?
 

@@ -68,9 +68,19 @@ A loop with the law x·(x·(z·(e/x))) = z has one element, in every model, fini
 - a loop whose squares lie in the left or the right nucleus, or equal e;
 - a loop whose left translations all have order dividing k, for k from 1 to 8.
 
-Left alternative loops are excluded only among finite ones, through E13102. Right alternative ones do not reduce to E13102 or its mirror E33273 under any of the six readings x·y, y·x, x\y, y\x, x/y, y/x (E, 30 s each; the control, left alternative, gives E13102 as x\y and E33273 as y\x). Undecided at 240 s: right alternative, J an
-automorphism, the weak inverse property, (x·x)·x = x·(x·x), (x·x)·(y·y) = (x·y)·(x·y), left translations of order dividing 9 to 13,
-and J⁵ to J¹² = 1 (others exclude cycles of J of length 1 to 4).
+Left alternative loops are excluded only among finite ones, through E13102. Right alternative ones do not reduce to E13102 or
+its mirror E33273 under any of the six readings x·y, y·x, x\y, y\x, x/y, y/x (E, 30 s each; the control, left alternative, gives
+E13102 as x\y and E33273 as y\x; `notes/open24_alternative.py`). Undecided at 240 s: right alternative, J an automorphism, the
+weak inverse property, (x·x)·x = x·(x·x), (x·x)·(y·y) = (x·y)·(x·y), left translations of order dividing 9 to 13, and J⁵ to
+J¹² = 1 (others exclude cycles of J of length 1 to 4).
+
+**What singlelektron's finite proof uses that an E20911 loop is not known to have.** It works in E13102's loop with three facts:
+the right inverse B(x) = x\e is an automorphism, (x·y)·B(x) = y, and x·x = B⁻²(x). From them the translations of M×M give a
+quotient of SL₂(ℤ[1/2]), and group theory finishes
+([finite/PROOF.md](https://github.com/singlelektron/sair-0034-countermodel/blob/4096500373f881717e6deb538306110eaf566849/finite/PROOF.md)).
+In an E20911 loop the right inverse is J, and the law gives R_{e/x} = L_x⁻² in place of the second fact. E and Vampire decide
+neither whether J is an automorphism (240 s) nor whether (x·y)·J(x) = y, or x·(y·J(x)) = y, holds or forces one element (60 s;
+`notes/open24_autos.py`, exploratory).
 
 - **Caveats.** "Empty" is the solver's word: no proof certificate was produced or checked. The search covers only models with a
   large free symmetry, a thin slice. The Mac's load average was 28 to 42 during both blocks (other projects' containers, some of which
