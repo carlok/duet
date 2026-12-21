@@ -2663,3 +2663,5 @@ No random theory and no T4 theory had been profiled.
       counted nowhere.
     - **Not in the entry:** the Lean module `lean/Duet/Loop20911.lean` and its generator `soup.twee_lean`, and the check of
       right alternative loops against E13102 under six readings (`notes/open24_alternative.py`).
+    - **A background number was low.** The entry says others found no model of E23357 up to 10 elements; an exhaustive search to 12 was
+      reported on the project's Zulip in December 2024 (found 21 Dec). No prediction depends on it.
