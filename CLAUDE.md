@@ -666,6 +666,21 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       answers it: a complete list of proofs plus a list of finite models would be a decision procedure. Ask this before calling a question open.
     - **Pitfall: `soup.confluence` accepts only rules that make terms shorter.** When E does not saturate or a rule grows, try `soup.trees` (completion
       with a path order and labels for inner terms). `soup.strengthen` settled 0 of the 10 laws that `soup.trees` was written for; `soup.trees` settled 9.
+  - **20–21 Dec, post-close: Open24, the last open order-5 laws** (the user: "Try the 24 laws", then "expect to continue,
+    unsupervised, unattended for seven hours at least"; preregistered f66c14a and c727912; deviation 31; REPORT "Open24";
+    `soup/orbits.py`, `soup/twee_lean.py`, `notes/open24*.py`, `lean/Duet/Loop20911.lean`).
+    - Others had settled most of the 24 (finite models of E17260 and E23337 posted on 19 Dec, not reviewed, not checked here).
+      Left: the finite sides of E20911 and E23357.
+    - Symmetric SAT search: no model. First block: 90 instances on 15–61 elements, 16 E20911 configurations empty (CaDiCaL agrees on the 14 it repeated), no E23357 instance decided; second block: the six smallest undecided at 3,600 s each, none decided.
+    - E20911's finite models are the loops with x·(x·(z·(e/x))) = z, and the left alternative ones are exactly E13102's finite
+      models (both ways; E, Vampire, Lean). So E20911's finite question contains singlelektron's E13102 theorem. 22 loop
+      classes collapse to one element (flexible, Bol, C, conjugacy closed, inverse properties, L_x^k = 1 for k ≤ 8, ...).
+    - **Pitfall: Lean's `grind` did not find these equational proofs.** Twee's proofs translate one rewrite per step
+      (`soup.twee_lean`): seconds, and Lean checks each step. Rename hypotheses that clash with goal variables, drop unused ∀.
+    - **Pitfall: a plain SAT encoding with no symmetry does not even reproduce others' exhaustive searches** (E23357 on 10
+      elements, undecided in 300 s). Small exclusions need structure or symmetry breaking, not more time.
+    - **Pitfall: other projects' containers kept the host's load at 28–42 on 11 cores** through both blocks, so wall-time caps
+      were weaker than written. Check `uptime` as well as `podman ps` during a run.
 
 
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it

@@ -109,5 +109,9 @@ After the close (20 Dec 2026), from an idea in Wenlin Zhang's infinite models (R
 - **Rotations are not the whole story.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no rotation shows it.
 - **One law can already do it.** With two operations, x·(y∘(z∘w)) = z has infinite models but only one-element finite ones. Order 3 is the
   minimum, against order 5 for one operation, and there are 1,296 such laws up to order 4 ([Lean](../lean/Duet/Austin.lean) for the shortest).
+- **Two order-5 laws are still open.** The Equational Theories Project's order-5 chapter has no finite answer yet for E20911 and E23357.
+  E20911's finite models are loops with x·(x·(z·(e/x))) = z. The left alternative ones are exactly the finite models of E13102, which have
+  one element (singlelektron, 2026), so the open question contains that theorem ([Lean](../lean/Duet/Loop20911.lean); REPORT, "Open24").
+  A SAT search for models with a large symmetry found none of either law.
 
 Next: [open problems](open-problems.md).

@@ -1,0 +1,26 @@
+right alternative x*y E13102 GaveUp 42.7
+right alternative x*y E33273 GaveUp 44.5
+right alternative y*x E13102 GaveUp 42.0
+right alternative y*x E33273 GaveUp 42.0
+right alternative x\y E13102 GaveUp 43.7
+right alternative x\y E33273 GaveUp 43.5
+right alternative y\x E13102 GaveUp 44.9
+right alternative y\x E33273 GaveUp 44.7
+right alternative x/y E13102 GaveUp 42.4
+right alternative x/y E33273 GaveUp 44.1
+right alternative y/x E13102 GaveUp 44.1
+right alternative y/x E33273 GaveUp 44.3
+left alternative x*y E13102 GaveUp 43.6
+left alternative x*y E33273 GaveUp 43.5
+left alternative y*x E13102 GaveUp 44.2
+left alternative y*x E33273 GaveUp 42.0
+left alternative x\y E13102 Theorem 0.0
+left alternative x\y E33273 GaveUp 42.4
+left alternative y\x E13102 GaveUp 43.1
+left alternative y\x E33273 Theorem 0.0
+left alternative x/y E13102 GaveUp 45.5
+left alternative x/y E33273 GaveUp 42.2
+left alternative y/x E13102 GaveUp 41.5
+left alternative y/x E33273 GaveUp 41.2
+
+[exited with code 0]

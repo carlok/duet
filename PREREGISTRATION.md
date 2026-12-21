@@ -2650,3 +2650,16 @@ No random theory and no T4 theory had been profiled.
       further agents had proved them in Lean (21 theorems).
     - **The full Lean audit did not run:** the compiled Mathlib v4.35.0 is no longer on the host. The modules of this entry need no
       Mathlib and pass `lean/check_core.sh` and `lean/check_settled.sh`.
+31. **Open24: run conditions and additions (written 21 Dec 2026, 01:56 UTC, after both blocks).**
+    - **Load.** At the start of the first block (18:39 UTC) three containers of other projects held about 7 of the 11 cores. Others
+      started and stopped during both blocks (one at 23:12 UTC), and the host's load average stayed between 28 and 42 from 21:00
+      UTC to the end of the second block. Kissat's limit is wall time, so every instance had less CPU than its cap says.
+    - **The facts run is larger than the entry says.** It also ran the two-way chain between E20911 and E13102 (A1–A5 and B1–B7;
+      they replace a one-way check built from a summary of singlelektron's proof), eight more loop classes and J⁵ to J¹² = 1.
+      No prediction covered them.
+    - **Two empty results were not repeated by CaDiCaL** (d3×d3 with k = 1, 359 s; a4 with k = 2, 323 s): the entry's rule covers
+      only those Kissat settled in under 300 s.
+    - **A pilot between the blocks** (E23357 with no symmetry, 10 and 11 elements, 300 s each, both undecided) is reported and
+      counted nowhere.
+    - **Not in the entry:** the Lean module `lean/Duet/Loop20911.lean` and its generator `soup.twee_lean`, and the check of
+      right alternative loops against E13102 under six readings (`notes/open24_alternative.py`).

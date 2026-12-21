@@ -129,4 +129,14 @@ A law s = y, with y once in s, implies in every finite model each rotation of it
   for all 1,296 laws of order at most 4 with only one-element finite models and an infinite one, inverting translations proves it
   (REPORT, "Austin laws with two operations"). What is the smallest?
 
+## The two order-5 laws with an open finite side
+
+The Equational Theories Project's chapter on order 5 still asks whether E20911, x = (y·y)·(((z·x)·x)·z), and E23357,
+x = ((y·x)·y)·(x·(y·z)), have a finite model with more than one element (REPORT, "Open24").
+- **E20911.** Its finite models are the loops with x·(x·(z·(e/x))) = z, and the left alternative ones are exactly the finite models of
+  E13102, which have one element (singlelektron, 2026). So a proof for E20911 would contain that theorem. 22 classical loop classes
+  are excluded ([Lean](../lean/Duet/Loop20911.lean)). Is there a finite model, and if not, does the E13102 argument extend?
+- **E23357.** No model with a large free symmetry was found on 15 to 60 elements, and the search decided no instance there. Which
+  structure must the rows of a finite model have?
+
 Next: [how this was made](how-made.md).

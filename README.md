@@ -141,6 +141,9 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
   - 52 of the items are true in every finite model and false in an infinite one ([Lean](lean/Settled), mostly).
   - At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have such a consequence. The criterion is proved in
     [Lean](lean/Duet/RotationSets.lean); a program counts.
+  - Two laws of the Equational Theories Project's order-5 chapter still have no finite answer. For E20911 the question contains
+    the theorem that E13102's finite models are trivial ([Lean](lean/Duet/Loop20911.lean); REPORT, "Open24"). No model of either
+    was found.
 - **After the close: the Det scan (3 Dec; preregistered).** In named theories one operation often fixes the other
   (Det, below). One night run tested all 3,401 structured theories for it. Only 26 (0.8%) are determined, against
   6.7% of random theories.
