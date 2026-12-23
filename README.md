@@ -136,7 +136,7 @@ x12-f6 added 68 new structured families. Properties are corpus-implied; E confir
     4.7–5.6%): a law that the two laws prove together and that a finite model refutes for each alone.
   - Data: the GitHub release [`pairs-2026-12-14`](https://github.com/carlok/duet/releases/tag/pairs-2026-12-14) (7.9 GB).
     Of the 152 sampled items no short prover run settled, 8 are still [open](docs/open-problems.md).
-- **After the close: what finite models cannot see (20 Dec; preregistered).** Wenlin Zhang sent, by email, three infinite models that
+- **After the close: what finite models cannot see (20 Dec; preregistered).** Wenlin Zhang and Haobo Ma (ChronoAI) sent, by email, three infinite models that
   settle 8 of those items. Built on that idea (REPORT, "Rotations and Settle"):
   - 52 of the items are true in every finite model and false in an infinite one ([Lean](lean/Settled), mostly).
   - At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have such a consequence. The criterion is proved in

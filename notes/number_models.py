@@ -3,7 +3,7 @@
     podman run --rm -i -e PYTHONPATH=/app -v "$PWD/work:/data:ro" -v "$PWD/soup:/app/soup:ro" soup:fn \
         python3 - < notes/number_models.py > notes/number_models.out
 
-Prompted by pair 471060994, where ∘ = + and · = |x − y| do the work of Wenlin Zhang's unordered trees. Each operation is
+Prompted by pair 471060994, where ∘ = + and · = |x − y| do the work of Wenlin Zhang and Haobo Ma's unordered trees. Each operation is
 a·x + b·y + c·|x − y| with a, b in {−2, −3/2, ..., 2} and c in {−1, −1/2, 0, 1/2, 1}: 405 operations (max, min, +, −,
 |x − y| among them), 164,025 ordered pairs. Two domains: all rationals, and the rationals >= 0 (both operations must
 stay in it). Filter: 60 random points with exact dyadic floats. Then z3 (linear real arithmetic, so a decision) proves both

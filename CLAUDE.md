@@ -640,7 +640,7 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       uncertified E saturation: probably true in every finite model, false in an infinite one.
     - Run pattern that worked: stage by stage, one JSONL line per (item, stage), resume by skipping lines; a detached
       `caffeinate -ims podman wait <container>` (nohup) keeps the Mac awake with no session attached.
-  - **20 Dec, post-close: Rotations and Settle** (Wenlin Zhang's three infinite models, then the user: "check and reply, providing
+  - **20 Dec, post-close: Rotations and Settle** (Wenlin Zhang and Haobo Ma's three infinite models, then the user: "check and reply, providing
     something built on it, much deeper, much larger", 8–16 subagents; preregistered c8ebde3, three amendments; deviation 30;
     REPORT "Rotations and Settle"; `docs/patterns.md` section 9). The project stays closed; funnel, families and paper unchanged.
     - **Idea:** a law s = y with y once in s is a word of translations equal to 1; in a finite model every rotation of the word holds

@@ -18,7 +18,7 @@ for l in open(N / 'deep_fin.out'):
 items = {k: {'inf': set(), 'finmodel': None, 'infin': set(), 'proof': False} for k in fin}
 for k, v in fin.items():
     if v.startswith('proved'): items[k]['infin'].add('E, mechanical facts')
-    if k.split(':')[0] in ('407886234', '461635251', '471060994'): items[k]['inf'].add('Lean (Wenlin Zhang)')
+    if k.split(':')[0] in ('407886234', '461635251', '471060994'): items[k]['inf'].add('Lean (Wenlin Zhang and Haobo Ma)')
 for l in open(N / 'strengthen.jsonl'):
     r = json.loads(l)
     if r['outcome'] == 'refuted': items[r['id']]['inf'].add('strengthening')

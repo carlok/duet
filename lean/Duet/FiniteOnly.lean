@@ -1,7 +1,7 @@
 /-! # Eight implications that hold in every finite model and fail in an infinite one
 
 Three pairs of laws from the census of pairs (REPORT, "Deep"), `·` = `f` and `∘` = `g`. The finite half is E's
-(`notes/deep_fin.out`); this file is the infinite half. The models on trees are by Wenlin Zhang (by email, Dec 2026);
+(`notes/deep_fin.out`); this file is the infinite half. The models on trees are by Wenlin Zhang and Haobo Ma (ChronoAI; by email, Dec 2026);
 the proofs here are ours. General proofs, no `decide` on tables, and no Mathlib.
 
 * `pair407886234`: ordered full binary trees with leaves 0 and 1; refutes its three goals.

@@ -96,7 +96,7 @@ most 4, twice. Provers then checked a random sample of 500 pairs (REPORT, "Pairs
 
 ## 9. Finite models miss laws in a regular way
 
-After the close (20 Dec 2026), from an idea in Wenlin Zhang's infinite models (REPORT, "Rotations and Settle").
+After the close (20 Dec 2026), from an idea in Wenlin Zhang and Haobo Ma's infinite models (REPORT, "Rotations and Settle").
 - **Rotations.** Take a law s = y with y once in s, and read it as a product of translations equal to the identity. On a
   finite set a one-sided inverse is two-sided, so every rotation of the product is the identity too. The Equational Theories
   Project knew the single step for one operation.

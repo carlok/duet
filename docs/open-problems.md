@@ -106,7 +106,7 @@ The second prover check of the census (REPORT, "Pairs, round 2") left 152 items 
 laws A, B and a goal L. L holds in every probe structure that satisfies A and B, and a finite probe refutes it for A alone and for
 B alone. Do A and B imply L? (List: [`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt).) A longer run decided 75 (REPORT,
 "Deep"). On 20 Dec 2026, 69 of the 77 left were refuted (REPORT, "Rotations and Settle"; status of each in
-[`notes/settle_summary.out`](../notes/settle_summary.out)), 8 of them by three models from Wenlin Zhang, by email. Eight are open:
+[`notes/settle_summary.out`](../notes/settle_summary.out)), 8 of them by three models from Wenlin Zhang and Haobo Ma (ChronoAI), by email. Eight are open:
 
 | pair | laws A ; B | goals |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 """Strengthen: infinite countermodels by completing a stronger theory (PREREGISTRATION.md "Rotations and Settle").
 
-Wenlin Zhang's tree models make the open pairs collapse on purpose: x∘x = 0, everything unmatched = 0. The mechanical
+Wenlin Zhang and Haobo Ma's tree models make the open pairs collapse on purpose: x∘x = 0, everything unmatched = 0. The mechanical
 version: add one or two simplifying laws S to {A, B}, let E saturate, and let soup.confluence certify the result as a
 convergent rewrite system in which the two sides of the goal have different normal forms. Its normal forms are a model
 of A, B and S in which L fails, whatever E did. S is either a law of order <= 2 from the list, or one or two laws with a
@@ -25,7 +25,7 @@ from .paths import data
 TREES = meta['law_trees']
 LOG = 'check/strengthen.jsonl'
 CONST = [f'{o}({a}) = {b}' for o in 'fg' for a, b in (('X,X', 'e'), ('X,e', 'X'), ('e,X', 'X'), ('X,e', 'e'), ('e,X', 'e'))]
-SETTLED = ('407886234:', '471060994:', '461635251:')             # Wenlin Zhang's models
+SETTLED = ('407886234:', '471060994:', '461635251:')             # Wenlin Zhang and Haobo Ma's models
 
 
 def order(t): return 0 if t[0] == 'v' else 1 + order(t[1]) + order(t[2])

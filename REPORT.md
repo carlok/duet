@@ -133,7 +133,7 @@ sufficed, the two lists together would decide it. This gives no example. By the 
 
 ## Rotations and Settle: what finite models cannot see (20 Dec 2026; post-close; preregistered)
 
-Wenlin Zhang answered the Deep mail with three infinite countermodels, one for each pair whose goals E proves with a
+Wenlin Zhang and Haobo Ma (ChronoAI) answered the Deep mail, by email, with three infinite countermodels, one for each pair whose goals E proves with a
 finiteness axiom while saturating without it. The user asked for a check and for something larger built on the idea.
 Preregistration: "Rotations and Settle", commit c8ebde3, with three dated amendments and deviation 30.
 
@@ -201,7 +201,7 @@ still not a theorem.
 - The consequence already follows in finite models from A alone. What the count adds is that B does not make it a theorem.
 - The agent's wider count, resting on hand proofs and a program, is 17,681,040 pairs (0.694%). We did not recheck it.
 
-**Settle: the 77 items Deep left open** (`notes/settle_summary.py`, `.out`; it reads machine checks only). Wenlin Zhang's three
+**Settle: the 77 items Deep left open** (`notes/settle_summary.py`, `.out`; it reads machine checks only). Wenlin Zhang and Haobo Ma's three
 models settle 8. Step 3 (`soup.strengthen`: 220 choices of one or two simplifying laws, E saturates, `soup.confluence` certifies)
 refutes 16 of the other 69 in minutes. Eight LLM agents, working outside the repository, then settled **45 of the 53 left**: 37 by an
 infinite model proved in Lean, 8 by a finite model.

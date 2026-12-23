@@ -34,14 +34,14 @@ S2: refuted by an infinite model and by no finite one: 55 ; proved true in every
 2398320052:6835 | finite-only | Lean | E, checked facts, E, mechanical facts | -
 2409087429:58385 | finite-only | Lean | E, checked facts, E, mechanical facts | -
 404263500:15138 | finite-only | Lean | Lean | -
-407886234:28183 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-407886234:31025 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-407886234:8030 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-461635251:19604 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-461635251:48523 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-471060994:38837 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-471060994:54538 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
-471060994:67139 | finite-only | Lean (Wenlin Zhang) | E, mechanical facts | -
+407886234:28183 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+407886234:31025 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+407886234:8030 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+461635251:19604 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+461635251:48523 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+471060994:38837 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+471060994:54538 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
+471060994:67139 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | E, mechanical facts | -
 500275963:18386 | finite-only | strengthening | E, checked facts, Lean | -
 500275963:23261 | finite-only | strengthening | E, checked facts, Lean | -
 500275963:9350 | finite-only | strengthening | E, checked facts, Lean | -

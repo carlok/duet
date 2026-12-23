@@ -1,4 +1,4 @@
-"""Wenlin Zhang's three infinite countermodels (by email, received by 20 Dec 2026), checked by evaluation.
+"""Wenlin Zhang and Haobo Ma's three infinite countermodels (by email, received by 20 Dec 2026), checked by evaluation.
 
     podman run --rm -i -e PYTHONPATH=/app -v "$PWD/work:/data:ro" -v "$PWD/soup:/app/soup:ro" soup:fn \
         python3 - < notes/wenlin_trees.py > notes/wenlin_trees.out
