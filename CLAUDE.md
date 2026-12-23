@@ -35,6 +35,9 @@ by the whole theory but by no single law of it.
 - Never run a Podman prune command (`podman system prune`, `image prune`, ...) without asking the user. On 29 Nov 2026
   the user removed 1,900 old unnamed images; named images, containers, volumes and the 22–29 Nov build cache survived.
   If an expected image is missing, tell the user before rebuilding or replacing it.
+- On 23 Dec 2026 the images `soup`, `soup:*` and `soup-lean` were missing from the Podman machine (cause unknown). `soup-sat` is
+  left: it holds Python, the provers and pytest, so it runs the tests with `soup/`, `tests/` and `notes/` mounted under `/app`. Ask before
+  rebuilding the others.
 - Image: `Containerfile` (python:3.13.18-slim; numpy 2.5.3, numba 0.68.1, z3-solver 5.4.1.0, pytest 9.0.1).
   z3 effort numbers depend on the z3 version: keep it pinned and never compare across versions.
   z3-solver 5.4.1.0 has an aarch64 wheel; the Mac reproduces absorption = 494, so effort numbers in
@@ -664,6 +667,9 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
     which have an infinite model: 1,296 of order ≤ 4 (172 classes, all two-operation), minimum order 3 against 5 for one operation; all decided.
     - **Pitfall: an open question may be closed by an old undecidability theorem.** "Can a single law do it?" was about to go out in a mail. McKenzie 1975
       answers it: a complete list of proofs plus a list of finite models would be a decision procedure. Ask this before calling a question open.
+    - **Pitfall: search the literature for a short law in other signatures too** (a constant, a unary operation). On 23 Dec another LLM pointed out
+      that two of the five shortest laws are Dudek's (1985, 1988); a third was in a public repository since November (REPORT, correction; Lean
+      `law1_iff`, `law2_iff`, `law5_iff`). "None mentions two operations" was true and missed all three.
     - **Pitfall: `soup.confluence` accepts only rules that make terms shorter.** When E does not saturate or a rule grows, try `soup.trees` (completion
       with a path order and labels for inner terms). `soup.strengthen` settled 0 of the 10 laws that `soup.trees` was written for; `soup.trees` settled 9.
   - **20–21 Dec, post-close: Open24, the last open order-5 laws** (the user: "Try the 24 laws", then "expect to continue,

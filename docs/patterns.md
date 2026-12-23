@@ -107,8 +107,10 @@ After the close (20 Dec 2026), from an idea in Wenlin Zhang and Haobo Ma's infin
 - **It is common enough to count.** At least 9,058,840 of the 2,546,731,396 pairs of laws (0.356%) have a consequence that is
   true in every finite model and false in an infinite one ([Lean](../lean/Duet/RotationSets.lean), and a program for the count).
 - **Rotations are not the whole story.** Six laws of (ℤ; x − y, max) have only one-element finite models, and no rotation shows it.
-- **One law can already do it.** With two operations, x·(y∘(z∘w)) = z has infinite models but only one-element finite ones. Order 3 is the
+- **One law can already do it.** With two operations, x·(y∘(z∘w)) = z has infinite models but only one-element finite ones. For two binary operations order 3 is the
   minimum, against order 5 for one operation, and there are 1,296 such laws up to order 4 ([Lean](../lean/Duet/Austin.lean) for the shortest).
+  Laws this short were known in other forms: x·(y·(z∘z)) = y is one of J. Dudek (1988) with z∘z as a unary operation, and the law above was
+  in [another repository](https://github.com/Math-Problem-Solving-Using-AI/eq-laws-without-small-models) in November 2026, with a unary operation in place of · (REPORT, "Austin laws with two operations").
 - **Two order-5 laws are still open.** The Equational Theories Project's order-5 chapter has no finite answer yet for E20911 and E23357.
   E20911's finite models are loops with x·(x·(z·(e/x))) = z. The left alternative ones are exactly the finite models of E13102, which have
   one element (singlelektron, 2026), so the open question contains that theorem ([Lean](../lean/Duet/Loop20911.lean); REPORT, "Open24").

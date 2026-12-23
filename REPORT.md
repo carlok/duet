@@ -96,6 +96,26 @@ An *Austin law* is one identity that has an infinite model, while its finite mod
 operation the shortest have order 5: one is due to Kisielewicz (1997), and the Equational Theories Project's search found none of
 order 4 or less. The question here: what happens with two operations? All 71,369 laws of order at most 4 are decided.
 
+**Correction (23 Dec 2026): of the five shortest laws, two were known and a third had appeared elsewhere.** Another language model pointed to the first item below; the sources and
+the mathematics were then checked here. Call the five classes of order 3, in the order listed below, L1 to L5.
+- **L1 and L2 are two laws of J. Dudek in another form.** Read from right to left, they are (x'y)z = y with a unary operation (x' = x∘x)
+  and (Cx)y = x with a constant (C = a∘a). Both directions keep the set and the operation ·, so the finite half and the infinite half
+  carry over. The [zbMATH review](https://portal.mardi4nfdi.de/wiki/Publication:1112856) of Dudek, "A note on models of identities" (Algebra
+  Universalis 25, 1988, 400–401, [doi](https://doi.org/10.1007/BF01229987)) states that every non-trivial model of (x'y)z = y is
+  infinite. Kisielewicz, "Varieties of algebras with no nontrivial finite members" (in *Lattices, Semigroups, and Universal Algebra*, Plenum
+  1990, 129–136, [doi](https://doi.org/10.1007/978-1-4899-2608-1_14)), names both laws as examples on p. 130 and credits the one with the constant
+  to a preprint of Dudek from 1985. We have read neither paper: p. 130 is quoted from step 26 of
+  [eq-laws-without-small-models](https://github.com/Math-Problem-Solving-Using-AI/eq-laws-without-small-models).
+- **L5 was in that repository four weeks earlier.** L5 is u(x∘(y∘z)) = y with a unary operation u (u(t) = t·t). The repository has this law since
+  22 Nov 2026, with an infinite model checked by z3 and a finite argument by hand. L3 and L4 are instances of L5, so the model serves
+  them too. Any pairing l(x∘y) = x, r(x∘y) = y gives such a model; a [2009 file of Prover9
+  examples](https://www.cs.unm.edu/~veroff/ADAM/2009/austin.txt) credits those two identities to Skornyakov, Jónsson, Tarski and others.
+- **The method for the finite side is older too.** The same file uses it: one-to-one implies onto, so add the inverse as an axiom and ask the prover.
+- **"Order 3" counts two binary operations.** With a constant, two products are enough: (Cx)y = x.
+- Not found: a source for the finite halves of L3 and L4, or for the minimum. The search was again short, so this does not make them new.
+- Lean, same file: `law1_iff`, `law2_iff`, `law5_iff`, `law3_4_of_5`, `law5_of_pairing`, `dudek88_finite`, `dudek85_finite`,
+  `dudek85_infinite` (`lean/check_core.sh`, 796 declarations pass the audit).
+
 | laws of order ≤ 4 | laws | classes (8 relabellings) |
 | --- | ---: | ---: |
 | with a non-trivial model among the 12,509 probes | 53,373 | |
@@ -126,8 +146,9 @@ of rotations proves it. It can. McKenzie (J. Symbolic Logic 40, 1975, 186–196)
 operation has a finite non-trivial model. Chains of rotations can be listed by a program, and so can finite models. If the chains always
 sufficed, the two lists together would decide it. This gives no example. By the census, an example has order 5 or more.
 
-- **Caveats.** The search for prior work was short: the project's blueprint and Zulip, Veroff's examples, arXiv 2609.05690. None mentions two
-  operations. Kisielewicz's paper was not accessible, and McKenzie's was read only in its abstract. The proofs are easy, so the minimum may be known.
+- **Caveats.** The search for prior work was short: the project's blueprint and Zulip, Veroff's examples, arXiv 2609.05690. None mentions two binary
+  operations, but the search missed the laws with a constant or a unary operation (correction above). Kisielewicz's and Dudek's papers were not read, and
+  McKenzie's only in its abstract. The proofs are easy, so the minimum may be known too.
 - Commands: in the heads of `notes/austin.py`, `notes/austin_second.py` and `notes/austin_paths.py` (outputs `.out`, `austin.jsonl`);
   `lean/check_core.sh` (740 declarations pass the audit); `tests/test_trees.py`.
 

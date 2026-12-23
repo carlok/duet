@@ -9,6 +9,8 @@ operations, `f` (·) and `g` (∘), order 3 is enough:
 
 `finite_k`: on `Fin n` the law forces all elements to be equal. `infinite_k`: it has a model with two different elements.
 `hard_infinite`: an infinite model of x·((x∘y)·(z·x)) = y, the one class of order 4 that soup.trees did not settle.
+`law1_iff`, `law2_iff`: L1 and L2 are laws of J. Dudek (1988, 1985) in another form. `law5_iff`: L5 with a unary operation, a law that
+github.com/Math-Problem-Solving-Using-AI/eq-laws-without-small-models had in November 2026. Sources: REPORT.md, "Austin laws with two operations".
 No Mathlib, no `sorry`. The census behind this is notes/austin.py. -/
 
 namespace Duet.Austin
@@ -262,5 +264,60 @@ theorem one_operation (W : List (Unit × Bool))
   | ((), false) :: W, L, h1, _ => exact first_letter L (by simpa using h1) a b
 
 end Paths
+
+/-! ## Prior work: L1, L2 and L5 in other signatures
+
+L1 and L2 are two laws of J. Dudek, read from right to left (m a b = b·a): (x'y)z = y with a unary operation [1988] and
+(Cx)y = x with a constant C [1985]. L5 is u(x∘(y∘z)) = y with a unary operation u. Each equivalence keeps the set
+and the operation shown, so it carries over the finite half and the infinite half. -/
+
+section Prior
+variable {M : Type}
+
+/-- (Cx)y = x, C a constant. -/
+def Dudek85 (m : M → M → M) : Prop := ∃ c, ∀ x y, m (m c x) y = x
+
+/-- (x'y)z = y. -/
+def Dudek88 (m : M → M → M) : Prop := ∃ u : M → M, ∀ x y z, m (m (u x) y) z = y
+
+theorem dudek88_iff_85 [ne : Nonempty M] (m : M → M → M) : Dudek88 m ↔ Dudek85 m :=
+  ⟨fun ⟨u, h⟩ => ne.elim fun a => ⟨u a, h a⟩, fun ⟨c, h⟩ => ⟨fun _ => c, fun _ => h⟩⟩
+
+/-- L1 is Dudek's law of 1988: x' = x∘x. -/
+theorem law1_iff (f : M → M → M) :
+    (∃ g : M → M → M, ∀ x y z, f x (f y (g z z)) = y) ↔ Dudek88 fun a b => f b a :=
+  ⟨fun ⟨g, h⟩ => ⟨fun z => g z z, fun z y x => h x y z⟩, fun ⟨u, h⟩ => ⟨fun z _ => u z, fun x y z => h z y x⟩⟩
+
+/-- L2 is Dudek's law of 1985: C = a∘a for any a. -/
+theorem law2_iff [ne : Nonempty M] (f : M → M → M) :
+    (∃ g : M → M → M, ∀ x y z w, f x (f y (g z w)) = y) ↔ Dudek85 fun a b => f b a :=
+  ⟨fun ⟨g, h⟩ => ne.elim fun a => ⟨g a a, fun y x => h x y a a⟩,
+    fun ⟨c, h⟩ => ⟨fun _ _ => c, fun x y _ _ => h y x⟩⟩
+
+/-- L5 is u(x∘(y∘z)) = y: u t = t·t. -/
+theorem law5_iff (g : M → M → M) :
+    (∃ f : M → M → M, ∀ x y z w, f x (g y (g z w)) = z) ↔ ∃ u : M → M, ∀ x y z, u (g x (g y z)) = y :=
+  ⟨fun ⟨f, h⟩ => ⟨fun t => f t t, fun x y z => h _ x y z⟩, fun ⟨u, h⟩ => ⟨fun _ => u, fun _ => h⟩⟩
+
+/-- L3 and L4 are instances of L5. -/
+theorem law3_4_of_5 {f g : M → M → M} (h : ∀ x y z w, f x (g y (g z w)) = z) :
+    (∀ x y z, f x (g x (g y z)) = y) ∧ (∀ x y z, f x (g y (g z x)) = z) :=
+  ⟨fun x y z => h x x y z, fun x y z => h x y z x⟩
+
+/-- Every algebra with a pairing, l(x∘y) = x and r(x∘y) = y, is a model of L5 (so of L3 and L4), with x·t = l(r(t)). -/
+theorem law5_of_pairing {g : M → M → M} {l r : M → M} (hl : ∀ x y, l (g x y) = x) (hr : ∀ x y, r (g x y) = y) :
+    ∀ x y z w, (fun _ t => l (r t) : M → M → M) x (g y (g z w)) = z := fun _ y z w => by simp [hl, hr]
+
+theorem dudek88_finite {n : Nat} {m : Fin n → Fin n → Fin n} (h : Dudek88 m) (a b : Fin n) : a = b :=
+  ((law1_iff fun a b => m b a).2 h).elim fun _ h => finite_1 (f := fun a b => m b a) h a b
+
+theorem dudek85_finite {n : Nat} {m : Fin n → Fin n → Fin n} (h : Dudek85 m) (a b : Fin n) : a = b :=
+  haveI : Nonempty (Fin n) := ⟨a⟩
+  dudek88_finite ((dudek88_iff_85 m).2 h) a b
+
+theorem dudek85_infinite : ∃ m : Nat → Nat → Nat, Dudek85 m :=
+  infinite_2.elim fun f h => ⟨_, (law2_iff f).1 h⟩
+
+end Prior
 
 end Duet.Austin
