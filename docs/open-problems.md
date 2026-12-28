@@ -100,22 +100,22 @@ expansion ([`candidates.md`](candidates.md)).
 ETP 55 ∧ 100 implies `x = x◇x`, though neither law does alone (E: 10 steps). The order-≤ 2 conjunction census on
 the Lean Zulip does not cover it. Is it recorded somewhere?
 
-## Eight open items from the census of pairs
+## Six open items from the census of pairs
 
 The second prover check of the census (REPORT, "Pairs, round 2") left 152 items open, in 70 of its 500 random pairs. Each item is two
 laws A, B and a goal L. L holds in every probe structure that satisfies A and B, and a finite probe refutes it for A alone and for
 B alone. Do A and B imply L? (List: [`notes/pairs_open_items.txt`](../notes/pairs_open_items.txt).) A longer run decided 75 (REPORT,
 "Deep"). On 20 Dec 2026, 69 of the 77 left were refuted (REPORT, "Rotations and Settle"; status of each in
-[`notes/settle_summary.out`](../notes/settle_summary.out)), 8 of them by three models from Wenlin Zhang and Haobo Ma (ChronoAI), by email. Eight are open:
+[`notes/settle_summary.out`](../notes/settle_summary.out)), 8 of them by three models from Wenlin Zhang and Haobo Ma (ChronoAI), by email.
+On 28 Dec a fourth model of theirs refuted both goals of pair 713501167 ([Lean](../lean/Settled/Infinite713501167.lean)). Six are open:
 
 | pair | laws A ; B | goals |
 | --- | --- | --- |
 | 717520548 | x·(x∘(x∘y)) = y·x ; (x∘y)∘((x·y)·z) = z | (x∘(x∘x))∘x = x∘x ; x∘((x∘(x∘x))∘x) = x ; (x·x)·x = (x∘x)∘x |
-| 713501167 | x·(y∘(z·y)) = x∘z ; ((x·x)·y)·x = x·y | x∘(x∘(y∘y)) = x∘x ; x∘(y∘y) = x∘(z∘z) |
 | 1529556819 | x·(y·(z·(z∘y))) = x ; (x∘((y·x)∘x))·x = y | x·(((x∘x)·x)∘x) = x ; x·((y∘y)·(y·y)) = x |
 | 357778017 | x·(y·x) = (x·x)∘y ; ((x·y)∘z)∘(z∘y) = y | ((x∘y)∘x)∘(x∘x) = x |
 
-- All goals of the first two pairs, and the first goal of the third, hold in every finite model. Only an infinite model can refute them.
+- All goals of the first pair, and the first goal of the second, hold in every finite model. Only an infinite model can refute them.
 - For the other two, nothing is known in either direction.
 - **Finite or not?** Three goals of one more pair fail in an infinite model and are undecided in finite ones: A is
   x∘(y·((y∘x)·y)) = x, B is (x·((y·z)∘z))∘y = x, and the goals are x∘((x·x)∘x) = x, x∘(x∘((x∘x)∘x)) = x and (x∘x)·x = x·(x∘x).

@@ -1,10 +1,10 @@
 items 152 of 152 {'none': 96, 'refuted': 46, 'stopped': 10} | seconds 12176
 how {'extension': 20, 'linear': 26} | median seconds of a refutation 0.3
-   44  Deep open -> finite-only                                               none
+   46  Deep open -> finite-only                                               none
     8  Deep open -> finite-only                                               stopped
     3  Deep open -> infinite model, finite models undecided                   none
     2  Deep open -> open                                                      none
-    6  Deep open -> open, true in every finite model                          none
+    4  Deep open -> open, true in every finite model                          none
     9  Deep open -> refuted by a finite model                                 none
     4  Deep open -> refuted by a finite model                                 refuted
     1  Deep open -> refuted by a finite model                                 stopped

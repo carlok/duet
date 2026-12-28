@@ -651,7 +651,8 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       the root to y says when no law with that path gives a rotation), `notes/rotations_pairs.py` (at least 9,058,840 pairs of laws,
       0.356%, have a consequence true in every finite model only).
     - **Deep's 77 open items:** 69 refuted (8 Wenlin, 16 `soup/strengthen.py`, 45 LLM solvers), 8 open. 52 are finite-only, 3 undecided.
-      S1 holds, S2 open on 3. `notes/settle_summary.py` builds the tally from machine checks; `lean/Settled/` (58 theorems).
+      S1 holds, S2 open on 3. `notes/settle_summary.py` builds the tally from machine checks; `lean/Settled/` (58 theorems; since 28 Dec 71 refuted, 6 open, 54
+      finite-only, 60 theorems).
     - **Pitfall: "only an infinite model refutes it" is weak when no finite proof exists.** Eight such goals fell to models of 10, 12,
       25 and 60 elements. What found them: eliminate one operation with the laws and run SAT on the other (12), a group with a colouring
       (60), and extending a linear model by cocycles (25), now `soup/cocycle.py`: elimination, no search, seconds per item.
@@ -687,6 +688,14 @@ Data in `work/` (not in git): matrix files, `corpus/`, `queue/`, `results/`, `jo
       elements, undecided in 300 s). Small exclusions need structure or symmetry breaking, not more time.
     - **Pitfall: other projects' containers kept the host's load at 28–42 on 11 cores** through both blocks, so wall-time caps
       were weaker than written. Check `uptime` as well as `podman ps` during a run.
+  - **28 Dec, post-close: a fourth model from Haobo Ma and Wenlin Zhang** (ChronoAI, by email; the user: "Add and push"). It refutes both
+    goals of pair 713501167. `lean/Settled/Infinite713501167.lean`, REPORT "Rotations and Settle" (update). Six census goals are left, in three pairs.
+    - Their note of 23 Dec is not public, and neither is the packed-tables note of 2 Nov: cite them, never commit them.
+    - **An infinite tree of new elements can often be closed after one step.** Send the next arrows to elements that already exist, find the
+      small table by hand or by search, check it with `decide`, and prove once that gluing it on keeps the invariants (`Pic`, `glue`).
+    - **Pitfall: `settle_summary.py` counts every new file in `lean/Settled/` as the solver agents' work,** which would have moved S1.
+      A model that comes from outside goes into `THREE` or `FOURTH` there.
+    - **`soup-lean` is still missing.** Any container with Lean 4.35.0 runs `check_settled.sh` and `check_core.sh`: they need no Mathlib.
 
 
   - X7 (23 Nov, arm fusion4 = fusion2 + soup.known skips + seen-before skip + distinct bitmap; V6; memory rule stopped it

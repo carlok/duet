@@ -227,21 +227,31 @@ models settle 8. Step 3 (`soup.strengthen`: 220 choices of one or two simplifyin
 refutes 16 of the other 69 in minutes. Eight LLM agents, working outside the repository, then settled **45 of the 53 left**: 37 by an
 infinite model proved in Lean, 8 by a finite model.
 
-| the 77 items now | items |
+**Update (28 Dec 2026): a fourth model by Haobo Ma and Wenlin Zhang (ChronoAI), by email, settles pair 713501167.** The laws are
+x·(y∘(z·y)) = x∘z and ((x·x)·y)·x = x·y. The goals x∘(y∘y) = x∘(z∘z) and x∘(x∘(y∘y)) = x∘x hold in every finite model
+(`Finite713501167.lean`), and their countable model refutes both. Its elements come in mated pairs, and each has a label. The label of
+y∘y is the mate of y, so different elements have different squares. Source: "A countable countermodel for two Duet implications",
+note of 23 Dec 2026, not public.
+- `lean/Settled/Infinite713501167.lean` proves it from the statements generated from the census. One step differs from the note: where
+  the note adds an infinite tree of new elements for a missing entry, at most four mated pairs are enough, so every step is finite.
+- The table and the counts below include it: 54 finite-only and 6 open, against 52 and 8 on 20 Dec. S1 does not change, because it counts
+  the agents' work.
+
+| the 77 items now (28 Dec) | items |
 | --- | ---: |
-| **finite-only**: false in an infinite model, true in every finite one | **52** |
+| **finite-only**: false in an infinite model, true in every finite one | **54** |
 | false in a finite model (10, 11, 12, 25, 36 or 60 elements) | 14 |
 | false in an infinite model, finite models undecided (pair 1734534542) | 3 |
-| open, but true in every finite model (pairs 713501167, 717520548; 1529556819:39904) | 6 |
+| open, but true in every finite model (pair 717520548; 1529556819:39904) | 4 |
 | open (1529556819:32901, 357778017:54978) | 2 |
 
-- **What counts as settled.** `lean/Settled/` has 58 theorems in core Lean: 37 infinite models and 21 proofs for every finite model.
+- **What counts as settled.** `lean/Settled/` has 60 theorems in core Lean: 39 refute a goal with an infinite model, 21 prove one for every finite model.
   Their statements are generated from the census's law trees (`notes/settle_lean.py`), so a solver cannot settle a misread law;
   `lean/check_settled.sh` recompiles them and rejects any axiom beyond the usual three. The other finite halves are E proofs from
   finiteness facts that `notes/settle_check.py` generates itself. `notes/settle_models.py` evaluates the finite models.
 - **S1 holds:** 45 of 53 (the prediction was at least half).
-- **S2 is not refuted and not established:** 52 of the 55 items refuted only by infinite models are proved true in every finite model;
-  three are undecided.
+- **S2 is not refuted and not established:** 54 of the 57 items refuted only by infinite models are proved true in every finite model
+  (52 of 55 on 20 Dec); three are undecided.
 - **The 6 Dec conjecture, read as "what we refuted only by an infinite model holds in every finite one", was wrong.** Seven goals had
   a certified infinite model and no finite one after Mace4 and Vampire's model builder. They fail on 12 (908769435, three goals), 25
   (1879757993:61016) and 60 elements (808487906, three goals). "No finite model found" is weak evidence.

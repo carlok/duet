@@ -27,8 +27,9 @@ Check (Lean 4.35.0 in the `soup-lean` image; Mathlib v4.35.0 from a compiled Lak
 
     podman run --rm -v "$PWD/lean:/src:ro" soup-lean sh /src/check_core.sh
 
-`Settled/` holds 58 theorems on open items of the census (REPORT, "Rotations and Settle"): `Infinite<pair>.lean` has an infinite model
+`Settled/` holds 60 theorems on open items of the census (REPORT, "Rotations and Settle"): `Infinite<pair>.lean` has an infinite model
 of the two laws where the goal fails, `Finite<pair>.lean` a proof that the goal holds in every finite model. LLM agents wrote the proofs; the
+model in `Infinite713501167.lean` is by Haobo Ma and Wenlin Zhang (ChronoAI), by email. The
 `CensusCheck` statements at the end of each file are generated from the census's law trees by `notes/settle_lean.py`. No Mathlib.
 They are not imported by `Duet.lean`. To recompile all and check their axioms (about 25 s):
 

@@ -11,6 +11,9 @@ from collections import Counter
 from pathlib import Path
 
 N = Path('/notes')
+THREE = ('407886234', '461635251', '471060994')   # models of Wenlin Zhang and Haobo Ma, 20 Dec 2026 (lean/Duet/FiniteOnly.lean)
+FOURTH = '713501167'                               # their fourth, 28 Dec, after the agents' run (lean/Settled/Infinite713501167.lean)
+THEIRS = 'Lean (Wenlin Zhang and Haobo Ma)'
 fin = {}
 for l in open(N / 'deep_fin.out'):
     p = [x.strip() for x in l.split(' | ')]
@@ -18,7 +21,7 @@ for l in open(N / 'deep_fin.out'):
 items = {k: {'inf': set(), 'finmodel': None, 'infin': set(), 'proof': False} for k in fin}
 for k, v in fin.items():
     if v.startswith('proved'): items[k]['infin'].add('E, mechanical facts')
-    if k.split(':')[0] in ('407886234', '461635251', '471060994'): items[k]['inf'].add('Lean (Wenlin Zhang and Haobo Ma)')
+    if k.split(':')[0] in THREE: items[k]['inf'].add(THEIRS)
 for l in open(N / 'strengthen.jsonl'):
     r = json.loads(l)
     if r['outcome'] == 'refuted': items[r['id']]['inf'].add('strengthening')
@@ -33,7 +36,7 @@ for r in json.load(open(N / 'settle/models_check.json')):
     if r['refutes'] and r['id'] in items: items[r['id']]['finmodel'] = r['n']
 for f in Path('/lean/Settled').glob('*.lean'):
     pair, text = re.sub(r'\D', '', f.stem), f.read_text()
-    for n in re.findall(r'^theorem settled_(\d+)', text, re.M): items[f'{pair}:{n}']['inf'].add('Lean')
+    for n in re.findall(r'^theorem settled_(\d+)', text, re.M): items[f'{pair}:{n}']['inf'].add(THEIRS if pair == FOURTH else 'Lean')
     for n in re.findall(r'^theorem settled_finite_(\d+)', text, re.M): items[f'{pair}:{n}']['infin'].add('Lean')
 
 
@@ -49,9 +52,8 @@ def state(v):
 st = {k: state(v) for k, v in items.items()}
 print('items:', len(items))
 for s, n in Counter(st.values()).most_common(): print(f'  {n:3d}  {s}')
-left = [k for k, v in items.items() if k.split(':')[0] not in ('407886234', '461635251', '471060994')
-        and 'strengthening' not in v['inf']]
-done = [k for k in left if not st[k].startswith('open')]
+left = [k for k, v in items.items() if k.split(':')[0] not in THREE and 'strengthening' not in v['inf']]
+done = [k for k in left if not st[k].startswith('open') and THEIRS not in items[k]['inf']]
 print(f'S1: settled by the agents {len(done)} of {len(left)} items that step 3 left')
 inf = [k for k in items if st[k] in ('finite-only', 'infinite model, finite models undecided')]
 print(f'S2: refuted by an infinite model and by no finite one: {len(inf)} ; proved true in every finite model: '

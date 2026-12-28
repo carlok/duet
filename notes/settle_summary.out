@@ -1,11 +1,11 @@
 items: 77
-   52  finite-only
+   54  finite-only
    14  refuted by a finite model
-    6  open, true in every finite model
+    4  open, true in every finite model
     3  infinite model, finite models undecided
     2  open
 S1: settled by the agents 45 of 53 items that step 3 left
-S2: refuted by an infinite model and by no finite one: 55 ; proved true in every finite model: 52 ; undecided: 3
+S2: refuted by an infinite model and by no finite one: 57 ; proved true in every finite model: 54 ; undecided: 3
 1167564334:1942 | finite-only | Lean | Lean | -
 1167564334:53144 | finite-only | Lean | Lean | -
 1264625324:14821 | finite-only | strengthening | E, mechanical facts | -
@@ -51,6 +51,8 @@ S2: refuted by an infinite model and by no finite one: 55 ; proved true in every
 699273110:51141 | finite-only | Lean | E, checked facts, E, mechanical facts | -
 699273110:51178 | finite-only | Lean | E, checked facts, E, mechanical facts | -
 699273110:51182 | finite-only | Lean | E, checked facts, E, mechanical facts | -
+713501167:12727 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | Lean | -
+713501167:4704 | finite-only | Lean (Wenlin Zhang and Haobo Ma) | Lean | -
 878779700:21634 | finite-only | strengthening | E, mechanical facts | -
 878779700:36711 | finite-only | strengthening | E, mechanical facts | -
 878779700:49344 | finite-only | strengthening | E, mechanical facts | -
@@ -64,8 +66,6 @@ S2: refuted by an infinite model and by no finite one: 55 ; proved true in every
 1529556819:32901 | open | - | - | -
 357778017:54978 | open | - | - | -
 1529556819:39904 | open, true in every finite model | - | Lean | -
-713501167:12727 | open, true in every finite model | - | Lean | -
-713501167:4704 | open, true in every finite model | - | Lean | -
 717520548:22446 | open, true in every finite model | - | E, checked facts, E, mechanical facts | -
 717520548:38686 | open, true in every finite model | - | E, checked facts, E, mechanical facts | -
 717520548:8509 | open, true in every finite model | - | E, checked facts, E, mechanical facts | -
